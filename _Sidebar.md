@@ -3,6 +3,6 @@
   <ul>
     <li><a href="wiki/Mehmet-Ali-Özdemir">Mehmet Ali Özdemir</a></li>
     <li><a href="wiki/Barkin-Akkol">Barkın Akkol</a></li>
-    <li><a href="wiki/Ebubekir-Sıddık-Erden">Ebubekir Sıddık Erden</a></li>
+    <li><a href="wiki/Ebubekir-S%C4%B1dd%C4%B1k-Erden">Ebubekir Sıddık Erden</a></li>
   </ul>
 </details>

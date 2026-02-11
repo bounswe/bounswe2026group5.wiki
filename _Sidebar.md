@@ -2,5 +2,6 @@
   <summary><b>Team Members</b></summary>
   <ul>
     <li><a href="wiki/Mehmet-Ali-Özdemir">Mehmet Ali Özdemir</a></li>
+    <li><a href="wiki/Barkin-Akkol">Barkın Akkol</a></li>
   </ul>
 </details>

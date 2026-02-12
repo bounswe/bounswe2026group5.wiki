@@ -6,6 +6,8 @@
     <li><a href="Ebubekir-Sıddık-Erden">Ebubekir Sıddık Erden</a></li>
     <li><a href="Enes-Öztürk">Enes Öztürk</a></li>
     <li><a href="Göksel-Deniz-Çelik">Göksel Deniz Çelik</a></li>
+    <li><a href="İnan-Kazancı">İnan Kazancı</a></li>
+   
   </ul>
 </details>
 

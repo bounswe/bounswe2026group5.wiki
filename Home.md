@@ -1,20 +1,8 @@
 # Home
 
-<div align="center">
-
-## BOUNSWE 2026
-
-# Group 5
-
-</div>
-
----
-
 # Boğaziçi University Software Engineering - 2026 Group 5
 
 ## 👥 Campus Neighborhood Mentorship Network
-
----
 
 ## 👨‍💻 Contributors
 
@@ -27,23 +15,17 @@
 | Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    | ⚡ Efforts |
 | İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          | ⚡ Efforts |
 
----
-
 ## 📅 Weekly Meetings
 
 | Date       | Meeting Link                                                     |
 | ---------- | ---------------------------------------------------------------- |
 | 2026-02-18 | [Weekly Meeting 1 (18/02/2026)](<Weekly-Meeting-1-(18.02.2026)>) |
 
----
-
 ## 📊 Lab Reports
 
 | Date       | Lab Report Link                           |
 | ---------- | ----------------------------------------- |
 | 2026-02-12 | [Lab 1 Report (12/02/2026)](Lab-1-Report) |
-
----
 
 ## 📚 Resources
 

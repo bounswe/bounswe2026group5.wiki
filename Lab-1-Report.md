@@ -19,28 +19,28 @@
 
 ## Individual Contributions
 ### Barkın Akkol
-- Created personal page of myself [#7](https://github.com/example/repo/issues/7)
-- Created weekly meetings page [#11](https://github.com/example/repo/issues/11)
-- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
-- Created requirements wiki page and populated it [#16](https://github.com/example/repo/issues/16)
+- Created personal page of myself [#7](https://github.com/bounswe/bounswe2026group5/issues/7)
+- Created weekly meetings page [#11](https://github.com/bounswe/bounswe2026group5/issues/11)
+- Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
+- Created requirements wiki page and populated it [#16](https://github.com/bounswe/bounswe2026group5/issues/16)
 
 ### Göksel Deniz Çelik
-- Created personal page of myself [#12](https://github.com/example/repo/issues/12)
-- Created lab reports page [#14](https://github.com/example/repo/issues/14)
-- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
+- Created personal page of myself [#12](https://github.com/bounswe/bounswe2026group5/issues/12)
+- Created lab reports page [#14](https://github.com/bounswe/bounswe2026group5/issues/14)
+- Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
 
 ### İnan Kazancı
-- Created personal page of myself [#13](https://github.com/example/repo/issues/13)
-- Created lab reports page [#14](https://github.com/example/repo/issues/14)
-- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
-- Created requirements wiki page and populated it [#16](https://github.com/example/repo/issues/16)
+- Created personal page of myself [#13](https://github.com/bounswe/bounswe2026group5/issues/13)
+- Created lab reports page [#14](https://github.com/bounswe/bounswe2026group5/issues/14)
+- Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
+- Created requirements wiki page and populated it [#16](https://github.com/bounswe/bounswe2026group5/issues/16)
 
 ### Mehmet Ali Özdemir
-- Created personal page of myself [#5](https://github.com/example/repo/issues/5)
-- Created lab reports page [#14](https://github.com/example/repo/issues/14)
-- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
+- Created personal page of myself [#5](https://github.com/bounswe/bounswe2026group5/issues/5)
+- Created lab reports page [#14](https://github.com/bounswe/bounswe2026group5/issues/14)
+- Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
 
 ### Enes Öztürk
-- Created personal page of myself [#10](https://github.com/example/repo/issues/10)
-- Created weekly meetings page [#11](https://github.com/example/repo/issues/11)
-- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
+- Created personal page of myself [#10](https://github.com/bounswe/bounswe2026group5/issues/10)
+- Created weekly meetings page [#11](https://github.com/bounswe/bounswe2026group5/issues/11)
+- Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)

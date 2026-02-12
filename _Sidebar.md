@@ -8,6 +8,8 @@
   </ul>
 </details>
 
+<h2>
 <summary><b>Weekly Meetings</b></summary>
 <ul>
 </ul>
+</h2>

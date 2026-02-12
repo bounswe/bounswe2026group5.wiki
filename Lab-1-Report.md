@@ -1,7 +1,7 @@
 # Lab 1 Report
 **Team Communicator**: [Name Surname]
 ## Individual Wiki Pages
-- [Student Name 1]: [Insert Link]
+- Enes Öztürk: (https://github.com/bounswe/bounswe2026group5/wiki/Enes-Öztürk)
 
 - [Student Name 2]: [Insert Link]
 

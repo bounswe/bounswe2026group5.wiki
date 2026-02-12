@@ -7,3 +7,9 @@
     <li><a href="wiki/Enes-Ozturk">Enes Öztürk</a></li>
   </ul>
 </details>
+
+<details>
+  <summary><b>Weekly Meetings</b></summary>
+  <ul>
+  </ul>
+</details>

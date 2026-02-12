@@ -1,17 +1,24 @@
 # Elicitation Questions Campus-Neighborhood Mentorship Network
-## Problem type 1
-- Nice problem
+## Vision and Motivation
+- What is the motivation behind this project?
+- Which problems do we aim to solve?
+- Will there be monetization? If so, how will it work?
 
-## Problem type 2
-- Nice problem 2
-- Nice problem 3
+## User Base
+- Which group of people do we target (For example, occupation, age, education level, etc.) ?
+- What are the expectations of the users (mentee/mentors)?
+- Will there be an age requirement?
 
-## Problem type 3
-- Nice problem 4
+## Functional Requirements
+- Does the user need to register to the application to access the service? If so, is there any functional thing to do without logging in?
+- Do the users communicate directly on the app (peer to peer)?
+- Will there be user profiles? If so, what personal information will be displayed?
+- Will there be a feedback mechanism?
+- Will the mentors and mentees be matched automatically by the system?
+- Can a user be a mentor and mentee at the same time?
 
-## Problem type 4
-- Nice problem 5
-- Nice problem 6
-
-## Problem type 5
-- Nice problem 7
+## Non-Functional Requirements
+- How will the user data be processed? What is the confidentiality level?
+- How many users the system should support? Will this number increase in the future?
+- What is the target platform (Operating system, Device, Browser)?
+- What are the accessibility requirements?

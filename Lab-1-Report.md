@@ -1,25 +1,37 @@
 # Lab 1 Report
-**Team Communicator**: [Name Surname]
+**Team Communicator**: Mehmet Ali Özdemir
 ## Individual Wiki Pages
-- Enes Öztürk: (https://github.com/bounswe/bounswe2026group5/wiki/Enes-Öztürk)
+- Barkın Akkol: [https://github.com/bounswe/bounswe2026group5/wiki/Barkın-Akkol]
 
-- [Student Name 2]: [Insert Link]
+- Göksel Deniz Çelik: [https://github.com/bounswe/bounswe2026group5/wiki/Göksel-Deniz-Çelik]
 
-- [Student Name 3]: [Insert Link]
+- Ebubekir Sıddık Erden: [https://github.com/bounswe/bounswe2026group5/wiki/Ebubekir-Sıddık-Erden]
 
-- [Student Name 4]: [Insert Link]
+- İnan Kazancı: [https://github.com/bounswe/bounswe2026group5/wiki/İnan-Kazancı]
 
-- [Student Name 5]: [Insert Link]
+- Mehmet Ali Özdemir: [https://github.com/bounswe/bounswe2026group5/wiki/Mehmet-Ali-Özdemir]
 
-- [Student Name 6]: [Insert Link]
+- Enes Öztürk: [https://github.com/bounswe/bounswe2026group5/wiki/Enes-Öztürk](Personal Page)
+
 Weekly Meeting Date: Wednesday, 19.00
 
 Link to Requirements Wiki Page: [Insert Link]
 
 ## Individual Contributions
-### Arda Arslan
+### Mehmet Ali ÖZdemir
 - Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
 
-- Contributed to high-level project planning [#6](https://github.com/example/repo/issues/6)
+### Mehmet Ali ÖZdemir
+- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
 
-- Initialized project Wiki and documentation index [#7](https://github.com/example/repo/issues/7)
+### Mehmet Ali ÖZdemir
+- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+
+### Mehmet Ali ÖZdemir
+- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+
+### Mehmet Ali ÖZdemir
+- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+
+### Mehmet Ali ÖZdemir
+- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)

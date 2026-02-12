@@ -16,4 +16,9 @@
   <li><a href="Weekly-Meeting-1-(11.02.2026)">Weekly Meeting 1 (11/02/2026)</a></li>
 </ul>
 
+<h2><b>Lab Reports</b></h2>
+<ul>
+  <li><a href="Weekly-Meeting-1-(11.02.2026)">Weekly Meeting 1 (11/02/2026)</a></li>
+</ul>
+
 

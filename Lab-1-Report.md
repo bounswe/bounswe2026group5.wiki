@@ -19,7 +19,7 @@
 
 ## Individual Contributions
 ### Barkın Akkol
-- Created personal page of myself [#7](https://github.com/bounswe/bounswe2026group5/issues/7)
+- Created personal page of myself [#6](https://github.com/bounswe/bounswe2026group5/issues/6)
 - Created weekly meetings page [#11](https://github.com/bounswe/bounswe2026group5/issues/11)
 - Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
 - Created requirements wiki page and populated it [#16](https://github.com/bounswe/bounswe2026group5/issues/16)

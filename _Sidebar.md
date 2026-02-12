@@ -13,7 +13,7 @@
 
 <h2><b>Weekly Meetings</b></h2>
 <ul>
-  <li><a href="Weekly-Meeting-1-(11.02.2026)">Weekly Meeting 1 (11/02/2026)</a></li>
+  <li><a href="Weekly-Meeting-1-(18-02-2026)">Weekly Meeting 1 (18/02/2026)</a></li>
 </ul>
 
 <h2><b>Lab Reports</b></h2>
@@ -21,10 +21,8 @@
   <li><a href="Lab-1-Report">Lab 1 Report (12/02/2026)</a></li>
 </ul>
 
-<h2><b>Others</b></h2>
+<h2><b>Resources</b></h2>
 <ul>
   <li><a href="Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network">Elicitation Questions (12/02/2026)</a></li>
   <li><a href="Requirements">Requirements</a></li>
 </ul>
-
-

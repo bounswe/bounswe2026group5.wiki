@@ -13,25 +13,34 @@
 
 - Enes Öztürk: [Personal Page](https://github.com/bounswe/bounswe2026group5/wiki/Enes-Öztürk)
 
-Weekly Meeting Date: Wednesday, 19.00
+**Weekly Meeting Date:** Wednesday, 19.00
 
-Link to Requirements Wiki Page: [Insert Link]
+**Link to Requirements Wiki Page:** [Link](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
 
 ## Individual Contributions
-### Mehmet Ali ÖZdemir
-- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+### Barkın Akkol
+- Created personal page of myself [#7](https://github.com/example/repo/issues/7)
+- Created weekly meetings page [#11](https://github.com/example/repo/issues/11)
+- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
+- Created requirements wiki page and populated it [#16](https://github.com/example/repo/issues/16)
 
-### Mehmet Ali ÖZdemir
-- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+### Göksel Deniz Çelik
+- Created personal page of myself [#12](https://github.com/example/repo/issues/12)
+- Created lab reports page [#14](https://github.com/example/repo/issues/14)
+- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
 
-### Mehmet Ali ÖZdemir
-- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+### İnan Kazancı
+- Created personal page of myself [#13](https://github.com/example/repo/issues/13)
+- Created lab reports page [#14](https://github.com/example/repo/issues/14)
+- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
+- Created requirements wiki page and populated it [#16](https://github.com/example/repo/issues/16)
 
-### Mehmet Ali ÖZdemir
-- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+### Mehmet Ali Özdemir
+- Created personal page of myself [#5](https://github.com/example/repo/issues/5)
+- Created lab reports page [#14](https://github.com/example/repo/issues/14)
+- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)
 
-### Mehmet Ali ÖZdemir
-- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
-
-### Mehmet Ali ÖZdemir
-- Organized repository structure and folder hierarchy [#2](https://github.com/example/repo/issues/2)
+### Enes Öztürk
+- Created personal page of myself [#10](https://github.com/example/repo/issues/10)
+- Created weekly meetings page [#11](https://github.com/example/repo/issues/11)
+- Created elicitation question wiki page and populated it [#15](https://github.com/example/repo/issues/15)

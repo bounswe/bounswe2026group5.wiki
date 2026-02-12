@@ -1,4 +1,4 @@
-Registering/Logging in into the service
+Registering/logging in into the service
 
 Account deletion handling
 

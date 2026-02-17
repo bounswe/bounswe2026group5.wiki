@@ -28,6 +28,7 @@
 - [ ] Reorganize requirements page
 - [ ] Decide on the area of responsibility for each person.
 - [ ] Evaluate technology stack options and finalize the selection
+- [ ] Review the Lab1 feedback
 
 ---
 

@@ -1,19 +1,24 @@
-About
+
+
+
+
+**Junior CS Student | Bachelor's Degree at [@bouncmpe](https://github.com/bouncmpe)**
+
+## About
+
 I am a 3rd-year Computer Engineering student at Boğaziçi University. I am deeply passionate about continuous learning and have a strong interest in research-oriented fields. I enjoy exploring complex problems and staying at the forefront of technological advancements through academic and practical research.
+## Professional
 
-Professional Experience
-Software Engineering Intern @Turkcell (July 2025 – Sept 2025)
+- I served as a Software Engineering Intern @ Turkcell, where I worked on test automation and system stability.
 
-Software Engineering Intern @Sanko Holding (Dec 2024 – Feb 2025)
+- I served as a Software Engineering Intern @ Sanko Holding, focusing on SAP modules.
 
-Student Assistant @Boğaziçi University (Sept 2024 – Jan 2025)
+- I served as a Student Assistant @ Boğaziçi University, assisting in Python programming courses.
 
-Technical Skills: Python, Java, C, C++, SQL, Machine Learning, Computer Vision, Software Testing & Automation, OOP.
+- I am proficient in Python, Java, C/C++. I have experience with frameworks and tools such as Django, PyTorch, and Git.
 
 
-Contact
-Email: [gokseldeniz2004@gmail.com](https://github.com/bounswe/bounswe2026group5/wiki/G%C3%B6ksel-Deniz-%C3%87elik/_edit)
-
-LinkedIn: [linkedin.com/in/göksel-deniz-çelik-7a6462259/](https://github.com/bounswe/bounswe2026group5/wiki/G%C3%B6ksel-Deniz-%C3%87elik/_edit)
-
-GitHub: [github.com/goksel27](https://github.com/bounswe/bounswe2026group5/wiki/G%C3%B6ksel-Deniz-%C3%87elik/_edit)
+## Contact
+- [Email](mailto:gokseldeniz2004@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/g%C3%B6ksel-deniz-%C3%A7elik-7a6462259/)
+- [Github](https://github.com/goksel27)

@@ -3,7 +3,7 @@
 ## 📗 General
 
 | 📆 Date | 📍 Location | ⏰ Time |
-|---------|--------------|---------|
+|:---------:|:--------------:|:---------:|
 | <Month Day, Year> | <Room / Online (Zoom, Meet, etc.)> | <Start – End> |
 
 ---
@@ -11,7 +11,7 @@
 ## 👥 Participants
 
 | Name                     | Status |
-|--------------------------|--------|
+|--------------------------|:--------:|
 | Barkın Akkol             | ✅     |
 | Ebubekir Sıddık Erden    | ❌     |
 | Enes Öztürk              | ⬜     |
@@ -50,7 +50,7 @@
 ## ✅ Action Items
 
 | Task | Responsible | Due Date | Status |
-|------|-------------|----------|--------|
+|------|-------------|:----------:|:--------:|
 | <Task description> | <Person> | <Date> | Pending / Done |
 | <Task description> | <Person> | <Date> | Pending / Done |
 

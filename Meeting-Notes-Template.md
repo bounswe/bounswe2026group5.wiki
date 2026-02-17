@@ -1,12 +1,14 @@
 # 📝 Meeting Notes
 
-**Date:** <DD Month YYYY>  
-**Time:** <Start – End>  
-**Location:** <Room / Online (Zoom, Meet, etc.)>  
+## 📗 General
+
+| 📆 Date | 📍 Location | ⏰ Time |
+|---------|--------------|---------|
+| <Month Day, Year> | <Room / Online (Zoom, Meet, etc.)> | <Start – End> |
 
 ---
 
-## 👥 Attendees
+## 👥 Participants
 
 | Name                     | Status |
 |--------------------------|--------|

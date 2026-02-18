@@ -54,9 +54,9 @@
 - Decisions made:
   - Project motivation and expectations have been outlined.
   - Different communication methods have been discussed, with P2P communication taking priority over the forum-type communications in the first phase.
-  - Admin account priviledges discussed, with the possibility of a report button in user chats.
+  - Admin account privileges discussed, with the possibility of a report button in user chats.
   - Matching algorithm has been broadly discussed.
-  - Target platforms identified as Web App and Android for mobile.
+  - Target platforms identified as Web App and Mobile (at least Android) for mobile.
   - W3C guidelines have been discussed as the accessibility goal.
 
 
@@ -68,16 +68,16 @@
 - Decisions made:
   - Talked about making the issue titles more action-oriented. (e.g. Create X page, Implement Y feature)
   - A review system for issues has been implemented, where at least one other person will examine the issue before it can be closed.
-  - Github Project fields have been extended with the suggested fields.
+  - GitHub Project fields have been extended with the suggested fields.
 
 ### Knowledge Transfer
 - Key points discussed:
-  - Mehmet presented the UI of the Github page to the group members.
+  - Mehmet presented the UI of the GitHub pages to the group members.
 
 
-### Stack Options
+### Tech Stack Options
 - Key points discussed:
-  - Mehmet presented his proposal on useful stack options.
+  - Mehmet presented his proposal on possible tech stack options.
 - Decisions made:
   - The tech stack has been decided.
 
@@ -89,6 +89,18 @@
   - The roles have been distributed with room for temporary/permanent changes.
 
 ---
+
+## ✅ Action Items
+
+| Task | Responsible | Due Date | Status |
+|------|-------------|:----------:|:--------:|
+| Populate Weekly Meeting 1 Report | Barkın Akkol | 19.02.2026 | Done |
+| Create Knowledge Base page in Wiki | Mehmet Ali Özdemir | 18.02.2026  | Done |
+| Create Personal Information Template page in Wiki | Mehmet Ali Özdemir | 18.02.2026  | Done |
+| Fill the Requirements page according to the Customer Meeting notes | İnan Kazancı, Göksel Deniz Çelik | 21.02.2026 | Pending |
+
+---
+
 
 ## 🧠 Decisions Made
 

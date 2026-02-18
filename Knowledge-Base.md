@@ -11,7 +11,7 @@
 
 ## Resources
 
-### Custom Slides
+### NotebookLM Slides
 
 - [Tech Stack Slide](https://github.com/user-attachments/files/25397267/TechStack.pdf)
 - [Request from frontend to backend](https://github.com/user-attachments/files/25396925/Query.pdf)

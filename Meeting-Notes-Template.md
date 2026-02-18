@@ -2,9 +2,9 @@
 
 ## 📗 General
 
-| 📆 Date | 📍 Location | ⏰ Time |
-|:---------:|:--------------:|:---------:|
-| <Month Day, Year> | <Room / Online (Zoom, Meet, etc.)> | <Start – End> |
+| 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
+|:---------:|:--------------:|:---------:|:---------:|
+| <Month Day, Year> | <Room / Online (Zoom, Meet, etc.)> | <Start – End> | Name Surname |
 
 ---
 

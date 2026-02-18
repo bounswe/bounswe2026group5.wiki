@@ -2,9 +2,9 @@
 
 ## 📗 General
 
-| 📆 Date | 📍 Location | ⏰ Time |
-|:---------:|:--------------:|:---------:|
-| Feb 18, 2026 | <Room / Online (Zoom, Meet, etc.)> | <Start – End> |
+| 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
+|:---------:|:--------------:|:---------:|:--------:|
+| Feb 18, 2026 | <Room / Online (Zoom, Meet, etc.)> | <Start – End> | Name Surname |
 
 ---
 

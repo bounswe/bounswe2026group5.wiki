@@ -69,5 +69,5 @@
 
 ## 📎 Additional Notes
 
-- <Any extra comments>
+- < Any extra comments >
 - <Links, documents, references>

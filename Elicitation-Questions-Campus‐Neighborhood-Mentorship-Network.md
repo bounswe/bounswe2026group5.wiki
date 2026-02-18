@@ -10,11 +10,13 @@
 - Will there be an age requirement?
 - Can a user have more than one account?
 - Can everybody be a mentor?
+- What requirements/certifications will be asked from those opening a mentor account, if any?
 
 ## Functional Requirements
 - Does the user need to register to the application to access the service? If so, is there any functional thing to do without logging in?
 - Do the users communicate directly on the app (peer to peer)?
 - Will there be user profiles? If so, what personal information will be displayed?
+- What kind of administrative mechanisms will be used, if any? (If there will be admin accounts: What information will they have access to, etc.)
 - Will there be a feedback mechanism?
 - Will the mentors and mentees be matched automatically by the system? If not so, which options does the matching mechanism should be based on (Location, Gender, Age, Ranking, etc.).
 - Can a user be a mentor and mentee at the same time?

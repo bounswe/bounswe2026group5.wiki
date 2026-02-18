@@ -14,6 +14,7 @@
 | Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           | ⚡ Efforts |
 | Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    | ⚡ Efforts |
 | İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          | ⚡ Efforts |
+| Turgut Gürel          | 👤 [Bio](Turgut-Gurel)           | ⚡ Efforts |
 
 ## 📅 Weekly Meetings
 

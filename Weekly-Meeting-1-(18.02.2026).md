@@ -24,12 +24,13 @@
 
 ## 📋 Agenda
 
-- [ ] Brief explanation of the repository and UI features
-- [ ] Reorganize requirements page
-- [ ] Decide on the area of responsibility for each person.
-- [ ] Evaluate technology stack options and finalize the selection
+- [ ] Decide on the note-taker
+- [ ] Brief explanation of the repository and UI features to ensure that team members have synchronized knowledge
 - [ ] Review the Lab1 feedback
-
+- [ ] Talk about the customer meeting and reorganize requirements page
+- [ ] Decide on the area of responsibility for each team member
+- [ ] Evaluate technology stack options and finalize the selection
+- [ ] Knowledge transfer about sending queries to back-end
 ---
 
 ## 💬 Discussion Summary
@@ -72,5 +73,5 @@
 
 ## 📎 Additional Notes
 
-- <Any additional comments>
+- < Any additional comments >
 - <Links, documents, references>

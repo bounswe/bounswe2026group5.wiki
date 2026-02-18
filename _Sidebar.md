@@ -26,4 +26,5 @@
 <ul>
   <li><a href="Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network">Elicitation Questions (12/02/2026)</a></li>
   <li><a href="Requirements">Requirements</a></li>
+  <li><a href="Knowledge-Base">Knowledge Base</a></li>
 </ul>

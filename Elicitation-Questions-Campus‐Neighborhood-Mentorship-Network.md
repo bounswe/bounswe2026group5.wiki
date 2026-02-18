@@ -22,6 +22,7 @@
 - Can a user be a mentor and mentee at the same time?
 - If so, can two users have a mutual mentorship relationship in different domains? (For example, John mentors Margaratte in archery, while Margaratte mentors John in coding.)
 - Is it possible for one mentor to mentor multiple mentees at the same time?
+- Which file types is allowed for resource sharing? Will there be any copyright restrictions ?
 
 ## Non-Functional Requirements
 - How will the user data be processed? What is the confidentiality level?

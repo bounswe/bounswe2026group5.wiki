@@ -28,19 +28,21 @@ Interested in: Court Tennis, Scuba Diving, Playing guitar
 
 - User opens the login page.
 - Logs in by entering his email and password. (1.1.2.1)
-- After logging in, opens his profile by clicking on his profile icon. (1.1.3.1)
+- After logging in, clicks on the hamburger menu.
+- Opens his profile by clicking on "my profile" button from the hamburger menu. (1.1.3.1)
 - Clicks on "edit picture". (1.1.3.5, 1.1.3.6)
 - Uploads a picture from his gallery and clicks "accept". (1.1.3.5)
 - Clicks on the hamburger menu.
-- Clicks on the "schedule" button to see his schedule. (1.1.8.1)
+- Clicks on the "schedule" button from the hamburger menu to see his schedule. (1.1.8.1)
 - Presses and holds on his next guitar lesson. (1.1.8.2)
-- Clicks on "Reschedule class" option from the opened pop-up. (1.1.8.3)
+- Clicks on "Reschedule meeting" option from the opened pop-up. (1.1.8.3)
 - Chooses available time, after which the pop-up disappears. (1.1.8.3)
-- Clicks on the class and is redirected to the mentor page. (1.1.8.5)
+- Clicks on the meeting and is redirected to the mentor page. (1.1.8.5)
 - Clicks on the "message" button and message window appears. (1.1.5.1)
 - Writes a message explaining the reschedule to his mentor, then sends. (1.1.5.1)
 - Exits out of the message window.
-- Clicks on "my mentors" button and is redirected to that page.
+- Clicks on the hamburger menu.
+- Clicks on "my mentors" button from the hamburger menu and is redirected to that page.
 - Clicks on his Spanish mentor and is redirected to her page.
 - Writes a feedback and sends. (1.1.6.1)
 - Scrolls through existing feedbacks. (1.1.6.1)

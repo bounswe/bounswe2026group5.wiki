@@ -25,6 +25,7 @@
 <h2><b>Lab Reports</b></h2>
 <ul>
   <li><a href="Lab-1-Report">Lab 1 Report (12/02/2026)</a></li>
+  <li><a href="Lab-2-Report">Lab 2 Report (19/02/2026)</a></li>
 </ul>
 
 <h2><b>Resources</b></h2>

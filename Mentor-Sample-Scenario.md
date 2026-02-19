@@ -34,8 +34,8 @@ He logs in to:
 10. John reads the message from the mentee.
 11. John writes and sends a reply.
 12. The system confirms that the message has been successfully sent.
-13. John navigates to the **Courses / Mentorship Requests** page.
-14. The system displays incoming mentorship requests.
+13. John navigates to the **Mentees** page.
+14. The system displays incoming mentorship requests and current mentees.
 15. John reviews a pending mentorship request.
 16. John accepts the mentorship request.
 17. The system updates the mentorship relationship and notifies the requester.
@@ -48,8 +48,8 @@ He logs in to:
 - 1.1.8.2 Users shall be able to view their upcoming mentorship sessions.
 - 1.1.7.1 The system shall provide a notification mechanism.
 - 1.1.5.1 Users shall be able to exchange messages with other users.
-- 2.2.1 Private messages shall not be publicly visible.
 - 1.1.4.6 The system shall allow mentors to accept or reject received mentorship requests.
+- 2.2.1 Private messages shall not be publicly visible.
 
 
 

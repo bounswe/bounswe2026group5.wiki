@@ -101,6 +101,7 @@
 - 1.2.1.1 The system shall allow searching mentors by skill/topic.
 - 1.2.1.2 The system shall allow viewing mentor profiles as search results.
 - 1.2.1.3 The system shall allow guests to search and view mentors without authentication.
+- 1.2.1.4 The system shall allow filtering the mentors by criteria
 
 ---
 

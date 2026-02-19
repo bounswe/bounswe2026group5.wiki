@@ -1,7 +1,10 @@
 ## User Profile
 John DOE
+
 Quality Control Manager
+
 Pfizer
+
 Interested in: Court Tennis, Scuba Diving, Playing guitar
 
 ## Goals
@@ -15,19 +18,35 @@ Interested in: Court Tennis, Scuba Diving, Playing guitar
 
 
 ## Pre-Conditions
-Briefly state the assumptions of this scenario, e.g. "User is already registered to the system".
+- User is using his phone to connect to the system.
+- User is already registered to the system.
+- User is already regsitered to Spanish and Guitar lessons.
+- There are courses in the system.
+- There are mentor feedbacks present in the system.
 
 ## Main Flow
 
-Provide a step-by-step flow of actions taken by the user or operated by the system, e.g.
-
-User does this.
-User does that.
-System redirects to there.
-Criteria
-Provide a list of references to the requirements addressed through the scenario. e.g.
-
-- 1.1.2 User shall be able to ...
+- User opens the login page.
+- Logs in by entering his email and password. (1.1.2.1)
+- After logging in, opens his profile by clicking on his profile icon. (1.1.3.1)
+- Clicks on "edit picture". (1.1.3.5, 1.1.3.6)
+- Uploads a picture from his gallery and clicks "accept". (1.1.3.5)
+- Clicks on the "schedule" button to see his schedule. (1.1.8.1)
+- Presses and holds on his next guitar lesson. (1.1.8.2)
+- Clicks on "Reschedule class" option from the opened pop-up. (1.1.8.3)
+- Chooses available time, after which the pop-up disappears. (1.1.8.3)
+- Clicks on the class and is redirected to the mentor page. (1.1.8.5)
+- Clicks on the "message" button and message window appears. (1.1.5.1)
+- Writes a message explaining the reschedule to his mentor, then sends. (1.1.5.1)
+- Exits out of the message window.
+- Clicks on "my mentors" button and is redirected to that page.
+- Clicks on his Spanish mentor and is redirected to her page.
+- Writes a feedback and sends. (1.1.6.1)
+- Scrolls through existing feedbacks. (1.1.6.1)
+- Searches for "tennis" on the search bar.
+- Enters her location as a filter and clicks the search icon.
+- Scrolls through the list of tennis mentors.
+- Closes the tab.
 
 ## Mock-up
 List of images illustrating the crucial components of the system and the interaction of the user. 

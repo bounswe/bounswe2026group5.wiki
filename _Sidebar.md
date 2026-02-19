@@ -34,6 +34,11 @@
   <li><a href="Knowledge-Base">Knowledge Base</a></li>
 </ul>
 
+<h2><b>Scenarios</b></h2>
+<ul>
+  <li><a href="">Mentee Already Registered</a></li>
+</ul>
+
 <h2><b>Templates</b></h2>
 <ul>
   <li><a href="Meeting-Notes-Template">Meeting Notes Template</a></li>

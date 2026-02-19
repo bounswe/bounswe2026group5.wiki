@@ -59,6 +59,7 @@
 - 1.1.3.3 The system shall support profile fields with visibility settings (public vs. hidden/optional).
 - 1.1.3.4 Guests shall be able to view only the public parts of user profiles.
 - 1.1.3.5 Users shall be able to edit their profile information.
+- 1.1.3.6 User profiles should include a picture field.
 
 ---
 

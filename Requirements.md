@@ -25,18 +25,13 @@
 - 1.1.1.1 There shall be 3 types of users: guests, users, and admins.
 
 ##### 1.1.1.1 Guests
-- 1.1.1.1.1 Guests shall be able to browse and search mentor profiles.
-- 1.1.1.1.2 Guests shall be able to view publicly visible profile information.
-- 1.1.1.1.3 Guests shall not be able to initiate communication (e.g., messages) with registered users.
-- 1.1.1.1.4 Guests shall be able to register as a user account.
+- 1.1.1.1.1 Guests shall not be able to initiate communication (e.g., messages) with registered users.
+- 1.1.1.1.2 Guests shall be able to register as a user account.
 
 ##### 1.1.1.2 Users
 - 1.1.1.2.1 Users shall be able to authenticate using an email and password.
-- 1.1.1.2.2 Each email address shall be associated with at most one account.
-- 1.1.1.2.3 Users shall be able to act as a mentor, a mentee, or both simultaneously.
-- 1.1.1.2.4 Users shall be able to have multiple mentorship relationships concurrently.
-- 1.1.1.2.5 Users shall be able to send and receive messages with other users.
-- 1.1.1.2.6 Users shall be able to provide feedback about mentorship interactions.
+- 1.1.1.2.2 Users shall be able to act as a mentor, a mentee, or both simultaneously.
+- 1.1.1.2.3 Users shall be able to have multiple mentorship relationships concurrently.
 
 ##### 1.1.1.3 Admins
 - 1.1.1.3.1 Admins shall be able to manage user accounts (e.g., suspend/ban).
@@ -67,9 +62,8 @@
 - 1.1.4.1 The system shall support many-to-many mentorship relationships (a user may have multiple mentors and multiple mentees).
 - 1.1.4.2 The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill).
 - 1.1.4.3 The system shall support mentorship topics/skills as metadata for matching and discovery.
-- 1.1.4.4 The system shall not require or perform skillset verification for mentors.
-- 1.1.4.5 The system shall allow users to send mentorship requests to mentors.
-- 1.1.4.6 The system shall allow mentors to accept or reject received mentorship requests.
+- 1.1.4.4 The system shall allow users to send mentorship requests to mentors.
+- 1.1.4.5 The system shall allow mentors to accept or reject received mentorship requests.
 ---
 
 #### 1.1.5 Messaging
@@ -112,9 +106,8 @@
 ---
 
 #### 1.2.2 Privacy and Reporting
-- 1.2.2.1 The system shall provide a report mechanism for users to flag problematic communication.
-- 1.2.2.2 The system shall provide admins with a report review interface.
-- 1.2.2.3 The system shall not provide admins direct access to read user messages unless required by a report workflow.
+- 1.2.2.1 The system shall provide admins with a report review interface.
+- 1.2.2.2 The system shall not provide admins direct access to read user messages unless required by a report workflow.
 
 ---
 

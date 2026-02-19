@@ -87,6 +87,11 @@
 - 1.1.7.1 The system shall provide a notification mechanism to inform users about relevant events.
 - 1.1.7.2 Notifications shall be delivered only to users directly affected by the triggering event.
 
+#### 1.1.8 Scheduling
+
+- 1.1.8.1 Users shall be able to create and manage availability schedules.
+- 1.1.8.2 Users shall be able to view their upcoming mentorship sessions.
+
 ---
 
 ### 1.2 System Requirements

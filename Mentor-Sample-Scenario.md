@@ -63,6 +63,8 @@ He logs in to:
 - Courses Page
 - Profile Dropdown (including Log out)
 
-<img width="805" height="3722" alt="site mockup drawio" src="https://github.com/user-attachments/assets/071317ca-45cb-40a5-ac42-ce0c55230f55" />
+<img width="806" height="4782" alt="site mockup drawio (1)" src="https://github.com/user-attachments/assets/623f1682-9c09-4cf2-b05f-bd8eb3fb4aa7" />
+
+
 
 ---

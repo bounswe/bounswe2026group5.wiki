@@ -89,10 +89,15 @@
 - 1.1.7.1 The system shall provide a notification mechanism to inform users about relevant events.
 - 1.1.7.2 Notifications shall be delivered only to users directly affected by the triggering event.
 
+---
+
 #### 1.1.8 Scheduling
 
 - 1.1.8.1 Users shall be able to create and manage availability schedules.
-- 1.1.8.2 Users shall be able to view their upcoming mentorship sessions.
+- 1.1.8.2 Users shall be able to view their upcoming mentorship sessions in the form of a calendar.
+- 1.1.8.3 Users shall be able to reschedule their upcoming mentorship sessions from the calendar.
+- 1.1.8.4 Users shall be able to cancel their upcoming mentorship sessions from the calendar.
+- 1.1.8.5 Users should be able to open the mentor's profile page from the classes shown on the calendar.
 
 ---
 

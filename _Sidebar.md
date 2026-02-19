@@ -38,6 +38,7 @@
 <h2><b>Scenarios</b></h2>
 <ul>
   <li><a href="Mentee-New-Register">Mentee New Register</a></li>
+  <li><a href="Mentee-Already-Registered">Mentee Already Registered</a></li>
   <li><a href="Mentor-Sample-Scenario">Mentor Already Registered</a></li>
 </ul>
 

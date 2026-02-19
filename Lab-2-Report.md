@@ -4,7 +4,7 @@
 
 - **Scenario 2**: [Mentee New Register](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-New-Register)
 
-- **Scenario 3**: [Personal Page]()
+- **Scenario 3**: [Mentee Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-Already-Registered)
 
 
 **Link to Requirements Wiki Page:** [Link](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)

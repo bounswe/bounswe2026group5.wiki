@@ -7,6 +7,7 @@
     <li><a href="Enes-Öztürk">Enes Öztürk</a></li>
     <li><a href="Göksel-Deniz-Çelik">Göksel Deniz Çelik</a></li>
     <li><a href="İnan-Kazancı">İnan Kazancı</a></li>
+    <li><a href="Turgut-Gurel">Turgut Gürel</a></li>
    
   </ul>
 </details>

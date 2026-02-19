@@ -55,4 +55,6 @@ He logs in to:
 - Messaging Interface
 - Profile Dropdown (including Log out)
 
+<img width="805" height="3722" alt="site mockup drawio" src="https://github.com/user-attachments/assets/071317ca-45cb-40a5-ac42-ce0c55230f55" />
+
 ---

@@ -15,6 +15,9 @@
 - Created weekly meetings page [#11](https://github.com/bounswe/bounswe2026group5/issues/11)
 - Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
 - Created requirements wiki page and populated it [#16](https://github.com/bounswe/bounswe2026group5/issues/16)
+### Ebubekir Sıddık Erden
+- Created and edited Scenario 1, Mentor Registered [#34](https://github.com/bounswe/bounswe2026group5/issues/34)
+- All mock-ups in Scenario 1 made by me. [#38](https://github.com/bounswe/bounswe2026group5/issues/38)
 
 ### Göksel Deniz Çelik
 - Created personal page of myself [#12](https://github.com/bounswe/bounswe2026group5/issues/12)
@@ -22,10 +25,8 @@
 - Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
 
 ### İnan Kazancı
-- Created personal page of myself [#13](https://github.com/bounswe/bounswe2026group5/issues/13)
-- Created lab reports page [#14](https://github.com/bounswe/bounswe2026group5/issues/14)
-- Created elicitation question wiki page and populated it [#15](https://github.com/bounswe/bounswe2026group5/issues/15)
-- Created requirements wiki page and populated it [#16](https://github.com/bounswe/bounswe2026group5/issues/16)
+- Created and edited Scenario 1, Mentor Registered [#34](https://github.com/bounswe/bounswe2026group5/issues/34)
+- Created lab reports page [#37](https://github.com/bounswe/bounswe2026group5/issues/37)
 
 ### Mehmet Ali Özdemir
 - Created personal page of myself [#5](https://github.com/bounswe/bounswe2026group5/issues/5)

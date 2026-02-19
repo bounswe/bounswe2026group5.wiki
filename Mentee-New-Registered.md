@@ -17,10 +17,13 @@
 - There are mentors about painting field
 
 ## Main Flow
-- Opens the website and clicks sign-up
-- Signs up using his email(authentication is still to be decided), and verifies his account
+- Opens the website 
+- Clicks sign-up
+- Signs up using his email(authentication is still to be decided)
 - Fills required data fields (name, email, password, gender, age, hobbies) for sign-up form.
-- Types her field of research to the search bar, and website shows mentors about area of interest
+- Verifies his account
+- Types his field of research to the search bar
+- Website shows mentors about area of interest
 - Filters the mentors by their rates, ages, gender, distance (the locational distance between mentor and mentee), availability to face to face communication
 - Selects appropriate mentor
 - Sends a matching request to the mentor

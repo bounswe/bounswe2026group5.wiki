@@ -45,13 +45,11 @@ He logs in to:
 # Criteria
 
 - 1.1.2.4 Users shall be able to log in and log out of the system.
-- 1.1.8.2 Users shall be able to view their upcoming mentorship sessions.
-- 1.1.7.1 The system shall provide a notification mechanism.
+- 1.1.8.2 Users shall be able to view their upcoming mentorship sessions in the form of a calendar.
+- 1.1.7.1 The system shall provide a notification mechanism to inform users about relevant events.
 - 1.1.5.1 Users shall be able to exchange messages with other users.
-- 1.1.4.6 The system shall allow mentors to accept or reject received mentorship requests.
+- 1.1.4.5 The system shall allow mentors to accept or reject received mentorship requests.
 - 2.2.1 Private messages shall not be publicly visible.
-
-
 
 # Mock-up
 

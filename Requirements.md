@@ -67,7 +67,8 @@
 - 1.1.4.2 The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill).
 - 1.1.4.3 The system shall support mentorship topics/skills as metadata for matching and discovery.
 - 1.1.4.4 The system shall not require or perform skillset verification for mentors.
-
+- 1.1.4.5 The system shall allow users to send mentorship requests to mentors.
+- 1.1.4.6 The system shall allow mentors to accept or reject received mentorship requests.
 ---
 
 #### 1.1.5 Messaging

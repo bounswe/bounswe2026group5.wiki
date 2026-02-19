@@ -37,7 +37,7 @@
 
 <h2><b>Scenarios</b></h2>
 <ul>
-  <li><a href="Mentee-New-Registered">Mentee New Registered</a></li>
+  <li><a href="Mentee-New-Register">Mentee New Register</a></li>
   <li><a href="Mentor-Sample-Scenario">Mentor Already Registered</a></li>
 </ul>
 

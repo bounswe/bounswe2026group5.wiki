@@ -53,6 +53,6 @@ He logs in to:
 - Schedule Page
 - Notification Indicator (Unread Message Badge)
 - Messaging Interface
-- Logout Confirmation
+- Profile Dropdown (including Log out)
 
 ---

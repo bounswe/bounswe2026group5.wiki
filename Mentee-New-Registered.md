@@ -44,3 +44,10 @@
 - 1.2.4.1 The system shall provide a web application interface.
 
 ## Mock-up
+![Main Page](https://github.com/user-attachments/assets/32f0e51e-7e6d-4a1b-86bd-6013609c78c2)
+![Sign-up Form](https://github.com/user-attachments/assets/6d86e115-44a1-4bf9-897b-62c33f978a6a)
+![Type Search Bar](https://github.com/user-attachments/assets/28e1c38f-9e79-404f-a255-c9ecb816a6f2)
+![Send Matching Request](https://github.com/user-attachments/assets/6036baa4-a804-45a5-972c-1dc7ceed9d1f)
+![Notification Popup](https://github.com/user-attachments/assets/b6a844a4-308a-43d0-b8dc-ae9770970732)
+
+

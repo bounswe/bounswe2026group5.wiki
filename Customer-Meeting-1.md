@@ -14,6 +14,7 @@
 |--------------------------|:--------:|
 | Barkın Akkol             | ✅     |
 | Ebubekir Sıddık Erden    | ✅     |
+| Turgut Gürel             | ✅     |
 | Enes Öztürk              | ✅     |
 | Göksel Deniz Çelik       | ✅     |
 | İnan Kazancı             | ✅     |

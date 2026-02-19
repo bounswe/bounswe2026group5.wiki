@@ -1,37 +1,49 @@
 ## User Profile
-![Robert Stark](https://static.wikia.nocookie.net/marvelcentral/images/9/97/Tony-Stark.jpg/revision/latest/scale-to-width-down/270?cb=20130429010603)
-- Robert Stark
-- College Student
-- Male
-- Student study Biology in a University
-- He wants to paint
+
+<table role="table">
+  <thead>
+    <tr>
+      <td align="left"><img src="https://static.wikia.nocookie.net/marvelcentral/images/9/97/Tony-Stark.jpg/revision/latest/scale-to-width-down/270?cb=20130429010603" alt="Robert Stark" width="200px;"></td>
+      <td align="left">
+         <ul>
+           <li>Robert Stark</li>
+           <li>College Student</li>
+           <li>Male</li>
+           <li>Student studying Biology in a University</li>
+           <li>He likes to paint</li>
+         </ul>
+      </td>
+    </tr>
+  </thead>
+</table>
+
 ## Goals
-- Wants to sign up the system
-- Looks the mentors about painting
-- Selects the Mentor
+- Wants to sign up to the system
+- Looks for the mentors about painting
+- Selects a mentor
 - Sends a matching request to the mentor
 
 ## Pre-Conditions
 - Some people are already using the website
 - There are mentors in the system
-- There are mentors about painting field
+- There are mentors in the painting field
 
 ## Main Flow
-- Opens the website 
-- Clicks sign-up
-- Signs up using his email(authentication is still to be decided)
-- Fills required data fields (name, email, password, gender, age, hobbies) for sign-up form.
+- Robert opens the website 
+- Clicks sign-up button
+- Fills email field (authentication is still to be decided)
+- Fills the remaining fields (name, password, gender, age, hobbies) in sign-up form
 - Verifies his account
-- Types his field of research to the search bar
+- Types his field of research into search bar
 - Website shows mentors about area of interest
-- Filters the mentors by their rates, ages, gender, distance (the locational distance between mentor and mentee), availability to face to face communication
+- Filters the mentors by their rates, ages, gender, distance (the locational distance between mentor and mentee) and availability for face to face communication
 - Selects appropriate mentor
 - Sends a matching request to the mentor
-- Receives a notification about matching result
+- Receives a notification about matching request result
 
 ## Criteria
-- 1.1.1.1.3 Guests shall not be able to initiate communication (e.g., messages) with registered users.
-- 1.1.1.1.4 Guests shall be able to register as a user account.
+- 1.1.1.1.1 Guests shall not be able to initiate communication (e.g., messages) with registered users.
+- 1.1.1.1.2 Guests shall be able to register as a user account.
 - 1.1.2.1 Users shall be able to sign up by providing an email address and a password.
 - 1.1.2.2 Email addresses shall be unique across all accounts.
 - 1.1.2.3 User passwords shall meet minimum safety criteria.

@@ -1,6 +1,6 @@
 # Lab 2 Report
 ## Wiki Pages for Scenarios & Mock-ups
-- **Scenario 1**: [Mentor Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentor-Sample-Scenario)
+- **Scenario 1**: [Mentor Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentor-Already-Registered)
 
 - **Scenario 2**: [Mentee New Register](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-New-Register)
 

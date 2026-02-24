@@ -1,3 +1,21 @@
+# Meeting Notes
+
+## General
+
+| Date | Location | Time | Note Taker |
+|:---------:|:--------------:|:---------:|:---------:|
+| Sep 24, 2026 | CmpE Lounge | 20:15 - 20:40 | Enes Öztürk |
+
+_Note: ElevenLabs' AI Speech to Text tool is utilized._
+
+---
+
+## Participants
+
+- **Customer:** [Ümit Can Evleksiz](https://github.com/umitcan07)
+- **Inquirers:** Mehmet Ali Özdemir & Enes Öztürk
+
+---
 
 ## Project Overview and Core Concept
 
@@ -126,7 +144,6 @@
 
 * **Maps:** Google Maps API (as it can be expensive), **OpenStreetMap**, or **Mapbox** alternatives are being evaluated.
 * **Authentication:** **OAuth** (Login via Google, Facebook, Apple) will be preferred instead of password management.
-* **Frontend/Framework:** **React** will be used in the project; however, it was noted that **Next.js** might be prohibited due to academic restrictions.
 
 > **Note:** Simple note-taking areas with **Markdown** support will be used instead of a complex interface for goal tracking and lesson notes.
 

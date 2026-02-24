@@ -22,12 +22,14 @@
 | Date       | Meeting Link                                                     |
 | ---------- | ---------------------------------------------------------------- |
 | 2026-02-18 | [Weekly Meeting 1 (18/02/2026)](<Weekly-Meeting-1-(18.02.2026)>) |
+| 2026-02-25 | [Weekly Meeting 2 (25/02/2026)](<Weekly-Meeting-2-(25.02.2026)>) |
 
 ## 📊 Lab Reports
 
 | Date       | Lab Report Link                           |
 | ---------- | ----------------------------------------- |
 | 2026-02-12 | [Lab 1 Report (12/02/2026)](Lab-1-Report) |
+| 2026-02-19 | [Lab 2 Report (19/02/2026)](Lab-2-Report) |
 
 ## 📚 Resources
 

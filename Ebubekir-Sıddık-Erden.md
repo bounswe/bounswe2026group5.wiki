@@ -1,5 +1,5 @@
 ## About
-I am Ebubekir Sıddık Erden, 3rd year Computer Engineering Student at @bouncmpe
+I am Ebubekir Sıddık Erden, 3rd year Computer Engineering Student at [@bouncmpe](https://github.com/bouncmpe)
 
 ## Professional
 - I served as Student Assistant for **CMPE150**: Introduction to Computing, **CMPE250**: Data Structures and Algorithms and **CmpE Web** where i helped development of department website

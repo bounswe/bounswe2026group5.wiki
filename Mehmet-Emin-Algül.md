@@ -1,0 +1,1 @@
+I am an Electrical and Electronics Engineering student with a minor in Computer Engineering at Boğaziçi University.

@@ -25,6 +25,8 @@
 ## 📋 Agenda
 
 - [ ] Discuss the stakeholder meeting.
+- [ ] Review the Lab2 feedback.
+- [ ] Check requirements based on stakeholder meeting.
 ---
 
 ## 💬 Discussion Summary

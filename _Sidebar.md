@@ -21,6 +21,7 @@
 <h2><b>Customer Meetings</b></h2>
 <ul>
   <li><a href="Customer-Meeting-1">Customer Meeting 1</a></li>
+  <li><a href="Stakeholder-Meeting-Notes">Stakeholder Meeting Notes</a></li>
 </ul>
 
 <h2><b>Lab Reports</b></h2>

@@ -24,9 +24,13 @@
 
 ## 📋 Agenda
 
+- [ ] Review Lab2 feedback.
 - [ ] Discuss the stakeholder meeting.
-- [ ] Review the Lab2 feedback.
 - [ ] Check requirements based on stakeholder meeting.
+- [ ] Decide if there will be individual efforts page.
+- [ ] Talk about personal information page template.
+- [ ] Discuss new potential technologies/tools that is going to be used in front end development.
+
 ---
 
 ## 💬 Discussion Summary

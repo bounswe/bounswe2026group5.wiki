@@ -97,7 +97,7 @@
 | Populate Weekly Meeting 1 Report | Barkın Akkol | 19.02.2026 | Done |
 | Create Knowledge Base page in Wiki | Mehmet Ali Özdemir | 18.02.2026  | Done |
 | Create Personal Information Template page in Wiki | Mehmet Ali Özdemir | 18.02.2026  | Done |
-| Fill the Requirements page according to the Customer Meeting notes | İnan Kazancı, Göksel Deniz Çelik | 21.02.2026 | Pending |
+| Fill the Requirements page according to the Customer Meeting notes | İnan Kazancı, Göksel Deniz Çelik | 21.02.2026 | Done |
 
 ---
 

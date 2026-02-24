@@ -8,7 +8,7 @@
     <li><a href="Göksel-Deniz-Çelik">Göksel Deniz Çelik</a></li>
     <li><a href="İnan-Kazancı">İnan Kazancı</a></li>
     <li><a href="Turgut-Gurel">Turgut Gürel</a></li>
-    <li><a href="mehmet416">Mehmet Emin Algül</a></li>
+    <li><a href="Mehmet-Emin-Algül">Mehmet Emin Algül</a></li>
    
   </ul>
 </details>

@@ -12,13 +12,13 @@
 
 | Name                     | Status |
 |--------------------------|:--------:|
-| Barkın Akkol             | ⬜     |
-| Göksel Deniz Çelik       | ⬜     |
-| Ebubekir Sıddık Erden    | ️⬜     |
-| Turgut Gürel             | ️⬜     |
-| İnan Kazancı             | ️⬜     |
-| Mehmet Ali Özdemir       | ️⬜     |
-| Enes Öztürk              | ️⬜     |
+| Barkın Akkol             | ✅     |
+| Göksel Deniz Çelik       | ✅     |
+| Ebubekir Sıddık Erden    | ️✅     |
+| Turgut Gürel             | ️✅     |
+| İnan Kazancı             | ️✅     |
+| Mehmet Ali Özdemir       | ️✅     |
+| Enes Öztürk              | ️✅     |
 
 ---
 

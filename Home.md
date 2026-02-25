@@ -6,16 +6,16 @@
 
 ## 👨‍💻 Contributors
 
-| Name                  | Bio                             | Efforts    |
-| --------------------- | ------------------------------- | ---------- |
-| Mehmet Ali Özdemir    | 👤 [Bio](Mehmet-Ali-Özdemir)    | ⚡ Efforts |
-| Barkın Akkol          | 👤 [Bio](Barkın-Akkol)          | ⚡ Efforts |
-| Ebubekir Sıddık Erden | 👤 [Bio](Ebubekir-Sıddık-Erden) | ⚡ Efforts |
-| Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           | ⚡ Efforts |
-| Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    | ⚡ Efforts |
-| İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          | ⚡ Efforts |
-| Turgut Gürel          | 👤 [Bio](Turgut-Gurel)           | ⚡ Efforts |
-| Mehmet Emin Algül         | 👤 [Bio](Mehmet-Emin-Algül)           | ⚡ Efforts |
+| Name                  | Bio                             |
+| --------------------- | ------------------------------- |
+| Mehmet Ali Özdemir    | 👤 [Bio](Mehmet-Ali-Özdemir)    |
+| Barkın Akkol          | 👤 [Bio](Barkın-Akkol)          |
+| Ebubekir Sıddık Erden | 👤 [Bio](Ebubekir-Sıddık-Erden) |
+| Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           |
+| Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    |
+| İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          |
+| Turgut Gürel          | 👤 [Bio](Turgut-Gurel)          |
+| Mehmet Emin Algül     | 👤 [Bio](Mehmet-Emin-Algül)     |
 
 ## 📅 Weekly Meetings
 

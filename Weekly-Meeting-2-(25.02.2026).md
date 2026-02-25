@@ -4,7 +4,7 @@
 
 | 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
 |:---------:|:--------------:|:---------:|:--------:|
-| Feb 25, 2026 | Google Meets | 19:00 - TBD | TBD |
+| Feb 25, 2026 | Google Meets | 20:00 - 20.40 | Göksel Deniz Çelik |
 
 ---
 
@@ -19,6 +19,7 @@
 | İnan Kazancı             | ️✅     |
 | Mehmet Ali Özdemir       | ️✅     |
 | Enes Öztürk              | ️✅     |
+| Mehmet Emin Algül        | ️✅     |
 
 ---
 
@@ -53,9 +54,8 @@ We also reviewed potential feature adjustments, such as removing the MapView and
 
 
 ## 🧠 Decisions Made
-Wiki Efficiency: No separate "Individual Effort" pages will be created; instead, we will ensure all efforts are clearly documented via GitHub Issues and an updated Home Page.
-
-Stakeholder Protocol: All future stakeholder meetings must be attended by at least two team members to ensure better information capture.
+- Wiki Efficiency: No separate "Individual Effort" pages will be created; instead, we will ensure all efforts are clearly documented via GitHub Issues and an updated Home Page.
+- Stakeholder Protocol: All future stakeholder meetings must be attended by at least two team members to ensure better information capture.
 
 ---
 
@@ -63,8 +63,6 @@ Stakeholder Protocol: All future stakeholder meetings must be attended by at lea
 03.03.2026
 
 ## 📎 Additional Notes
-
-
 
 ## 🔗 Links
 [For being ready to 26.02.2026 lab](https://plantuml.com/)

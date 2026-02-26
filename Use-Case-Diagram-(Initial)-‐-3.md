@@ -1,6 +1,1 @@
-# Use Case Diagram for Scenario 3
-Mentee Already Registered [scenario3](https://github.com/bounswe/bounswe2026group5/wiki/Mentor-Already-Registered)
-![Mentee Already Registered](https://github.com/user-attachments/assets/f515753d-27f2-4727-8d0e-9acd30226d54)
-
-## Assumption
-- It is assumed that when meeting is reschedule system provides a message window and to send the message immediately.
+<img width="1258" height="350" alt="Screenshot 2026-02-26 at 14 32 48" src="https://github.com/user-attachments/assets/9992dc27-b76e-451a-a761-a4ed9344ab25" />

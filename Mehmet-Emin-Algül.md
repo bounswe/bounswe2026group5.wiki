@@ -2,7 +2,7 @@
 
 ## About
 
-< Tell us about yourself >
+I am a senior Electrical and Electronics Engineering student pursuing a minor in Computer Engineering, with a strong passion for signal processing and machine learning.
 
 ## Professional
 

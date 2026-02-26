@@ -45,6 +45,11 @@
   <li><a href="Mentor-Already-Registered">Mentor Already Registered</a></li>
 </ul>
 
+<h2><b>Use Case Diagrams</b></h2>
+<ul>
+  <li><a href="Mentee-New-Register">Mentee New Register Diagram</a></li>
+</ul>
+
 <h2><b>Templates</b></h2>
 <ul>
   <li><a href="Meeting-Notes-Template">Meeting Notes Template</a></li>

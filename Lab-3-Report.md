@@ -13,17 +13,14 @@
 
 ### Mehmet Algül
 
-
-### Ebubekir Sıddık Erden
-
-
 ### Göksel Deniz Çelik
 
 
 ### Turgut Gürel
 - Drew use case diagram of the scenario3-Mentee Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)
 
-### İnan Kazancı
+### İnan Kazancı & Ebudekir Sıddık Erden
+- Handled the use case for scenario 2. Made the image using plantUML. Defined actions, actors, and extend/include relationships in the scenario. [#44](https://github.com/bounswe/bounswe2026group5/issues/44)
 
 
 ### Mehmet Ali Özdemir

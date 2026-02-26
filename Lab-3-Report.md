@@ -21,12 +21,15 @@
 
 
 ### Turgut Gürel
-
+- Drew use case diagram of the scenario3-Mentee Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)
 
 ### İnan Kazancı
 
 
 ### Mehmet Ali Özdemir
+- Drew use case diagram of the scenario3-Mentee Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)
+- Added Wiki Page 
 
 
 ### Enes Öztürk
+- Drew use case diagram of the scenario3-Mentee Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)

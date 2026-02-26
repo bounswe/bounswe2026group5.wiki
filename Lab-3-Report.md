@@ -9,12 +9,12 @@
 
 ## Individual Contributions
 ### Barkın Akkol
-[#46](https://github.com/bounswe/bounswe2026group5/issues/46)
+Drew use case diagram of the scenario1-Mentor Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)[#46](https://github.com/bounswe/bounswe2026group5/issues/46)
 
 ### Mehmet Algül
-[#46](https://github.com/bounswe/bounswe2026group5/issues/46)
+Drew use case diagram of the scenario1-Mentor Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)[#46](https://github.com/bounswe/bounswe2026group5/issues/46)
 ### Göksel Deniz Çelik
-[#46](https://github.com/bounswe/bounswe2026group5/issues/46)
+Drew use case diagram of the scenario1-Mentor Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)[#46](https://github.com/bounswe/bounswe2026group5/issues/46)
 
 ### Turgut Gürel
 - Drew use case diagram of the scenario3-Mentee Already Registered [#47](https://github.com/bounswe/bounswe2026group5/issues/47)

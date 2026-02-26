@@ -1,10 +1,10 @@
 # Lab 3 Report
 ## Wiki Pages for Use Case Diagrams
-- **Diagram 1**: [Mentor Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentor-Already-Registered)
+- **Diagram 1**: [Mentor Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Initial)-‐-1)
 
-- **Diagram 2**: [Mentee New Register](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-New-Register)
+- **Diagram 2**: [Mentee New Register](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Initial)-‐-2)
 
-- **Diagram 3**: [Mentee Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-Already-Registered)
+- **Diagram 3**: [Mentee Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Initial)-‐-3)
 
 
 ## Individual Contributions

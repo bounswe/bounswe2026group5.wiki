@@ -13,6 +13,6 @@ I am a senior Electrical and Electronics Engineering student pursuing a minor in
 < Tell us what you do in you free time >
 
 ## Contact
-- [Email](mailto: algmehmet47@gmail.com)
+- [Email](mailto:algmehmet47@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/mehmeteminalgul/)
 - [Github](https://github.com/mehmet416)

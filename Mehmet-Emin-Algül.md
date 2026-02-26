@@ -6,11 +6,12 @@ I am a senior Electrical and Electronics Engineering student pursuing a minor in
 
 ## Professional
 
-< Tell us about your professional experiences and tech stack >
+- I currently work as a part-time software developer, focusing on windows application development and hardware configuration for automation system using **TIA Portal**.
 
-## Hobbies
+- Experience developing projects in Python using libraries such as NumPy, SciPy, and PyTorch for data analysis and intelligent systems.
 
-< Tell us what you do in you free time >
+- Interested in applying DSP and machine learning techniques to real-world problems in communications, audio, and time-series data.
+
 
 ## Contact
 - [Email](mailto:algmehmet47@gmail.com)

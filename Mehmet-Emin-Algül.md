@@ -13,7 +13,6 @@ I am a senior Electrical and Electronics Engineering student pursuing a minor in
 < Tell us what you do in you free time >
 
 ## Contact
-- [Email: student@std.bogazici.edu.tr]()
-- [LinkedIn](https://linkedin.com)
-- [Github](https://github.com)
-- [Instagram](https://www.instagram.com)
+- [Email](mailto: algmehmet47@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/mehmeteminalgul/)
+- [Github](https://github.com/mehmet416)

@@ -6,11 +6,11 @@ I am a senior Electrical and Electronics Engineering student pursuing a minor in
 
 ## Professional
 
-- I currently work as a part-time software developer, focusing on windows application development and hardware configuration for automation system using **TIA Portal**.
+- I served as an Electrical Engineering Intern @ Aselsan, where I worked on radar data processing team.
 
-- Experience developing projects in Python using libraries such as NumPy, SciPy, and PyTorch for data analysis and intelligent systems.
+- I experience developing projects in Python using libraries such as NumPy, SciPy, and PyTorch for data analysis and intelligent systems.
 
-- Interested in applying DSP and machine learning techniques to real-world problems in communications, audio, and time-series data.
+- I am interested in applying DSP and machine learning techniques to real-world problems in communications, audio, and time-series data.
 
 
 ## Contact

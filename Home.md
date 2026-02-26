@@ -30,9 +30,12 @@
 | ---------- | ----------------------------------------- |
 | 2026-02-12 | [Lab 1 Report (12/02/2026)](Lab-1-Report) |
 | 2026-02-19 | [Lab 2 Report (19/02/2026)](Lab-2-Report) |
+| 2026-02-26 | [Lab 3 Report (26/02/2026)](Lab-3-Report) |
 
 ## 📚 Resources
 
 ### 📋 [Requirements](Requirements)
 
 ### ❓ [Elicitation Questions](Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+
+### 📚 [Knowledge Base](Knowledge-Base)

@@ -47,7 +47,7 @@
 
 <h2><b>Use Case Diagrams</b></h2>
 <ul>
-  <li><a href="Mentee-New-Register">Mentee New Register Diagram</a></li>
+  <li><a href="Use-Case-Diagram-for-Scenario-1">Mentee New Register Diagram</a></li>
 </ul>
 
 <h2><b>Templates</b></h2>

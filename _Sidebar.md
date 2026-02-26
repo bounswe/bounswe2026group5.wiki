@@ -49,7 +49,7 @@
 
 <h2><b>Use Case Diagrams</b></h2>
 <ul>
-  <li><a href="Use-Case-Diagram-(Initial)-‐-1">Mentee Already Registered Diagram</a></li>
+  <li><a href="Use-Case-Diagram-(Initial)-‐-1">Mentor Already Registered Diagram</a></li>
   <li><a href="Use-Case-Diagram-(Initial)-‐-2">Mentee New Register Diagram</a></li>
   <li><a href="Use-Case-Diagram-(Initial)-‐-3">Mentee Already Registered Diagram</a></li>
 

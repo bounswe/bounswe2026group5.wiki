@@ -130,8 +130,8 @@
 - 1.2.1.2 The system shall allow viewing mentor profiles as search results.
 - 1.2.1.3 The system shall allow guests to search and view mentors without authentication.
 - 1.2.1.4 The system shall allow filtering the mentors by criteria
-- **[NEW]** 1.2.1.5 The system shall allow users to view mentor listings on an interactive map interface.
-- **[NEW]** 1.2.1.6 The system shall allow users to filter mentors by geographical distance or radius.
+- **[NEW]** 1.2.1.5 The system should allow users to view mentor listings on an interactive map interface.
+- **[NEW]** 1.2.1.6 The system should allow users to filter mentors by geographical distance or radius.
 - **[NEW]** 1.2.1.7 The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors".
 
 ---

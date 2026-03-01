@@ -72,4 +72,4 @@
 ## Security & Administration
 
 * **Super Admin Controls:** A Super Admin role will be created to oversee the community. This includes the authority to report users, resolve communication disputes, and terminate accounts if system rules are violated.
-
+* **Super Admin Restrictions:** The Super Admin won't have access to private messages between users unless one of the users report the conversation.

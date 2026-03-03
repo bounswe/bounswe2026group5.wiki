@@ -46,7 +46,7 @@
 
 ## UML Diagrams
 
-- [Class Diagram](Class Diagram)
+- [Class Diagram](Class-Diagram)
 
 ## 📚 Resources
 

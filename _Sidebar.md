@@ -1,22 +1,21 @@
 <details open>
   <summary><b>Team Members</b></summary>
   <ul>
-    <li><a href="Mehmet-Ali-Özdemir">Mehmet Ali Özdemir</a></li>
-    <li><a href="Barkın-Akkol">Barkın Akkol</a></li>
-    <li><a href="Ebubekir-Sıddık-Erden">Ebubekir Sıddık Erden</a></li>
-    <li><a href="Enes-Öztürk">Enes Öztürk</a></li>
-    <li><a href="Göksel-Deniz-Çelik">Göksel Deniz Çelik</a></li>
-    <li><a href="İnan-Kazancı">İnan Kazancı</a></li>
-    <li><a href="Turgut-Gurel">Turgut Gürel</a></li>
     <li><a href="Mehmet-Emin-Algül">Mehmet Emin Algül</a></li>
-   
+    <li><a href="Barkın-Akkol">Barkın Akkol</a></li>
+    <li><a href="Göksel-Deniz-Çelik">Göksel Deniz Çelik</a></li>
+    <li><a href="Ebubekir-Sıddık-Erden">Ebubekir Sıddık Erden</a></li>
+    <li><a href="Turgut-Gurel">Turgut Gürel</a></li>
+    <li><a href="İnan-Kazancı">İnan Kazancı</a></li>
+    <li><a href="Mehmet-Ali-Özdemir">Mehmet Ali Özdemir</a></li>
+    <li><a href="Enes-Öztürk">Enes Öztürk</a></li>
   </ul>
 </details>
 
 <h2><b>Weekly Meetings</b></h2>
 <ul>
-  <li><a href="Weekly-Meeting-1-(18.02.2026)">Weekly Meeting 1 (18/02/2026)</a></li>
-  <li><a href="Weekly-Meeting-2-(25.02.2026)">Weekly Meeting 2 (25/02/2026)</a></li>
+  <li><a href="Weekly-Meeting-1">Weekly Meeting 1 (18/02/2026)</a></li>
+  <li><a href="Weekly-Meeting-2">Weekly Meeting 2 (25/02/2026)</a></li>
 </ul>
 
 <h2><b>Customer Meetings</b></h2>
@@ -30,7 +29,6 @@
   <li><a href="Lab-1-Report">Lab 1 Report (12/02/2026)</a></li>
   <li><a href="Lab-2-Report">Lab 2 Report (19/02/2026)</a></li>
   <li><a href="Lab-3-Report">Lab 3 Report (26/02/2026)</a></li>
-
 </ul>
 
 <h2><b>Resources</b></h2>
@@ -53,7 +51,6 @@
   <li><a href="Use-Case-Diagram-(Initial)-‐-2">Mentee New Register Diagram</a></li>
   <li><a href="Use-Case-Diagram-(Initial)-‐-3">Mentee Already Registered Diagram</a></li>
   <li><a href="Use-Case-Diagram-(Final)">Use Case Diagram (Final)</a></li>
-
 </ul>
 
 <h2><b>Templates</b></h2>

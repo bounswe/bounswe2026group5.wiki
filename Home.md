@@ -8,29 +8,40 @@
 
 | Name                  | Bio                             |
 | --------------------- | ------------------------------- |
-| Mehmet Ali Özdemir    | 👤 [Bio](Mehmet-Ali-Özdemir)    |
 | Barkın Akkol          | 👤 [Bio](Barkın-Akkol)          |
-| Ebubekir Sıddık Erden | 👤 [Bio](Ebubekir-Sıddık-Erden) |
-| Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           |
-| Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    |
-| İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          |
-| Turgut Gürel          | 👤 [Bio](Turgut-Gurel)          |
 | Mehmet Emin Algül     | 👤 [Bio](Mehmet-Emin-Algül)     |
+| Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    |
+| Ebubekir Sıddık Erden | 👤 [Bio](Ebubekir-Sıddık-Erden) |
+| Turgut Gürel          | 👤 [Bio](Turgut-Gurel)          |
+| İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          |
+| Mehmet Ali Özdemir    | 👤 [Bio](Mehmet-Ali-Özdemir)    |
+| Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           |
 
 ## 📅 Weekly Meetings
-
-| Date       | Meeting Link                                                     |
-| ---------- | ---------------------------------------------------------------- |
-| 2026-02-18 | [Weekly Meeting 1 (18/02/2026)](<Weekly-Meeting-1-(18.02.2026)>) |
-| 2026-02-25 | [Weekly Meeting 2 (25/02/2026)](<Weekly-Meeting-2-(25.02.2026)>) |
+| Date | Meeting Link |
+| --- | --- |
+| 18/02/2026 | [Weekly Meeting 1](Weekly-Meeting-1) |
+| 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
 
 ## 📊 Lab Reports
+| Date | Lab Report Link |
+| --- | --- |
+| 12/02/2026 | [Lab 1 Report](Lab-1-Report) |
+| 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
+| 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
 
-| Date       | Lab Report Link                           |
-| ---------- | ----------------------------------------- |
-| 2026-02-12 | [Lab 1 Report (12/02/2026)](Lab-1-Report) |
-| 2026-02-19 | [Lab 2 Report (19/02/2026)](Lab-2-Report) |
-| 2026-02-26 | [Lab 3 Report (26/02/2026)](Lab-3-Report) |
+## 📋 Scenarios
+
+- [Mentee New Register](Mentee-New-Register)
+- [Mentee Already Registered](Mentee-Already-Registered)
+- [Mentor Already Registered](Mentor-Already-Registered)
+
+## Use Case Diagrams
+
+- [Mentor Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-1>)
+- [Mentee New Register Diagram](<Use-Case-Diagram-(Initial)-‐-2>)
+- [Mentee Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-3>)
+- [Use Case Diagram (Final)](<Use-Case-Diagram-(Final)>)
 
 ## 📚 Resources
 

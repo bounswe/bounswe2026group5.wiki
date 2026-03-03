@@ -87,3 +87,8 @@
 - [Watch this if you know HTML](https://www.youtube.com/watch?v=Cifkb-ZVps4)
 - [CodeAesthetic Youtube](https://www.youtube.com/@CodeAesthetic/videos)
 - [Refactoring UI book](https://attachments.are.na/4857939/8724ae996f4390f885086d121a70e40a.pdf?1566258799)
+- [Refactoring Guru](https://refactoring.guru/)
+- [Design Patterns Book](https://github.com/GunterMueller/Books-3/blob/master/Design%20Patterns%20Elements%20of%20Reusable%20Object-Oriented%20Software.pdf)
+- [Clean Code Book](https://github.com/Gatjuat-Wicteat-Riek/clean-code-book/blob/master/Clean%20Code%20(%20PDFDrive.com%20).pdf)
+- [The Clean Coder Book](https://github.com/mrbajaj/books/blob/master/clean-coder-conduct-professional-programmers.pdf)
+- [The Pragmatic Programmer Book](https://github.com/agrism/books/blob/master/The%20Pragmatic%20Programmer%20(%20PDFDrive%20).pdf)

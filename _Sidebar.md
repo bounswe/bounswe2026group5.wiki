@@ -54,6 +54,11 @@
   <li><a href="Use-Case-Diagram-(Final)">Use Case Diagram (Final)</a></li>
 </ul>
 
+<h2><b>UML Diagrams</b></h2>
+<ul>
+  <li><a href="Class-Diagram">Class Diagram</a></li>
+</ul>
+
 <h2><b>Templates</b></h2>
 <ul>
   <li><a href="Meeting-Notes-Template">Meeting Notes Template</a></li>

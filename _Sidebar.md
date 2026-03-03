@@ -1,8 +1,8 @@
 <details open>
   <summary><b>Team Members</b></summary>
   <ul>
-    <li><a href="Mehmet-Emin-Algül">Mehmet Emin Algül</a></li>
     <li><a href="Barkın-Akkol">Barkın Akkol</a></li>
+    <li><a href="Mehmet-Emin-Algül">Mehmet Emin Algül</a></li>
     <li><a href="Göksel-Deniz-Çelik">Göksel Deniz Çelik</a></li>
     <li><a href="Ebubekir-Sıddık-Erden">Ebubekir Sıddık Erden</a></li>
     <li><a href="Turgut-Gurel">Turgut Gürel</a></li>

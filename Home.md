@@ -39,10 +39,14 @@
 
 ## Use Case Diagrams
 
-- [Mentor Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-1>)
-- [Mentee New Register Diagram](<Use-Case-Diagram-(Initial)-‐-2>)
-- [Mentee Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-3>)
-- [Use Case Diagram (Final)](<Use-Case-Diagram-(Final)>)
+- [Mentor Already Registered Diagram](Use-Case-Diagram-(Initial)-‐-1)
+- [Mentee New Register Diagram](Use-Case-Diagram-(Initial)-‐-2)
+- [Mentee Already Registered Diagram](Use-Case-Diagram-(Initial)-‐-3)
+- [Use Case Diagram (Final)](Use-Case-Diagram-(Final))
+
+## UML Diagrams
+
+- [Class Diagram](Class Diagram)
 
 ## 📚 Resources
 

@@ -23,6 +23,7 @@
 | 18/02/2026 | [Weekly Meeting 1](Weekly-Meeting-1) |
 | 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
 | 04/03/2026 | [Weekly Meeting 3](Weekly-Meeting-3) |
+| 11/03/2026 | [Weekly Meeting 4](Weekly-Meeting-4) |
 
 ## 📊 Lab Reports
 | Date | Lab Report Link |

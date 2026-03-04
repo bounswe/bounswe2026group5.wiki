@@ -4,49 +4,46 @@
 
 | 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
 |:---------:|:--------------:|:---------:|:---------:|
-| <Month Day, Year> | <Room / Online (Zoom, Meet, etc.)> | <Start – End> | < Name Surname > |
+| March 4, 2026 | Google Meets | 20.00 - 20.40 | İnan Kazancı |
 
 ---
 
 ## 👥 Participants
-
 | Name                     | Status |
 |--------------------------|:--------:|
 | Barkın Akkol             | ✅     |
-| Ebubekir Sıddık Erden    | ❌     |
-| Enes Öztürk              | ⬜     |
-| Göksel Deniz Çelik       | ⬜     |
-| İnan Kazancı             | ⬜     |
-| Mehmet Ali Özdemir       | ⬜     |
+| Göksel Deniz Çelik       | ❌     |
+| Ebubekir Sıddık Erden    | ️✅     |
+| Turgut Gürel             | ️❌     |
+| İnan Kazancı             | ️✅     |
+| Mehmet Ali Özdemir       | ️✅     |
+| Enes Öztürk              | ️✅     |
+| Mehmet Emin Algül        | ️✅     |
 
 ---
 
 ## 📋 Agenda
-
-1. Decide on today's note taker
-2. Discuss Lab 3 Feedback
-3. Discuss about prelab4
-4. Talk about sidebar to home automation script
-5. Talk about milestones
-6. Review new requirements
+-[x] Decide on today's note taker
+-[x] Discuss Lab 3 Feedback
+-[x] Discuss about prelab4
+-[x] Talk about sidebar to home automation script
+-[x] Talk about milestones
+-[x] Review new requirements
 
 ---
 
 ## 💬 Discussion Summary
 
-### <Topic 1>
+### Class Diagrams
 - Key points discussed:
-  - <Point>
-  - <Point>
+  - Their completeness
 - Decisions made:
-  - <Decision>
+  - Except for the group session related functionalities, the class diagrams should be generalized.
 
-### <Topic 2>
+### New Requirements
 - Key points discussed:
-  - <Point>
-  - <Point>
-- Risks / blockers:
-  - <Risk>
+  - Whether they are really necessary and achievable
+  - Whether they truly enhance the user experience
 
 ---
 
@@ -54,26 +51,18 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| <Task description> | <Person> | <Date> | Pending / Done |
-| <Task description> | <Person> | <Date> | Pending / Done |
+| Finalize the class diagrams | Mehmet Ali | March 5 | Pending |
+| Finalize the requirements | Enes | March 7 | Pending |
 
 ---
 
 ## 🧠 Decisions Made
 
-- <Decision 1>
-- <Decision 2>
-- <Decision 3>
+- Requirement 1.1.4.7 (about declaring specific equipment for a course by the mentor) was removed, since it is easier to include this information in the course description.
+- A calendar system for scheduling seems beneficial for the application. It was considered achievable and useful, even though it is not strictly necessary.
+- Group sessions and workshops are a good idea. However, for now, they are considered second priority and will be addressed after the primary functionalities are completed in both implementation and design.
 
 ---
 
 ## 🔜 Next Meeting
-
-
-## 📎 Additional Notes
-
-- < Any extra comments >
-
-## 🔗 Links, Documents, References
-
-- <Links, documents, references>
+March 11, 2026

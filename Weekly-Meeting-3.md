@@ -23,12 +23,11 @@
 ---
 
 ## 📋 Agenda
--[x] Decide on today's note taker
--[x] Discuss Lab 3 Feedback
--[x] Discuss about prelab4
--[x] Talk about sidebar to home automation script
--[x] Talk about milestones
--[x] Review new requirements
+- [x] Discuss Lab 3 Feedback
+- [x] Discuss about prelab4
+- [x] Talk about sidebar to home automation script
+- [x] Talk about milestones
+- [x] Review new requirements
 
 ---
 

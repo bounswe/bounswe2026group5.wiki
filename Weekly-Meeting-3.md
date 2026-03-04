@@ -26,8 +26,9 @@
 1. Decide on today's note taker
 2. Discuss Lab 3 Feedback
 3. Discuss about prelab4
-4. Talk about sidebar to home automation script.
-5. Talk about milestones.
+4. Talk about sidebar to home automation script
+5. Talk about milestones
+6. Review new requirements
 
 ---
 

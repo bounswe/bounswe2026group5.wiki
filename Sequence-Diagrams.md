@@ -22,5 +22,6 @@
 ## 7) Sequence Diagram for View Conversations, Send Messages, and Read Messages
 <img width="561" height="647" alt="image" src="https://github.com/user-attachments/assets/4393113a-b347-41e2-8f04-4fc69b05c778" />
 
+## 8) Sequence Diagram for Searching and Filtering for mentors
 
-
+![@startuml](https://github.com/user-attachments/assets/04710e2b-3005-40f6-9b64-e0dbd300e688)

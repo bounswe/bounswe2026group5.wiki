@@ -48,6 +48,7 @@
 ## UML Diagrams
 
 - [Class Diagram](Class-Diagram)
+- [Sequence Diagrams](Sequence-Diagrams)
 
 ## 📚 Resources
 

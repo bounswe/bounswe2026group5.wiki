@@ -15,3 +15,6 @@
 
 ## 5) Sequence Diagram - Schedule Meeting
 ![Schedule Meeting - Mentee](https://github.com/user-attachments/assets/7e67f2d9-4da4-4dd0-9a4e-907efbe632ed)
+
+## 6) Sequence Diagram for login and logout Flows
+![Login and Logout Flow](https://github.com/user-attachments/assets/26ae645b-9f35-47d3-9c89-623f18d090c4)

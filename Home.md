@@ -30,6 +30,7 @@
 | 12/02/2026 | [Lab 1 Report](Lab-1-Report) |
 | 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
 | 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
+| 05/03/2026 | [Lab 4 Report](Lab-4-Report) |
 
 ## 📋 Scenarios
 

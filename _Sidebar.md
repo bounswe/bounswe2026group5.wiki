@@ -58,7 +58,7 @@
 <h2><b>UML Diagrams</b></h2>
 <ul>
   <li><a href="Class-Diagram">Class Diagram</a></li>
-  <li><a href="Sequence-Diagrams">Sequence Diagram 1 - Schedule Meeting</a></li>
+  <li><a href="Sequence-Diagrams">Sequence Diagrams</a></li>
 </ul>
 
 <h2><b>Templates</b></h2>

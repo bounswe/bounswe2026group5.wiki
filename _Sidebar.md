@@ -57,7 +57,7 @@
 
 <h2><b>Sequence Diagrams</b></h2>
 <ul>
-  <li><a href="Sequence-Diagram-1">Sequence Diagram 1</a></li>
+  <li><a href="Sequence-Diagram-1-‐-Schedule-Meeting">Sequence Diagram 1 - Schedule Meeting</a></li>
 </ul>
 
 <h2><b>UML Diagrams</b></h2>

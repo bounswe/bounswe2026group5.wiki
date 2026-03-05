@@ -55,14 +55,10 @@
   <li><a href="Use-Case-Diagram-(Final)">Use Case Diagram (Final)</a></li>
 </ul>
 
-<h2><b>Sequence Diagrams</b></h2>
-<ul>
-  <li><a href="Sequence-Diagram-1-‐-Schedule-Meeting">Sequence Diagram 1 - Schedule Meeting</a></li>
-</ul>
-
 <h2><b>UML Diagrams</b></h2>
 <ul>
   <li><a href="Class-Diagram">Class Diagram</a></li>
+  <li><a href="Sequence-Diagrams">Sequence Diagram 1 - Schedule Meeting</a></li>
 </ul>
 
 <h2><b>Templates</b></h2>

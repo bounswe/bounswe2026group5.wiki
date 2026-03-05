@@ -8,3 +8,8 @@
 
 ## 3) Mentee Signup Sequence Diagram
 ![Sequence2](https://github.com/user-attachments/assets/32a9a17a-f224-48ae-a2f4-9b310bdd0c58)
+
+
+## 4) Sequence Diagram for View Schedule, Reschedule, and Sync (Mentor Already Registered)
+<img width="817" height="629" alt="Screenshot 2026-03-05 at 14 20 11" src="https://github.com/user-attachments/assets/11df57b4-43d0-4914-a8ee-f74056109c20" />
+

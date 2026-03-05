@@ -18,3 +18,9 @@
 
 ## 6) Sequence Diagram for login and logout Flows
 ![Login and Logout Flow](https://github.com/user-attachments/assets/26ae645b-9f35-47d3-9c89-623f18d090c4)
+
+## 7) Sequence Diagram for View Conversations, Send Messages, and Read Messages
+<img width="561" height="647" alt="image" src="https://github.com/user-attachments/assets/4393113a-b347-41e2-8f04-4fc69b05c778" />
+
+
+

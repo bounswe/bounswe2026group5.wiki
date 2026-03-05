@@ -13,3 +13,5 @@
 ## 4) Sequence Diagram for View Schedule, Reschedule, and Sync (Mentor Already Registered)
 <img width="817" height="629" alt="Screenshot 2026-03-05 at 14 20 11" src="https://github.com/user-attachments/assets/11df57b4-43d0-4914-a8ee-f74056109c20" />
 
+## 5) Sequence Diagram - Schedule Meeting
+![Schedule Meeting - Mentee](https://github.com/user-attachments/assets/7e67f2d9-4da4-4dd0-9a4e-907efbe632ed)

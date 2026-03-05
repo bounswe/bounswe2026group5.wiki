@@ -7,7 +7,7 @@
 ## Individual Contributions
 ### Barkın Akkol
 - Create Sequence Diagram for the Admin Ban Flow [#61](https://github.com/bounswe/bounswe2026group5/issues/61)
-### Ebudekir Sıddık Erden
+### Ebubekir Sıddık Erden
 - Created sequence diagram for login and logout flows [#60](https://github.com/bounswe/bounswe2026group5/issues/60) and reviewed class diagram
 ### Enes Öztürk
 - Draw the Mentee Signup Sequence Diagram [#58](https://github.com/bounswe/bounswe2026group5/issues/58)

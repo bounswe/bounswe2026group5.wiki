@@ -5,3 +5,6 @@
 
 ## 2) Sequence diagram for the use case: User edits profile page
 ![seqDiag](https://github.com/user-attachments/assets/f515c2b0-bf6d-4350-b3ae-74e2e2a7f09f)
+
+## 3) Mentee Signup Sequence Diagram
+![Sequence2](https://github.com/user-attachments/assets/32a9a17a-f224-48ae-a2f4-9b310bdd0c58)

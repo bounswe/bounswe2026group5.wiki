@@ -1,5 +1,5 @@
 # Lab 4 Report
-## [Class Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram)
+## [Class Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram) | [Related Issue](https://github.com/bounswe/bounswe2026group5/issues/65)
 ## [Sequence Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Sequence-Diagrams) 
 
 

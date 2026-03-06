@@ -9,15 +9,16 @@
 ---
 
 ## 👥 Participants
-
 | Name                     | Status |
-|--------------------------|:--------:|
+|---------------------- ---|:------:|
 | Barkın Akkol             | ✅     |
-| Ebubekir Sıddık Erden    | ❌     |
-| Enes Öztürk              | ⬜     |
+| Mehmet Emin Algül        | ️❌     |
 | Göksel Deniz Çelik       | ⬜     |
-| İnan Kazancı             | ⬜     |
+| Ebubekir Sıddık Erden    | ️⬜     |
+| Turgut Gürel             | ️⬜     |
+| İnan Kazancı             | ️⬜     |
 | Mehmet Ali Özdemir       | ⬜     |
+| Enes Öztürk              | ️⬜     |
 
 ---
 

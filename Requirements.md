@@ -49,7 +49,7 @@
 - 1.1.2.2 Email addresses shall be unique across all accounts.
 - 1.1.2.3 User passwords shall meet minimum safety criteria.
 - 1.1.2.4 Users shall be able to log in and log out of the system.
-- **[NEW]** 1.1.2.5 The system shall support user authentication via third-party OAuth providers (e.g., Google, Apple, Facebook) in addition to email and password.
+- 1.1.2.5 The system shall support user authentication via third-party OAuth providers (e.g., Google, Apple, Facebook) in addition to email and password.
 
 ---
 
@@ -61,7 +61,7 @@
 - 1.1.3.4 Guests shall be able to view only the public parts of user profiles.
 - 1.1.3.5 Users shall be able to edit their profile information.
 - 1.1.3.6 User profiles should include a picture field.
-- **[NEW]** 1.1.3.7 The system shall allow users to choose to display only their initials publicly, revealing their full name only to matched users.
+- 1.1.3.7 The system shall allow users to choose to display only their initials publicly, revealing their full name only to matched users.
 
 ---
 
@@ -72,10 +72,9 @@
 - 1.1.4.3 The system shall support mentorship topics/skills as metadata for matching and discovery.
 - 1.1.4.4 The system shall allow users to send mentorship requests to mentors.
 - 1.1.4.5 The system shall allow mentors to accept or reject received mentorship requests.
-- **[NEW]** 1.1.4.6 The system shall allow mentors to create specific mentorship "packages" or listings, detailing distinct academic/skill levels and custom cover photos.
-- **[NEW]** 1.1.4.7 The system shall allow mentors to specify equipment requirements and note who is responsible for providing them for practical lessons.
-- **[NEW]** 1.1.4.8 The system shall require mentees to include a text-based introductory note (cover letter) when submitting a mentorship request.
-- **[NEW]** 1.1.4.9 The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time to prevent spam.
+- 1.1.4.6 The system shall allow mentors to create specific mentorship "packages" or listings, detailing distinct academic/skill levels and custom cover photos.
+- 1.1.4.7 The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request, but shall accept submissions where this field is left empty (an empty string).
+- 1.1.4.8 The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time to prevent spam.
 
 ---
 
@@ -84,8 +83,8 @@
 - 1.1.5.1 Users shall be able to exchange messages with other users.
 - 1.1.5.2 Messages shall be private between the communicating users.
 - 1.1.5.3 The system shall provide a mechanism for users to report problematic communication.
-- **[NEW]** 1.1.5.4 The system shall provide a centralized hub within the messaging interface for sharing files (e.g., PDFs, images, text, and audio).
-- **[NEW]** 1.1.5.5 The system shall support Markdown formatting for user messages and simple note-taking areas.
+- 1.1.5.4 The system shall allow users to share files (e.g., PDFs, images, text, and audio) within the messaging interface and display these files directly within the message history.
+- 1.1.5.5 The system shall support Markdown formatting for user messages and simple note-taking areas.
 
 ---
 
@@ -93,7 +92,7 @@
 
 - 1.1.6.1 The system shall allow mentors and mentees to provide feedback to each other after an interaction.
 - 1.1.6.2 Feedback shall be associated with the relevant mentorship relationship.
-- **[NEW]** 1.1.6.3 The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity.
+- 1.1.6.3 The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity.
 
 ---
 
@@ -111,16 +110,16 @@
 - 1.1.8.3 Users shall be able to reschedule their upcoming mentorship sessions from the calendar.
 - 1.1.8.4 Users shall be able to cancel their upcoming mentorship sessions from the calendar.
 - 1.1.8.5 Users should be able to open the mentor's profile page from the classes shown on the calendar.
-- **[NEW]** 1.1.8.6 The system shall integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.
-- **[NEW]** 1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.
+- 1.1.8.6 The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.
+- 1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.
 
 ---
 
-#### **[NEW]** 1.1.9 Group Sessions and Workshops
+#### 1.1.9 Group Sessions and Workshops
 
-- **[NEW]** 1.1.9.1 The system shall allow mentors to create and schedule collective training sessions (workshops).
-- **[NEW]** 1.1.9.2 The system shall allow mentors to define minimum and maximum participant thresholds for workshops.
-- **[NEW]** 1.1.9.3 The system shall allow mentees to request group attendance (e.g., bringing friends) for a session, subject to mentor approval.
+- 1.1.9.1 The system should allow mentors to create and schedule collective training sessions (workshops).
+- 1.1.9.2 The system should allow mentors to define minimum and maximum participant thresholds for workshops.
+- 1.1.9.3 The system should allow mentees to request group attendance (e.g., bringing friends) for a session, subject to mentor approval.
 
 ### 1.2 System Requirements
 
@@ -130,9 +129,9 @@
 - 1.2.1.2 The system shall allow viewing mentor profiles as search results.
 - 1.2.1.3 The system shall allow guests to search and view mentors without authentication.
 - 1.2.1.4 The system shall allow filtering the mentors by criteria
-- **[NEW]** 1.2.1.5 The system should allow users to view mentor listings on an interactive map interface.
-- **[NEW]** 1.2.1.6 The system should allow users to filter mentors by geographical distance or radius.
-- **[NEW]** 1.2.1.7 The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors".
+- 1.2.1.5 The system should allow users to view mentor listings on an interactive map interface.
+- 1.2.1.6 The system should allow users to filter mentors by geographical distance or radius.
+- 1.2.1.7 The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors".
 
 ---
 
@@ -157,7 +156,7 @@
 
 #### 1.2.5 External Service Integrations
 
-- **[NEW]** 1.2.5.1 The system shall utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery.
+- 1.2.5.1 The system should utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery.
 
 ---
 

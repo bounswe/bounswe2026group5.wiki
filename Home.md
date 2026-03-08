@@ -92,8 +92,6 @@ The platform bridges the gap between university campuses and local communities b
 - [Mentee Already Registered](Mentee-Already-Registered)
 - [Mentor Already Registered](Mentor-Already-Registered)
 
----
-
 ## Use Case Diagrams
 
 - [Mentor Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-1>)
@@ -101,14 +99,10 @@ The platform bridges the gap between university campuses and local communities b
 - [Mentee Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-3>)
 - [Use Case Diagram (Final)](<Use-Case-Diagram-(Final)>)
 
----
-
 ## UML Diagrams
 
 - [Class Diagram](Class-Diagram)
 - [Sequence Diagrams](Sequence-Diagrams)
-
----
 
 ## Resources
 
@@ -117,3 +111,5 @@ The platform bridges the gap between university campuses and local communities b
 ### [Elicitation Questions](Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
 
 ### [Knowledge Base](Knowledge-Base)
+
+### [Project Standards & Workflow](Project-Standards-&-Workflow)

@@ -1,7 +1,7 @@
 
 # Sequence Diagrams
 ## Admin Ban Flow Sequence Diagram
-<img width="732" height="636" alt="resim" src="https://github.com/user-attachments/assets/63475331-5834-42e7-814a-f2c996e8d00c" />
+<img width="732" height="782" alt="image" src="https://github.com/user-attachments/assets/8362fe89-5da9-4207-9e3c-8820e70fd8b5" />
 
 ## Sequence diagram for the use case: User edits profile page
 ![seqDiag](https://github.com/user-attachments/assets/f515c2b0-bf6d-4350-b3ae-74e2e2a7f09f)

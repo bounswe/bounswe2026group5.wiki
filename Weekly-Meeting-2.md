@@ -46,9 +46,9 @@ We also reviewed potential feature adjustments, such as removing the MapView and
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Standardize Personal Information pages using the discussed template | Turgut Gürel | 03.03.2026 | In progress |
-| Refactor Stakeholder meeting notes into "Recommendation" format | Mehmet Ali Özdemir | 03.03.2026 | In progress |
-| Install and test PlantUML extension in VS Code | All Team Members | 26.02.2026 | In progress |
+| Standardize Personal Information pages using the discussed template | Turgut Gürel | 03.03.2026 | Done |
+| Refactor Stakeholder meeting notes into "Recommendation" format | Mehmet Ali Özdemir | 03.03.2026 | Done |
+| Install and test PlantUML extension in VS Code | All Team Members | 26.02.2026 | Done |
 
 ---
 

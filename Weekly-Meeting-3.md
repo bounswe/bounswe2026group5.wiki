@@ -50,8 +50,8 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Finalize the class diagrams | Mehmet Ali | March 5 | Pending |
-| Finalize the requirements | Enes | March 7 | Pending |
+| Finalize the class diagrams | Mehmet Ali | March 5 | Done |
+| Finalize the requirements | Enes | March 7 | Done |
 
 ---
 

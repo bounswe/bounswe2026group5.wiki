@@ -1,10 +1,16 @@
-# Home
+# Campus-Neighborhood Mentorship Network
 
-# Boğaziçi University Software Engineering - 2026 Group 5
+**Boğaziçi University | Software Engineering | Spring 2026 | Group 5**
 
-## 👥 Campus Neighborhood Mentorship Network
+---
 
-## 👨‍💻 Contributors
+## Who Are We?
+
+As part of the **CMPE 354 Software Engineering** course at **Boğaziçi University**, our team is dedicated to building a platform that bridges generational gaps through mentorship and shared community knowledge. Meet the people behind the project:
+
+---
+
+## Team Members
 
 | Name                  | Bio                             |
 | --------------------- | ------------------------------- |
@@ -17,43 +23,104 @@
 | Mehmet Ali Özdemir    | 👤 [Bio](Mehmet-Ali-Özdemir)    |
 | Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           |
 
-## 📅 Weekly Meetings
-| Date | Meeting Link |
-| --- | --- |
+---
+
+## Introduction
+
+**Campus-Neighborhood Mentorship Network** is a community-driven mentorship platform designed to connect university students with experienced professionals and retirees living in their local neighborhoods. The system enables students to discover nearby mentors based on shared interests, career paths, and personal goals, supporting the relationship through structured tools for scheduling, goal-setting, and communication.
+
+The platform goes beyond simple networking — it focuses on building lasting mentorship relationships with meaningful progression, structured check-ins, and shared milestones, turning informal neighborhood connections into life-changing guidance.
+
+---
+
+## Domain
+
+Career Guidance & Life Experience Sharing
+
+---
+
+| Core Objectives                                                                         | Technical Challenges                                                                  |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Connect students with neighborhood professionals and retirees for structured mentorship | Multi-dimensional matching algorithm (career field, personality, goals, availability) |
+| Provide mentor-mentee matching based on career fields, interests, and life experiences  | Relationship progression tracking                                                     |
+| Enable goal-setting and milestone tracking throughout the mentorship journey            | Goal and milestone management                                                         |
+| Support meeting scheduling and resource sharing between mentors and mentees             | Mentor availability scheduling                                                        |
+| Foster long-term relationship growth and community bonds                                | Conversation starter and prompt generation                                            |
+| Monitor feedback and relationship health to improve mentorship quality                  | Feedback and relationship health monitoring                                           |
+
+---
+
+## Bridging Effect
+
+The platform bridges the gap between university campuses and local communities by connecting students with experienced professionals and retirees who live nearby — an often overlooked but invaluable resource. It builds meaningful mentorship relationships across the campus-community divide, enabling knowledge transfer and life experience sharing between generations.
+
+---
+
+## Similar & Related Platforms
+
+### Existing Websites
+
+- [https://www.mentorcruise.com/](https://www.mentorcruise.com/) — Connects mentees with professional mentors across various fields
+- [https://www.score.org/](https://www.score.org/) — Free mentoring for entrepreneurs by retired business professionals
+- [https://www.tenthousandcoffees.com/](https://www.tenthousandcoffees.com/) — Platform for connecting students with professionals for career conversations
+
+### Open Source / GitHub Projects
+
+- [https://github.com/anitab-org/mentorship-backend](https://github.com/anitab-org/mentorship-backend) — anitab-org open source mentorship System backend (Android/iOS app supporting mentorship)
+- [https://github.com/anitab-org/mentorship-android](https://github.com/anitab-org/mentorship-android) — anitab-org open source mentorship Android application
+
+---
+
+## Weekly Meetings
+
+| Date       | Meeting Link                         |
+| ---------- | ------------------------------------ |
 | 18/02/2026 | [Weekly Meeting 1](Weekly-Meeting-1) |
 | 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
 | 04/03/2026 | [Weekly Meeting 3](Weekly-Meeting-3) |
 
-## 📊 Lab Reports
-| Date | Lab Report Link |
-| --- | --- |
+---
+
+## Lab Reports
+
+| Date       | Lab Report Link              |
+| ---------- | ---------------------------- |
 | 12/02/2026 | [Lab 1 Report](Lab-1-Report) |
 | 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
 | 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
 | 05/03/2026 | [Lab 4 Report](Lab-4-Report) |
 
-## 📋 Scenarios
+
+---
+
+## Scenarios
 
 - [Mentee New Register](Mentee-New-Register)
 - [Mentee Already Registered](Mentee-Already-Registered)
 - [Mentor Already Registered](Mentor-Already-Registered)
 
+---
+
 ## Use Case Diagrams
 
-- [Mentor Already Registered Diagram](Use-Case-Diagram-(Initial)-‐-1)
-- [Mentee New Register Diagram](Use-Case-Diagram-(Initial)-‐-2)
-- [Mentee Already Registered Diagram](Use-Case-Diagram-(Initial)-‐-3)
-- [Use Case Diagram (Final)](Use-Case-Diagram-(Final))
+- [Mentor Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-1>)
+- [Mentee New Register Diagram](<Use-Case-Diagram-(Initial)-‐-2>)
+- [Mentee Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-3>)
+- [Use Case Diagram (Final)](<Use-Case-Diagram-(Final)>)
+
+---
 
 ## UML Diagrams
 
 - [Class Diagram](Class-Diagram)
 - [Sequence Diagrams](Sequence-Diagrams)
 
-## 📚 Resources
+---
 
-### 📋 [Requirements](Requirements)
+## Resources
 
-### ❓ [Elicitation Questions](Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+### [Requirements](Requirements)
 
-### 📚 [Knowledge Base](Knowledge-Base)
+### [Elicitation Questions](Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+
+### [Knowledge Base](Knowledge-Base)

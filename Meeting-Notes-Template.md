@@ -10,7 +10,7 @@
 
 ## 👥 Participants
 | Name                     | Status |
-|---------------------- ---|:------:|
+|--------------------------|:------:|
 | Barkın Akkol             | ✅     |
 | Mehmet Emin Algül        | ️❌     |
 | Göksel Deniz Çelik       | ⬜     |

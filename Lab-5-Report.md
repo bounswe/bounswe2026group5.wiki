@@ -60,10 +60,6 @@ We have decided on them before. You can also see them here [link](https://github
 ### Ebubekir Sıddık Erden
 - Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
 
-
-### Enes Öztürk
-- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
-
 ### Göksel Deniz Çelik
 - Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
 

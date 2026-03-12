@@ -86,6 +86,7 @@ The platform bridges the gap between university campuses and local communities b
 | 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
 | 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
 | 05/03/2026 | [Lab 4 Report](Lab-4-Report) |
+| 12/03/2026 | [Lab 5 Report](Lab-5-Report) |
 
 ## Scenarios
 

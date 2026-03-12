@@ -1,31 +1,82 @@
 # Lab 5 Report
 ## Stub App Completion
+- [x] The branch have been crated
+- [x] Dockerfile is created
 - [x] Each Member implemented the button 
+
 ## Planning Situation
-It goes well
+
+We have an initial MVP milestone. We will decide the details of it and the objectives of the Final Milestone.
+
 ## Conventions
-We already decided on them. You can see them here [link](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
+
+### Commit naming:
+
+- feat: New feature for the user (e.g., feat: add search bar to homepage)
+- fix: Bug fix (e.g., fix: resolve crash on logout)
+- docs: Changes to documentation (e.g., docs: update API endpoints)
+- style: Formatting, missing semi-colons, etc; no production code change.
+- refactor: Refactoring production code (e.g., refactor: rename variable for clarity)
+
+### Branching:
+
+- main: Production-ready code only. No direct commits.
+- dev: The integration branch where features are combined and tested.
+- feat/feature-name: For new features (e.g., feat/user-login, feat/mentor-matching)
+- fix/bug-name: For bug fixes (e.g., fix/header-overlap, fix/auth-token-error)
+- docs/update-name: For documentation updates (e.g., docs/update-readme)
+- refactor/description: For code refactoring (e.g., refactor/cleanup-logic)
+
+### Merge Policy:
+
+- Cannot merge into any branch without at least 1 approval review.
+- Should pass the workflow that contains build and tests.
+- Documentation related to the feature should be added/updated
+- Should merge into dev first. Only merge into main before the milestones and in exception cases.
+
+We have decided on them before. You can also see them here [link](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow).
+
 ## Team Structure and Roles
-**Option A** 
+
+- Option A is selected. The roles have been distributed as follows:
+
+| Field | Team Member |
+| -- | -- |
+| Frontend | Ebubekir Erden, Turgut Gürel, İnan Kazancı, Enes Öztürk, Mehmet Emin Algül |
+| Backend | Barkın Akkol, Göksel Deniz Çelik, Mehmet Ali Özdemir  |
+| Mobile | İnan Kazancı, Enes Öztürk |
+| DevOps | Göksel Deniz Çelik, Turgut Gürel, Mehmet Ali Özdemir |
+| Infrastructure | Göksel Deniz Çelik, Turgut Gürel |
+| Tester | Ebubekir Erden, Mehmet Ali Özdemir |
+
 ## Implementation Plan
-nice plan
+
+- Implementation Plan (MVP + Final Milestone): [Link](https://github.com/bounswe/bounswe2026group5/wiki/Milestones)
 
 ## Individual Contributions
 ### Barkın Akkol
-- Create Sequence Diagram for the Admin Ban Flow [#61](https://github.com/bounswe/bounswe2026group5/issues/61)
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+
 ### Ebubekir Sıddık Erden
-- Created sequence diagram for login and logout flows [#60](https://github.com/bounswe/bounswe2026group5/issues/60) and reviewed class diagram
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+
+
 ### Enes Öztürk
-- Draw the Mentee Signup Sequence Diagram [#58](https://github.com/bounswe/bounswe2026group5/issues/58)
-- Filled Lab Report 4 [#55](https://github.com/bounswe/bounswe2026group5/issues/55)
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+
 ### Göksel Deniz Çelik
-- Draw the Sequence Diagram for View Schedule, Reschedule, and Sync [#64](https://github.com/bounswe/bounswe2026group5/issues/64)
-### İnan Kazancı 
-- Created sequence diagram for user edit profile  [#62](https://github.com/bounswe/bounswe2026group5/issues/62)  
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+
+### İnan Kazancı
+- Created Lab 5 Report
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+  
 ### Mehmet Ali Özdemir
-- Draw the Schedule Meeting Sequence Diagram [#57](https://github.com/bounswe/bounswe2026group5/issues/57)
-- Create the Lab Report 4 Wiki Page [#55](https://github.com/bounswe/bounswe2026group5/issues/55)
+- Created the feature/stub-app branch.
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+
 ### Mehmet Algül
-- Create Sequence Diagram 3 [#63](https://github.com/bounswe/bounswe2026group5/issues/63)
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+
 ### Turgut Gürel
-- Draw the Search and Filter Sequence Diagram [#59](https://github.com/bounswe/bounswe2026group5/issues/59)
+- Implemented his own button [#82](https://github.com/bounswe/bounswe2026group5/issues/82).

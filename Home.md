@@ -106,6 +106,10 @@ The platform bridges the gap between university campuses and local communities b
 - [Class Diagram](Class-Diagram)
 - [Sequence Diagrams](Sequence-Diagrams)
 
+## Milestone Resources
+
+- [Milestones Roadmap](Milestones-Roadmap)
+
 ## Resources
 
 ### [Requirements](Requirements)

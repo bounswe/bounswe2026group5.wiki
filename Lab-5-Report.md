@@ -51,7 +51,7 @@ We have decided on them before. You can also see them here [link](https://github
 
 ## Implementation Plan
 
-- Implementation Plan (MVP + Final Milestone): [Link](https://github.com/bounswe/bounswe2026group5/wiki/Milestones)
+- Implementation Plan (MVP + Final Milestone): [Link](https://github.com/bounswe/bounswe2026group5/wiki/Milestones-Roadmap)
 
 ## Individual Contributions
 ### Barkın Akkol

@@ -23,7 +23,6 @@
 * Creation of mentorship "packages" or listings by mentors.
 * Mentorship request system (including optional cover letters and the restriction of one active/pending request per mentor).
 * Accept/reject workflow for mentors receiving requests.
-* Basic, private text-based messaging between matched users.
 
 ---
 
@@ -46,8 +45,9 @@
 * Integration of a mapping API (e.g., OpenStreetMap or Google Maps) for location-based mentor discovery and radius filtering.
 * Implementation of dynamic UI lists (e.g., "Recently Added Listings," "Popular Mentors").
 
-**Rich Communication & Feedback**
+**Communication & Feedback**
 
+* Basic, private text-based messaging between matched users.
 * Upgrading the messaging interface to support Markdown formatting and in-chat file sharing (PDFs, images, audio).
 * Mutual feedback and rating system tied to specific mentorship relationships.
 * Algorithm to withhold updating a mentor's public rating until a specific threshold of new reviews is met (preserving anonymity).

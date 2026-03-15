@@ -69,6 +69,11 @@
   <li><a href="Sequence-Diagrams">Sequence Diagrams</a></li>
 </ul>
 
+<h2><b>Development Guides</b></h2>
+<ul>
+  <li><a href="Backend-API-Documentation-Guide">Backend API Documentation Guide (Swagger)</a></li>
+</ul>
+
 <h2><b>Milestone Resources</b></h2>
 <ul>
   <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>

@@ -45,6 +45,7 @@ We follow the **Conventional Commits** standard to keep our history readable.
 * **`docs:`** Changes to documentation (e.g., `docs: update API endpoints`)
 * **`style:`** Formatting, missing semi-colons, etc; no production code change.
 * **`refactor:`** Refactoring production code (e.g., `refactor: rename variable for clarity`)
+* **`chore:`** Updating build tasks, package manager configs, scaffolding, or tooling. No production code changes for the user. (e.g., chore: update dependencies, chore: configure ESLint)
 
 ## 4. Definition of Done (DoD)
 

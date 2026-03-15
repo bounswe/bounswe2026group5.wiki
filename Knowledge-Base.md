@@ -94,3 +94,4 @@
 - [The Clean Coder Book](https://github.com/mrbajaj/books/blob/master/clean-coder-conduct-professional-programmers.pdf)
 - [The Pragmatic Programmer Book](https://github.com/agrism/books/blob/master/The%20Pragmatic%20Programmer%20(%20PDFDrive%20).pdf)
 - [Backend API Documentation Guide](https://github.com/bounswe/bounswe2026group5/wiki/Backend-API-Documentation-Guide)
+- [Query Workflow](https://github.com/user-attachments/assets/aca3ab60-29f0-452a-a3b4-94c05cb28b7e)

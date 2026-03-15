@@ -9,7 +9,7 @@ We use drf-spectacular to generate OpenAPI 3.0 compliant documentation. Unlike o
 
 ## 3. Accessing the Documentation
 Once the server is running locally, you can access the documentation at:
-- **Swagger UI (Interactive):** http://localhost:8000/api/schema/swagger-ui/
+- **Swagger UI (Interactive):** http://localhost:8000/api/docs/
 - **SReDoc (Reading-focused):** http://localhost:8000/api/schema/redoc/
 - **Raw Schema:** http://localhost:8000/api/schema/
 

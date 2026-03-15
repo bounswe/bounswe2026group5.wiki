@@ -12,6 +12,7 @@ We use a **Feature Branch Workflow** to keep the main branch stable. Don't push 
 * **`fix/bug-name`**: For bug fixes (e.g., `fix/header-overlap`, `fix/auth-token-error`)
 * **`docs/update-name`**: For documentation updates (e.g., `docs/update-readme`)
 * **`refactor/description`**: For code refactoring (e.g., `refactor/cleanup-logic`)
+* **`chore/chore-name`**: For configuration, tooling, and scaffolding that doesn't directly change production feature logic
 
 ## 2. Pull Request (PR) Process
 

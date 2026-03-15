@@ -10,7 +10,8 @@
 ![Mentee Sign Up](https://github.com/user-attachments/assets/32a9a17a-f224-48ae-a2f4-9b310bdd0c58)
 
 ## View Schedule, Reschedule, and Sync (Mentor Already Registered)
-<img width="773" height="653" alt="View Schedule, Reschedule, and Sync (Mentor Already Registered)" src="https://github.com/user-attachments/assets/941eb99d-01b8-4d63-a49d-e268b0c98797" />
+<img width="793" height="514" alt="Screenshot 2026-03-16 at 00 14 04" src="https://github.com/user-attachments/assets/88021e96-7bc2-4ac3-b002-81955b44f7bd" />
+
 
 ## Schedule Meeting (Mentee)
 ![Schedule Meeting (Mentee)](https://github.com/user-attachments/assets/80ed77b8-5d5e-4720-99ad-0365dcae744b)

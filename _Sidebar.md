@@ -29,6 +29,7 @@
 <h2><b>Other Meetings</b></h2>
 <ul>
   <li><a href="Backend-Meeting">Backend Meeting (12/03/2026)</a></li>
+  <li><a href="Front-End-Meeting-1">Frontend Meeting 1 (16/03/2026)</a></li>
 </ul>
 
 <h2><b>Lab Reports</b></h2>

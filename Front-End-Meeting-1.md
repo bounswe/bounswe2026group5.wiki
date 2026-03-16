@@ -22,8 +22,9 @@
 
 ## 📋 Agenda
 
-1. Decide overall workflow
-2. Explain conventions and methodology to the team
+1. What is Typescript ? HTML, CSS, React ? Tailwind.css ? TanstackRouter ? ShadcnUI ?
+2. Which files to touch, which files to not ?
+3. Conventions about Typography, Component Creation, and colors
 
 ---
 
@@ -34,7 +35,14 @@
   - <Point>
   - <Point>
 - Decisions made:
-  - <Decision>
+```
+Is it inside a shadcn component? (Card, Dialog, Sheet, etc.)
+  └─ YES → Edit components/ui/<component>.tsx
+  └─ NO  → Is it a heading or text in your own layout?
+              └─ YES → Use <Display>, <Heading>, <Body>, <Muted> etc.
+              └─ NO  → Is it a one-off style?
+                          └─ YES → Add className directly (don't over-abstract)
+```
 
 ### <Topic 2>
 - Key points discussed:

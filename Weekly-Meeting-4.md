@@ -62,8 +62,8 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Frontend Meeting | İnan Kazancı | March 16 | Pending |
-| Backend Meeting | Mehmet Ali Özdemir | March 16 | Pending |
+| Frontend Meeting | İnan Kazancı | March 16 | Done |
+| Backend Meeting | Mehmet Ali Özdemir | March 16 | Done |
 
 ---
 

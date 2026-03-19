@@ -78,6 +78,7 @@ The platform bridges the gap between university campuses and local communities b
 | 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
 | 04/03/2026 | [Weekly Meeting 3](Weekly-Meeting-3) |
 | 11/03/2026 | [Weekly Meeting 4](Weekly-Meeting-4) |
+| 19/03/2026 | [Weekly Meeting 5](Weekly-Meeting-5) |
 
 ## Lab Reports
 | Date | Lab Report Link |

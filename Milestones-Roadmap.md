@@ -20,7 +20,6 @@
 
 **Mentorship Workflow & Basic Communication**
 
-* Creation of mentorship "packages" or listings by mentors.
 * Mentorship request system (including optional cover letters and the restriction of one active/pending request per mentor).
 * Accept/reject workflow for mentors receiving requests.
 
@@ -51,6 +50,7 @@
 * Upgrading the messaging interface to support Markdown formatting and in-chat file sharing (PDFs, images, audio).
 * Mutual feedback and rating system tied to specific mentorship relationships.
 * Algorithm to withhold updating a mentor's public rating until a specific threshold of new reviews is met (preserving anonymity).
+* Creation of mentorship "packages" or listings by mentors.
 
 **Platform Delivery & Polish**
 

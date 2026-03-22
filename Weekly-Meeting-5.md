@@ -4,7 +4,7 @@
 
 | 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
 |:---------:|:--------------:|:---------:|:---------:|
-| March 11, 2026 | Google Meet | 20.30 - 21.30 | Ebubekir Sıddık Erden |
+| March 19, 2026 | Google Meet | 20.30 - 21.00 | Mehmet Emin Algül |
 
 ---
 
@@ -13,10 +13,10 @@
 |--------------------------|:------:|
 | Barkın Akkol             | ✅     |
 | Mehmet Emin Algül        | ️✅     |
-| Göksel Deniz Çelik       | ✅     |
+| Göksel Deniz Çelik       | ❌     |
 | Ebubekir Sıddık Erden    | ️✅     |
-| Turgut Gürel             | ️❌     |
-| İnan Kazancı             | ️✅     |
+| Turgut Gürel             | ️✅     |
+| İnan Kazancı             | ️❌     |
 | Mehmet Ali Özdemir       | ✅     |
 | Enes Öztürk              | ️✅     |
 
@@ -25,36 +25,39 @@
 ## 📋 Agenda
 
 1. Decide on note taker
-2. Talk about starting implementation
-3. Talk about prelab5
+2. Discussion on MVP Milestone & Roadmap
+3. New Issue Assignments (Frontend, Backend, DevOps)
+4. Dockerization of the current system
 
 ---
 
 ## 💬 Discussion Summary
 
-### Repository structure and starting implementation
+### MVP Milestone & Roadmap
 - Key points discussed:
-  - We should have common environments (package versions, extensions, .vscode, .github folder structures
-  - Discussed what kind of files each folder contains (frontend components, pages, backend, secrets, etc.)
+  - Defined the general roadmap and estimated deadlines for the MVP.
+  - Evaluation of the "Ready" column in the Issues page.
 - Decisions made:
-  - Everyone should apply to setup requirements stated at setup files and requirements.txt
+  - Urgent tasks are moved to "In Progress," while non-urgent tasks are shifted to the Backlog.
 
-### Prelab5
+### DevOps & Infrastructure
 - Key points discussed:
-  - Docker and docker compose use
-  - Postman use
-  - Branch conventions
+  - Currently, only the database runs on Docker; Frontend and Backend are executed manually.
 - Decisions made:
-  - Always pull request to dev branch, never directly merge to main 
-  - Pull requests must be reviewed by at least one other member
+  - Containerization: The entire system (Frontend & Backend) will be containerized using Docker and managed via Docker Compose.
 
-### Milestone and Task division
+### Backend Updates
 - Key points discussed:
-  - Project subteams (frontend, backend, mobile, etc.)
-  - Milestone dates
+  - API endpoints for Login, Register, and Logout are completed but pending review.
+  - Discussion on Role-Based Access Control and database schema.
 - Decisions made:
-  - Create MVP milestone at April 3
-  - Subteams should have meetings
+  - Implementation of Role-Based Access Control and user profile models assigned to the backend team.
+
+### Frontend Task Division
+- Key points discussed:
+  - Core UI flows: Login page, Register flow, Profile page, and Dashboard.
+- Decisions made:
+  - Tasks distributed among frontend members to start implementation immediately.
 
 ---
 
@@ -62,16 +65,21 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Frontend Meeting | İnan Kazancı | March 16 | Done |
-| Backend Meeting | Mehmet Ali Özdemir | March 16 | Done |
+| Setup Docker Compose and Dockerfiles for Containerized Build | Turgut Gürel | ASAP | Done |
+| Implement Register Flow | Enes Öztürk | ASAP | In progress |
+| Implement Login Page for the App | İnan Kazancı | ASAP | In progress |
+| Implement Dashboard Page | Ebubekir Erden | ASAP | In progress |
+| Implement Profile Page | Mehmet Emin Algül | ASAP | In progress |
+| Implement Role-Based Access Control | Barkın Akkol | ASAP | In progress |
 
 ---
 
 ## 🧠 Decisions Made
 
-- Subteams should have meetings to clarify features and share tasks
+- Non-urgent tasks will be kept in the Backlog to maintain focus on the MVP.
+- All new features must go through a peer review process on GitHub.
 
 ---
 
 ## 🔜 Next Meeting
-March 18, 2026
+March 25, 2026

@@ -68,10 +68,10 @@
 | Setup Docker Compose and Dockerfiles for Containerized Build | Turgut Gürel | ASAP | Done |
 | Implement Register Flow | Enes Öztürk | ASAP | In progress |
 | Implement Login Page for the App | İnan Kazancı | ASAP | In progress |
-| Implement Dashboard Page | Ebubekir Erden | ASAP | In progress |
+| Implement Dashboard Page | Ebubekir Erden | ASAP | Done |
 | Implement Profile Page | Mehmet Emin Algül | ASAP | In progress |
 | Implement Role-Based Access Control | Barkın Akkol | ASAP | In progress |
-| Implement Database Schema and Models for User Profile | Mehmet Ali Özdemir | ASAP | In progress |
+| Implement Database Schema and Models for User Profile | Mehmet Ali Özdemir | ASAP | Done |
 
 ---
 

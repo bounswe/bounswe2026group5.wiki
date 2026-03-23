@@ -71,6 +71,7 @@
 | Implement Dashboard Page | Ebubekir Erden | ASAP | In progress |
 | Implement Profile Page | Mehmet Emin Algül | ASAP | In progress |
 | Implement Role-Based Access Control | Barkın Akkol | ASAP | In progress |
+| Implement Database Schema and Models for User Profile | Mehmet Ali Özdemir | ASAP | In progress |
 
 ---
 

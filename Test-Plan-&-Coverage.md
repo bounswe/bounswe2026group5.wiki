@@ -1,5 +1,5 @@
 ## 1. Testing Strategy
-Our testing strategy ensures both technical robustness and adherence to our W3C standards across our monorepo architecture:
+Our testing strategy ensures both technical robustness and adherence to our W3C/WCAG 2.1 AA accessibility standards across our monorepo architecture:
 *   **Unit Testing:**
     *   **Frontend:** Utilizing **Vitest** to test isolated React components, custom hooks, and state management to ensure UI elements behave as expected.
     *   **Backend:** Using Django’s built-in testing framework to validate Python business logic, model constraints (e.g., dual user role validations), and database interactions.

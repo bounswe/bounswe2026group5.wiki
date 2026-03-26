@@ -122,3 +122,5 @@ The platform bridges the gap between university campuses and local communities b
 ### [Knowledge Base](Knowledge-Base)
 
 ### [Project Standards & Workflow](Project-Standards-&-Workflow)
+
+### [Test Plan & Coverage](Test-Plan-&-Coverage)

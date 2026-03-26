@@ -180,4 +180,4 @@
 
 ### 2.4 Accessibility
 
-- 2.4.1 Accessibility compliance is not a priority requirement in the current phase.
+- 2.4.1 The system shall comply with the WCAG 2.1 AA accessibility standards.

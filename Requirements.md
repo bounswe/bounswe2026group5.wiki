@@ -1,6 +1,6 @@
 # Glossary
 
-- **Meeting Session**: A meeting for skill information flow between a mentor and a mentee at a determined time.
+- **Mentorship Session**: A meeting for skill information flow between a mentor and a mentee at a determined time.
 - **Mentorship**: A relationship where one user (mentor) provides guidance/experience to another user (mentee) within a defined skill/topic area.
 - **Mentor**: A registered user who offers mentorship in one or more skills/topics.
 - **Mentee**: A registered user who requests mentorship in one or more skills/topics.

@@ -28,7 +28,8 @@ Link to Test Plan & Coverage Wiki page : [INSERT LINK]
 - Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### Mehmet Algül
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the testing strategies and test plan coverage criteria.
+- Created issues related to frontend development. [#163](https://github.com/bounswe/bounswe2026group5/issues/163).
 
 ### Turgut Gürel
 - Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).

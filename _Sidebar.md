@@ -50,6 +50,7 @@
   <li><a href="Requirements">Requirements</a></li>
   <li><a href="Knowledge-Base">Knowledge Base</a></li>
   <li><a href="Project-Standards-&-Workflow">Project Standards & Workflow</a></li>
+  <li><a href="Test-Plan-&-Coverage">Test Plan & Coverage</a></li>
 </ul>
 
 <h2><b>Scenarios</b></h2>

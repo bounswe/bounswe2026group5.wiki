@@ -4,22 +4,33 @@ Link to Test Plan & Coverage Wiki page : [INSERT LINK]
 
 ## Individual Contributions
 ### Barkın Akkol
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the testing strategies and test plan coverage criteria. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### Ebubekir Sıddık Erden
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the project plan and roadmap, specifically related to the frontend. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### Göksel Deniz Çelik
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the testing strategies and test plan coverage criteria. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### İnan Kazancı
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created issues related to frontend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the project plan and roadmap, specifically related to the frontend.  [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
   
 ### Mehmet Ali Özdemir
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the testing strategies and test plan coverage criteria. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+
+### Enes Öztürk
+- Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### Mehmet Algül
 - Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### Turgut Gürel
-- Issue name & number [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).

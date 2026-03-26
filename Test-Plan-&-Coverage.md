@@ -5,7 +5,8 @@ Our testing strategy ensures both technical robustness and adherence to our W3C/
     *   **Backend:** Using Django’s built-in testing framework to validate Python business logic, model constraints (e.g., dual user role validations), and database interactions.
 *   **API & Integration Testing:** Testing our Django REST Framework endpoints to ensure proper data serialization, authentication, and error handling when the frontend communicates with the backend.
 *   **Mock Data:** Generating seed data (mock Mentor and Mentee profiles, sample mentorship packages) to consistently test the search functionality and request workflows without relying on a production database.
-*   **Automated Quality Assurance:** Relying on our CI/CD pipeline (GitHub Actions) to run SonarQube and OWASP ZAP on every pull request to catch bugs and vulnerabilities before they merge.
+*   **Automated Quality Assurance:** Utilizing our CI/CD pipeline (GitHub Actions) to run SonarQube and OWASP ZAP on every pull request to catch bugs and vulnerabilities before they merge.
+*   **Manual Quality Assurance:** Requiring at least one other developer to review the proposed code changes on every pull request to catch bugs and vulnerabilities before they merge.
 
 ## 2. Test Plan Coverage & User Acceptance Criteria (UAC)
 To determine if our MVP is acceptable from a user perspective, our coverage focuses strictly on validating our core value proposition: connecting 'mentees' with 'mentors' for academic and professional guidance.

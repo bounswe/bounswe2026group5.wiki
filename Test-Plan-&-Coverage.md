@@ -13,12 +13,18 @@ To determine if our MVP is acceptable from a user perspective, our coverage focu
 
 **Criteria for MVP Acceptability:**
 The MVP is considered successful if we validate that a Mentor can offer help, and a Mentee can successfully discover, request, and establish that connection.
-
 **Key Scenarios & Use Cases to Validate:**
-*   **Scenario A: Mentor Onboarding & Package Creation**
-    *   *UAC:* A user registering as a Mentor can successfully set up their expertise profile and create at least one mentorship package.
-*   **Scenario B: Mentee Discovery**
-    *   *UAC:* A user logged in as a Mentee can search, filter, and view available Mentor profiles and their associated packages.
-*   **Scenario C: The Mentorship Handshake**
-    *   *UAC:* A Mentee can send a request for a specific mentorship package.
-    *   *UAC:* The Mentor receives the request and can successfully accept or decline it, updating the status correctly for both users.
+*   **Scenario A: User Registration & Authentication**
+    *   *UAC:* A new user can register with email and password, receive JWT tokens, and access authenticated endpoints.
+    *   *UAC:* A registered user can log in, log out (blacklisting refresh tokens), and refresh expired access tokens.
+*   **Scenario B: Profile Setup & Expertise Configuration**
+    *   *UAC:* A registered user can create a profile with display name, bio, title, and location, and select a mentorship mode (Mentor, Mentee, or Both).
+    *   *UAC:* A user can associate expertise fields with their profile, including a proficiency level.
+
+*   **Scenario C: Mentor Availability**
+    *   *UAC:* A Mentor can create availability slots with start and end times.
+    *   *UAC:* The system prevents overlapping availability slots for the same Mentor.
+*   **Scenario D: Mentorship Request & Matching**
+    *   *UAC:* A Mentee can send a mentorship request (with an optional cover letter) to a Mentor.
+    *   *UAC:* The system prevents duplicate pending requests for the same mentor-mentee pair.
+    *   *UAC:* A Mentor can accept or reject a request, which automatically creates a Match record upon acceptance and sets the response timestamp.

@@ -11,6 +11,7 @@
 
 ### Ebubekir Sıddık Erden
 - Deliberated on the project plan and roadmap. [#162](https://github.com/bounswe/bounswe2026group5/issues/162).
+- Created issues related to frontend and mobile development [#179](https://github.com/bounswe/bounswe2026group5/issues/179) and sub-issues also  one related to web profile page
 
 ### Göksel Deniz Çelik
 - Deliberated on the testing strategies and test plan coverage criteria. [#160](https://github.com/bounswe/bounswe2026group5/issues/160).

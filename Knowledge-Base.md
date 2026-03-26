@@ -52,6 +52,20 @@
 - **CI/CD:** GitHub Actions (Automatic execution of tests and linting processes on every push)
 - **Error Tracking (Logging):** Sentry (For real-time tracking of errors in production)
 
+---
+
+## Developer Roles:
+
+| Field | Team Member |
+| -- | -- |
+| Frontend | Ebubekir Erden, Turgut Gürel, İnan Kazancı, Enes Öztürk, Mehmet Emin Algül |
+| Backend | Barkın Akkol, Göksel Deniz Çelik, Mehmet Ali Özdemir  |
+| Mobile | İnan Kazancı, Enes Öztürk, Ebubekir Erden, Mehmet Emin Algül |
+| DevOps & Infrastructure | Göksel Deniz Çelik, Turgut Gürel, Mehmet Ali Özdemir |
+| Testing | Ebubekir Erden, Mehmet Ali Özdemir |
+
+---
+
 ## Resources
 
 ### NotebookLM Slides

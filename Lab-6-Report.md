@@ -25,7 +25,7 @@ Link to Test Plan & Coverage Wiki page : [INSERT LINK]
 ### Enes Öztürk
 - Created issues related to frontend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 - Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Updated past issue information to reflect current standards. [#165](https://github.com/bounswe/bounswe2026group5/issues/165).
 
 ### Mehmet Algül
 - Deliberated on the testing strategies and test plan coverage criteria.

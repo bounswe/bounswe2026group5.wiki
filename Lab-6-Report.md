@@ -23,7 +23,7 @@ Link to Test Plan & Coverage Wiki page : [INSERT LINK]
 - Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 
 ### Enes Öztürk
-- Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created issues related to frontend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 - Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 - Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
 

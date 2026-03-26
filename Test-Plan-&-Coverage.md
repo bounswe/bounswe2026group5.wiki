@@ -8,7 +8,7 @@ Our testing strategy ensures both technical robustness and adherence to our W3C/
 *   **Automated Quality Assurance:** Relying on our CI/CD pipeline (GitHub Actions) to run SonarQube and OWASP ZAP on every pull request to catch bugs and vulnerabilities before they merge.
 
 ## 2. Test Plan Coverage & User Acceptance Criteria (UAC)
-To determine if our MVP is acceptable from a user perspective, our coverage focuses strictly on validating our core value proposition: connecting students for academic and professional guidance. 
+To determine if our MVP is acceptable from a user perspective, our coverage focuses strictly on validating our core value proposition: connecting 'mentees' with 'mentors' for academic and professional guidance.
 
 **Criteria for MVP Acceptability:**
 The MVP is considered successful if we validate that a Mentor can offer help, and a Mentee can successfully discover, request, and establish that connection.

@@ -19,6 +19,7 @@ The MVP is considered successful if we validate that a Mentor can offer help, an
     *   *UAC:* A registered user can log in, log out (blacklisting refresh tokens), and refresh expired access tokens.
 *   **Scenario B: Profile Setup & Expertise Configuration**
     *   *UAC:* A registered user can create a profile with display name, bio, title, and location, and select a mentorship mode (Mentor, Mentee, or Both).
+    *   *UAC:* A registered user can edit their profile information (bio, title, location) and select their mentorship role (Mentor, Mentee, or Both), and these updates are correctly reflected in their public profile.
     *   *UAC:* A user can associate expertise fields with their profile, including a proficiency level.
 
 *   **Scenario C: Mentor Availability**

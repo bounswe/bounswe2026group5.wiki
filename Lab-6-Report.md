@@ -4,34 +4,35 @@ Link to Test Plan & Coverage Wiki page : [INSERT LINK]
 
 ## Individual Contributions
 ### Barkın Akkol
-- Deliberated on the testing strategies and test plan coverage criteria. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created Lab 6 report page and issues for tracking individual contributions. [#171](https://github.com/bounswe/bounswe2026group5/issues/171).
+- Deliberated on the testing strategies and test plan coverage criteria. [#160](https://github.com/bounswe/bounswe2026group5/issues/160).
 
 ### Ebubekir Sıddık Erden
-- Deliberated on the project plan and roadmap, specifically related to the frontend. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the project plan and roadmap. [#162](https://github.com/bounswe/bounswe2026group5/issues/162).
 
 ### Göksel Deniz Çelik
-- Deliberated on the testing strategies and test plan coverage criteria. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Deliberated on the testing strategies and test plan coverage criteria. [#160](https://github.com/bounswe/bounswe2026group5/issues/160).
 
 ### İnan Kazancı
-- Created issues related to frontend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Deliberated on the project plan and roadmap, specifically related to the frontend.  [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created issues related to frontend development. [#164](https://github.com/bounswe/bounswe2026group5/issues/164).
+- Deliberated on the project plan and roadmap. [#162](https://github.com/bounswe/bounswe2026group5/issues/162).
   
 ### Mehmet Ali Özdemir
-- Deliberated on the testing strategies and test plan coverage criteria. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Updated past issue information to reflect current standards. [#165](https://github.com/bounswe/bounswe2026group5/issues/165).
+- Deliberated on the testing strategies and test plan coverage criteria. [#160](https://github.com/bounswe/bounswe2026group5/issues/160).
+- Created issues related to backend development. [#165](https://github.com/bounswe/bounswe2026group5/issues/165).
+- Deliberated on the project plan and roadmap. [#162](https://github.com/bounswe/bounswe2026group5/issues/162).
+- Updated past issue information to reflect current standards. [#169](https://github.com/bounswe/bounswe2026group5/issues/169).
 
 ### Enes Öztürk
-- Created issues related to frontend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Updated past issue information to reflect current standards. [#165](https://github.com/bounswe/bounswe2026group5/issues/165).
+- Created issues related to frontend development. [#164](https://github.com/bounswe/bounswe2026group5/issues/164).
+- Deliberated on the project plan and roadmap. [#162](https://github.com/bounswe/bounswe2026group5/issues/162).
+- Updated past issue information to reflect current standards. [#169](https://github.com/bounswe/bounswe2026group5/issues/169).
 
 ### Mehmet Algül
-- Deliberated on the testing strategies and test plan coverage criteria.
-- Created issues related to frontend development. [#163](https://github.com/bounswe/bounswe2026group5/issues/163).
+- Deliberated on the testing strategies and test plan coverage criteria. [#160](https://github.com/bounswe/bounswe2026group5/issues/160).
+- Created issues related to frontend development. [#164](https://github.com/bounswe/bounswe2026group5/issues/164).
 
 ### Turgut Gürel
-- Created issues related to backend development. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Deliberated on the project plan and roadmap. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
-- Updated past issue information to reflect current standards. [#x](https://github.com/bounswe/bounswe2026group5/issues/x).
+- Created issues related to backend development. [#165](https://github.com/bounswe/bounswe2026group5/issues/165).
+- Deliberated on the project plan and roadmap. [#162](https://github.com/bounswe/bounswe2026group5/issues/162).
+- Updated past issue information to reflect current standards. [#169](https://github.com/bounswe/bounswe2026group5/issues/169).

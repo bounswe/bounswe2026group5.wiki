@@ -1,6 +1,7 @@
 # Lab 6 Report
 ## Test Plan & Coverage
-Link to Test Plan & Coverage Wiki page : [INSERT LINK]
+[Test Plan & Coverage Wiki page](https://github.com/bounswe/bounswe2026group5/wiki/Test-Plan-&-Coverage)
+
 
 ## Individual Contributions
 ### Barkın Akkol

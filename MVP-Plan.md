@@ -9,7 +9,7 @@ The Minimum Viable Product (MVP) release focuses on delivering the foundational 
 1. A user can successfully register and manage a secure session.
 2. A user can create a customizable profile with dual Mentor/Mentee capabilities and privacy toggles.
 3. A guest or user can discover mentors via a search/filter system based on unstructured skills.
-4. A mentee can request a mentorship package (with an optional cover letter).
+4. A mentee can request mentorship (with an optional cover letter).
 5. A mentor can accept or reject that request.
 6. The entire flow occurs on a clean, working, and publicly accessible deployed environment.
 
@@ -24,9 +24,9 @@ To ensure we hit our baseline goals, we are strictly scoping the MVP. Everything
 | **Authentication** | Email/Password, Hashing, Session Routing, 3 Access Levels (Guest, User, Admin). | OAuth (Google, Apple, etc.). |
 | **User Profiles** | Dual roles (Mentor/Mentee), bio, visibility toggles (public/hidden, initials vs. full name). | Profile picture uploads. |
 | **Discovery** | Search & filter mentors by unstructured skills/topics. Guest browsing. | Map interface, Geolocation filters, Forums. |
-| **Connections** | Mentor packages/listings, Mentorship requests (w/ optional cover letters), Accept/Reject workflow, limit of 1 active request per mentor. | Direct messaging, file sharing, note-taking. |
+| **Connections** | Mentorship requests (w/ optional cover letters), Accept/Reject workflow, limit of 1 active request per mentor. | Direct messaging, file sharing, note-taking. |
 | **Logistics** | *None. The MVP ends at the successful match.* | Scheduling, Calendars, Workshops, Feedback/Ratings, Notifications, Reporting. |
-| **Infrastructure** | Repo setup, CI/CD pipeline, DB schema, basic Admin UI, staging/prod deployment. | WCAG strict audits, Mobile App deployment. |
+| **Infrastructure** | Repo setup, CI/CD pipeline, DB schema, basic Admin UI, staging/prod deployment, Mobile App deployment. | WCAG strict audits |
 
 ---
 
@@ -52,7 +52,7 @@ Instead of strict weekly sprints, the MVP is divided into sequential phases. A p
 *   **Response Workflow:** Build the Mentor dashboard UI to view, accept, or reject incoming requests.
 
 ### Phase 4: Polish & Launch
-*   **Deployment:** Push backend, frontend, and DB to a live staging/production environment.
+*   **Deployment:** Push backend, frontend, DB, and mobile to a live staging/production environment.
 *   **Testing:** Run integration tests on the core flow. 
 *   **UI/UX Pass:** Ensure the interface is clean, responsive, and handles error states (e.g., bad passwords, empty search results) gracefully.
 
@@ -68,7 +68,7 @@ Instead of strict weekly sprints, the MVP is divided into sequential phases. A p
 | **1.1.2.1-4** | Email Auth, Logout, Secure Passwords | ✅ Included |
 | **1.1.2.5** | OAuth Integration | ❌ Deferred |
 | **1.1.3.x** | Profiles, Visibility Toggles, Initials Display | ✅ Included (Except Pictures) |
-| **1.1.4.x** | Mentor Packages, Requests, Accept/Reject, Spam limit | ✅ Included |
+| **1.1.4.x** | Requests, Accept/Reject, Spam limit | ✅ Included |
 | **1.1.5.x** | Direct Messaging & File Sharing | ❌ Deferred |
 | **1.1.6.x** | Feedback & Ratings | ❌ Deferred |
 | **1.1.7 - 1.1.9** | Notifications, Scheduling, Workshops | ❌ Deferred |
@@ -93,6 +93,6 @@ Instead of strict weekly sprints, the MVP is divided into sequential phases. A p
 
 ### Definition of Done
 A phase or feature is "Done" when:
-1. Code is peer-reviewed and merged into the main branch.
+1. Code is peer-reviewed and merged into the dev branch.
 2. It is deployed to the staging/production environment.
 3. It passes the core manual smoke test (e.g., creating a user from scratch and testing the new feature).

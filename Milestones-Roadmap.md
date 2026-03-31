@@ -10,6 +10,7 @@ The Minimum Viable Product (MVP) release of the Campus-Neighborhood Mentorship N
 *   CI/CD pipeline configuration for automated building and testing.
 *   Database schema design and initial backend/frontend setup.
 *   Initial deployment of the MVP to a live staging or production environment.
+*   Delivery of the mobile application interface (e.g., via React Native) alongside the finalized web platform.
 
 **User Management & Security**
 *   Account registration and login utilizing unique emails and hashed passwords.
@@ -55,7 +56,7 @@ Building upon the MVP's foundational matching system, this milestone focuses on 
 ## Milestone 3: Final Release & Handoff - Advanced Features & Platform Expansion
 
 **Description:**
-This final phase focuses on expanding the project's scope, completing external integrations, and transforming the application into a polished, production-ready product. This milestone tackles complex secondary features like map-based discovery, advanced security measures, mobile interface delivery, and comprehensive documentation.
+This final phase focuses on expanding the project's scope, completing external integrations, and transforming the application into a polished, production-ready product. This milestone tackles complex secondary features like map-based discovery, advanced security measures and comprehensive documentation.
 
 **Key Objectives:**
 
@@ -75,8 +76,7 @@ This final phase focuses on expanding the project's scope, completing external i
 *   Algorithm to withhold updating a mentor's public rating until a specific threshold of new reviews is met (preserving anonymity).
 
 **Platform Delivery & Polish**
-*   Delivery of the mobile application interface (e.g., via React Native) alongside the finalized web platform.
 *   (Optional) Implementation of the community forum for guest reading and user posting.
 *   **Production release handoff**, comprehensive testing, and generation of API documentation.
 
-**Success Criteria:** The platform operates seamlessly with all external API integrations (Maps, Calendar, OAuth), advanced messaging features are active, and the mobile interface alongside comprehensive API documentation is successfully delivered to the client/users.
+**Success Criteria:** The platform operates seamlessly with all external API integrations (Maps, Calendar, OAuth), advanced messaging features are active, and the comprehensive API documentation is successfully delivered to the client/users.

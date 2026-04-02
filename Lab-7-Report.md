@@ -5,7 +5,7 @@
 ## Individual Contributions
 
 ### Barkın Akkol
-- Created lab 7 report page [#82](https://github.com/bounswe/bounswe2026group5/issues/82).
+- Created lab 7 report page [#82](https://github.com/bounswe/bounswe2026group5/issues/250).
 - Worked on the MVP Demo Plan [#249](https://github.com/bounswe/bounswe2026group5/issues/249).
 
 ### Ebubekir Sıddık Erden

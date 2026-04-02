@@ -23,7 +23,7 @@ The Minimum Viable Product (MVP) release of the Campus-Neighborhood Mentorship N
 *   Search and filtering system allowing users and guests to discover mentors based on unstructured skills/topics.
 
 **Mentorship Workflow & Basic Communication**
-*   Creation of mentorship "packages" or listings by mentors.
+*   Creation of mentorship listings by mentors.
 *   Mentorship request system (including optional cover letters and the restriction of one active/pending request per mentor).
 *   Accept/reject workflow for mentors receiving requests.
 

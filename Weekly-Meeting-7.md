@@ -40,14 +40,13 @@
 
 ### Milestone & Demo Strategy
 - Key points discussed:
-  - Official milestone deadlines are set for April 6th and April 9th[cite: 1, 51, 57].
-  - The professor emphasized sticking to the original schedule to provide a buffer for technical issues[cite: 46, 52].
-  - A demo scenario needs to be finalized, likely showcasing a student and mentor matching flow[cite: 1, 12, 123, 124].
+  - The professor emphasized sticking to the original schedule to provide a buffer for technical issues.
+  - A demo scenario needs to be finalized, likely showcasing a student and mentor matching flow.
 
 ### Project Management & Documentation
 - Key points discussed:
-  - Many old tasks remain open on the board because they were not merged into the default branch, requiring manual intervention[cite: 14, 95, 96].
-  - Comprehensive documentation, including class diagrams and reports, must be updated to reflect the final state of the project[cite: 13, 104, 105].
+  - Many old tasks remain open on the board because they were not merged into the default branch, requiring manual intervention.
+  - Comprehensive documentation, including class diagrams and reports, must be updated to reflect the final state of the project.
 
 ---
 
@@ -55,13 +54,9 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Audit unclosed tasks and take ownership of assigned mobile developments | Barkın Akkol | Short Term | Pending  |
-| Finalize demo scenario and update project documentation | Mehmet Ali Özdemir | April 10, 2026 | Pending  |
-| Finish Discovery/Connections tasks and merge mobile work | Ebubekir Erden  | April 6, 2026 | Pending  |
-| Review Search and Discovery backend API endpoints | Mehmet Emin Algül | April 6, 2026 | Pending |
-| Provide APK setup notes and prepare expertise/skills data | İnan Kazancı | April 6, 2026 | Pending |
+| Finish Discovery/Connections tasks and merge mobile work | Ebubekir Erden | April 6, 2026 | Pending  |
+| Review Search and Discovery backend API endpoints | Mehmet Ali Özdemir | April 6, 2026 | Pending |
 | Complete "Discovery" and "Connections" mobile development | Enes Öztürk | April 5, 2026 | Pending |
-| Plan task contributions around personal exam schedule | Göksel Deniz Çelik | Short Term | Pending |
 
 ---
 
@@ -71,7 +66,6 @@
   - The team will plan the specific demo scenario during tomorrow's laboratory session.
   - A project task must be completed by the evening of the lab session to maintain progress.
   - All team members are required to review their assigned tasks and manually close any that have already been completed.
-  - Relevant project documentation must be finalized by April 10th.
 
 ---
 

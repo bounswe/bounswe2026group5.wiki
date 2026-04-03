@@ -80,6 +80,8 @@
 <ul>
   <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>
   <li><a href="MVP-Plan">MVP Plan</a></li>
+  <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
+
 </ul>
 
 <h2><b>Templates</b></h2>

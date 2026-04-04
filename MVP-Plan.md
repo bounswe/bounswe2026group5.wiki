@@ -47,8 +47,7 @@ Instead of strict weekly sprints, the MVP is divided into sequential phases. A p
 *   **Search Interface:** Build a search bar and filter system allowing guests and users to query unstructured skills/topics.
 
 ### Phase 3: The Connection Workflow
-*   **Request System:** Build the flow for mentees to request a package. Include the optional cover letter text field.
-*   **Spam Prevention:** Enforce the backend constraint: 1 active/pending request per mentee-mentor pair.
+*   **Request System:** Build the flow for mentees to request. Include the optional cover letter text field.
 *   **Response Workflow:** Build the Mentor dashboard UI to view, accept, or reject incoming requests.
 
 ### Phase 4: Polish & Launch
@@ -82,7 +81,6 @@ Instead of strict weekly sprints, the MVP is divided into sequential phases. A p
 ### Testing Targets
 *   **Auth Constraints:** Unique email enforcement, password strength validation, strict route guarding for non-logged-in users trying to send requests.
 *   **Privacy Logic:** Ensure guests viewing a profile only see fields marked `public` and see initials if the user opted out of full-name display.
-*   **Workflow Constraints:** Verify a mentee cannot spam a mentor with multiple pending requests.
 
 ### Deployment Checklist
 - [ ] CI/CD pipeline runs without failing.

@@ -12,6 +12,11 @@
   </ul>
 </details>
 
+<h2><b>MVP Deliverables</b></h2>
+<ul>
+  <li><a href="Communication-Plan">Communication Plan (D4)</a></li>
+</ul>
+
 <h2><b>Weekly Meetings</b></h2>
 <ul>
   <li><a href="Weekly-Meeting-1">Weekly Meeting 1 (18/02/2026)</a></li>

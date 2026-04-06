@@ -14,7 +14,16 @@
 
 <h2><b>MVP Deliverables</b></h2>
 <ul>
+  <li><a href="Requirements"> Software Requirements Documentation (D1)</a></li>
+  <li><a href="Class-Diagram"> Software Design (Class diagram) (D2)</a></li>
+  <li><a href="Sequence-Diagrams"> Software Design (Sequence diagrams) (D2)</a></li>
+  <li><a href="Scenarios-and-Mockups"> Scenarios and Mockups (D3)</a></li>
+  <li><a href="Project-Plan">Project Plan (D4)</a></li>
   <li><a href="Communication-Plan">Communication Plan (D4)</a></li>
+  <li><a href="Responsibility-Assignment-Matrix">Responsibility-Assignment-Matrix (D4)</a></li>
+  <li><a href="Milestone-Review">Milestone Review (D6)</a></li>
+  <li><a href="Individual-Contributions">Individual Contributions (D7)</a></li>
+
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

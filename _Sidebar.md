@@ -20,7 +20,7 @@
   <li><a href="Scenarios-and-Mockups"> Scenarios and Mockups (D3)</a></li>
   <li><a href="Project-Plan">Project Plan (D4)</a></li>
   <li><a href="Communication-Plan">Communication Plan (D4)</a></li>
-  <li><a href="Responsibility-Assignment-Matrix">Responsibility-Assignment-Matrix (D4)</a></li>
+  <li><a href="Responsibility-Assignment-Matrix">Responsibility Assignment Matrix (D4)</a></li>
   <li><a href="Milestone-Review">Milestone Review (D6)</a></li>
   <li><a href="Individual-Contributions">Individual Contributions (D7)</a></li>
 

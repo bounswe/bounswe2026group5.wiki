@@ -3,6 +3,7 @@
 
 <ul>
   <li><a href="Requirements"> Software Requirements Documentation (D1)</a></li>
+  <li><a href="Use-Case-Diagram-(Final)"> Software Design (Use case diagram) (D2)</a></li>
   <li><a href="Class-Diagram"> Software Design (Class diagram) (D2)</a></li>
   <li><a href="Sequence-Diagrams"> Software Design (Sequence diagrams) (D2)</a></li>
   <li> <a href="Mentee-New-Register">Scenario: Mentee New Register (D3)</a> </li>

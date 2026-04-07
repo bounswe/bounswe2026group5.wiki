@@ -17,6 +17,7 @@
   <li><a href="MVP-Plan">MVP Plan</a></li>
   <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
   <li><a href="MVP-Deliverables">MVP Deliverables</a></li>
+  <li><a href="Milestone-Demo-Backup">MVP Demo Backup</a></li>
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

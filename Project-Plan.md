@@ -2,7 +2,7 @@
 
 ## Overview
 
-A platform connecting users interested in learning new skills (hereby called "Mentes") with neighborhood experts (hereby called "Mentors") for skill sharing, career guidance, and community building. The application is delivered as a web frontend (React), a mobile application (React Native), and a backend API (Django REST Framework / PostgreSQL / PostGIS), all deployed via a CI/CD pipeline.
+A platform connecting users interested in learning new skills (hereby called "Mentees") with neighborhood experts (hereby called "Mentors") for skill sharing, career guidance, and community building. The application is delivered as a web frontend (React), a mobile application (React Native), and a backend API (Django REST Framework / PostgreSQL / PostGIS), all deployed via a CI/CD pipeline.
 
 ---
 

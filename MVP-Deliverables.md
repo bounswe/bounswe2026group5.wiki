@@ -24,7 +24,7 @@
 - [Responsibility Assignment Matrix](Responsibility-Assignment-Matrix)
 
 ## D5: Pre-release Version of Software:
-- [Prerelease]()
+- [Prerelease](https://github.com/bounswe/bounswe2026group5/releases/tag/mvp-milestone)
 
 ### Due Date: April 10
 

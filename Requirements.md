@@ -122,6 +122,35 @@
 - 1.1.9.2 The system should allow mentors to define minimum and maximum participant thresholds for workshops.
 - 1.1.9.3 The system should allow mentees to request group attendance (e.g., bringing friends) for a session, subject to mentor approval.
 
+---
+
+#### 1.1.10 Session and Role Context
+
+- 1.1.10.1 The system shall issue both access and refresh tokens upon successful authentication.
+- 1.1.10.2 The system shall allow users to refresh expired access tokens using a valid refresh token.
+- 1.1.10.3 The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags).
+- 1.1.10.4 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.
+
+---
+
+#### 1.1.11 Mentorship Request and Match Lifecycle
+
+- 1.1.11.1 The system shall prevent users from sending mentorship requests to themselves.
+- 1.1.11.2 The system shall support a clear request lifecycle with status transitions (at minimum: pending, accepted, rejected).
+- 1.1.11.3 When a mentor accepts a mentorship request tied to a specific slot, the system shall mark that slot as booked.
+- 1.1.11.4 When a mentorship request is accepted, the system shall create a corresponding match record linking mentor and mentee.
+- 1.1.11.5 When a mentorship request is rejected, the system shall not create a match.
+
+---
+
+#### 1.1.12 Availability and Booking Integrity
+
+- 1.1.12.1 The system shall reject availability slots where end time is earlier than or equal to start time.
+- 1.1.12.2 The system shall prevent overlapping availability slots for the same mentor.
+- 1.1.12.3 The system shall not allow booking of an already booked slot.
+- 1.1.12.4 The system shall allow cancellation of booked slots only by authorized users (e.g., booked mentee and/or slot owner).
+- 1.1.12.5 The system shall preserve booking metadata (e.g., who booked and when booked) for booked slots.
+
 ### 1.2 System Requirements
 
 #### 1.2.1 Mentorship Discovery
@@ -161,6 +190,21 @@
 
 ---
 
+#### 1.2.6 Moderation and Account State
+
+- 1.2.6.1 The system shall allow admins to view a manageable list of user accounts for moderation workflows.
+- 1.2.6.2 The system shall support account-level moderation actions such as banning/suspending users.
+- 1.2.6.3 The system shall prevent banned/suspended users from continuing normal platform interactions according to policy.
+
+---
+
+#### 1.2.7 API and Documentation
+
+- 1.2.7.1 The system shall provide OpenAPI-compatible API documentation for backend endpoints.
+- 1.2.7.2 The system shall enforce authorization and ownership checks on protected API endpoints.
+
+---
+
 ## 2. Non-functional Requirements
 
 ### 2.1 Constraints
@@ -182,3 +226,9 @@
 ### 2.4 Accessibility
 
 - 2.4.1 The system shall comply with the WCAG 2.1 AA accessibility standards.
+
+### 2.5 Reliability and Data Integrity
+
+- 2.5.1 Critical lifecycle operations (e.g., request acceptance and slot booking) shall be executed atomically to avoid inconsistent states.
+- 2.5.2 Core entities (e.g., mentorship requests, matches, slots, reports) shall include auditable timestamps.
+- 2.5.3 The system shall enforce data integrity constraints to prevent duplicate or conflicting lifecycle records.

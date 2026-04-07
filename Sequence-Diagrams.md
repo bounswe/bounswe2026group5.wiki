@@ -3,48 +3,47 @@
 ## Admin Ban Flow
 <img width="732" height="782" alt="Admin Ban Flow" src="https://github.com/user-attachments/assets/8362fe89-5da9-4207-9e3c-8820e70fd8b5" />
 
-## User Edits Profile Page
-![User Edits Profile Page](https://github.com/user-attachments/assets/f515c2b0-bf6d-4350-b3ae-74e2e2a7f09f)
+## Edit Profile Page
+![Edit Profile Page](https://github.com/user-attachments/assets/51586c01-957a-45cc-8c12-b1449cb1a4fd)
 
 ## Mentee Sign Up
 ![Mentee Sign Up](https://github.com/user-attachments/assets/32a9a17a-f224-48ae-a2f4-9b310bdd0c58)
 
 ## View Schedule, Reschedule, and Sync (Mentor Already Registered)
-<img width="793" height="514" alt="Screenshot 2026-03-16 at 00 14 04" src="https://github.com/user-attachments/assets/88021e96-7bc2-4ac3-b002-81955b44f7bd" />
+![View Schedule, Reschedule, Sync](https://github.com/user-attachments/assets/310e3e45-2278-43b1-913a-13e125808ca8)
 
-
-## Schedule Meeting (Mentee)
-![Schedule Meeting (Mentee)](https://github.com/user-attachments/assets/80ed77b8-5d5e-4720-99ad-0365dcae744b)
+## Schedule Mentorship Session
+![Schedule Mentorship Session](https://github.com/user-attachments/assets/e0268369-9fd8-46b4-98b3-a40fa2411b46)
 
 ## Login and Logout Flow
 ![Login and Logout Flow](https://github.com/user-attachments/assets/26ae645b-9f35-47d3-9c89-623f18d090c4)
 
 ## View Conversations, Send Messages, and Read Messages
-<img width="561" height="647" alt="View Conversations, Send Messages, and Read Messages" src="https://github.com/user-attachments/assets/4393113a-b347-41e2-8f04-4fc69b05c778" />
+![View Conversations Sequence Diagram](https://github.com/user-attachments/assets/308b18e2-e5fa-4e1e-94b0-31c2a93ee8c8)
 
 ## Search and Filter Mentors
-![Search and Filter Mentors](https://github.com/user-attachments/assets/04710e2b-3005-40f6-9b64-e0dbd300e688)
+![Searching And Filtering](https://github.com/user-attachments/assets/6c6d9fa4-ff48-45ee-ad6c-46eb2b865399)
 
 ## Accept - Reject Request
-![Accept - Reject Request](https://github.com/user-attachments/assets/3b293bb1-1a69-4754-a4ab-63fa7954c488)
+![Accept Reject Mentorship Request](https://github.com/user-attachments/assets/75d821ae-e2fe-42da-aa8f-017ffbaae800)
 
 ## Cancel Session
-![Cancel Session](https://github.com/user-attachments/assets/6bd1dcd2-18ab-4d91-ae94-27119bbac158)
+![Cancel Session](https://github.com/user-attachments/assets/999a3109-4e37-4fb0-9ba6-d023db8b87af)
 
 ## Create Workshop
-![Create Workshop](https://github.com/user-attachments/assets/4d47db52-a98c-4399-9284-931cb7b11100)
+![Create Workshop Session](https://github.com/user-attachments/assets/85f04c10-8763-4922-bd81-e762799a3462)
 
 ## Manage Availability
-![Manage Availability](https://github.com/user-attachments/assets/6cbb1769-0302-426d-bfcf-57d1b34c47a6)
+![Manage Availability Slots](https://github.com/user-attachments/assets/a6aecac1-02c9-4314-b6ac-41de87dd52f3)
 
 ## Map Based Discovery
-![Map Based Discovery](https://github.com/user-attachments/assets/a2b62ad5-9637-46de-a751-8258e858001d)
+![Map Based Mentor Discovery](https://github.com/user-attachments/assets/7e3a52d8-75f5-46f8-9902-13d925d5c2c2)
 
 ## OAuth Login
-![OAuth Login](https://github.com/user-attachments/assets/15cef16a-3ce1-4171-acc3-658f7dc9ea35)
+![OAuth Login](https://github.com/user-attachments/assets/ec685b0e-4735-4e66-8f54-e166385254d0)
 
-## Submit Feedback
-![Submit Feedback](https://github.com/user-attachments/assets/dffc3c0c-478c-40c9-b95f-b51c8b2d2d04)
+## Submit Feedback And Update Rating
+![Submit Feedback And Update Rating](https://github.com/user-attachments/assets/de12ace3-9542-4f7b-b894-2587130f44e5)
 
 ## Submit Report
 ![Submit Report](https://github.com/user-attachments/assets/9c0da851-8619-4e7b-a76a-c3d9b690531a)

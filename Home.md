@@ -114,8 +114,8 @@ The platform bridges the gap between university campuses and local communities b
 
 ## Resources
 
-- [Software Requirements Specification (SRS)](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
 - [Requirement Elicitation Questions](https://github.com/bounswe/bounswe2026group5/wiki/Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+- [Software Requirements Specification (SRS)](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
 - [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group5/wiki/Test-Plan-&-Coverage)
 - [Project Plan](https://github.com/bounswe/bounswe2026group5/wiki/Project-Plan)
 - [Communication Plan](https://github.com/bounswe/bounswe2026group5/wiki/Communication-Plan)

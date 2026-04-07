@@ -11,8 +11,13 @@
     <li><a href="Enes-Öztürk">Enes Öztürk</a></li>
   </ul>
 </details>
-
-<h2><b><a href="MVP-Deliverables">MVP Deliverables</a></b></h2>
+<h2><b>Milestone Resources</b></h2>
+<ul>
+  <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>
+  <li><a href="MVP-Plan">MVP Plan</a></li>
+  <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
+  <li><a href="MVP-Deliverables">MVP Deliverables</a></li>
+</ul>
 
 <h2><b>Weekly Meetings</b></h2>
 <ul>
@@ -76,14 +81,6 @@
 <ul>
   <li><a href="Class-Diagram">Class Diagram</a></li>
   <li><a href="Sequence-Diagrams">Sequence Diagrams</a></li>
-</ul>
-
-<h2><b>Milestone Resources</b></h2>
-<ul>
-  <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>
-  <li><a href="MVP-Plan">MVP Plan</a></li>
-  <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
-
 </ul>
 
 <h2><b>Templates</b></h2>

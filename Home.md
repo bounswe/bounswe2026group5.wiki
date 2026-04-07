@@ -126,8 +126,6 @@ The platform bridges the gap between university campuses and local communities b
 - [Project Standards & Workflow](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
 - [Knowledge Base](https://github.com/bounswe/bounswe2026group5/wiki/Knowledge-Base)
 
----
-
 ## Scenarios
 
 - [Mentee New Register](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-New-Register)

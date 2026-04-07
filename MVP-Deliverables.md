@@ -2,26 +2,29 @@
 
 ### Due Date: April 7
 
-Software Requirements Specification:
-- [Software Requirements Documentation (D1)](Requirements)
+## D1: Software Requirements Specification:
+- [Software Requirements Documentation](Requirements)
 
-Software Design (UML Diagrams):
-- [Software Design (Class diagram) (D2)](Class-Diagram)
-- [Software Design (Use case diagram) (D2)](Use-Case-Diagram-(Final))
-- [Software Design (Sequence diagrams) (D2)](Sequence-Diagrams)
+## D2: Software Design (UML Diagrams):
+### Class Diagram
+- [Software Design (Class diagram)](Class-Diagram)
+### Use Class Diagram
+- [Software Design (Use case diagram)](Use-Case-Diagram-(Final))
+### Sequence Diagrams
+- [Software Design (Sequence diagrams)](Sequence-Diagrams)
 
-Scenarios and Mockups:
-- [Scenario: Mentee New Register (D3)](Mentee-New-Register)
-- [Scenario: Mentee Already Registered (D3)](Mentee-Already-Registered)
-- [Scenario: Mentor Already Registered (D3)](Mentor-Already-Registered)
+## D3: Scenarios and Mockups:
+- [Scenario: Mentee New Register](Mentee-New-Register)
+- [Scenario: Mentee Already Registered](Mentee-Already-Registered)
+- [Scenario: Mentor Already Registered](Mentor-Already-Registered)
 
-Project Plan, Communication Plan, Responsibility Assignment Matrix:
-- [Project Plan (D4)](Project-Plan)
-- [Communication Plan (D4)](Communication-Plan)
-- [Responsibility Assignment Matrix (D4)](Responsibility-Assignment-Matrix)
+## D4: Project Plan, Communication Plan, Responsibility Assignment Matrix:
+- [Project Plan](Project-Plan)
+- [Communication Plan](Communication-Plan)
+- [Responsibility Assignment Matrix](Responsibility-Assignment-Matrix)
 
-Pre-release Version of Software:
-- [Prerelease (D5)]()
+## D5: Pre-release Version of Software:
+- [Prerelease]()
 
 ### Due Date: April 10
 

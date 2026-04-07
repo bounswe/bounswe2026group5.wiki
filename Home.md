@@ -14,14 +14,14 @@ As part of the **CMPE 354 Software Engineering** course at **Boğaziçi Universi
 
 | Name                  | Bio                             |
 | --------------------- | ------------------------------- |
-| Barkın Akkol          | 👤 [Bio](Barkın-Akkol)          |
-| Mehmet Emin Algül     | 👤 [Bio](Mehmet-Emin-Algül)     |
-| Göksel Deniz Çelik    | 👤 [Bio](Göksel-Deniz-Çelik)    |
-| Ebubekir Sıddık Erden | 👤 [Bio](Ebubekir-Sıddık-Erden) |
-| Turgut Gürel          | 👤 [Bio](Turgut-Gurel)          |
-| İnan Kazancı          | 👤 [Bio](İnan-Kazancı)          |
-| Mehmet Ali Özdemir    | 👤 [Bio](Mehmet-Ali-Özdemir)    |
-| Enes Öztürk           | 👤 [Bio](Enes-Öztürk)           |
+| Barkın Akkol          | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Barkın-Akkol)          |
+| Mehmet Emin Algül     | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Mehmet-Emin-Algül)     |
+| Göksel Deniz Çelik    | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Göksel-Deniz-Çelik)    |
+| Ebubekir Sıddık Erden | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Ebubekir-Sıddık-Erden) |
+| Turgut Gürel          | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Turgut-Gurel)          |
+| İnan Kazancı          | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/İnan-Kazancı)          |
+| Mehmet Ali Özdemir    | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Mehmet-Ali-Özdemir)    |
+| Enes Öztürk           | 👤 [Bio](https://github.com/bounswe/bounswe2026group5/wiki/Enes-Öztürk)           |
 
 ---
 
@@ -71,58 +71,81 @@ The platform bridges the gap between university campuses and local communities b
 
 ---
 
+## [MVP Deliverables](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Deliverables)
+
+
 ## Weekly Meetings
 | Date | Meeting Link |
 | --- | --- |
-| 18/02/2026 | [Weekly Meeting 1](Weekly-Meeting-1) |
-| 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
-| 04/03/2026 | [Weekly Meeting 3](Weekly-Meeting-3) |
-| 11/03/2026 | [Weekly Meeting 4](Weekly-Meeting-4) |
-| 19/03/2026 | [Weekly Meeting 5](Weekly-Meeting-5) |
-| 25/03/2026 | [Weekly Meeting 6](Weekly-Meeting-6) |
-| 01/04/2026 | [Weekly Meeting 7](Weekly-Meeting-7) |
+| 18/02/2026 | [Weekly Meeting 1](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-1) |
+| 25/02/2026 | [Weekly Meeting 2](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-2) |
+| 04/03/2026 | [Weekly Meeting 3](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-3) |
+| 11/03/2026 | [Weekly Meeting 4](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-4) |
+| 19/03/2026 | [Weekly Meeting 5](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-5) |
+| 25/03/2026 | [Weekly Meeting 6](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-6) |
+| 01/04/2026 | [Weekly Meeting 7](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-7) |
+
+## Customer Meetings
+| Date | Meeting Link |
+| --- | --- |
+| 18/02/2026 | [Customer Meeting 1](https://github.com/bounswe/bounswe2026group5/wiki/Customer-Meeting-1) |
+| 25/02/2026 | [Stakeholder Meeting](https://github.com/bounswe/bounswe2026group5/wiki/Stakeholder-Meeting-Notes) |
+
+## Other Meetings
+| Date | Meeting Link |
+| --- | --- |
+| 12/03/2026 | [Backend Meeting](https://github.com/bounswe/bounswe2026group5/wiki/Backend-Meeting) |
+| 16/03/2026 | [Frontend Meeting](https://github.com/bounswe/bounswe2026group5/wiki/Front-End-Meeting-1) |
 
 ## Lab Reports
 | Date | Lab Report Link |
 | --- | --- |
-| 12/02/2026 | [Lab 1 Report](Lab-1-Report) |
-| 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
-| 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
-| 05/03/2026 | [Lab 4 Report](Lab-4-Report) |
-| 12/03/2026 | [Lab 5 Report](Lab-5-Report) |
-| 26/03/2026 | [Lab 6 Report](Lab-6-Report) |
-| 02/04/2026 | [Lab 7 Report](Lab-7-Report) |
-
-## Scenarios
-
-- [Mentee New Register](Mentee-New-Register)
-- [Mentee Already Registered](Mentee-Already-Registered)
-- [Mentor Already Registered](Mentor-Already-Registered)
-
-## Use Case Diagrams
-
-- [Mentor Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-1>)
-- [Mentee New Register Diagram](<Use-Case-Diagram-(Initial)-‐-2>)
-- [Mentee Already Registered Diagram](<Use-Case-Diagram-(Initial)-‐-3>)
-- [Use Case Diagram (Final)](<Use-Case-Diagram-(Final)>)
-
-## UML Diagrams
-
-- [Class Diagram](Class-Diagram)
-- [Sequence Diagrams](Sequence-Diagrams)
-
-## Milestone Resources
-
-- [Milestones Roadmap](Milestones-Roadmap)
+| 12/02/2026 | [Lab 1 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-1-Report) |
+| 19/02/2026 | [Lab 2 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-2-Report) |
+| 26/02/2026 | [Lab 3 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-3-Report) |
+| 05/03/2026 | [Lab 4 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-4-Report) |
+| 12/03/2026 | [Lab 5 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-5-Report) |
+| 26/03/2026 | [Lab 6 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-6-Report) |
+| 02/04/2026 | [Lab 7 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-7-Report) |
 
 ## Resources
 
-### [Requirements](Requirements)
+### [Requirements](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
 
-### [Elicitation Questions](Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+### [Elicitation Questions](https://github.com/bounswe/bounswe2026group5/wiki/Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
 
-### [Knowledge Base](Knowledge-Base)
+### [Knowledge Base](https://github.com/bounswe/bounswe2026group5/wiki/Knowledge-Base)
 
-### [Project Standards & Workflow](Project-Standards-&-Workflow)
+### [Project Standards & Workflow](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
 
-### [Test Plan & Coverage](Test-Plan-&-Coverage)
+### [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group5/wiki/Test-Plan-&-Coverage)
+
+---
+
+## Scenarios
+
+- [Mentee New Register](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-New-Register)
+- [Mentee Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentee-Already-Registered)
+- [Mentor Already Registered](https://github.com/bounswe/bounswe2026group5/wiki/Mentor-Already-Registered)
+
+## Use Case Diagrams
+
+- [Mentor Already Registered Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-1)
+- [Mentee New Register Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-2)
+- [Mentee Already Registered Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-3)
+- [Use Case Diagram (Final)](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Final))
+
+## UML Diagrams
+
+- [Class Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram)
+- [Sequence Diagrams](https://github.com/bounswe/bounswe2026group5/wiki/Sequence-Diagrams)
+
+## Milestone Resources
+
+- [Milestones Roadmap](https://github.com/bounswe/bounswe2026group5/wiki/Milestones-Roadmap)
+- [MVP Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Plan)
+- [MVP Demo Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Demo-Plan)
+
+## Templates
+- [Meeting Notes Template](https://github.com/bounswe/bounswe2026group5/wiki/Meeting-Notes-Template)
+- [Personal Information Template](https://github.com/bounswe/bounswe2026group5/wiki/Personal-Information-Template)

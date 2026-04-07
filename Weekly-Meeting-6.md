@@ -59,13 +59,13 @@
 
 | Task                                                                         | Responsible           |        Due Date        | Status  |
 | ---------------------------------------------------------------------------- | --------------------- | :--------------------: | :-----: |
-| Finish profile page implementation and open PR                               | Mehmet Emin Algül     | March 25, 2026 (night) | Pending |
-| Implement post-login onboarding/second-step flow                             | İnan Kazancı          |   March 25-26, 2026    | Pending |
-| Complete remaining register flow updates and integration                     | Enes Öztürk           |     March 27, 2026     | Pending |
-| Continue and finalize mobile dashboard progress                              | Ebubekir Sıddık Erden |     March 26, 2026     | Pending |
-| Start assigned frontend tasks and target completion                          | Turgut Gürel          |     March 27, 2026     | Pending |
-| Implement API endpoints for user profiles and add username to database table | Mehmet Ali Özdemir    |     March 26, 2026     | Pending |
-| Implement Mentorship Request & Match Workflow API endpoints                  | Göksel Deniz Çelik    |     March 26, 2026     | Pending |
+| Finish profile page implementation and open PR                               | Mehmet Emin Algül     | March 25, 2026 (night) | Done |
+| Implement post-login onboarding/second-step flow                             | İnan Kazancı          |   March 25-26, 2026    | Done |
+| Complete remaining register flow updates and integration                     | Enes Öztürk           |     March 27, 2026     | Done |
+| Continue and finalize mobile dashboard progress                              | Ebubekir Sıddık Erden |     March 26, 2026     | Done |
+| Start assigned frontend tasks and target completion                          | Turgut Gürel          |     March 27, 2026     | Done |
+| Implement API endpoints for user profiles and add username to database table | Mehmet Ali Özdemir    |     March 26, 2026     | Done |
+| Implement Mentorship Request & Match Workflow API endpoints                  | Göksel Deniz Çelik    |     March 26, 2026     | Done |
 
 ---
 

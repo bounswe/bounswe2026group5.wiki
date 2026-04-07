@@ -1,7 +1,7 @@
 ### Pitbull searches for a mentor, and sends a mentorship request
 https://github.com/user-attachments/assets/778d3a5b-dd3e-4aac-a83e-153c956426b5
 
-### Avril sees she has a new mentorship request from Pitbull and accepts it.
+### Avril sees she has a new mentorship request from Pitbull and accepts it
 
 https://github.com/user-attachments/assets/70c61300-b295-4254-a870-3c63d86adaac
 

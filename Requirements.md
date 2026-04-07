@@ -126,10 +126,8 @@
 
 #### 1.1.10 Session and Role Context
 
-- 1.1.10.1 The system shall issue both access and refresh tokens upon successful authentication.
-- 1.1.10.2 The system shall allow users to refresh expired access tokens using a valid refresh token.
-- 1.1.10.3 The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags).
-- 1.1.10.4 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.
+- 1.1.10.1 The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags).
+- 1.1.10.2 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.
 
 ---
 
@@ -192,9 +190,11 @@
 
 #### 1.2.6 Moderation and Account State
 
-- 1.2.6.1 The system shall allow admins to view a manageable list of user accounts for moderation workflows.
-- 1.2.6.2 The system shall support account-level moderation actions such as banning/suspending users.
-- 1.2.6.3 The system shall prevent banned/suspended users from continuing normal platform interactions according to policy.
+- 1.2.6.1 The system shall issue both access and refresh tokens upon successful authentication.
+- 1.2.6.2 The system shall allow users to refresh expired access tokens using a valid refresh token.
+- 1.2.6.3 The system shall allow admins to view a manageable list of user accounts for moderation workflows.
+- 1.2.6.4 The system shall support account-level moderation actions such as banning/suspending users.
+- 1.2.6.5 The system shall prevent banned/suspended users from continuing normal platform interactions according to policy.
 
 ---
 

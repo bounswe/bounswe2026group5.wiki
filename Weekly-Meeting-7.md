@@ -54,9 +54,9 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Finish Discovery/Connections tasks and merge mobile work | Ebubekir Erden | April 6, 2026 | Pending  |
-| Review Search and Discovery backend API endpoints | Mehmet Ali Özdemir | April 6, 2026 | Pending |
-| Complete "Discovery" and "Connections" mobile development | Enes Öztürk | April 5, 2026 | Pending |
+| Finish Discovery/Connections tasks and merge mobile work | Ebubekir Erden | April 6, 2026 | Done |
+| Review Search and Discovery backend API endpoints | Mehmet Ali Özdemir | April 6, 2026 | Done |
+| Complete "Discovery" and "Connections" mobile development | Enes Öztürk | April 5, 2026 | Done |
 
 ---
 

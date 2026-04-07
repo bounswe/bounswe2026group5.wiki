@@ -71,8 +71,12 @@ The platform bridges the gap between university campuses and local communities b
 
 ---
 
-## [MVP Deliverables](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Deliverables)
+## Milestone Resources
 
+- [Milestones Roadmap](https://github.com/bounswe/bounswe2026group5/wiki/Milestones-Roadmap)
+- [MVP Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Plan)
+- [MVP Demo Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Demo-Plan)
+- [MVP Deliverables](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Deliverables)
 
 ## Weekly Meetings
 | Date | Meeting Link |
@@ -110,15 +114,17 @@ The platform bridges the gap between university campuses and local communities b
 
 ## Resources
 
-### [Requirements](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
+- [Software Requirements Specification (SRS)](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
+- [Requirement Elicitation Questions](https://github.com/bounswe/bounswe2026group5/wiki/Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+- [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group5/wiki/Test-Plan-&-Coverage)
+- [Project Plan](https://github.com/bounswe/bounswe2026group5/wiki/Project-Plan)
+- [Communication Plan](https://github.com/bounswe/bounswe2026group5/wiki/Communication-Plan)
+- [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group5/wiki/Responsibility-Assignment-Matrix)
 
-### [Elicitation Questions](https://github.com/bounswe/bounswe2026group5/wiki/Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network)
+---
 
-### [Knowledge Base](https://github.com/bounswe/bounswe2026group5/wiki/Knowledge-Base)
-
-### [Project Standards & Workflow](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
-
-### [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group5/wiki/Test-Plan-&-Coverage)
+- [Project Standards & Workflow](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
+- [Knowledge Base](https://github.com/bounswe/bounswe2026group5/wiki/Knowledge-Base)
 
 ---
 
@@ -139,12 +145,6 @@ The platform bridges the gap between university campuses and local communities b
 
 - [Class Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram)
 - [Sequence Diagrams](https://github.com/bounswe/bounswe2026group5/wiki/Sequence-Diagrams)
-
-## Milestone Resources
-
-- [Milestones Roadmap](https://github.com/bounswe/bounswe2026group5/wiki/Milestones-Roadmap)
-- [MVP Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Plan)
-- [MVP Demo Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Demo-Plan)
 
 ## Templates
 - [Meeting Notes Template](https://github.com/bounswe/bounswe2026group5/wiki/Meeting-Notes-Template)

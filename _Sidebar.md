@@ -56,10 +56,14 @@
 <h2><b>Resources</b></h2>
 <ul>
   <li><a href="Elicitation-Questions-Campus‐Neighborhood-Mentorship-Network">Elicitation Questions (12/02/2026)</a></li>
-  <li><a href="Requirements">Requirements</a></li>
-  <li><a href="Knowledge-Base">Knowledge Base</a></li>
-  <li><a href="Project-Standards-&-Workflow">Project Standards & Workflow</a></li>
+  <li><a href="Requirements">Software Requirements Specification (SRS)</a></li>
   <li><a href="Test-Plan-&-Coverage">Test Plan & Coverage</a></li>
+  <li><a href="Project-Plan">Project Plan</a></li>
+  <li><a href="Communication-Plan">Communication Plan</a></li>
+  <li><a href="Responsibility-Assignment-Matrix">Responsibility Assignment Matrix (RAM)</a></li>
+  <hr>
+  <li><a href="Project-Standards-&-Workflow">Project Standards & Workflow</a></li>
+  <li><a href="Knowledge-Base">Knowledge Base</a></li>
 </ul>
 
 <h2><b>Scenarios</b></h2>

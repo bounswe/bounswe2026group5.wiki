@@ -53,12 +53,14 @@
 
 ## 4. Role Assignments
 
-* **Göksel Deniz Çelik: Web Presenter / Mentor Driver:** Controls the web dashboard, manages the cancel/decline/accept flow.
-* **Turgut Gürel: Mobile Presenter / Mentee Driver:** Controls the mobile app screen, navigates discovery, and updates profile.
+* **Göksel Deniz Çelik: Web Presenter / Mentor Driver:** Introduces the web dashboard, manages the cancel/decline/accept flow.
+* **Turgut Gürel: Mobile Presenter / Mentee Driver:** Introduces the mobile app screen, navigates discovery, and updates profile.
 * **Barkın Akkol: Narrator:** Introduces the flow, handles transitions, and closes with future features.
-* **Ebubekir Sıddık Erden: Timekeeper:** Tracks the 8-minute clock.
-* **Mehmet Emin Algül / İnan Kazancı / Enes Öztürk:** Note Taker / Observer for Q&A.
-* **Mehmet Ali Özdemir: Technical Support:** Manages screen mirroring (Type-C to HDMI) and backup videos.
+* **Mehmet Emin Algül : Timekeeper:** Tracks the 8-minute clock.
+* **Mehmet Ali Özdemir / Enes Öztürk:** Note Taker / Observer for Q&A.
+* **İnan Kazancı: Technical Support:** Controls the web flow, manages screen mirroring (Type-C to HDMI), and backup videos.
+* **Ebubekir Sıddık Erden: Technical Support:** Controls the mobile app flow, manages screen mirroring (Type-C to HDMI) and backup videos.
+
 
 ---
 

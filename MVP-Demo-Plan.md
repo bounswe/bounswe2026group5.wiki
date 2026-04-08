@@ -1,65 +1,67 @@
 ## 1. Demo Structure and User Scenarios
-**Core Focus:** Demonstrating the end-to-end flow of a mentorship connection, from discovery to session scheduling, across both mobile and web platforms.
+**Core Focus:** Demonstrating the end-to-end flow of a mentorship connection, from discovery to session scheduling, including session management (canceling/declining) across both mobile and web platforms.
 
 **User Scenarios:**
-*   **Scenario 1: Mentee Discovery & Booking (Mobile):** A mentee uses the mobile app to browse available mentors, reviews a specific mentor’s expertise and offerings, and submits a session request for an available time slot. After the meeting, the mentee updates his profile information.
-*   **Scenario 2: Mentor Review & Approval (Web):** A mentor logs into the web dashboard, receives the incoming session request in real-time, reviews the details, and accepts it.
-*   **Scenario 3: Mutual Confirmation & Scheduling (Web & Mobile):** Both users verify that the session state has updated. The mentee sees the request move from "Pending" to "Upcoming," and both users view the synced session on their respective Schedule/Calendar pages.
+* **Scenario 1: Mentee Discovery & Booking (Mobile):** A mentee uses the mobile app to search for a Machine Learning mentor. He reviews an expert's profile, checks their availability, and submits a session request. 
+* **Scenario 2: Mentor Session Management & Approval (Web):** A mentor logs into the web dashboard. First, due to an unexpected plan, he cancels a pre-existing booked session. Then, he reviews his pending requests: he declines one request to manage his workload, and accepts our main mentee's request. Finally, he checks his updated schedule.
+* **Scenario 3: Mentee Confirmation & Profile Update (Mobile):** The mentee verifies that the request has been accepted and updates his profile to reflect his new learning journey.
 
 ---
 
-## 2. Script (7-Minute Flow)
+## 2. Script (7-8 Minute Flow)
 
 **0:00 - 1:00 (Narrator): Introduction & Setup**
-*   **Action:** Screen displays two mirrored feeds side-by-side: the Mobile App and the Web Dashboard. Both users are *already authenticated* to skip login screens.
-*   **Dialogue:** "Welcome to our MVP demo. Today we will show you how our platform seamlessly connects mentees and mentors. But first, I want to talk about what our platform is, and what problems it aims to solve. Campus-Neighborhood Mentorship Network is a community-driven mentorship platform designed to connect expert mentors with interested mentees. The system enables users to discover nearby mentors based on interests, career paths, and personal goals, supporting the relationship through structured tools for scheduling, goal-setting, and communication. In our demo, we will witness a student connect with a language teacher for language acquisition.”
+* **Action:** Screen displays mentee dashboard on the mobile app. Both users are *already authenticated*.
+* **Dialogue (Barkın):** "Welcome to our MVP demo. Today we will show you how our platform, Campus-Neighborhood Mentorship Network, seamlessly connects mentees and mentors. Our platform is a community-driven application designed to connect expert mentors with interested mentees based on interests, career paths, and real-world locations. In our demo today, we will witness a university student connect with an industry professional to learn Machine Learning."
 
-**1:00 - 3:00 (Narrator, Mobile Presenter): Discover & Request (Mobile)**
-*   **Action:** Navigate to the 'Discover' tab. Scroll through mentor cards. Click on the target Mentor's card to open their profile. Scroll through their Expertise, Available Slots, and Offerings. Click a specific offering and submit a request.
-*   **Dialogue:** "Our Mentee is looking for a suitable teacher in order to learn German. He has the app open on his mobile phone. He searches mentors based on his interest and is presented with mentor options. He clicks on one, and sends a mentorship request."
+**1:00 - 2:30 (Narrator, Mobile Presenter): Discover & Request (Mobile)**
+* **Action (Turgut):** Navigate to the 'Discover' tab. Filter for "Machine Learning". Click on Mentor Göksel's profile. Scroll through Expertise and availabilities. See Wednesday is busy, select Thursday, and submit a request.
+* **Dialogue (Barkın / Turgut):** * *(Turgut)*: "I am a student at Boğaziçi University and I really want to learn about Machine Learning. I heard about this Neighborship app from a friend, so let's give it a try and search for a mentor."
+    * *(Turgut)*: "Let's filter for Machine Learning. Oh, Göksel Deniz Çelik looks like a great match. He works at Amazon, which is impressive. Let's check his availability. He is not available on Wednesday, but he is free on Thursday. Let's send a request."
 
-**3:00 - 4:00 (Narrator, Mobile Presenter & Web Presenter): Pending State & Mentor Approval**
-*   **Action (Mobile Presenter):** Navigate to the Mobile Dashboard. Point out the new request sitting in the "Pending" section.
-*   **Action (Web Presenter):** On the Web interface, navigate to the Dashboard. Highlight the new incoming request showing "Accept" and "Decline" options. Click "Accept".
-*   **Dialogue:** "While our mentee candidate's request is pending, our mentor opens up the system webpage. He navigates to pending requests, and accepts our mentee's request."
+**2:30 - 4:30 (Narrator, Web Presenter): Session Management - Cancel, Decline, Accept (Web)**
+* **Action (Göksel):** Go to Profile/Schedule. Cancel an existing Saturday session. Go to Dashboard to check pending requests. Open the first profile and decline it. Open Turgut's profile, accept it. Navigate to the Schedule to verify the new class.
+* **Dialogue (Barkın / Göksel):**
+    * *(Barkın)*: "At this point, our mentor comes into play. He is a seasoned professional working at Amazon, giving back to the community. However, he suddenly has an unexpected problem with his schedule."
+    * *(Göksel)*: "One of my friends just called me over, so I need to make plans with him. First, I want to cancel my existing session on Saturday at 11 AM... Cancel booking, done. I'll mark that time as unavailable."
+    * *(Göksel)*: "Now let me go to my dashboard. I have two pending mentorship requests. Let's look at the first one. Hmm, this profile isn't bad, but I currently have enough students. Three is more than enough for my availability, so I will decline this one."
+    * *(Göksel)*: "Let's check the second request from Turgut. This looks like a very good profile. I will accept this request. Finally, let me check my schedule to see my upcoming classes for today... Looks good."
 
-**4:00 - 5:30 (Narrator, Web Presenter & Mobile Presenter): Dashboard Verification**
-*   **Action (Web Presenter):** Show the Web Dashboard updating to move the session into "Upcoming Sessions."
-*   **Action (Mobile Presenter):** Pull to refresh (or let auto-update) the Mobile Dashboard to show the request moving from "Pending" to "Upcoming Sessions."
-*   **Dialogue:** "Once accepted, the platform synchronizes immediately. Both the mentor's web dashboard and the mentee's mobile app now display this meeting as an 'Upcoming Session'."
+**4:30 - 5:30 (Narrator, Mobile Presenter): Dashboard Verification & Profile Update**
+* **Action (Turgut):** Refresh the mobile app. Check the "Upcoming Sessions". Go to Profile settings and update the bio.
+* **Dialogue (Barkın / Turgut):**
+    * *(Barkın)*: "Later that evening, our mentee checks his app to see whether his mentorship request was accepted or not."
+    * *(Turgut)*: "Let me check if my request is accepted... Wow, it's accepted! It's now in my Upcoming Sessions. Now, let me quickly update my profile bio to say: *'Learning Machine Learning from Göksel Çelik.'* Save... and done."
 
-**5:30 - 6:00 (Narrator, Web Presenter & Mobile Presenter): Theatrical Meeting**
-*   **Action:** Mobile Presenter and Web Presenter step toward each other on stage to shake hands, simulating the actual mentoring session taking place.
-*   **Dialogue:** "And just like that, the meeting is complete. Perform handshake.
-
-**6:00 - 7:00 (Narrator, Mobile Presenter): Theatrical Meeting**
-*   **Action:** Mobile Presenter updates profile to say "Learning German"
-*   **Dialogue:** After the meeting, our mentee updates his profile information to reflect his current learning level. The scenario for this demo is now complete. We will now take questions.
+**5:30 - 7:00 (Narrator): Conclusion & Future Features**
+* **Action:** Both screens rest on their respective homepages/profiles.
+* **Dialogue (Barkın):** "As we can see, the connection is complete. This concludes our core scenario. We have many more features planned for future implementation. We are planning a messaging functionality so mentees and mentors can easily share materials. We will also introduce an admin panel with reporting features, notification systems, and a feedback/rating mechanism. Most importantly, we plan to implement a location-based filtering system—a true 'neighborhood' feature—that allows users to match with mentors within a specific radius, like 15 kilometers, for easy in-person meetings. Thank you for listening. We will now take your questions."
 
 ---
 
-## 3. Demo-data Strategy
+## 3. Demo-Data Strategy
 
-*   **User Roles:**
-    *   **Mentor User:** Pre-authenticated on the Web interface. Profile is fully fleshed out with a bio, "Software Engineering" tags, specific offerings (e.g., "Code Review", "Career Advice"), and pre-set available calendar slots.
-    *   **Mentee User:** Pre-authenticated on the Mobile App.
-*   **Pre-populated State:**
-    *   The Web Mentor's dashboard will be completely clear of any other pending requests so the new incoming demo request is highly visible and uncluttered.
-    *   The Discover page on mobile will have a few "dummy" mentor cards seeded, but the target Mentor will be placed near the top for easy discovery without excessive scrolling.
+* **User Roles & Accounts Needed (4 Total):**
+    * **Mentor User (Göksel):** Pre-authenticated on Web. Profile has "Amazon" in the bio, "Machine Learning" tag, and availability set up.
+    * **Mentee User 1 - Main (Turgut):** Pre-authenticated on Mobile. Profile mentions being a Boğaziçi University student.
+    * **Mentee User 2 - The Cancelled:** An account that already has an approved, booked session with Göksel on Saturday at 11 AM (so Göksel can cancel it live).
+    * **Mentee User 3 - The Declined:** An account that has sent a pending request to Göksel (acting as the "extra" student Göksel declines).
+* **Pre-populated State:**
+    * The Discover page on mobile should have Göksel appearing at the top when filtered for Machine Learning.
 
 ---
 
 ## 4. Role Assignments
 
-*   **Göksel Deniz Çelik: Web Presenter / Mentor Driver:** Controls the web dashboard, manages the approval flow, and presents the mentor's perspective.
-*   **Turgut Gürel: Mobile Presenter / Mentee Driver:** Controls the mobile app screen mirror, navigates the discovery flow, and presents the mentee's perspective.
-*   **Barkın Akkol: Narrator:** Introduces the flow, and handles the transition dialogue between the two drivers.
-*   **Ebubekir Sıddık Erden: Timekeeper:** Tracks the flow, manages the 8-minute clock, and notifies the two drivers and the narrator of the timing.
-*   **Mehmet Emin Algül / İnan Kazancı / Enes Öztürk: Note Taker / Observer:** Watches the audience/evaluators, and takes notes on their reactions or questions.
-*   **Mehmet Ali Özdemir: Technical Support:** Manages the backup plan if technical glitches occur.
+* **Göksel Deniz Çelik: Web Presenter / Mentor Driver:** Controls the web dashboard, manages the cancel/decline/accept flow.
+* **Turgut Gürel: Mobile Presenter / Mentee Driver:** Controls the mobile app screen, navigates discovery, and updates profile.
+* **Barkın Akkol: Narrator:** Introduces the flow, handles transitions, and closes with future features.
+* **Ebubekir Sıddık Erden: Timekeeper:** Tracks the 8-minute clock.
+* **Mehmet Emin Algül / İnan Kazancı / Enes Öztürk:** Note Taker / Observer for Q&A.
+* **Mehmet Ali Özdemir: Technical Support:** Manages screen mirroring (Type-C to HDMI) and backup videos.
 
 ---
 
 ## 5. Backup Plan (Failure Cases)
-*   **Internet/Connectivity Issues:** If live mirroring of the mobile app fails, Technical Support will have a pre-recorded video of the mobile flow queued up on their local machine to play while narrating.
-*   **API/Database Latency:** If the request doesn't immediately show up on the web dashboard after the mobile user sends it, Mobile Presenter is prepared to manually hit "Refresh" while Narrator seamlessly fills the dead air by reiterating the value proposition of the matching algorithm, based on the expected delay.
+* **Internet/Connectivity Issues:** If live mirroring of the mobile app fails, Technical Support will have a pre-recorded video of the mobile flow queued up to play while narrating.
+* **API/Database Latency:** If the request doesn't immediately show up on the web dashboard (stale time issues), the Mobile Presenter is prepared to manually refresh, while the Narrator fills the dead air naturally.

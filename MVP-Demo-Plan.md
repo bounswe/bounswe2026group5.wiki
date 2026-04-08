@@ -24,8 +24,8 @@
 * **Dialogue (Barkın / Göksel):**
     * *(Barkın)*: "At this point, our mentor comes into play. He is a seasoned professional working at Amazon, giving back to the community. However, he suddenly has an unexpected problem with his schedule."
     * *(Göksel)*: "One of my friends just called me over, so I need to make plans with him. First, I want to cancel my existing session on Saturday at 11 AM... Cancel booking, done. I'll mark that time as unavailable."
-    * *(Göksel)*: "Now let me go to my dashboard. I have two pending mentorship requests. Let's look at the first one. Hmm, this profile isn't bad, but I currently have enough students. Three is more than enough for my availability, so I will decline this one."
-    * *(Göksel)*: "Let's check the second request from Turgut. This looks like a very good profile. I will accept this request. Finally, let me check my schedule to see my upcoming classes for today... Looks good."
+    * *(Göksel)*: "Now let me go to my dashboard. I have two pending mentorship requests. Let's look at the first one. Hmm, this profile isn't that bad, but first, I have to check the number of my current mentees. Let me go to the connections section in order to see them. Hmm, there are plenty of them compared to my free time, so I will decline this one."
+    * *(Göksel)*: "Let's check the second request from Turgut. This looks like a very decent profile. Even though I have enough students, I will accept him anyway since he is studying at the university that I've graduated from. Solidarity of the Boğaziçi students is not easy to find. Finally, let me check my schedule to see my upcoming classes for today... Looks good."
 
 **4:30 - 5:30 (Narrator, Mobile Presenter): Dashboard Verification & Profile Update**
 * **Action (Turgut):** Refresh the mobile app. Check the "Upcoming Sessions". Go to Profile settings and update the bio.

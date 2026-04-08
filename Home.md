@@ -81,13 +81,14 @@ The platform bridges the gap between university campuses and local communities b
 ## Weekly Meetings
 | Date | Meeting Link |
 | --- | --- |
-| 18/02/2026 | [Weekly Meeting 1](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-1) |
-| 25/02/2026 | [Weekly Meeting 2](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-2) |
-| 04/03/2026 | [Weekly Meeting 3](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-3) |
-| 11/03/2026 | [Weekly Meeting 4](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-4) |
-| 19/03/2026 | [Weekly Meeting 5](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-5) |
-| 25/03/2026 | [Weekly Meeting 6](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-6) |
-| 01/04/2026 | [Weekly Meeting 7](https://github.com/bounswe/bounswe2026group5/wiki/Weekly-Meeting-7) |
+| 18/02/2026 | [Weekly Meeting 1](Weekly-Meeting-1) |
+| 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
+| 04/03/2026 | [Weekly Meeting 3](Weekly-Meeting-3) |
+| 11/03/2026 | [Weekly Meeting 4](Weekly-Meeting-4) |
+| 19/03/2026 | [Weekly Meeting 5](Weekly-Meeting-5) |
+| 25/03/2026 | [Weekly Meeting 6](Weekly-Meeting-6) |
+| 01/04/2026 | [Weekly Meeting 7](Weekly-Meeting-7) |
+| 08/04/2026 | [Weekly Meeting 8](Weekly-Meeting-8) |
 
 ## Customer Meetings
 | Date | Meeting Link |
@@ -104,13 +105,13 @@ The platform bridges the gap between university campuses and local communities b
 ## Lab Reports
 | Date | Lab Report Link |
 | --- | --- |
-| 12/02/2026 | [Lab 1 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-1-Report) |
-| 19/02/2026 | [Lab 2 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-2-Report) |
-| 26/02/2026 | [Lab 3 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-3-Report) |
-| 05/03/2026 | [Lab 4 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-4-Report) |
-| 12/03/2026 | [Lab 5 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-5-Report) |
-| 26/03/2026 | [Lab 6 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-6-Report) |
-| 02/04/2026 | [Lab 7 Report](https://github.com/bounswe/bounswe2026group5/wiki/Lab-7-Report) |
+| 12/02/2026 | [Lab 1 Report](Lab-1-Report) |
+| 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
+| 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
+| 05/03/2026 | [Lab 4 Report](Lab-4-Report) |
+| 12/03/2026 | [Lab 5 Report](Lab-5-Report) |
+| 26/03/2026 | [Lab 6 Report](Lab-6-Report) |
+| 02/04/2026 | [Lab 7 Report](Lab-7-Report) |
 
 ## Resources
 

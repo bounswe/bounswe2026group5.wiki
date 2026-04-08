@@ -20,7 +20,7 @@
     * *(Turgut)*: "Let's filter for Machine Learning. Oh, Göksel Deniz Çelik looks like a great match. He works at Amazon, which is impressive. Let's check his availability. He is not available on Wednesday, but he is free on Thursday. Let's send a request."
 
 **2:30 - 4:30 (Narrator, Web Presenter): Session Management - Cancel, Decline, Accept (Web)**
-* **Action (Göksel):** Go to Profile/Schedule. Cancel an existing Saturday session. Go to Dashboard to check pending requests. Open the first profile and decline it. Open Turgut's profile, accept it. Navigate to the Schedule to verify the new class.
+* **Action (Göksel):** Go to Profile/Schedule. Cancel an existing Saturday session. Go to Dashboard to check pending requests. Open the first profile and decline it. Open Turgut's profile, accept it. Navigate to the Schedule to verify the new class. Navigate to connections page to have an overview of mentees
 * **Dialogue (Barkın / Göksel):**
     * *(Barkın)*: "At this point, our mentor comes into play. He is a seasoned professional working at Amazon, giving back to the community. However, he suddenly has an unexpected problem with his schedule."
     * *(Göksel)*: "One of my friends just called me over, so I need to make plans with him. First, I want to cancel my existing session on Saturday at 11 AM... Cancel booking, done. I'll mark that time as unavailable."

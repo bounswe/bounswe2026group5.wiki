@@ -8,7 +8,7 @@
 ## D2: Software Design (UML Diagrams):
 ### Class Diagram
 - [Software Design (Class diagram)](Class-Diagram)
-### Use Class Diagram
+### Use Case Diagram
 - [Software Design (Use case diagram)](Use-Case-Diagram-(Final))
 ### Sequence Diagrams
 - [Software Design (Sequence diagrams)](Sequence-Diagrams)

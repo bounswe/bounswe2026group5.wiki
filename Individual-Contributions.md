@@ -251,14 +251,14 @@ Helped in web development and mobile development. Created register page which is
 ### 3. Significant Issues (Top 3 per category):
 
 - **Code Related:**
-	- [Issue #246](https://github.com/bounswe/bounswe2026group5/issues/246): Implementing the connection page in the mobile app which mentees can see their mentors and mentors can see their mentees also their messages. Also connecting the page with backend API's via the React queries.
-	- [Issue #168](https://github.com/bounswe/bounswe2026group5/issues/168): Implementing the discover page in the web which users can see other mentees or mentors based on their relevant skills. There is also a filter mechanism in terms of name, surname, skills field.
-	- [Issue #178](https://github.com/bounswe/bounswe2026group5/issues/178): Implementing the login page in the mobile app.
+  - [Issue #246](https://github.com/bounswe/bounswe2026group5/issues/246): Implementing the connection page in the mobile app which mentees can see their mentors and mentors can see their mentees also their messages. Also connecting the page with backend API's via the React queries.
+  - [Issue #168](https://github.com/bounswe/bounswe2026group5/issues/168): Implementing the discover page in the web which users can see other mentees or mentors based on their relevant skills. There is also a filter mechanism in terms of name, surname, skills field.
+  - [Issue #178](https://github.com/bounswe/bounswe2026group5/issues/178): Implementing the login page in the mobile app.
 
 - **Non-Code-Related:**
-	- [Issue #41](https://github.com/bounswe/bounswe2026group5/issues/41): Participating the customer meeting and updating the wiki page based on taken notes during the meeting.
-        - [Issue #42](https://github.com/bounswe/bounswe2026group5/issues/42): Participating the stakeholder meeting and creating the relevant wiki page.
-        - [Issue #58](https://github.com/bounswe/bounswe2026group5/issues/58): Drawing the sequence diagram and creating the related wiki page.
+  - [Issue #41](https://github.com/bounswe/bounswe2026group5/issues/41): Participating the customer meeting and updating the wiki page based on taken notes during the meeting.
+  - [Issue #42](https://github.com/bounswe/bounswe2026group5/issues/42): Participating the stakeholder meeting and creating the relevant wiki page.
+  - [Issue #58](https://github.com/bounswe/bounswe2026group5/issues/58): Drawing the sequence diagram and creating the related wiki page.
 
 ### 4. Pull Requests:
 

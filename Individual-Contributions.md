@@ -19,7 +19,8 @@
 
 ### 4. Pull Requests:
 
-  - [PR #266](https://github.com/bounswe/bounswe2026group5/pull/266): This update implemented mentor search & discovery backend API. - There was a problem with duplicate returns, which I fixed per my teammate's review.
+  - [PR #266](https://github.com/bounswe/bounswe2026group5/pull/266): This update implemented mentor search & discovery backend API. This includes mentor search functionality with correct authentication requirements, different search options (filtering by free text, skills, the foundation for location searching). Tests and OpenAPI documentation are also created. - After the PR was opened, a problem with duplicate returns was discovered, which I fixed after my teammate's review.
+    - The test coverage includes: Unauthenticated requests, filtering by fields/profile information, profile ordering, selected timeslot belonging to the correct mentor - [Link to test file 1](https://github.com/bounswe/bounswe2026group5/blob/main/backend/profiles/tests.py) and [test file 2](https://github.com/bounswe/bounswe2026group5/blob/main/backend/mentorship/tests.py)
     - The test coverage includes: Unauthenticated requests, filtering by fields/profile information, profile ordering - [Link to test file](https://github.com/bounswe/bounswe2026group5/blob/main/backend/profiles/tests.py)
 
 - [PR #209](https://github.com/bounswe/bounswe2026group5/pull/209): This PR complements the Pull Request template by adding a notes section to communicate various situations that do not already have a dedicated field to strengthen intergroup communication.

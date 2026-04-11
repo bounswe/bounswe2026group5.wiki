@@ -123,24 +123,57 @@ Number | Description | Status 
 
 ## D6.4 Testing
 ### D6.4.1 Test plan & strategy
+
 The detailed test plan & strategy can be found [here](Test-Plan-&-Coverage).
 
+For this milestone review, tests were re-executed for all three codebases, and report artifacts were generated from the same execution set.
+
+- **Backend API (Django/DRF):** `coverage run manage.py test` with PostGIS-backed test database in Docker, then `coverage html` and `coverage xml`.
+- **Web App (React):** `vitest run` with coverage reporters (`html`, `cobertura`) and JUnit XML output.
+- **Mobile App (React Native/Expo):** `jest` in CI mode with coverage reporters (`html`, `cobertura`).
+
+This strategy combines functional regression verification (pass/fail outcomes) with maintainability indicators (coverage and warning/error signals).
+
 ### D6.4.2 Test Execution Reports
-Backend API: [Link to HTML Report] | [Link to XML]
 
-Web App: [Link to HTML Report] | [Link to XML]
+All HTML/XML test report artifacts are included in the prerelease assets. It can be downloaded via clicking [this](https://release-assets.githubusercontent.com/github-production-release-asset/1148153502/fea8385e-b208-4bb0-a8d7-51c865eb90dc?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-04-11T14%3A18%3A24Z&rscd=attachment%3B+filename%3Dtest-reports.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-04-11T13%3A17%3A26Z&ske=2026-04-11T14%3A18%3A24Z&sks=b&skv=2018-11-09&sig=EPGBT4lpyqorM60cFZhicQ0rPpls9YFPLkQTgNm3%2Fps%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc3NTkxNDAxNSwibmJmIjoxNzc1OTEzNzE1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.dbHTvSEia_0cIXAQQJ-n0oYThaXHTv8HFzLnzTl7T3s&response-content-disposition=attachment%3B%20filename%3Dtest-reports.zip&response-content-type=application%2Foctet-stream) link.
 
-Mobile App: [Link to HTML Report] | [Link to XML]
+Backend API
+
+- Test Results Summary: Total **136**, Pass **136**, Fail **0**, Skip **0**.
+- Test Environment and Tools: Executed locally in Docker Compose with a PostGIS test database using Django test runner (`manage.py test`) and [Coverage.py](https://coverage.readthedocs.io/en/7.13.5/); additionally validated in GitHub Actions via [backend-tests workflow](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/backend-tests.yml).
+- Execution Time: **124.980s**.
+
+Web App
+
+- Test Results Summary: Total **78**, Pass **78**, Fail **0**, Skip **0**.
+- Test Environment and Tools: Executed locally with Vitest (`vitest run`) and coverage reporters; additionally validated in GitHub Actions via [frontend-tests workflow](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/frontend-tests.yml).
+- Execution Time: **33.39s**.
+
+Mobile App
+
+- Test Results Summary: Total **42**, Pass **37**, Fail **5**, Skip **0**.
+- Test Environment and Tools: Executed locally (Windows) using Jest (`jest-expo` preset) in CI mode with Cobertura and HTML coverage reporters.
+- Execution Time: **37.786s**.
 
 ### D6.4.3 Impact Analysis
+
 Coverage:
+
+- **Backend API:** 136/136 tests passed in 124.980s. Total coverage is **90%** (2806 statements, 284 missed). Core milestone logic, including mentorship request lifecycle management and slot booking/cancellation constraints, is strongly protected through model and API tests (particularly in mentorship and profiles domains).
+- **Web App:** 78/78 tests passed in 33.39s with **32.16%** total statement coverage. Critical user flows (discover, schedule, connections, and registration) are covered by route/component tests, while some UI/shared layers (notably profile page components and utility primitives) remain comparatively under-covered.
+- **Mobile App:** 37/42 tests passed (5 failed), 10/13 suites passed (3 failed), with a run time of 37.786s and **44.69%** total statement coverage. Auth storage/state and API client paths are meaningfully tested, but profile and discover screen integration scenarios require further stabilization.
 
 Bug Detection:
 
-1.
-2.
+1. A mentorship request validation issue related to optional cover letter handling (Requirement 1.1.4.7) was identified via automated request tests and corrected so that empty-string submissions are accepted while preserving validation behavior for other fields.
+2. Double-booking prevention for the same mentor slot (Requirement 1.1.12.3) was reinforced during API/integration testing, preventing concurrent or repeated booking conflicts.
+3. The current rerun also highlighted residual quality items for tracking: mobile test harness mismatches (URL expectation, missing QueryClient provider, discover timeout) and duplicate React key warnings in web connections rendering.
 
 Readiness:
+
+- **MVP prerelease readiness conclusion:** Core milestone features are validated by passing backend and web automated suites, and these suites are also enforced in GitHub Actions for continuous verification. Based on this evidence, the platform is considered stable for milestone demo and initial user testing.
+- **Follow-up quality gate:** Mobile automated suite stabilization and broader UI coverage expansion remain planned improvements before a broader production rollout.
 
 ## D6.5 Planning and Team Process
 [Description]

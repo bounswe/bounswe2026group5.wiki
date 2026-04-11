@@ -55,11 +55,11 @@ Following the presentation of the MVP Demo to the customers, several feedbacks w
 | [Scenario: Mentee Already Registered](Mentee-Already-Registered)  | ☑️ |
 | [Scenario: Mentor Already Registered](Mentor-Already-Registered)  | ☑️ |
 | [Project Plan](Project-Plan)                         | ☑️ |
-| [Communication Plan](Project-Plan)                   | ☑️ |
+| [Communication Plan](Communication-Plan)                   | ☑️ |
 | [Responsibility Assignment Matrix](Responsibility-Assignment-Matrix)     | ☑️ |
 | [Prerelease](https://github.com/bounswe/bounswe2026group5/releases/tag/mvp-milestone)                           | ☑️ |
-| Milestone Review                     |   |
-| [Individual Contributions](Individual-Contributions)             |   |
+| [Milestone Review](Milestone-Reeview)                     | ☑️  |
+| [Individual Contributions](Individual-Contributions)             | ☑️  |
 
 Requirements, class diagrams, and scenarios were created during lab hours, while the project plan, communication plan, and RAM were created as part of the milestone deliverables due to them not being directly covered in the lab.
 

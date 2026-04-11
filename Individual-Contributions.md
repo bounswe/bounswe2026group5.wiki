@@ -1,4 +1,37 @@
-## [Member1 Name] ([Subgroup A])
+## Barkın Akkol (Backend)
+### 1. Responsibilities:
+- Implementing APIs for backend-frontend communication.
+- Extensive testing of backend pull requests against bugs.
+
+### 2. Main Contributions:
+
+### 3. Significant Issues (Top 3 per category):
+
+  - **Code-Related:**
+    - [Issue #105](https://github.com/bounswe/bounswe2026group5/pull/205): Implemented role based access control.
+    - [Issue #176](https://github.com/bounswe/bounswe2026group5/issues/176): Implemented mentor search & discovery.
+    - [Issue #212](https://github.com/bounswe/bounswe2026group5/pull/212): Discovered a migration bug caused by duplicate database constraints after migration.
+
+  - **Non-Code-Related:**
+    - [Issue #61](https://github.com/bounswe/bounswe2026group5/pull/61): Created the sequence diagram for the Admin Ban Flow.
+    - [Issue #46](https://github.com/bounswe/bounswe2026group5/pull/46): Created the Scenario: Mentor Already Registered.
+    - [Issue #328](https://github.com/bounswe/bounswe2026group5/pull/291): Created the milestone demo backup videos in case of technical glitches during the presentation.
+
+### 4. Pull Requests:
+
+  - [PR #266](https://github.com/bounswe/bounswe2026group5/pull/266): This update implemented mentor search & discovery backend API. - There was a problem with duplicate returns, which I fixed per my teammate's review.
+    - The test coverage includes: Unauthenticated requests, filtering by fields/profile information, profile ordering - [Link to test file](https://github.com/bounswe/bounswe2026group5/blob/main/backend/profiles/tests.py)
+
+### Additional Information
+
+- I spent the first week researching the technologies used in our project as this project is the first of its kind for me.
+- I was an active participant during the deliverable creation process of the demo.
+- I tested the web and mobile components for bugs that could harm the demo. I shared my findings with the rest of the team for them to be fixed.
+- I acted as the presentor during the milestone demo presentation, introduced the project and answered questions.
+
+---
+
+## Göksel Deniz Çelik (Backend)
 ### 1. Responsibilities:
 
 ### 2. Main Contributions:
@@ -26,8 +59,7 @@
 [Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
 
 ---
-
-## [Member2 Name] ([Subgroup B])
+## Mehmet Ali Özdemir (Backend)
 ### 1. Responsibilities:
 
 ### 2. Main Contributions:
@@ -90,3 +122,119 @@ Helped mostly in mobile app design and functionality. Created many pages with ba
 Helped the team by navigating through mobile app features from computer during presentation
 
 --- 
+
+## Turgut Gürel (Frontend)
+### 1. Responsibilities:
+
+### 2. Main Contributions:
+
+### 3. Significant Issues (Top 3 per category):
+
+  - **Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+    - [Issue #ID]: [Brief explanation]
+
+  - **Non-Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+### 4. Pull Requests:
+
+  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+
+    - [Description of test] - [Link to test file]
+
+### Additional Information
+
+[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+
+---
+
+## İnan Kazancı (Frontend)
+### 1. Responsibilities:
+
+### 2. Main Contributions:
+
+### 3. Significant Issues (Top 3 per category):
+
+  - **Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+    - [Issue #ID]: [Brief explanation]
+
+  - **Non-Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+### 4. Pull Requests:
+
+  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+
+    - [Description of test] - [Link to test file]
+
+### Additional Information
+
+[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+
+---
+
+## Enes Öztürk (Frontend)
+### 1. Responsibilities:
+
+### 2. Main Contributions:
+
+### 3. Significant Issues (Top 3 per category):
+
+  - **Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+    - [Issue #ID]: [Brief explanation]
+
+  - **Non-Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+### 4. Pull Requests:
+
+  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+
+    - [Description of test] - [Link to test file]
+
+### Additional Information
+
+[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+
+---
+
+## Mehmet Emin Algül (Frontend)
+### 1. Responsibilities:
+
+### 2. Main Contributions:
+
+### 3. Significant Issues (Top 3 per category):
+
+  - **Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+    - [Issue #ID]: [Brief explanation]
+
+  - **Non-Code-Related:**
+
+    - [Issue #ID]: [Brief explanation]
+
+### 4. Pull Requests:
+
+  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+
+    - [Description of test] - [Link to test file]
+
+### Additional Information
+
+[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+
+---

@@ -33,9 +33,8 @@
 
 ## Göksel Deniz Çelik (Backend)
 ### 1. Responsibilities:
-- Setting up and maintaining the CI/CD pipeline for automated backend and frontend testing.
-- Designing and implementing backend database schema and API endpoints for the core mentorship workflow.
-- Writing comprehensive unit and integration tests for backend endpoints.
+- Implementing APIs for backend-frontend communication.
+- Extensive testing of backend pull requests against bugs.
 
 ### 2. Main Contributions:
 

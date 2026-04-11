@@ -267,6 +267,6 @@ Contributed to the frontend by building the foundational Profile Page, ensuring 
 
 ### Additional Information
 
-Active in the deliverable preparation phase for Milestone 1, focusing on ensuring the web UI was polished for the live demo.
-Contributed to the "Lab 7: MVP Demo Plan" by defining user scenarios for the profile setup flow.
+- Active in the deliverable preparation phase for Milestone 1, focusing on ensuring the web UI was polished for the live demo.
+- Contributed to the "Lab 7: MVP Demo Plan" by defining user scenarios for the profile setup flow.
 ---

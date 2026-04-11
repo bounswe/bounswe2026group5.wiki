@@ -263,7 +263,6 @@ Contributed to the frontend by building the foundational Profile Page, ensuring 
 
   - [PR #152]: (https://github.com/bounswe/bounswe2026group5/pull/152): Developed and integrated the foundational Profile Page for the web platform, supporting both authenticated and guest viewing modes. (4 files)
 
-    - [Description of test] - [Link to test file]
 
 ### Additional Information
 

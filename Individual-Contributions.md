@@ -110,6 +110,8 @@ Helped mostly in mobile app design and functionality. Created many pages with ba
   - **Non-Code-Related:**
 
     - [Issue #53](https://github.com/bounswe/bounswe2026group5/issues/53): Created initial class diagrams and relations.
+    - [Issue #60](https://github.com/bounswe/bounswe2026group5/issues/60): Created sequence diagram for login/logout flows
+    - [Issue #34](https://github.com/bounswe/bounswe2026group5/issues/34): Created mentor already registered scenario
 
 ### 4. Pull Requests:
 
@@ -117,6 +119,10 @@ Helped mostly in mobile app design and functionality. Created many pages with ba
 
     - Discover page unit tests - [discover.test.tsx](https://github.com/bounswe/bounswe2026group5/blob/dev/mobile/__tests__/app/discover.test.tsx)
     - Discover filter component unit test - [DiscoverFilterModal.test.tsx](https://github.com/bounswe/bounswe2026group5/blob/dev/mobile/__tests__/components/DiscoverFilterModal.test.tsx)
+  - [PR #144](https://github.com/bounswe/bounswe2026group5/pull/144): Initialized mobile folder architecture, including root tree, jtest, tailwind, expo, and babel configs, layout and more.
+  - [PR #144](https://github.com/bounswe/bounswe2026group5/pull/141): Introducing a dedicated, dual-mode /schedule route to handle scheduling tasks. The new page features a responsive, interactive calendar with color-coded session chips and dynamic day-filtering for the session data table. 
+    - Schedule page unit test - [schedule.test.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/schedule.test.tsx)
+     
 
 ### Additional Information
 Helped the team by navigating through mobile app features from computer during presentation

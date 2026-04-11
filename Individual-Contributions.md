@@ -123,32 +123,36 @@ Helped the team by navigating through mobile app features from computer during p
 
 --- 
 
-## Turgut Gürel (Frontend)
-### 1. Responsibilities:
+## Turgut Gürel (Web Frontend)
 
-### 2. Main Contributions:
+**Responsibilities:**
+Web frontend developer and infrastructure contributor. Responsible for Docker Compose setup, session management modal, and admin panel scaffolding.
 
-### 3. Significant Issues (Top 3 per category):
+**Main Contributions:**
+Set up the Dockerized local development environment (Docker Compose with PostgreSQL, Django, and Vite containers), implemented the Session Management Modal for the mentor dashboard view, and scaffolded the admin panel page structure. 4 commits and 3 merged PRs.
 
-  - **Code-Related:**
+**Significant Issues (Top 3 per category):**
 
-    - [Issue #ID]: [Brief explanation]
+**Code-Related:**
+- [Issue #140](https://github.com/bounswe/bounswe2026group5/issues/140): Implemented Session Management Modal (Mentor View) — meeting link input, reschedule/cancel actions
+- [Issue #174](https://github.com/bounswe/bounswe2026group5/issues/174): Created Admin Panel Page — stats overview and user management table scaffolding
+- [Issue #102](https://github.com/bounswe/bounswe2026group5/issues/102): Setup Docker Compose and Dockerfiles for containerized development
 
-    - [Issue #ID]: [Brief explanation]
+**Non-Code-Related:**
+- [Issue #169](https://github.com/bounswe/bounswe2026group5/issues/169): Updated past issue information to reflect current standards
+- [Issue #165](https://github.com/bounswe/bounswe2026group5/issues/165): Created future backend issues for sprint planning
+- [Issue #59](https://github.com/bounswe/bounswe2026group5/issues/59): Created Sequence Diagram for Search and Filter flow
 
-  - **Non-Code-Related:**
+**Pull Requests:**
+- [PR #121](https://github.com/bounswe/bounswe2026group5/pull/121): Add dockerized local development setup — Docker Compose with db, backend, frontend services (6 files)
+- [PR #166](https://github.com/bounswe/bounswe2026group5/pull/166): Add SessionManagementModal to mentor dashboard — meeting link management and session actions (3 files)
 
-    - [Issue #ID]: [Brief explanation]
 
-### 4. Pull Requests:
+**Tests:**
+- Session Management Modal is covered by the mentor dashboard test suite — [dashboard.test.tsx](web/src/routes/_authorized/__tests__/dashboard.test.tsx)
 
-  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
-
-    - [Description of test] - [Link to test file]
-
-### Additional Information
-
-[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+**Additional Information**
+The Docker Compose setup became the standard development workflow adopted by the entire team, enabling consistent environments across different machines and OSes.
 
 ---
 

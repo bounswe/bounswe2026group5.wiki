@@ -34,6 +34,10 @@ Developed backend infrastructure and APIs to communicate with the frontend, and 
 - I was an active participant during the deliverable creation process of the demo.
 - I tested the web and mobile components for bugs that could harm the demo. I shared my findings with the rest of the team for them to be fixed.
 - I acted as the presentor during the milestone demo presentation, introduced the project and answered questions.
+- I reviewed backend PRs and tested them excessively for bugs. This process led to me discovering a previously undetected migration bug that was solved upon my direction.
+- I served as the group spokesman during the first stakeholder meeting.
+- I participated in group meetings and labs, reviewed submitted lab materials, and ensured deliverable correctness for labs and other deliverables.
+
 
 ---
 

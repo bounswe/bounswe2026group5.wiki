@@ -176,8 +176,49 @@ Readiness:
 - **Follow-up quality gate:** Mobile automated suite stabilization and broader UI coverage expansion remain planned improvements before a broader production rollout.
 
 ## D6.5 Planning and Team Process
-[Description]
 
-[Evaluation]
+### Description
 
-[Links to screenshots, documents]
+**Methodology and Task Management**
+The team adopted a quasi-agile approach to manage the project lifecycle. We held weekly synchronization meetings every Wednesday via Google Meet, dynamically scheduling the exact time to accommodate the availability of all members. During these meetings, we reviewed the backlog on our GitHub Projects board and distributed issues among the 8 team members based on their current workload and availability. Progress was continuously tracked and updated on the GitHub Projects board between meetings. 
+
+**Team Structure and Communication**
+To ensure focused development, the team was primarily divided into two main sub-teams: Backend and Frontend, with the Frontend team further branching into Web and Mobile development. It is important to note that responsibilities were highly cross-functional; alongside their core software development tasks, members from both the backend and frontend teams actively shared the workload for DevOps operations and continuous Wiki documentation updates. Communication was maintained through a structured setup of three separate WhatsApp groups: a general "Group 5" channel for project-wide announcements, a dedicated Frontend group, and a Backend group. Detailed minutes for all weekly meetings were recorded and are maintained on the project Wiki.
+
+**Version Control Strategy**
+We utilized a structured branching strategy to maintain code stability. The repository features a `main` branch for production-ready code and a `dev` branch for integration. All feature development was conducted on separate feature branches, and we enforced a strict rule requiring at least one peer review on Pull Requests (PRs) before merging into `dev` or `main`.
+
+#### Evaluation
+
+**What Went Well**
+* **Parallel Development:** During the final two weeks of the milestone, the frontend and backend teams successfully synchronized their efforts, allowing for highly efficient, parallel feature implementation.
+* **Time Management:** The team met all implementation goals ahead of the milestone deadline. This foresight provided ample time to finalize the GCP deployment, conduct manual testing, and properly prepare the setup for the MVP presentation.
+* **Documentation Quality:** A significant portion of the team placed a high priority on documentation. This collective effort resulted in a very clean, detailed, and comprehensive Wiki. Furthermore, we successfully updated and refactored our UML diagrams and requirements to accurately reflect the current system implementation.
+
+**Challenges**
+* **Schedule Disruptions:** Midterm exam periods temporarily reduced the availability of some team members. However, the rest of the team successfully compensated to keep the project on track.
+* **Initial Velocity:** At the start of the milestone, transitioning from planning to active implementation took longer than anticipated for some team members.
+* **API and Database Design Iterations:** A lack of exhaustive initial design for the database tables and API contracts led to workflow interruptions. Backend APIs frequently required revisions based on subsequent frontend feedback (e.g., missing fields), which delayed the finalization of specific features.
+* **PR Review Bottlenecks:** The required PR review process occasionally took 2 to 3 days to complete. This bottleneck hindered developers from moving on to dependent tasks quickly, as proceeding without merging risked severe merge conflicts later on.
+
+**Action Items for the Next Milestone**
+* **Finalize System Architecture:** Conduct a thorough review of the system, API, and database designs immediately after this milestone to establish near-final contracts. This will drastically reduce the back-and-forth between backend and frontend teams during implementation.
+* **Improve Test Coverage:** Having identified that our current Web and Mobile test coverage is lower than desired, we will prioritize writing comprehensive automated tests for the frontend to increase coverage percentages.
+* **Optimize PR Turnaround:** Establish stricter internal guidelines for reviewing PRs to ensure developers are not blocked for multiple days.
+
+#### Links to Screenshots and Documents
+
+* **Task Management:**
+
+<img width="1919" height="868" alt="backlog" src="https://github.com/user-attachments/assets/55c7ec53-9b37-4327-9c68-409cb71f089c" />
+<img width="1919" height="862" alt="board" src="https://github.com/user-attachments/assets/8b50baab-36c1-4f80-bcbd-1306d08f492b" />
+
+* **Team Communication:**
+
+<img width="408" height="61" alt="wp354" src="https://github.com/user-attachments/assets/a0177007-2b2d-48f8-b4b0-f9abd90ef351" />
+<img width="287" height="61" alt="wp backend" src="https://github.com/user-attachments/assets/627e1ff4-f480-449d-a299-9b887402c9f6" />
+
+![wpfront](https://github.com/user-attachments/assets/b3ae3745-5fda-44f2-b167-50aa9aed591e)
+
+* **Consistent Contributions:** [Insights/Contributors](https://github.com/bounswe/bounswe2026group5/graphs/contributors)
+

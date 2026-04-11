@@ -4,7 +4,7 @@
 - Extensive testing of backend pull requests against bugs.
 
 ### 2. Main Contributions:
-Developed backend infrastructure and APIs to communicate with the frontend, and contributed to milestone documentation deliverables.
+Developed backend infrastructure and APIs to communicate with the frontend, and contributed to milestone documentation deliverables. Contributed to lab deliverables both during and after the lab for proper project documentation and tracking.
 
 ### 3. Significant Issues (Top 3 per category):
 

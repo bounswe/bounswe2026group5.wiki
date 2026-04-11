@@ -9,14 +9,14 @@ Developed backend infrastructure and APIs to communicate with the frontend, and 
 ### 3. Significant Issues (Top 3 per category):
 
   - **Code-Related:**
-    - [Issue #105](https://github.com/bounswe/bounswe2026group5/pull/205): Implemented role based access control, as explained below in PR #205.
+    - [Issue #105](https://github.com/bounswe/bounswe2026group5/pull/105): Implemented role based access control, as explained below in PR #205.
     - [Issue #176](https://github.com/bounswe/bounswe2026group5/issues/176): Implemented mentor search & discovery, as explained below in PR #266.
     - [Issue #212](https://github.com/bounswe/bounswe2026group5/pull/212): Discovered a migration bug caused by duplicate database constraints after migration, and gave relevant information on what created the bug.
 
   - **Non-Code-Related:**
     - [Issue #61](https://github.com/bounswe/bounswe2026group5/pull/61): Created the sequence diagram for the Admin Ban Flow in the lab. Refined the diagram to add user reporting functionality after the lab.
     - [Issue #46](https://github.com/bounswe/bounswe2026group5/pull/46): Created the Scenario: Mentor Already Registered. Ensured that the scenario obeyed relevant requirements, and maximized requirement coverage in the scenario.
-    - [Issue #328](https://github.com/bounswe/bounswe2026group5/pull/291): Created the milestone demo backup videos in case of technical glitches during the presentation.
+    - [Issue #328](https://github.com/bounswe/bounswe2026group5/pull/328): Created the milestone demo backup videos in case of technical glitches during the presentation.
 
 ### 4. Pull Requests:
 

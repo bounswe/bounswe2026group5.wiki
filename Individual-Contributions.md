@@ -33,31 +33,40 @@
 
 ## Göksel Deniz Çelik (Backend)
 ### 1. Responsibilities:
+- Setting up and maintaining the CI/CD pipeline for automated backend and frontend testing.
+- Designing and implementing backend database schema and API endpoints for the core mentorship workflow.
+- Writing comprehensive unit and integration tests for backend endpoints.
 
 ### 2. Main Contributions:
+
+Set up the GitHub Actions CI/CD pipeline and PR template that became the team's standard workflow. Converted the profile location field to PostGIS for geospatial support. Implemented the full mentorship request and match flow API with 35 unit and integration tests.
 
 ### 3. Significant Issues (Top 3 per category):
 
   - **Code-Related:**
-
-    - [Issue #ID]: [Brief explanation]
-
-    - [Issue #ID]: [Brief explanation]
+       
+    - [Issue #103](https://github.com/bounswe/bounswe2026group5/issues/103) & [Issue #104](https://github.com/bounswe/bounswe2026group5/issues/104): Set up the GitHub Actions CI/CD pipeline for automated backend and frontend testing, and added the PR template adopted as the team standard.
+    - [Issue #161](https://github.com/bounswe/bounswe2026group5/issues/161): Converted the profile location field from a plain text field to a PostGIS PointField with GIS dependencies, a custom serializer, and seed coordinates.
+    - [Issue #137](https://github.com/bounswe/bounswe2026group5/issues/137): Implemented the mentorship request and match workflow API endpoints including request creation, mentor accept/reject flow, and active match listing.
 
   - **Non-Code-Related:**
-
-    - [Issue #ID]: [Brief explanation]
+    - [Issue #289](https://github.com/bounswe/bounswe2026group5/issues/289): Created the Communication Plan documenting team channels, meeting cadence, and escalation paths.
+    - [Issue #292](https://github.com/bounswe/bounswe2026group5/issues/292): Co-authored the Project Plan document covering milestone timelines and deliverables.
+    - [Issue #293](https://github.com/bounswe/bounswe2026group5/issues/293): Co-authored the Responsibility Assignment Matrix tracking contributor and reviewer assignments across all MVP issues and PRs.
 
 ### 4. Pull Requests:
 
-  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+  - [PR #130](https://github.com/bounswe/bounswe2026group5/pull/130): Added GitHub Actions CI pipeline with parallel backend (PostgreSQL service container + Django tests) and frontend (Node.js build + tests) jobs. Fixed Python 3.12 and Node.js 20 compatibility in a follow-up commit.
 
-    - [Description of test] - [Link to test file]
+
+  - [PR #231](https://github.com/bounswe/bounswe2026group5/pull/231): Replaced the plain-text location field with a geography-enabled PostGIS PointField. Added GIS dependencies to Docker, CI, and Django settings, and a custom `LocationField` serializer for `{latitude, longitude}` JSON input.
+
+  - [PR #242](https://github.com/bounswe/bounswe2026group5/pull/242): Implemented four mentorship request and match API endpoints with serializers, permission and workflow validation, and OpenAPI documentation. Includes 35 unit and integration tests covering authentication, edge cases, and constraint errors.
+    - Test file: [backend/mentorship/tests.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/mentorship/tests.py)
 
 ### Additional Information
 
-[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
-
+- Took on the mentor role during the milestone demo presentation and answered audience questions. Reviewed a lot of PR's carefully.
 ---
 ## Mehmet Ali Özdemir (Backend)
 ### 1. Responsibilities:

@@ -22,6 +22,11 @@
   - [PR #266](https://github.com/bounswe/bounswe2026group5/pull/266): This update implemented mentor search & discovery backend API. - There was a problem with duplicate returns, which I fixed per my teammate's review.
     - The test coverage includes: Unauthenticated requests, filtering by fields/profile information, profile ordering - [Link to test file](https://github.com/bounswe/bounswe2026group5/blob/main/backend/profiles/tests.py)
 
+- [PR #209](https://github.com/bounswe/bounswe2026group5/pull/209): This PR complements the Pull Request template by adding a notes section to communicate various situations that do not already have a dedicated field to strengthen intergroup communication.
+
+- [PR #205](https://github.com/bounswe/bounswe2026group5/pull/205): This update adds backend role-based access controls for the quest, user, and admin roles. It defines the user access levels, confines guests in pages open to the public, allows for non-guest users to access mentorship-specific requests, and allows user setting editing. Additionally, restricts access to admin pages for non-admin users. Standard error codes are returned upon unauthorized access attempts. Banned accounts are also partially dealt with in this PR.
+  - The test coverage includes: Admin-only access to admin endpoints, token refresh for banned users, profile editing requiring authentication. - [Link to test file](https://github.com/bounswe/bounswe2026group5/backend/accounts/tests.py).
+
 ### Additional Information
 
 - I spent the first week researching the technologies used in our project as this project is the first of its kind for me.

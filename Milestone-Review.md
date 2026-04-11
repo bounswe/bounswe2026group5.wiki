@@ -58,7 +58,7 @@ Following the presentation of the MVP Demo to the customers, several feedbacks w
 | [Communication Plan](Communication-Plan)                   | ☑️ |
 | [Responsibility Assignment Matrix](Responsibility-Assignment-Matrix)     | ☑️ |
 | [Prerelease](https://github.com/bounswe/bounswe2026group5/releases/tag/mvp-milestone)                           | ☑️ |
-| [Milestone Review](Milestone-Reeview)                     | ☑️  |
+| [Milestone Review](Milestone-Review)                     | ☑️  |
 | [Individual Contributions](Individual-Contributions)             | ☑️  |
 
 Requirements, class diagrams, and scenarios were created during lab hours, while the project plan, communication plan, and RAM were created as part of the milestone deliverables due to them not being directly covered in the lab.

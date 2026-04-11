@@ -20,6 +20,7 @@
   <li><a href="Milestone-Demo-Backup">MVP Demo Backup</a></li>
   <li><a href="Milestone-Feedback-Report">MVP Feedback Report</a></li>
   <li><a href="Milestone-Review">MVP Milestone Review</a></li>
+  <li><a href="Individual-Contributions">MVP Individual Contributions</a></li>
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

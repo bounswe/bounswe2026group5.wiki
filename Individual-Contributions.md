@@ -4,6 +4,7 @@
 - Extensive testing of backend pull requests against bugs.
 
 ### 2. Main Contributions:
+Developed backend infrastructure and APIs to communicate with the frontend, and contributed to milestone documentation deliverables.
 
 ### 3. Significant Issues (Top 3 per category):
 

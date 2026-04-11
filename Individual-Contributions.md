@@ -70,33 +70,57 @@ Developed backend infrastructure and APIs to communicate with the frontend, and 
 ### Additional Information
 
 - Took on the mentor role during the milestone demo presentation and answered audience questions. Reviewed a lot of PR's carefully.
+
 ---
+
 ## Mehmet Ali Özdemir (Backend)
 ### 1. Responsibilities:
 
+- Organizing team workflows and meticulously managing the Agile process by tracking issues, sprint progress, and task assignments on the GitHub Projects board.
+- Acting as the team maintainer, coordinating feature integrations across 8 members, and conducting rigorous Pull Request (PR) reviews.
+- Developing and maintaining backend APIs using Django REST Framework for seamless backend-frontend communication.
+- Managing DevOps operations, including server configuration, containerization, and deployment on Google Cloud Platform (GCP).
+- Designing and optimizing database schemas using PostgreSQL.
+- Writing automated tests for backend endpoints to ensure system reliability and stability.
+- Continuously updating and organizing project documentation, requirements, and UML diagrams on the team Wiki.
+
 ### 2. Main Contributions:
+
+- Led task management and team organization by actively maintaining the GitHub Projects board, ensuring all team members had clear responsibilities which kept the milestone development on schedule.
+- Successfully orchestrated the MVP deployment process by setting up a GCP Compute Engine instance, utilizing Docker for containerization, configuring Nginx, and securing the platform's domain with SSL via Certbot.
+- Played a key role in aligning the current system implementation with the architectural design by actively refactoring UML diagrams and requirement specifications on the Wiki.
+- Facilitated the parallel development workflow in the final weeks of the milestone by accelerating backend feature implementations and acting as a bridge between teams to resolve API contract discrepancies.
 
 ### 3. Significant Issues (Top 3 per category):
 
-  - **Code-Related:**
+- **Code-Related:**
+  - **[Issue #224](https://github.com/bounswe/bounswe2026group5/issues/224):** Deploy MVP Baseline to Staging/Production Environment. Configured the CI/CD pipeline for automated builds and deployed the initial application baseline to a live hosting environment, ensuring the team could test the end-to-end flow in a production-like environment.
+  - **[Issue #137](https://github.com/bounswe/bounswe2026group5/issues/137):** Implement Database Schema and Models for Request Flow. Designed and implemented the core PostgreSQL database models (mentorship_request, match). Defined exact fields, Foreign Key / Many-to-Many relationships, database-level constraints, and created seed data scripts for local development.
+  - **[Issue #132](https://github.com/bounswe/bounswe2026group5/issues/232):** Implement Mentorship Request & Match Workflow API endpoints. Defined the detailed scope, acceptance criteria, state logic, and endpoint specifications (GET/POST routes for requests and matches) to establish the core product flow, guiding its implementation and ensuring workflow constraints were met.
 
-    - [Issue #ID]: [Brief explanation]
-
-    - [Issue #ID]: [Brief explanation]
-
-  - **Non-Code-Related:**
-
-    - [Issue #ID]: [Brief explanation]
+- **Non-Code-Related:**
+  - **[Issue #258](https://github.com/bounswe/bounswe2026group5/issues/224):** Adjusted and aligned project requirements with the current system implementation. Added new requirements to ensure that the implementation consistency across the requirements and UML diagrams.
+  - **[Issue #255](https://github.com/bounswe/bounswe2026group5/issues/137):** Updated the project Class Diagram to accurately reflect the latest backend and frontend domain model changes. Added newly introduced entities, corrected relationships and multiplicities, and ensured naming consistency with the actual application code.
+  - **[Issue #244](https://github.com/bounswe/bounswe2026group5/issues/232):** Authored the official "MVP Plan" Wiki page to serve as the central source of truth for the initial release. Outlined the core user flows, execution phases, and a strict scope matrix (In vs. Out) to establish clear success criteria and prevent feature creep.
 
 ### 4. Pull Requests:
 
-  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+- **[PR #310](https://github.com/bounswe/bounswe2026group5/pull/310):** Resolved Issue [#224](https://github.com/bounswe/bounswe2026group5/issues/224) by successfully deploying the MVP to a Google Cloud Platform Compute Engine (VM) without breaking the local development environment. Configured vite.config.ts for production domains (neighborship.app), set up an Nginx reverse proxy (default.conf) for HTTP to HTTPS redirection, and created a separate docker-compose.prod.yml to handle SSL certificates and the Nginx service.
+  - _Test:_ Verified changes locally directly on the GCP VM to ensure the build compiled without errors and the environment variables were securely handled outside of version control.
+- **[PR #207](https://github.com/bounswe/bounswe2026group5/pull/207):**  Resolved Issue [#119](https://github.com/bounswe/bounswe2026group5/issues/119) by implementing username-scoped DRF endpoints (GET, POST, PUT, PATCH, DELETE) for mentor availability slot management. Added robust serializers with strict validation (e.g., preventing past dates, ensuring endTime > startTime) and enforced strict authorization rules so only the profile owner can modify their slots.
+  - _Test:_ Added comprehensive integration tests covering create/read/update/delete flows, validation errors, ownership/permission checks, and username-scoped routing behavior. Test file: [backend/mentorship/tests.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/mentorship/tests.py)
+- **[PR #194](https://github.com/bounswe/bounswe2026group5/pull/194):** Resolved Issue [#136](https://github.com/bounswe/bounswe2026group5/issues/136) by building the initial Profiles API surface for self-service profile management via username-based routing (GET and PATCH). Implemented strict ownership checks for profile updates and integrated public visibility behavior, ensuring private profiles remain hidden from non-owners.
+  - _Test:_ Wrote integration tests verifying both success and failure cases (HTTP 200, 400, 401, 404). Fixed type-checking issues in test suites and permission typing to maintain strict codebase standards. Test file: [backend/profiles/tests.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/profiles/tests.py)
 
-    - [Description of test] - [Link to test file]
 
-### Additional Information
+### Additional Information:
 
-[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+- Took the lead in weekly synchronization meetings, organizing the team's agenda and proactively tracking progress via GitHub Projects to prevent workflow bottlenecks.
+- Served as the main gatekeeper for Group 5's repository health by carefully reviewing PRs to prevent merge conflicts and strictly enforcing the branching strategy.
+- Prepared the live environment and the unaltered release candidate (`mvp-milestone` prerelease) ahead of time, ensuring a smooth and bug-free MVP demo presentation.
+- Acted as the official note-taker during the MVP milestone demo presentation, systematically capturing customer feedback and questions to guide the next iteration of development.
+- Actively guided database and API design decisions during development to minimize blockers between the frontend and backend sub-teams.
+
 
 ---
 

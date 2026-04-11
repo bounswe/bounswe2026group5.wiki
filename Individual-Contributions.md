@@ -38,8 +38,7 @@
 
 ### 2. Main Contributions:
 
-Set up the GitHub Actions CI/CD pipeline and PR template that became the team's standard workflow. Converted the profile location field to PostGIS for geospatial support. Implemented the full mentorship request and match flow API with 35 unit and integration tests.
-
+Developed backend infrastructure and APIs to communicate with the frontend, and contributed to milestone documentation deliverables.
 ### 3. Significant Issues (Top 3 per category):
 
   - **Code-Related:**

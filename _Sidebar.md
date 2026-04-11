@@ -18,6 +18,8 @@
   <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
   <li><a href="MVP-Deliverables">MVP Deliverables</a></li>
   <li><a href="Milestone-Demo-Backup">MVP Demo Backup</a></li>
+  <li><a href="Milestone-Feedback-Report">MVP Feedback Report</a></li>
+  <li><a href="Milestone-Review">MVP Milestone Review</a></li>
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

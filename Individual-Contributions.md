@@ -249,13 +249,13 @@ Contributed to the frontend by building the foundational Profile Page, ensuring 
 
   - **Code-Related:**
 
-    - [Issue #109] : Designed and implemented the initial Profile Page UI, creating a clean layout for user bios, skills, and roles.
+    - [Issue #109](): Designed and implemented the initial Profile Page UI, creating a clean layout for user bios, skills, and roles.
 
   - **Non-Code-Related:**
 
     - [Issue #113]: Managed the creation and population of the Weekly Meeting 5 wiki page, documenting team decisions and progress.
  
-    - [Issue #163]: Drafted the technical requirements and task breakdown for Profile Edit functionality.
+    - [Issue #163](https://github.com/bounswe/bounswe2026group5/issues/163): Drafted the technical requirements and task breakdown for Profile Edit functionality.
    
     - [Issue #249]: Participated in the review and testing of the final Profile Edit implementation to ensure UI consistency.
 

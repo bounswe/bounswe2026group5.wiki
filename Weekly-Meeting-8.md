@@ -49,8 +49,8 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Create and populate 4 demo accounts with realistic mock data | Ebubekir Erden | April 8 | Pending |
-| Rehearse the individual scripts and finalize the 8-minute timing | Mehmet Ali, Barkın, Turgut, Göksel | April 8 | Pending |
+| Create and populate 4 demo accounts with realistic mock data | Ebubekir Erden | April 8 | Done |
+| Rehearse the individual scripts and finalize the 8-minute timing | Mehmet Ali, Barkın, Turgut, Göksel | April 8 | Done |
 
 ---
 

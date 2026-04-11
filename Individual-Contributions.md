@@ -170,31 +170,35 @@ The Docker Compose setup became the standard development workflow adopted by the
 ---
 
 ## İnan Kazancı (Frontend)
+
 ### 1. Responsibilities:
+Main responsible person from frontend. I choose the frameworks and tools to use in both mobile and web. Did plenty of work both in reviewing and coding.
 
 ### 2. Main Contributions:
+I initialized the frontend with TanStack Router and React, and also installed React Query later. I laid the ground for the web (made the first page) and set up the Typography system, ShadCN UI component system, and the first queries in the web. Implemented the profile page and login page in web. Additionally, every page, data, and system in the frontend was connected to the backend by me (search functionality, available slots, profile, etc.). Also played a significant role in reviewing implementations in web frontend and mobile. Throughout the process, I was in close contact with Mehmet Ali, and pushed him to revise quite a few backend endpoints. :)
 
 ### 3. Significant Issues (Top 3 per category):
 
-  - **Code-Related:**
+- **Code-Related:**
 
-    - [Issue #ID]: [Brief explanation]
+  - [Issue #172](https://github.com/bounswe/bounswe2026group5/issues/172): Profile page updated to reflect its true purpose. Varying views depending on whether the user is a mentor or mentee, edit modals, availability slot view (Availability Calendar component), and title displayed as expected.
+  - [Issue #177](https://github.com/bounswe/bounswe2026group5/issues/177): Most challenging issue, probably. Implemented persistent auth. It's not overly complex, but it's tricky since it sets the foundation for how React Query is used throughout the app.
+  - [Issue #227](https://github.com/bounswe/bounswe2026group5/issues/227): Connected the web application with the relevant search endpoint and made a couple of UI adjustments along the way.
 
-    - [Issue #ID]: [Brief explanation]
+- **Non-Code-Related:**
 
-  - **Non-Code-Related:**
-
-    - [Issue #ID]: [Brief explanation]
+  - [Issue #17](https://github.com/bounswe/bounswe2026group5/issues/17): Created the meeting notes template.
+  - [Issue #45](https://github.com/bounswe/bounswe2026group5/issues/45): Finalized the use case diagram and merged it with Mehmet Ali and Ebubekir.
+  - [Issue #62](https://github.com/bounswe/bounswe2026group5/issues/62): Created the sequence diagram for the edit profile use case.
 
 ### 4. Pull Requests:
-
-  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
-
-    - [Description of test] - [Link to test file]
+(writing only 1 for the sake of simplicity)
+- [PR #287](https://github.com/bounswe/bounswe2026group5/pull/287): *(Related to [Issue #227](https://github.com/bounswe/bounswe2026group5/issues/227))* Connected the discover page with the backend API.
+  - Manually tested by populating the database and filtering/searching through mentors.
 
 ### Additional Information
 
-[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+I reviewed a lot of PRs. Even though I didn't have the time or energy to write all of the frontend myself, I wanted to be *aware* of every aspect of it. Especially in web, where I didn't want any code in the repo that wasn't written or reviewed by me, so I could debug quickly if needed.
 
 ---
 

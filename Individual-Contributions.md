@@ -253,11 +253,19 @@ Helped in web development and mobile development. Created register page which is
 
 - **Non-Code-Related:**
 	- [Issue #41](https://github.com/bounswe/bounswe2026group5/issues/41): Participating the customer meeting and updating the wiki page based on taken notes during the meeting.
+        - [Issue #42](https://github.com/bounswe/bounswe2026group5/issues/42): Participating the stakeholder meeting and creating the relevant wiki page.
+        - [Issue #58](https://github.com/bounswe/bounswe2026group5/issues/58): Drawing the sequence diagram and creating the related wiki page.
 
 ### 4. Pull Requests:
 
 - [PR #243](https://github.com/bounswe/bounswe2026group5/pull/243): This update implements the comprehensive connections interface, enabling users to view their entire mentorship network in one place. The update features dynamic skill filtering and 'Load More' pagination. 
 	- Connections page Unit test - [connections.test.tsx](https://github.com/bounswe/bounswe2026group5/blob/dev/web/src/routes/_authorized/__tests__/connections.test.tsx)
+
+- [PR #198](https://github.com/bounswe/bounswe2026group5/pull/198): This update introduces the Discover Page, enabling mentees to search and filter mentor profiles through a responsive grid interface. It features a robust filtering system with real-time text search and a dynamic skill-selection panel.
+
+	- Discover page Unit test - [discover.test.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/discover.test.tsx)
+
+- [PR #290](https://github.com/bounswe/bounswe2026group5/pull/290): This update builds the Connections tab from scratch for the mobile app with backend connections via React queries.
 
 ### Additional Information
 

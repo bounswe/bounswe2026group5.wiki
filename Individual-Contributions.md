@@ -104,7 +104,7 @@ Developed backend infrastructure and APIs to communicate with the frontend, and 
 
 ### 2. Main Contributions:
 
-Helped mostly in mobile app design and functionality. Created many pages with backend connections in mobile app. Also, helped web by creating dashboard and schedule page designs. 
+I mostly worked at mobile development. Initialized mobile folder with according to our tech stack, designed modular profile, schedule, dashboard, discovery, settings and getting to know you pages in mobile. Also, write react queries to connect them to common backend. I added test files where applicable. In website, I did the initial designs of schedule and dashboard pages. I also helped class diagram initialization, preparing sequence, use case diagrams and scenarios with mock images. 
 
 ### 3. Significant Issues (Top 3 per category):
 
@@ -132,7 +132,7 @@ Helped mostly in mobile app design and functionality. Created many pages with ba
      
 
 ### Additional Information
-Helped the team by navigating through mobile app features from computer during presentation
+I helped the team by navigating through mobile app features from computer during presentation to ensure seamless cooperation between presentation and speakers.
 
 --- 
 

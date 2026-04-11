@@ -238,29 +238,35 @@ Helped in web development and mobile development. Created register page which is
 
 ## Mehmet Emin Algül (Frontend)
 ### 1. Responsibilities:
+- Designing and implementing the core user profile interface for the web platform.
+- Developing the mentee-side mentorship booking workflow, including request modals and session viewing.
+- Maintaining project documentation and weekly progress tracking on the wiki.
 
 ### 2. Main Contributions:
+Contributed to the frontend by building the foundational Profile Page, ensuring it supports the dual role requirements (Mentee-Mentor).
 
 ### 3. Significant Issues (Top 3 per category):
 
   - **Code-Related:**
 
-    - [Issue #ID]: [Brief explanation]
-
-    - [Issue #ID]: [Brief explanation]
+    - [Issue #109] : Designed and implemented the initial Profile Page UI, creating a clean layout for user bios, skills, and roles.
 
   - **Non-Code-Related:**
 
-    - [Issue #ID]: [Brief explanation]
+    - [Issue #113]: Managed the creation and population of the Weekly Meeting 5 wiki page, documenting team decisions and progress.
+ 
+    - [Issue #163]: Drafted the technical requirements and task breakdown for Profile Edit functionality.
+   
+    - [Issue #249]: Participated in the review and testing of the final Profile Edit implementation to ensure UI consistency.
 
 ### 4. Pull Requests:
 
-  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
+  - [PR #152]: (https://github.com/bounswe/bounswe2026group5/pull/152): Developed and integrated the foundational Profile Page for the web platform, supporting both authenticated and guest viewing modes. (4 files)
 
     - [Description of test] - [Link to test file]
 
 ### Additional Information
 
-[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
-
+Active in the deliverable preparation phase for Milestone 1, focusing on ensuring the web UI was polished for the live demo.
+Contributed to the "Lab 7: MVP Demo Plan" by defining user scenarios for the profile setup flow.
 ---

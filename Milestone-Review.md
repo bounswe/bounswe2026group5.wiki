@@ -136,7 +136,8 @@ This strategy combines functional regression verification (pass/fail outcomes) w
 
 ### D6.4.2 Test Execution Reports
 
-All HTML/XML test report artifacts are included in the prerelease assets. It can be downloaded via clicking [this](https://release-assets.githubusercontent.com/github-production-release-asset/1148153502/fea8385e-b208-4bb0-a8d7-51c865eb90dc?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-04-11T14%3A18%3A24Z&rscd=attachment%3B+filename%3Dtest-reports.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-04-11T13%3A17%3A26Z&ske=2026-04-11T14%3A18%3A24Z&sks=b&skv=2018-11-09&sig=EPGBT4lpyqorM60cFZhicQ0rPpls9YFPLkQTgNm3%2Fps%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc3NTkxNDAxNSwibmJmIjoxNzc1OTEzNzE1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.dbHTvSEia_0cIXAQQJ-n0oYThaXHTv8HFzLnzTl7T3s&response-content-disposition=attachment%3B%20filename%3Dtest-reports.zip&response-content-type=application%2Foctet-stream) link.
+All HTML/XML test report artifacts are included in the prerelease assets. It can also be downloaded via clicking below:
+- [test-reports.zip](https://github.com/user-attachments/files/26647907/test-reports.zip)
 
 Backend API
 

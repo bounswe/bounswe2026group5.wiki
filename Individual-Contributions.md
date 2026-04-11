@@ -204,30 +204,35 @@ I reviewed a lot of PRs. Even though I didn't have the time or energy to write a
 
 ## Enes Öztürk (Frontend)
 ### 1. Responsibilities:
+- Creating designs of first part of the register page connections, and discover pages of website
+
+- Creating designs of register, login, connections pages in mobile app
+
+- Integrating backend with mobile app's connections, register and login pages; writing react queries
 
 ### 2. Main Contributions:
+Helped in web development and mobile development. Created register page which is before the getting to know part of registration process, discover page, and connections page in the web. Also created register, login, connections pages with backend connections in the mobile app.
+
 
 ### 3. Significant Issues (Top 3 per category):
 
-  - **Code-Related:**
+- **Code Related:**
+	- [Issue #246](https://github.com/bounswe/bounswe2026group5/issues/246): Implementing the connection page in the mobile app which mentees can see their mentors and mentors can see their mentees also their messages. Also connecting the page with backend API's via the React queries.
+	- [Issue #168](https://github.com/bounswe/bounswe2026group5/issues/168): Implementing the discover page in the web which users can see other mentees or mentors based on their relevant skills. There is also a filter mechanism in terms of name, surname, skills field.
+	- [Issue #178](https://github.com/bounswe/bounswe2026group5/issues/178): Implementing the login page in the mobile app.
 
-    - [Issue #ID]: [Brief explanation]
-
-    - [Issue #ID]: [Brief explanation]
-
-  - **Non-Code-Related:**
-
-    - [Issue #ID]: [Brief explanation]
+- **Non-Code-Related:**
+	- [Issue #41](https://github.com/bounswe/bounswe2026group5/issues/41): Participating the customer meeting and updating the wiki page based on taken notes during the meeting.
 
 ### 4. Pull Requests:
 
-  - [PR #ID]: [Description] - [Conflict Resolution if applicable]
-
-    - [Description of test] - [Link to test file]
+- [PR #243](https://github.com/bounswe/bounswe2026group5/pull/243): This update implements the comprehensive connections interface, enabling users to view their entire mentorship network in one place. The update features dynamic skill filtering and 'Load More' pagination. 
+	- Connections page Unit test - [connections.test.tsx](https://github.com/bounswe/bounswe2026group5/blob/dev/web/src/routes/_authorized/__tests__/connections.test.tsx)
 
 ### Additional Information
 
-[Listing contributions which may be technical or non-technical that helped your team perform well during the demo could be a good idea]
+- I took the notes about feedback and customer reactions during the milestone demo presentation.
+- I participated in the stakeholder meeting and asked relevant questions regarding the project requirements.
 
 ---
 

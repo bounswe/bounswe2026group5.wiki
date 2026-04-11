@@ -210,8 +210,8 @@ We utilized a structured branching strategy to maintain code stability. The repo
 
 * **Task Management:**
 
-<img width="1919" height="868" alt="backlog" src="https://github.com/user-attachments/assets/55c7ec53-9b37-4327-9c68-409cb71f089c" />
-<img width="1919" height="862" alt="board" src="https://github.com/user-attachments/assets/8b50baab-36c1-4f80-bcbd-1306d08f492b" />
+  - [GitHub Projects Backlog](https://github.com/orgs/bounswe/projects/140/views/1)
+  - [GitHub Projects Board](https://github.com/orgs/bounswe/projects/140/views/2)
 
 * **Team Communication:**
 

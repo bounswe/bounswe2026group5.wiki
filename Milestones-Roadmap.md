@@ -31,7 +31,7 @@ The Minimum Viable Product (MVP) release of the Campus-Neighborhood Mentorship N
 
 ---
 
-## Milestone 2: Core Interaction & Communication
+## Milestone 2: Core Interaction & Communication & Notifications
 
 **Description:**
 Building upon the MVP's foundational matching system, this milestone focuses on completing the interaction loop between mentors and mentees. The primary goal is to establish a functional communication layer, allowing users to exchange messages, schedule sessions, and evaluate each other without ever needing to leave the platform.
@@ -45,6 +45,9 @@ Building upon the MVP's foundational matching system, this milestone focuses on 
 **Scheduling & Calendar Integration (Core)**
 *   Implementation of user availability schedules and an interactive calendar view for upcoming sessions.
 *   Workflow for rescheduling and canceling mentorship sessions.
+
+**Notifications System**
+*   In-app (or email) notification mechanism triggered by messages, matches, and calendar events.
 
 **Enhanced Discovery & UI (Core)**
 *   Implementation of dynamic UI lists (e.g., "Recently Added Listings," "Popular Mentors") to improve home page engagement.

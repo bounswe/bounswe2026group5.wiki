@@ -44,3 +44,6 @@
 
 - **Context:** We are finalizing the primary methods users will use to discover mentors on the platform. The system currently supports manual search and filtering based on user-defined criteria.
 - **Question:** Is an automated, algorithm-based recommendation system a strict requirement for this project, or is a robust manual search and filter system sufficient for the platform's needs?
+
+## 💬 Discussion Summary
+(to be filled)

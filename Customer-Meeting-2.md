@@ -2,7 +2,7 @@
 
 | 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
 | ------- | ------------ | ------- | -------------- |
-| April 15, 2026 | AVŞ Seminar Room | 18:00 - 18:40 | Mehmet Ali Özdemir |
+| April 15, 2026 | AVŞ Seminar Room | 18:00 - 18:40 | Enes Öztürk |
 
 ## 📋 Agenda
 
@@ -45,5 +45,44 @@
 - **Context:** We are finalizing the primary methods users will use to discover mentors on the platform. The system currently supports manual search and filtering based on user-defined criteria.
 - **Question:** Is an automated, algorithm-based recommendation system a strict requirement for this project, or is a robust manual search and filter system sufficient for the platform's needs?
 
-## 💬 Discussion Summary
-(to be filled)
+
+## Meeting Overview and General Decisions
+
+### UI/UX and Functional Improvements
+* **Success and Failure Messages:** The team identified a lack of feedback messages for actions like sending requests or form errors. It was decided to implement these before the next milestone
+* **Input Validation:** A need for stricter input and form validation was noted, specifically regarding special characters and numeric names.
+* **Username Management:** Currently, profiles use auto-generated usernames based on emails in the URL. The team decided to allow users to manually change their usernames during the "get to know you" phase.
+* **Cancellation and Accountability:** To prevent "troll" accounts from canceling sessions without reason, the team discussed using a feedback/rating system or a point system to maintain quality.
+
+### Technical and Backend Decisions
+* **Security:** SQL injection was discussed, but it was noted that the Django framework handles this natively, so no additional implementation is required.
+* **Backend Complexity:** The team agreed to simplify the backend and API structure by prioritizing essential features over complex role-switching mechanics for the current phase.
+
+---
+
+## Specific Project Questions
+
+### 1. Communities and Isolation (Campuses/Neighborhoods)
+* **Decision:** The platform should focus on **community building** rather than strict isolation. While location-based filtering (e.g., within 10–15km) will be implemented, making communities entirely closed was discouraged. 
+* **Implementation:** Groups should function more as a way to facilitate real-world encounters and events, such as community-wide workshops or "virtual communities" to bridge gaps.
+
+### 2. The Dual-Role User Dilemma (Mentor & Mentee)
+* **Decision:** For the current milestone, a user will have **one role per account**. 
+* **Reasoning:** Implementing a "toggle" or "change role" feature within a single account was found to complicate the database, API, and UI routing significantly.
+* **Acceptance:** While the supervisor mentioned it is doable in the future, for now, users requiring both roles will need separate accounts or different emails.
+
+### 3. Necessity of Password Resets & Email Confirmations
+* **Decision:** These are **not a high priority** for the "essence" of the project right now. 
+* **Strategy:** While users expect these features in a final product, the team was advised to focus on core features first. If development time allows (estimated at about one day), they can be added at the very end of the cycle.
+
+### 4. Concurrent Mentorship Limits
+* **Mentees:** There is no strict hard limit on active mentors. However, the system should include **notifications or warnings** if a mentee is becoming overloaded.
+* **Mentors:** A **Many-to-Many** structure is confirmed. Instead of hard capacity limits, the team prefers a natural balancing system where mentor ratings and feedback will decrease if they take on too many mentees and fail to provide quality guidance.
+
+### 5. Match Tracking "Time Tunnel" (Situation Tracking)
+* **Data Points:** The tunnel should visualize both the **human dimension** and **achievements**. 
+* **Vital Information:** It should track specific encounters (e.g., meeting for coffee), session dates, milestones reached, and general progress over time (e.g., from learning basic code to working at a specific company). This serves as a "life journey" log for both parties.
+
+### 6. Algorithmic Recommendations Requirement
+* **Decision:** An automated algorithm is **not a strict requirement** at this stage. 
+* **Sufficient System:** A robust **manual search and filter system** based on skills, location (15km radius), and community tags is considered sufficient for discovery[. Simple skill-based matching could be added as a minor feature later.

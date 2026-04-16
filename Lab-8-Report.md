@@ -26,7 +26,7 @@
   
 ### Mehmet Ali Özdemir
 - Updated requirements based on customer meeting 2 feedback [#353](https://github.com/bounswe/bounswe2026group5/issues/353)
-- Filled start date, end date, size, priority of issue in backlog via Github Projects.
+- Filled priority, size, estimated time taken, start date, end date fields of issues in backlog via Github Projects.
 
 ### Mehmet Algül
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).

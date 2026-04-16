@@ -17,6 +17,7 @@
 
 ### Enes Öztürk
 - Updated milestones roadmap wiki page based on customer meeting 2 feedback [#355](https://github.com/bounswe/bounswe2026group5/issues/355)
+- Created issues [#357](https://github.com/bounswe/bounswe2026group5/issues/357), [#359](https://github.com/bounswe/bounswe2026group5/issues/359), [#361](https://github.com/bounswe/bounswe2026group5/issues/361), [#365](https://github.com/bounswe/bounswe2026group5/issues/365), [#367](https://github.com/bounswe/bounswe2026group5/issues/367)
 
 ### Göksel Deniz Çelik
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).

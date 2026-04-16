@@ -33,7 +33,7 @@
 ##### 1.1.1.2 Users
 
 - 1.1.1.2.1 Users shall be able to authenticate using an email and password.
-- 1.1.1.2.2 Users shall be able to act as a mentor, a mentee, or both simultaneously.
+- 1.1.1.2.2 An user shall have only one role (Mentor or Mentee) per account. Users wishing to perform both roles must register with separate email addresses.
 - 1.1.1.2.3 Users shall be able to have multiple mentorship relationships concurrently.
 
 ##### 1.1.1.3 Admins
@@ -127,7 +127,7 @@
 #### 1.1.10 Session and Role Context
 
 - 1.1.10.1 The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags).
-- 1.1.10.2 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.
+~~- 1.1.10.2 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.~~
 
 ---
 
@@ -149,6 +149,29 @@
 - 1.1.12.4 The system shall allow cancellation of booked slots only by authorized users (e.g., booked mentee and/or slot owner).
 - 1.1.12.5 The system shall preserve booking metadata (e.g., who booked and when booked) for booked slots.
 
+---
+
+#### 1.1.13 UI/UX & Feedback
+
+- 1.1.13.1 The system shall provide clear success and failure notifications (e.g., Toast messages or alerts) for all key actions, such as sending mentorship requests, profile updates, or form errors.
+- 1.1.13.2 The system shall enforce stricter validation on all forms to prevent the use of special characters in name fields and numeric-only names.
+
+---
+
+#### 1.1.14 "Time Tunnel" (Situation Tracking)
+
+- 1.1.14.1 The system shall provide a "Time Tunnel" interface for matches to visualize their mentorship history.
+- 1.1.14.2 The Time Tunnel shall display specific data points including session dates, major milestones (e.g., "Learned Python basics," "Hired at Tech Corp"), and human-dimension encounters (e.g., "Met for coffee").
+
+---
+
+#### 1.1.15 Accountability & Moderation
+
+- 1.1.15.1 The system shall issue notifications or warnings to Mentees if they exceed a reasonable number of active mentorships, though no hard limit will be enforced.
+- 1.1.15.2 The system shall rely on a natural balancing mechanism where Mentor ratings and feedback reflect their capacity to handle multiple mentees.
+
+---
+
 ### 1.2 System Requirements
 
 #### 1.2.1 Mentorship Discovery
@@ -160,6 +183,8 @@
 - 1.2.1.5 The system should allow users to view mentor listings on an interactive map interface.
 - 1.2.1.6 The system should allow users to filter mentors by geographical distance or radius.
 - 1.2.1.7 The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors".
+- 1.2.1.8 The system shall treat "Groups" or "Campuses" as public tags to facilitate discovery and real-world encounters (e.g., workshops) rather than strictly isolated silos.
+- 1.2.1.9 The system shall support the creation of "virtual communities" to bridge geographical gaps between users with similar interests.
 
 ---
 
@@ -172,8 +197,8 @@
 
 #### 1.2.3 Forum
 
-- 1.2.3.1 The system may include a forum feature as a “nice-to-have” capability.
-- 1.2.3.2 If implemented, the forum shall support reading content by guests and posting by users.
+- 1.2.3.1 The system shall include a forum feature.
+- 1.2.3.2 The forum shall support reading content by guests and posting by users.
 
 ---
 

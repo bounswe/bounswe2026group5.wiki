@@ -123,6 +123,8 @@ The platform bridges the gap between university campuses and local communities b
 - [Project Plan](https://github.com/bounswe/bounswe2026group5/wiki/Project-Plan)
 - [Communication Plan](https://github.com/bounswe/bounswe2026group5/wiki/Communication-Plan)
 - [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group5/wiki/Responsibility-Assignment-Matrix)
+- [Use of Standards](https://github.com/bounswe/bounswe2026group5/wiki/Use-of-Standards)
+- [Project Retrospective](https://github.com/bounswe/bounswe2026group5/wiki/Project-Retrospective)
 
 ---
 

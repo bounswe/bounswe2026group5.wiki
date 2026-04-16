@@ -12,6 +12,7 @@
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).
 
 ### Ebubekir Sıddık Erden
+- Worked on the page use of standards [#356](https://github.com/bounswe/bounswe2026group5/issues/356).
 
 ### Enes Öztürk
 
@@ -19,6 +20,7 @@
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).
 
 ### İnan Kazancı
+- Worked on the page use of standards [#356](https://github.com/bounswe/bounswe2026group5/issues/356).
   
 ### Mehmet Ali Özdemir
 

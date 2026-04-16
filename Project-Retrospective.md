@@ -33,7 +33,7 @@ The team eventually resolved it with a different approach, but not before the de
 ### API and database design uncertainty
 A lack of exhaustive initial design for the database tables and API contracts meant that backend endpoints were frequently revised in response to frontend feedback like missing fields, parameter changes, and response shape mismatches. This created a reactive loop: mobile or web integration would reveal a gap, the backend would be updated, and the consuming side would need to adjust. Several backend issues were opened by the frontend team requesting such changes.
 
-### PR review bottlenecks.
+### PR review bottlenecks
 The mandatory peer review policy was the right call, but in practice reviews sometimes took 2–3 days. For tasks with dependencies, this effectively blocked progress.
 
 ### Schedule disruptions and initial velocity

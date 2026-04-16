@@ -127,7 +127,7 @@
 #### 1.1.10 Session and Role Context
 
 - 1.1.10.1 The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags).
-~~- 1.1.10.2 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.~~
+- ~~1.1.10.2 The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization.~~
 
 ---
 

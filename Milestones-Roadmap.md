@@ -96,7 +96,7 @@ This final phase focuses on expanding the project's scope, completing external i
 *   **Chronological Journey Log:** A dedicated UI to visualize the history of a mentorship match.
 *   **Milestone & Human Dimension Tracking:** Ability to log and view specific achievements (e.g., "Finished React Basics") and social milestones (e.g., "First Coffee Meeting").
 
-** Community & Discovery**
+**Community & Discovery**
 *   Refinement of location-based discovery to support a specific radius
 *   Implementation of **Community Tags** (Public Groups) to facilitate local encounters and virtual community bridging.
 

@@ -9,11 +9,32 @@ This document outlines the core industry standards adopted across our web, mobil
   * **Tailwind CSS:** Enforcing a minimum 4.5:1 text-to-background contrast ratio in the Tailwind config and utilizing `focus-visible` variants for clear keyboard navigation paths.
 
 ## 2. Web Semantics and Interactivity (W3C DOM & WAI-ARIA)
+
 * **Standard Selected:** W3C HTML5 Semantic DOM and WAI-ARIA (Web Accessibility Initiative - Accessible Rich Internet Applications) 1.2.
+
 * **Why we chose it:** Semantic HTML improves SEO and machine readability. ARIA bridges the gap where native HTML falls short in complex Single-Page Applications (SPAs).
-* **How we plan to integrate it:**
-  * Using structural tags (`<main>`, `<nav>`, `<article>`, `<section>`) over generic `<div>` containers in our React components.
-  * Applying dynamic ARIA states (e.g., `aria-expanded`, `aria-hidden`, `aria-live`) for custom interactive components like dropdowns and modal dialogs to communicate state changes to screen readers.
+
+* **Also** The World Wide Web Consortium (W3C) is essentially unescapable in modern web development, as it defines the fundamental building blocks of the web itself. Core concepts such as semantic HTML, the CSS box and layout models, and the Document Object Model (DOM) are all formal W3C standards. These are not optional features but the very mechanisms that enable structure, styling, and interactivity in our application. Their standardization ensures consistency across browsers, making them both indispensable and highly effective foundations for building robust and scalable web systems.
+
+---
+
+### *How we plan to integrate it:*
+
+* **Semantic HTML Usage:**
+  Using structural tags (`<main>`, `<nav>`, `<article>`, `<section>`) instead of generic `<div>` containers in our React components to provide meaningful document structure for both browsers and assistive technologies.
+
+* **DOM-Based Interactivity:**
+  Leveraging the DOM indirectly through React’s Virtual DOM to efficiently update UI components, manage user interactions (clicks, inputs), and ensure responsive and dynamic page behavior.
+
+* **ARIA for Accessibility:**
+  Applying dynamic ARIA attributes (e.g., `aria-expanded`, `aria-hidden`, `aria-live`) for custom components like dropdowns, modals, and tabs to communicate state changes to screen readers.
+
+* **CSS Box & Layout Model Compliance:**
+  Designing layouts using Tailwind CSS utilities that align with the W3C CSS box model (margin, border, padding, content) and modern layout systems (Flexbox, Grid) to ensure consistent rendering across different screen sizes and browsers.
+
+* **Event Handling Standards:**
+  Utilizing standardized DOM event mechanisms (e.g., `onClick`, `onChange`) within React to ensure predictable and consistent interaction behavior across platforms.
+
 
 ## 3. Structured Data (JSON-LD & Schema.org)
 * **Standard Selected:** Schema.org vocabularies formatted via W3C JSON-LD (JavaScript Object Notation for Linked Data).

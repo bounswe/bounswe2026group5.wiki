@@ -12,6 +12,10 @@ The team of eight adopted a workflow centered around weekly meetings on Google M
 
 
 ## What Went Well
+
+### Project initialization
+The project requirements, class diagrams, tech stack decisions and other initial considerations were created without much issue. Experienced members shared their experience with the rest of the team, which streamlined progress.
+
 ### Parallel development across platforms
 During the final two weeks, backend and frontend tracks ran simultaneously with minimal blocking. All three platforms delivered functional features in time for the demo, which required a level of coordination that paid off.
 
@@ -19,7 +23,7 @@ During the final two weeks, backend and frontend tracks ran simultaneously with 
 The team completed core implementation 3 days ahead of the deadline, which created space for deployment setup, manual testing, and demo preparation.
 
 ### Documentation
-Wiki pages, meeting notes, UML diagrams, and requirements were kept consistently up to date throughout the milestone.
+Wiki pages, meeting notes, UML diagrams, and requirements were kept consistently up to date throughout the milestone. This effort culminated in a clean and detailed project wiki.
 
 ### Infrastructure
 The project infrastructure was established early. Docker Compose and the GitHub Actions CI pipeline were in place within the first two weeks. This gave everyone a consistent local environment from the start and prevented environment-related bugs.

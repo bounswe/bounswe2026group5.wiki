@@ -33,3 +33,5 @@
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).
 
 ### Turgut Gürel
+
+- Created issues [#353](https://github.com/bounswe/bounswe2026group5/issues/353),[#355](https://github.com/bounswe/bounswe2026group5/issues/355), [#358](https://github.com/bounswe/bounswe2026group5/issues/358), [#360](https://github.com/bounswe/bounswe2026group5/issues/360), [#366](https://github.com/bounswe/bounswe2026group5/issues/366), [#368](https://github.com/bounswe/bounswe2026group5/issues/368)

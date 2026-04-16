@@ -13,6 +13,7 @@
 
 ### Ebubekir Sıddık Erden
 - Worked on the page use of standards [#356](https://github.com/bounswe/bounswe2026group5/issues/356).
+- Created issues [362](https://github.com/bounswe/bounswe2026group5/issues/362), [363](https://github.com/bounswe/bounswe2026group5/issues/363), [364](https://github.com/bounswe/bounswe2026group5/issues/364)
 
 ### Enes Öztürk
 

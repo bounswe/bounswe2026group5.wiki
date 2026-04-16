@@ -1,4 +1,4 @@
-# 📝 Meeting Notes: Phase 2 Synchronization
+# 📝 Meeting Notes: 
 
 | 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
 | ------- | ------------ | ------- | -------------- |

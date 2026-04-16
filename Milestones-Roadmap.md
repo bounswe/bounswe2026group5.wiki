@@ -40,7 +40,7 @@ Building upon the MVP's foundational matching system, this milestone focuses on 
 
 **Communication & Feedback (Core)**
 *   Basic, private text-based messaging between matched users.
-*   Mutual feedback and rating system tied to specific mentorship relationships.
+*   Integration of system-wide action feedback (e.g., Toast notifications or alerts) for success/failure states on all user interactions.
 
 **Scheduling & Calendar Integration (Core)**
 *   Implementation of user availability schedules and an interactive calendar view for upcoming sessions.
@@ -51,6 +51,11 @@ Building upon the MVP's foundational matching system, this milestone focuses on 
 
 **Enhanced Discovery & UI (Core)**
 *   Implementation of dynamic UI lists (e.g., "Recently Added Listings," "Popular Mentors") to improve home page engagement.
+
+
+**Profiles & Discovery**
+*   Implementation of manual username customization during the "get to know you" (onboarding) phase.  
+*   Hardening of input validation for registration and profile forms (preventing special characters and numeric names).
 
 **Success Criteria:** A matched mentor and mentee can successfully exchange messages, schedule an upcoming session via the platform's calendar, and provide basic post-session feedback.
 
@@ -66,6 +71,7 @@ This final phase focuses on expanding the project's scope, completing external i
 **Advanced Authentication & Security**
 *   Integration of third-party OAuth providers (Google, Apple, Facebook).
 *   Admin moderation interface for reviewing and processing user reports without breaking private message encapsulation (unless required by the workflow).
+*    (Low Priority/End-of-Cycle) Implementation of automated email confirmations and "Forgot Password" flows.
 
 **Advanced Scheduling & Integrations**
 *   Integration with external APIs (e.g., Google Calendar) for availability syncing.
@@ -79,7 +85,19 @@ This final phase focuses on expanding the project's scope, completing external i
 *   Algorithm to withhold updating a mentor's public rating until a specific threshold of new reviews is met (preserving anonymity).
 
 **Platform Delivery & Polish**
-*   (Optional) Implementation of the community forum for guest reading and user posting.
+*   Implementation of the community forum for guest reading and user posting.
 *   **Production release handoff**, comprehensive testing, and generation of API documentation.
+
+**Mentorship Workflow & Accountability**
+*   System logic to prioritize quality-based balancing via the feedback/rating mechanism over hard capacity limits.
+*   Implementation of Overload Warnings for mentees holding a high number of active sessions.
+
+**The "Time Tunnel"**
+*   **Chronological Journey Log:** A dedicated UI to visualize the history of a mentorship match.
+*   **Milestone & Human Dimension Tracking:** Ability to log and view specific achievements (e.g., "Finished React Basics") and social milestones (e.g., "First Coffee Meeting").
+
+** Community & Discovery**
+*   Refinement of location-based discovery to support a specific radius
+*   Implementation of **Community Tags** (Public Groups) to facilitate local encounters and virtual community bridging.
 
 **Success Criteria:** The platform operates seamlessly with all external API integrations (Maps, Calendar, OAuth), advanced messaging features are active, and the comprehensive API documentation is successfully delivered to the client/users.

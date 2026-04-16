@@ -16,6 +16,7 @@
 - Created issues [362](https://github.com/bounswe/bounswe2026group5/issues/362), [363](https://github.com/bounswe/bounswe2026group5/issues/363), [364](https://github.com/bounswe/bounswe2026group5/issues/364)
 
 ### Enes Öztürk
+- Updated milestones roadmap wiki page based on customer meeting 2 feedback [#355](https://github.com/bounswe/bounswe2026group5/issues/355)
 
 ### Göksel Deniz Çelik
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).
@@ -24,6 +25,8 @@
 - Worked on the page use of standards [#356](https://github.com/bounswe/bounswe2026group5/issues/356).
   
 ### Mehmet Ali Özdemir
+- Updated requirements based on customer meeting 2 feedback [#353](https://github.com/bounswe/bounswe2026group5/issues/353)
+- Filled start date, end date, size, priority of issue in backlog via Github Projects.
 
 ### Mehmet Algül
 - Worked on the Project Retrospective [#352](https://github.com/bounswe/bounswe2026group5/issues/352).

@@ -41,6 +41,7 @@ Building upon the MVP's foundational matching system, this milestone focuses on 
 **Communication & Feedback (Core)**
 *   Basic, private text-based messaging between matched users.
 *   Integration of system-wide action feedback (e.g., Toast notifications or alerts) for success/failure states on all user interactions.
+*   Mutual feedback and rating system tied to specific mentorship relationships.
 
 **Scheduling & Calendar Integration (Core)**
 *   Implementation of user availability schedules and an interactive calendar view for upcoming sessions.

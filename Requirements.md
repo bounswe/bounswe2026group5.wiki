@@ -33,7 +33,7 @@
 ##### 1.1.1.2 Users
 
 - 1.1.1.2.1 Users shall be able to authenticate using an email and password.
-- 1.1.1.2.2 An user shall have only one role (Mentor or Mentee) per account. Users wishing to perform both roles must register with separate email addresses.
+- 1.1.1.2.2 A user shall have only one role (Mentor or Mentee) per account. Users wishing to perform both roles must register with separate email addresses.
 - 1.1.1.2.3 Users shall be able to have multiple mentorship relationships concurrently.
 
 ##### 1.1.1.3 Admins

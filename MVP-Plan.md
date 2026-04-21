@@ -83,11 +83,11 @@ Instead of strict weekly sprints, the MVP is divided into sequential phases. A p
 *   **Privacy Logic:** Ensure guests viewing a profile only see fields marked `public` and see initials if the user opted out of full-name display.
 
 ### Deployment Checklist
-- [ ] CI/CD pipeline runs without failing.
-- [ ] Database is hosted and connected to the live backend.
-- [ ] Frontend is deployed and successfully communicating with the live backend API.
-- [ ] Application is secured via HTTPS.
-- [ ] Dummy/test data is seeded for the initial production launch so the search isn't empty.
+- [x] CI/CD pipeline runs without failing.
+- [x] Database is hosted and connected to the live backend.
+- [x] Frontend is deployed and successfully communicating with the live backend API.
+- [x] Application is secured via HTTPS.
+- [x] Dummy/test data is seeded for the initial production launch so the search isn't empty.
 
 ### Definition of Done
 A phase or feature is "Done" when:

@@ -1,1 +1,9693 @@
-aa
+---
+title: Neighborship App API v1.0.0
+language_tabs:
+  - shell: Shell
+  - http: HTTP
+  - javascript: JavaScript
+  - ruby: Ruby
+  - python: Python
+  - php: PHP
+  - java: Java
+  - go: Go
+toc_footers: []
+includes: []
+search: true
+highlight_theme: darkula
+headingLevel: 2
+
+---
+
+<!-- Generator: Widdershins v4.0.1 -->
+
+<h1 id="neighborship-app-api">Neighborship App API v1.0.0</h1>
+
+> Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
+
+Neighborship App API Documentation
+
+# Authentication
+
+- HTTP Authentication, scheme: bearer 
+
+<!-- TOC START -->
+## Table of Contents
+
+
+<!-- TOC END -->
+
+<h1 id="neighborship-app-api-admin">Admin</h1>
+
+## auth_admin_users_retrieve
+
+<a id="opIdauth_admin_users_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/auth/admin/users/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/auth/admin/users/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/admin/users/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/auth/admin/users/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/auth/admin/users/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/auth/admin/users/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/admin/users/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/auth/admin/users/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/auth/admin/users/`
+
+Admin only: list all users and their roles.
+
+<h3 id="auth_admin_users_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|List of all users (admin only).|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+<h1 id="neighborship-app-api-auth">Auth</h1>
+
+## auth_login_create
+
+<a id="opIdauth_login_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/login/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/login/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "email": "user@example.com",
+  "password": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/login/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/login/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/login/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/login/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/login/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/login/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/auth/login/`
+
+Authenticate an existing local account and return JWT tokens.
+
+> Body parameter
+
+```json
+{
+  "email": "user@example.com",
+  "password": "string"
+}
+```
+
+```yaml
+email: user@example.com
+password: string
+
+```
+
+<h3 id="auth_login_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[Login](#schemalogin)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "access_token": "string",
+  "refresh_token": "string",
+  "user": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "email": "user@example.com",
+    "username": "string",
+    "role": "GUEST",
+    "auth_provider": "LOCAL",
+    "app_usage_mode": "MENTEE",
+    "is_active": true,
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+}
+```
+
+<h3 id="auth_login_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AuthResponse](#schemaauthresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## auth_logout_create
+
+<a id="opIdauth_logout_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/logout/ \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/logout/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "refresh_token": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/logout/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/logout/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/logout/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/logout/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/logout/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/logout/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/auth/logout/`
+
+Logout by blacklisting the provided refresh token.
+
+> Body parameter
+
+```json
+{
+  "refresh_token": "string"
+}
+```
+
+```yaml
+refresh_token: string
+
+```
+
+<h3 id="auth_logout_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[Logout](#schemalogout)|true|none|
+
+<h3 id="auth_logout_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|205|[Reset Content](https://tools.ietf.org/html/rfc7231#section-6.3.6)|Logout successful.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## auth_me_retrieve
+
+<a id="opIdauth_me_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/auth/me/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/auth/me/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/me/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/auth/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/auth/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/auth/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/auth/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/auth/me/`
+
+Get authenticated user details from the canonical `/api/auth/me/` route.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "email": "user@example.com",
+  "username": "string",
+  "role": "GUEST",
+  "auth_provider": "LOCAL",
+  "app_usage_mode": "MENTEE",
+  "is_active": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="auth_me_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[UserResponse](#schemauserresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## auth_me_role_partial_update
+
+<a id="opIdauth_me_role_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/auth/me/role/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/auth/me/role/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "app_usage_mode": "MENTEE"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/me/role/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/auth/me/role/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/auth/me/role/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/auth/me/role/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/me/role/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/auth/me/role/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PATCH /api/auth/me/role/`
+
+Set app usage mode for the authenticated user. Role can be assigned once and cannot be switched after assignment.
+
+> Body parameter
+
+```json
+{
+  "app_usage_mode": "MENTEE"
+}
+```
+
+```yaml
+app_usage_mode: MENTEE
+
+```
+
+<h3 id="auth_me_role_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[PatchedUserAppUsageModeUpdate](#schemapatcheduserappusagemodeupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "email": "user@example.com",
+  "username": "string",
+  "role": "GUEST",
+  "auth_provider": "LOCAL",
+  "app_usage_mode": "MENTEE",
+  "is_active": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="auth_me_role_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[UserResponse](#schemauserresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## auth_register_create
+
+<a id="opIdauth_register_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/register/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/register/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "email": "user@example.com",
+  "password": "stringst",
+  "confirm_password": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/register/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/register/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/register/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/register/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/register/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/register/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/auth/register/`
+
+Register a new local user account and return JWT tokens.
+
+> Body parameter
+
+```json
+{
+  "email": "user@example.com",
+  "password": "stringst",
+  "confirm_password": "string"
+}
+```
+
+```yaml
+email: user@example.com
+password: stringst
+confirm_password: string
+
+```
+
+<h3 id="auth_register_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[Register](#schemaregister)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "access_token": "string",
+  "refresh_token": "string",
+  "user": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "email": "user@example.com",
+    "username": "string",
+    "role": "GUEST",
+    "auth_provider": "LOCAL",
+    "app_usage_mode": "MENTEE",
+    "is_active": true,
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+}
+```
+
+<h3 id="auth_register_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[AuthResponse](#schemaauthresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## auth_token_refresh_create
+
+<a id="opIdauth_token_refresh_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/token/refresh/ \
+  -H 'Content-Type: application/json'
+
+```
+
+```http
+POST /api/auth/token/refresh/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "refresh": "string"
+}';
+const headers = {
+  'Content-Type':'application/json'
+};
+
+fetch('/api/auth/token/refresh/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json'
+}
+
+result = RestClient.post '/api/auth/token/refresh/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json'
+}
+
+r = requests.post('/api/auth/token/refresh/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/token/refresh/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/token/refresh/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/token/refresh/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/auth/token/refresh/`
+
+Refresh access token using refresh token. Banned users are blocked.
+
+> Body parameter
+
+```json
+{
+  "refresh": "string"
+}
+```
+
+```yaml
+refresh: string
+
+```
+
+<h3 id="auth_token_refresh_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[BannedAwareTokenRefresh](#schemabannedawaretokenrefresh)|true|none|
+
+<h3 id="auth_token_refresh_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Token refresh successful.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Invalid or expired refresh token.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+<h1 id="neighborship-app-api-mentorship">Mentorship</h1>
+
+## mentorship_matches_deactivate_create
+
+<a id="opIdmentorship_matches_deactivate_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/matches/{match_id}/deactivate/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/matches/{match_id}/deactivate/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/deactivate/',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/matches/{match_id}/deactivate/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/matches/{match_id}/deactivate/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/matches/{match_id}/deactivate/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/deactivate/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/matches/{match_id}/deactivate/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/mentorship/matches/{match_id}/deactivate/`
+
+Deactivate a mentorship match, formally ending the relationship. Either the mentor or the mentee of the match may call this endpoint. The operation is idempotent: deactivating an already-inactive match returns 200.
+
+<h3 id="mentorship_matches_deactivate_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "request_id": "266ea41d-adf5-480b-af50-15b940c2b846",
+  "is_active": true
+}
+```
+
+<h3 id="mentorship_matches_deactivate_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[Match](#schemamatch)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Caller is not a participant of this match.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_matches_feedback_list
+
+<a id="opIdmentorship_matches_feedback_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/mentorship/matches/{match_id}/feedback/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/mentorship/matches/{match_id}/feedback/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/feedback/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/mentorship/matches/{match_id}/feedback/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/mentorship/matches/{match_id}/feedback/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/mentorship/matches/{match_id}/feedback/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/feedback/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/mentorship/matches/{match_id}/feedback/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/mentorship/matches/{match_id}/feedback/`
+
+List all feedback submitted for the given match. Only the mentor or mentee of the match can view feedback.
+
+<h3 id="mentorship_matches_feedback_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "match": "9e05e465-5e63-4864-ac05-25377f6afb76",
+    "submitted_by": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "rating": 0,
+    "text": "string",
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="mentorship_matches_feedback_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can view feedback.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<h3 id="mentorship_matches_feedback_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[Feedback](#schemafeedback)]|false|none|[Read serializer for feedback entries.]|
+|» id|string(uuid)|true|read-only|none|
+|» match|string(uuid)|true|read-only|none|
+|» submitted_by|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» rating|integer|true|read-only|none|
+|» text|string|true|read-only|none|
+|» created_at|string(date-time)|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_matches_feedback_create
+
+<a id="opIdmentorship_matches_feedback_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/matches/{match_id}/feedback/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/matches/{match_id}/feedback/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "rating": 1,
+  "text": ""
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/feedback/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/matches/{match_id}/feedback/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/matches/{match_id}/feedback/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/matches/{match_id}/feedback/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/feedback/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/matches/{match_id}/feedback/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/mentorship/matches/{match_id}/feedback/`
+
+Submit feedback (rating 1–5 and optional text) for a match. Each participant (mentor and mentee) can submit feedback once. When the mentee submits, the mentor's public rating may be updated once the review count reaches a configured threshold.
+
+> Body parameter
+
+```json
+{
+  "rating": 1,
+  "text": ""
+}
+```
+
+```yaml
+rating: 1
+text: ""
+
+```
+
+<h3 id="mentorship_matches_feedback_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match_id|path|string(uuid)|true|none|
+|body|body|[FeedbackCreate](#schemafeedbackcreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "match": "9e05e465-5e63-4864-ac05-25377f6afb76",
+  "submitted_by": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "rating": 0,
+  "text": "string",
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="mentorship_matches_feedback_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[Feedback](#schemafeedback)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error or duplicate feedback.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can submit feedback.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_matches_feedback_destroy
+
+<a id="opIdmentorship_matches_feedback_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/mentorship/matches/{match_id}/feedback/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/mentorship/matches/{match_id}/feedback/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/feedback/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/mentorship/matches/{match_id}/feedback/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/mentorship/matches/{match_id}/feedback/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/mentorship/matches/{match_id}/feedback/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/feedback/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/mentorship/matches/{match_id}/feedback/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`DELETE /api/mentorship/matches/{match_id}/feedback/`
+
+Delete authenticated participant's own feedback for the given match. Deleting pre-threshold feedback removes it from pending batch counts, while deleting already visible feedback does not reduce batch visibility.
+
+<h3 id="mentorship_matches_feedback_destroy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match_id|path|string(uuid)|true|none|
+
+<h3 id="mentorship_matches_feedback_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Feedback deleted.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can delete feedback.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match or feedback not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_matches_me_list
+
+<a id="opIdmentorship_matches_me_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/mentorship/matches/me/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/mentorship/matches/me/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/me/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/mentorship/matches/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/mentorship/matches/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/mentorship/matches/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/mentorship/matches/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/mentorship/matches/me/`
+
+List all active mentorship matches where the authenticated user is either the mentor or the mentee.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "mentor": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "mentee": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "request_id": "266ea41d-adf5-480b-af50-15b940c2b846",
+    "is_active": true
+  }
+]
+```
+
+<h3 id="mentorship_matches_me_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<h3 id="mentorship_matches_me_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[Match](#schemamatch)]|false|none|[Read serializer for mentorship matches.]|
+|» id|string(uuid)|true|read-only|none|
+|» mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» request_id|string(uuid)|true|read-only|none|
+|» is_active|boolean|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_meeting_sessions_me_list
+
+<a id="opIdmentorship_meeting_sessions_me_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/mentorship/meeting-sessions/me/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/mentorship/meeting-sessions/me/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/meeting-sessions/me/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/mentorship/meeting-sessions/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/mentorship/meeting-sessions/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/mentorship/meeting-sessions/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/meeting-sessions/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/mentorship/meeting-sessions/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/mentorship/meeting-sessions/me/`
+
+List canonical mentorship sessions for the authenticated user. Optional query params: role={mentor|mentee|all} and status={upcoming|past|scheduled|rescheduled|canceled|completed}.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "session_id": "1ffd059c-17ea-40a8-8aef-70fd0307db82",
+    "match_id": "89006248-1085-4089-ad02-d2cbc517e718",
+    "mentor": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "mentee": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "source_slot_id": "f1564187-ea88-4e41-88b7-7fc429683d26",
+    "scheduled_start_at": "string",
+    "scheduled_end_at": "string",
+    "status": "SCHEDULED",
+    "display_status": "string",
+    "my_role": "string",
+    "allowed_actions": [
+      "string"
+    ],
+    "canceled_by_role": "MENTOR",
+    "cancel_reason": "string",
+    "created_at": "2019-08-24T14:15:22Z",
+    "updated_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="mentorship_meeting_sessions_me_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<h3 id="mentorship_meeting_sessions_me_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[MeetingSession](#schemameetingsession)]|false|none|[Read serializer for canonical mentorship meeting sessions.]|
+|» session_id|string(uuid)|true|read-only|none|
+|» match_id|string(uuid)|true|read-only|none|
+|» mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» source_slot_id|string(uuid)¦null|true|read-only|none|
+|» scheduled_start_at|string|true|read-only|Return session start time in local timezone.|
+|» scheduled_end_at|string|true|read-only|Return session end time in local timezone.|
+|» status|[MeetingSessionStatusEnum](#schemameetingsessionstatusenum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `RESCHEDULED` - Rescheduled<br>* `CANCELED` - Canceled<br>* `COMPLETED` - Completed|
+|» display_status|string|true|read-only|Return computed status including implicit completion for past sessions.|
+|» my_role|string|true|read-only|Return the authenticated caller role for this session.|
+|» allowed_actions|[string]|true|read-only|Return allowed actions for the authenticated caller.|
+|» canceled_by_role|[CanceledByRoleEnum](#schemacanceledbyroleenum)|true|read-only|* `MENTOR` - Mentor<br>* `MENTEE` - Mentee|
+|» cancel_reason|string|true|read-only|none|
+|» created_at|string(date-time)|true|read-only|none|
+|» updated_at|string(date-time)|true|read-only|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|SCHEDULED|
+|status|RESCHEDULED|
+|status|CANCELED|
+|status|COMPLETED|
+|canceled_by_role|MENTOR|
+|canceled_by_role|MENTEE|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_requests_create
+
+<a id="opIdmentorship_requests_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/requests/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/requests/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "mentor_username": "string",
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "cover_letter": ""
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/requests/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/requests/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/requests/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/requests/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/requests/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/requests/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/mentorship/requests/`
+
+Send a mentorship request to a mentor by their username. The caller must have a MENTEE profile. Only one pending request per mentor is allowed at a time.
+
+> Body parameter
+
+```json
+{
+  "mentor_username": "string",
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "cover_letter": ""
+}
+```
+
+```yaml
+mentor_username: string
+slot_id: d523579d-6c79-4c6c-b245-75caa273f86e
+cover_letter: ""
+
+```
+
+<h3 id="mentorship_requests_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[MentorshipRequestCreate](#schemamentorshiprequestcreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "slot_date": "string",
+  "slot_start_time": "string",
+  "slot_end_time": "string",
+  "status": "PENDING",
+  "cover_letter": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "responded_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="mentorship_requests_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[MentorshipRequest](#schemamentorshiprequest)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error or duplicate pending request.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Caller's profile does not support the mentee role.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Caller's profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_requests_respond_create
+
+<a id="opIdmentorship_requests_respond_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/requests/{request_id}/respond/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/requests/{request_id}/respond/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "action": "accept"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/requests/{request_id}/respond/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/requests/{request_id}/respond/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/requests/{request_id}/respond/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/requests/{request_id}/respond/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/requests/{request_id}/respond/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/requests/{request_id}/respond/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/mentorship/requests/{request_id}/respond/`
+
+Accept or reject a pending mentorship request. Only the mentor targeted by the request can respond. Accepting automatically creates a Match record.
+
+> Body parameter
+
+```json
+{
+  "action": "accept"
+}
+```
+
+```yaml
+action: accept
+
+```
+
+<h3 id="mentorship_requests_respond_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|request_id|path|string(uuid)|true|none|
+|body|body|[RespondToRequest](#schemarespondtorequest)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "slot_date": "string",
+  "slot_start_time": "string",
+  "slot_end_time": "string",
+  "status": "PENDING",
+  "cover_letter": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "responded_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="mentorship_requests_respond_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[MentorshipRequest](#schemamentorshiprequest)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is not pending, or invalid action.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Caller is not the target mentor.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Request not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_requests_me_list
+
+<a id="opIdmentorship_requests_me_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/mentorship/requests/me/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/mentorship/requests/me/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/requests/me/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/mentorship/requests/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/mentorship/requests/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/mentorship/requests/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/requests/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/mentorship/requests/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/mentorship/requests/me/`
+
+List all mentorship requests where the authenticated user is either the mentor or the mentee. Ordered by most recent first.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "mentor": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "mentee": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+    "slot_date": "string",
+    "slot_start_time": "string",
+    "slot_end_time": "string",
+    "status": "PENDING",
+    "cover_letter": "string",
+    "created_at": "2019-08-24T14:15:22Z",
+    "responded_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="mentorship_requests_me_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<h3 id="mentorship_requests_me_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[MentorshipRequest](#schemamentorshiprequest)]|false|none|[Read serializer for mentorship requests.]|
+|» id|string(uuid)|true|read-only|none|
+|» mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» slot_id|string(uuid)|true|read-only|none|
+|» slot_date|string¦null|true|read-only|Return selected slot date in local timezone.|
+|» slot_start_time|string¦null|true|read-only|Return selected slot start time in local timezone.|
+|» slot_end_time|string¦null|true|read-only|Return selected slot end time in local timezone.|
+|» status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
+|» cover_letter|string|true|read-only|none|
+|» created_at|string(date-time)|true|read-only|none|
+|» responded_at|string(date-time)¦null|true|read-only|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|PENDING|
+|status|ACCEPTED|
+|status|REJECTED|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_sessions_cancel_create
+
+<a id="opIdmentorship_sessions_cancel_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/sessions/{session_id}/cancel/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/sessions/{session_id}/cancel/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/sessions/{session_id}/cancel/',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/sessions/{session_id}/cancel/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/sessions/{session_id}/cancel/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/sessions/{session_id}/cancel/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/sessions/{session_id}/cancel/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/sessions/{session_id}/cancel/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/mentorship/sessions/{session_id}/cancel/`
+
+Cancel the booked session for an active match. Both the mentor and the mentee can cancel. The slot is freed and the match's request slot reference is cleared.
+
+<h3 id="mentorship_sessions_cancel_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|session_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "slot_date": "string",
+  "slot_start_time": "string",
+  "slot_end_time": "string",
+  "status": "PENDING",
+  "cover_letter": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "responded_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="mentorship_sessions_cancel_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[MentorshipRequest](#schemamentorshiprequest)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Session is not booked or already cancelled.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only the mentor or mentee of this match can cancel.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## mentorship_sessions_reschedule_create
+
+<a id="opIdmentorship_sessions_reschedule_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/sessions/{session_id}/reschedule/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/sessions/{session_id}/reschedule/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "new_slot_id": "b8edf5f2-7159-4e28-b148-64e4c515aab0"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/sessions/{session_id}/reschedule/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/sessions/{session_id}/reschedule/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/sessions/{session_id}/reschedule/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/sessions/{session_id}/reschedule/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/sessions/{session_id}/reschedule/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/sessions/{session_id}/reschedule/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/mentorship/sessions/{session_id}/reschedule/`
+
+Reschedule the session for an active match to a new mentor availability slot. Only the mentee can reschedule. The old slot is freed and the new slot is booked atomically.
+
+> Body parameter
+
+```json
+{
+  "new_slot_id": "b8edf5f2-7159-4e28-b148-64e4c515aab0"
+}
+```
+
+```yaml
+new_slot_id: b8edf5f2-7159-4e28-b148-64e4c515aab0
+
+```
+
+<h3 id="mentorship_sessions_reschedule_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|session_id|path|string(uuid)|true|none|
+|body|body|[RescheduleSession](#schemareschedulesession)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "slot_date": "string",
+  "slot_start_time": "string",
+  "slot_end_time": "string",
+  "status": "PENDING",
+  "cover_letter": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "responded_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="mentorship_sessions_reschedule_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[MentorshipRequest](#schemamentorshiprequest)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|New slot is invalid or unavailable.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only the mentee can reschedule.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match or new slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+<h1 id="neighborship-app-api-messages">Messages</h1>
+
+## messages_conversations_list
+
+<a id="opIdmessages_conversations_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/messages/conversations/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/messages/conversations/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/messages/conversations/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/messages/conversations/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/messages/conversations/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/messages/conversations/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/messages/conversations/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/messages/conversations/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/messages/conversations/`
+
+List all private conversations where the authenticated user is a participant.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "match_id": "89006248-1085-4089-ad02-d2cbc517e718",
+    "mentor": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "mentee": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "created_at": "2019-08-24T14:15:22Z",
+    "updated_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="messages_conversations_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<h3 id="messages_conversations_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[Conversation](#schemaconversation)]|false|none|[Serializer for private conversations tied to a mentorship match.]|
+|» id|string(uuid)|true|read-only|none|
+|» match_id|string(uuid)|true|read-only|none|
+|» mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» created_at|string(date-time)|true|read-only|none|
+|» updated_at|string(date-time)|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## messages_conversations_list_2
+
+<a id="opIdmessages_conversations_list_2"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/messages/conversations/{conversation_id}/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/messages/conversations/{conversation_id}/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/messages/conversations/{conversation_id}/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/messages/conversations/{conversation_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/messages/conversations/{conversation_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/messages/conversations/{conversation_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/messages/conversations/{conversation_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/messages/conversations/{conversation_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/messages/conversations/{conversation_id}/`
+
+List messages in a private conversation.Supports pagination via `page` and `pageSize` query params.
+
+<h3 id="messages_conversations_list_2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|conversation_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "conversation_id": "cc71b11a-25cd-4c2d-9950-df2cc38e3407",
+    "sender": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
+    "body": "string",
+    "attachment_url": "string",
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="messages_conversations_list_2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Access denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Conversation not found.|None|
+
+<h3 id="messages_conversations_list_2-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[Message](#schemamessage)]|false|none|[Serializer for messages inside a private conversation.]|
+|» id|string(uuid)|true|read-only|none|
+|» conversation_id|string(uuid)|true|read-only|none|
+|» sender|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
+|» body|string|false|none|none|
+|» attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
+|» created_at|string(date-time)|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## messages_conversations_create
+
+<a id="opIdmessages_conversations_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/messages/conversations/{conversation_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/messages/conversations/{conversation_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "body": "string",
+  "attachment": "http://example.com"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/messages/conversations/{conversation_id}/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/messages/conversations/{conversation_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/messages/conversations/{conversation_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/messages/conversations/{conversation_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/messages/conversations/{conversation_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/messages/conversations/{conversation_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/messages/conversations/{conversation_id}/`
+
+Send a new message in a private conversation.
+
+> Body parameter
+
+```json
+{
+  "body": "string",
+  "attachment": "http://example.com"
+}
+```
+
+```yaml
+body: string
+attachment: http://example.com
+
+```
+
+<h3 id="messages_conversations_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|conversation_id|path|string(uuid)|true|none|
+|body|body|[MessageCreate](#schemamessagecreate)|false|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "conversation_id": "cc71b11a-25cd-4c2d-9950-df2cc38e3407",
+  "sender": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "body": "string",
+  "attachment_url": "string",
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="messages_conversations_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[Message](#schemamessage)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Access denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Conversation not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## messages_messages_report_create
+
+<a id="opIdmessages_messages_report_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/messages/messages/{message_id}/report/ \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/messages/messages/{message_id}/report/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "reason": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/messages/messages/{message_id}/report/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/messages/messages/{message_id}/report/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/messages/messages/{message_id}/report/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/messages/messages/{message_id}/report/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/messages/messages/{message_id}/report/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/messages/messages/{message_id}/report/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/messages/messages/{message_id}/report/`
+
+Report a problematic message for admin review.
+
+> Body parameter
+
+```json
+{
+  "reason": "string"
+}
+```
+
+```yaml
+reason: string
+
+```
+
+<h3 id="messages_messages_report_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|message_id|path|string(uuid)|true|none|
+|body|body|[MessageReport](#schemamessagereport)|true|none|
+
+<h3 id="messages_messages_report_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Report created.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Message not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+<h1 id="neighborship-app-api-notifications">Notifications</h1>
+
+## notifications_list
+
+<a id="opIdnotifications_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/notifications/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/notifications/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/notifications/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/notifications/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/notifications/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/notifications/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/notifications/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/notifications/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/notifications/`
+
+List all unread notifications for the authenticated user,
+ordered by most recent first.
+
+**Notification Types:**
+* `new_mentorship_request`: User received a mentorship request.
+* `mentorship_request_rejected`: Mentorship request sent by user was rejected.
+* `new_match`: Mentorship request sent by user was accepted (new match created).
+* `slot_booked`: A mentee booked an availability slot.
+* `session_canceled`: A session was canceled.
+* `session_rescheduled`: A session was rescheduled.
+* `match_deactivated`: A mentorship match was deactivated.
+* `new_message`: User received a private message.
+* `new_feedback_available`: User received new feedback.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "type": "new_mentorship_request",
+    "title": "string",
+    "message": "string",
+    "actor": "b4172a54-df0e-4918-8f0c-143e6e6d9830",
+    "resource_type": "string",
+    "resource_id": "4d5215ed-38bb-48ed-879a-fdb9ca58522f",
+    "action_url": "http://example.com",
+    "extra_metadata": null,
+    "is_read": true,
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="notifications_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<h3 id="notifications_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[Notification](#schemanotification)]|false|none|[Serializer for Notification model.]|
+|» id|string(uuid)|true|read-only|none|
+|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
+|» title|string|false|none|none|
+|» message|string|true|none|none|
+|» actor|string(uuid)¦null|false|none|none|
+|» resource_type|string|false|none|none|
+|» resource_id|string(uuid)¦null|false|none|none|
+|» action_url|string(uri)|false|none|none|
+|» extra_metadata|any|false|none|none|
+|» is_read|boolean|false|none|none|
+|» created_at|string(date-time)|true|read-only|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|new_mentorship_request|
+|type|mentorship_request_rejected|
+|type|new_match|
+|type|slot_booked|
+|type|session_canceled|
+|type|session_rescheduled|
+|type|match_deactivated|
+|type|new_message|
+|type|new_feedback_available|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## notifications_read_update
+
+<a id="opIdnotifications_read_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PUT /api/notifications/{notification_id}/read/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PUT /api/notifications/{notification_id}/read/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/notifications/{notification_id}/read/',
+{
+  method: 'PUT',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.put '/api/notifications/{notification_id}/read/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.put('/api/notifications/{notification_id}/read/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PUT','/api/notifications/{notification_id}/read/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/notifications/{notification_id}/read/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PUT");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PUT", "/api/notifications/{notification_id}/read/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PUT /api/notifications/{notification_id}/read/`
+
+Mark the specified notification as read. Only the owner can mark it.
+
+<h3 id="notifications_read_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|notification_id|path|string(uuid)|true|none|
+
+<h3 id="notifications_read_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Notification marked as read.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Not the owner of the notification.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Notification not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+<h1 id="neighborship-app-api-profiles">Profiles</h1>
+
+## profiles_public_mentor_search
+
+<a id="opIdprofiles_public_mentor_search"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/`
+
+Public listing of visible mentor profiles with optional search and filters. Supports pagination via `page` and `pageSize` query params.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "full_name": "string",
+      "bio": "string",
+      "hidden": true,
+      "picture_url": "http://example.com",
+      "title": "string",
+      "location": "string",
+      "show_initials_only": true,
+      "skills": [
+        "string"
+      ],
+      "rating": 0,
+      "total_mentee_count": 0
+    }
+  ]
+}
+```
+
+<h3 id="profiles_public_mentor_search-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicMentorProfileSearchListResponse](#schemapublicmentorprofilesearchlistresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## profiles_retrieve
+
+<a id="opIdprofiles_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/{username}/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/{username}/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/{username}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/{username}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/{username}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/{username}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/{username}/`
+
+Get profile by username. Returns a mentee or mentor profile shape based on the user's app usage mode. Returns profile when requester is the owner or when the profile is marked visible.
+
+<h3 id="profiles_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|username|path|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "full_name": "string",
+  "title": "string",
+  "bio": "string",
+  "hidden": true,
+  "picture_url": "http://example.com",
+  "skills": [
+    "string"
+  ],
+  "rating": 0,
+  "total_mentee_count": 0
+}
+```
+
+<h3 id="profiles_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[MentorProfileResponse](#schemamentorprofileresponse)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## profiles_availability_slots_list
+
+<a id="opIdprofiles_availability_slots_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/{username}/availability-slots/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/{username}/availability-slots/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/availability-slots/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/{username}/availability-slots/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/{username}/availability-slots/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/{username}/availability-slots/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/availability-slots/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/{username}/availability-slots/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/{username}/availability-slots/`
+
+List upcoming availability slots for a mentor by username.
+
+<h3 id="profiles_availability_slots_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|username|path|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "date": "2019-08-24",
+    "startTime": "14:15:22Z",
+    "endTime": "14:15:22Z",
+    "is_booked": true,
+    "bookedBy": "string",
+    "bookedAt": "2019-08-24T14:15:22Z",
+    "sessionId": "string",
+    "created_at": "2019-08-24T14:15:22Z",
+    "updated_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="profiles_availability_slots_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<h3 id="profiles_availability_slots_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[AvailabilitySlot](#schemaavailabilityslot)]|false|none|[Read serializer for mentor availability slots.]|
+|» id|string(uuid)|true|read-only|none|
+|» date|string(date)|true|read-only|Return slot date in current timezone.|
+|» startTime|string(time)|true|read-only|Return slot start time in current timezone.|
+|» endTime|string(time)|true|read-only|Return slot end time in current timezone.|
+|» is_booked|boolean|true|read-only|none|
+|» bookedBy|string|true|read-only|Return booking owner's profile username when available.|
+|» bookedAt|string(date-time)|true|read-only|none|
+|» sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
+|» created_at|string(date-time)|true|read-only|none|
+|» updated_at|string(date-time)|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_availability_slots_book_create
+
+<a id="opIdprofiles_availability_slots_book_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/{username}/availability-slots/{slot_id}/book/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/{username}/availability-slots/{slot_id}/book/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/availability-slots/{slot_id}/book/',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/{username}/availability-slots/{slot_id}/book/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/{username}/availability-slots/{slot_id}/book/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/{username}/availability-slots/{slot_id}/book/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/availability-slots/{slot_id}/book/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/{username}/availability-slots/{slot_id}/book/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/profiles/{username}/availability-slots/{slot_id}/book/`
+
+Book a mentor availability slot.
+
+<h3 id="profiles_availability_slots_book_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|slot_id|path|string(uuid)|true|none|
+|username|path|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z",
+  "is_booked": true,
+  "bookedBy": "string",
+  "bookedAt": "2019-08-24T14:15:22Z",
+  "sessionId": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_availability_slots_book_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AvailabilitySlot](#schemaavailabilityslot)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Booking validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Availability slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_rating_retrieve
+
+<a id="opIdprofiles_rating_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/{username}/rating/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/{username}/rating/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/rating/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/{username}/rating/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/{username}/rating/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/{username}/rating/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/rating/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/{username}/rating/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/{username}/rating/`
+
+Return the public average rating and review count for a mentor profile. The average rating is updated in batches (per the configured threshold), not on every individual review.
+
+<h3 id="profiles_rating_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|username|path|string|true|none|
+
+<h3 id="profiles_rating_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Public rating data.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## profiles_public_reviews
+
+<a id="opIdprofiles_public_reviews"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/{username}/reviews/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/{username}/reviews/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/reviews/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/{username}/reviews/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/{username}/reviews/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/{username}/reviews/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/reviews/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/{username}/reviews/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/{username}/reviews/`
+
+Return anonymous text reviews for a visible mentor profile. Only complete batches of reviews are exposed based on the configured rating update threshold. Supports pagination via `page` and `pageSize`.
+
+<h3 id="profiles_public_reviews-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|username|path|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "rating": 0,
+      "text": "string",
+      "created_at": "2019-08-24T14:15:22Z"
+    }
+  ]
+}
+```
+
+<h3 id="profiles_public_reviews-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicProfileReviewListResponse](#schemapublicprofilereviewlistresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid pagination params.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## profiles_me_retrieve
+
+<a id="opIdprofiles_me_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/me/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/me/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/me/`
+
+Get authenticated user's own profile using canonical `/api/profiles/me/`.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ],
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[ProfileResponse](#schemaprofileresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_partial_update
+
+<a id="opIdprofiles_me_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/me/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/me/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ]
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PATCH /api/profiles/me/`
+
+Partially update authenticated user's profile using `/api/profiles/me/`.
+
+> Body parameter
+
+```json
+{
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ]
+}
+```
+
+```yaml
+display_name: string
+bio: string
+picture_url: http://example.com
+title: string
+location: string
+is_visible: true
+show_initials_only: true
+skills:
+  - string
+
+```
+
+<h3 id="profiles_me_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[PatchedProfileUpdate](#schemapatchedprofileupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ],
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[ProfileResponse](#schemaprofileresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_availability_slots_list
+
+<a id="opIdprofiles_me_availability_slots_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/me/availability-slots/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/me/availability-slots/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/availability-slots/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/me/availability-slots/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/me/availability-slots/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/me/availability-slots/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/availability-slots/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/me/availability-slots/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/me/availability-slots/`
+
+List upcoming availability slots owned by authenticated mentor via canonical `/api/profiles/me/availability-slots/`.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "date": "2019-08-24",
+    "startTime": "14:15:22Z",
+    "endTime": "14:15:22Z",
+    "is_booked": true,
+    "bookedBy": "string",
+    "bookedAt": "2019-08-24T14:15:22Z",
+    "sessionId": "string",
+    "created_at": "2019-08-24T14:15:22Z",
+    "updated_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="profiles_me_availability_slots_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<h3 id="profiles_me_availability_slots_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[AvailabilitySlot](#schemaavailabilityslot)]|false|none|[Read serializer for mentor availability slots.]|
+|» id|string(uuid)|true|read-only|none|
+|» date|string(date)|true|read-only|Return slot date in current timezone.|
+|» startTime|string(time)|true|read-only|Return slot start time in current timezone.|
+|» endTime|string(time)|true|read-only|Return slot end time in current timezone.|
+|» is_booked|boolean|true|read-only|none|
+|» bookedBy|string|true|read-only|Return booking owner's profile username when available.|
+|» bookedAt|string(date-time)|true|read-only|none|
+|» sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
+|» created_at|string(date-time)|true|read-only|none|
+|» updated_at|string(date-time)|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_availability_slots_create
+
+<a id="opIdprofiles_me_availability_slots_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/me/availability-slots/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/me/availability-slots/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/availability-slots/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/me/availability-slots/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/me/availability-slots/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/me/availability-slots/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/availability-slots/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/me/availability-slots/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /api/profiles/me/availability-slots/`
+
+Create an availability slot for the authenticated mentor using canonical `/api/profiles/me/availability-slots/`.
+
+> Body parameter
+
+```json
+{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}
+```
+
+```yaml
+date: 2019-08-24
+startTime: 14:15:22Z
+endTime: 14:15:22Z
+
+```
+
+<h3 id="profiles_me_availability_slots_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[AvailabilitySlotWrite](#schemaavailabilityslotwrite)|false|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z",
+  "is_booked": true,
+  "bookedBy": "string",
+  "bookedAt": "2019-08-24T14:15:22Z",
+  "sessionId": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_availability_slots_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[AvailabilitySlot](#schemaavailabilityslot)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_availability_slots_retrieve
+
+<a id="opIdprofiles_me_availability_slots_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/me/availability-slots/{slot_id}/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/me/availability-slots/{slot_id}/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/availability-slots/{slot_id}/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/me/availability-slots/{slot_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/me/availability-slots/{slot_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/me/availability-slots/{slot_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/availability-slots/{slot_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/me/availability-slots/{slot_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/me/availability-slots/{slot_id}/`
+
+Retrieve one availability slot owned by authenticated mentor.
+
+<h3 id="profiles_me_availability_slots_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|slot_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z",
+  "is_booked": true,
+  "bookedBy": "string",
+  "bookedAt": "2019-08-24T14:15:22Z",
+  "sessionId": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_availability_slots_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AvailabilitySlot](#schemaavailabilityslot)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Availability slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_availability_slots_update
+
+<a id="opIdprofiles_me_availability_slots_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PUT /api/profiles/me/availability-slots/{slot_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PUT /api/profiles/me/availability-slots/{slot_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/availability-slots/{slot_id}/',
+{
+  method: 'PUT',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.put '/api/profiles/me/availability-slots/{slot_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.put('/api/profiles/me/availability-slots/{slot_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PUT','/api/profiles/me/availability-slots/{slot_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/availability-slots/{slot_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PUT");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PUT", "/api/profiles/me/availability-slots/{slot_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PUT /api/profiles/me/availability-slots/{slot_id}/`
+
+Replace one availability slot owned by authenticated mentor.
+
+> Body parameter
+
+```json
+{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}
+```
+
+```yaml
+date: 2019-08-24
+startTime: 14:15:22Z
+endTime: 14:15:22Z
+
+```
+
+<h3 id="profiles_me_availability_slots_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|slot_id|path|string(uuid)|true|none|
+|body|body|[AvailabilitySlotWrite](#schemaavailabilityslotwrite)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z",
+  "is_booked": true,
+  "bookedBy": "string",
+  "bookedAt": "2019-08-24T14:15:22Z",
+  "sessionId": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_availability_slots_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AvailabilitySlot](#schemaavailabilityslot)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Availability slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_availability_slots_partial_update
+
+<a id="opIdprofiles_me_availability_slots_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/me/availability-slots/{slot_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/me/availability-slots/{slot_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/availability-slots/{slot_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/me/availability-slots/{slot_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/me/availability-slots/{slot_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/me/availability-slots/{slot_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/availability-slots/{slot_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/me/availability-slots/{slot_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PATCH /api/profiles/me/availability-slots/{slot_id}/`
+
+Partially update one availability slot owned by authenticated mentor.
+
+> Body parameter
+
+```json
+{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}
+```
+
+```yaml
+date: 2019-08-24
+startTime: 14:15:22Z
+endTime: 14:15:22Z
+
+```
+
+<h3 id="profiles_me_availability_slots_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|slot_id|path|string(uuid)|true|none|
+|body|body|[PatchedAvailabilitySlotWrite](#schemapatchedavailabilityslotwrite)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z",
+  "is_booked": true,
+  "bookedBy": "string",
+  "bookedAt": "2019-08-24T14:15:22Z",
+  "sessionId": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_availability_slots_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AvailabilitySlot](#schemaavailabilityslot)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Availability slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_me_availability_slots_destroy
+
+<a id="opIdprofiles_me_availability_slots_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/me/availability-slots/{slot_id}/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/me/availability-slots/{slot_id}/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/availability-slots/{slot_id}/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/me/availability-slots/{slot_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/me/availability-slots/{slot_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/me/availability-slots/{slot_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/availability-slots/{slot_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/me/availability-slots/{slot_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`DELETE /api/profiles/me/availability-slots/{slot_id}/`
+
+Delete one availability slot owned by authenticated mentor.
+
+<h3 id="profiles_me_availability_slots_destroy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|slot_id|path|string(uuid)|true|none|
+
+<h3 id="profiles_me_availability_slots_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Availability slot deleted.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Availability slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## profiles_popular_retrieve
+
+<a id="opIdprofiles_popular_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/popular/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/popular/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/popular/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/popular/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/popular/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/popular/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/popular/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/popular/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/popular/`
+
+Return the most popular visible mentor profiles, sorted by rating descending with total mentee count as a tiebreaker. Use `limit` (1–50, default 10) to control the list size.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "full_name": "string",
+      "bio": "string",
+      "hidden": true,
+      "picture_url": "http://example.com",
+      "title": "string",
+      "location": "string",
+      "show_initials_only": true,
+      "skills": [
+        "string"
+      ],
+      "rating": 0,
+      "total_mentee_count": 0
+    }
+  ]
+}
+```
+
+<h3 id="profiles_popular_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicMentorProfileSearchListResponse](#schemapublicmentorprofilesearchlistresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid `limit` value.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## profiles_recently_added_retrieve
+
+<a id="opIdprofiles_recently_added_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/recently-added/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/recently-added/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/recently-added/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/recently-added/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/recently-added/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/recently-added/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/recently-added/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/recently-added/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/recently-added/`
+
+Return the most recently created visible mentor profiles, sorted by creation date descending. Use `limit` (1–50, default 10) to control the list size.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "full_name": "string",
+      "bio": "string",
+      "hidden": true,
+      "picture_url": "http://example.com",
+      "title": "string",
+      "location": "string",
+      "show_initials_only": true,
+      "skills": [
+        "string"
+      ],
+      "rating": 0,
+      "total_mentee_count": 0
+    }
+  ]
+}
+```
+
+<h3 id="profiles_recently_added_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicMentorProfileSearchListResponse](#schemapublicmentorprofilesearchlistresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid `limit` value.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## profiles_skills_list
+
+<a id="opIdprofiles_skills_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/skills/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/skills/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/skills/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/skills/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/skills/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/skills/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/skills/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/skills/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /api/profiles/skills/`
+
+Get a list of all available skills stored in the system catalog.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": 0,
+    "name": "string"
+  }
+]
+```
+
+<h3 id="profiles_skills_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+
+<h3 id="profiles_skills_list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[Skill](#schemaskill)]|false|none|[Read serializer for skills.]|
+|» id|integer|true|read-only|none|
+|» name|string|true|read-only|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+# Schemas
+
+<h2 id="tocS_ActionEnum">ActionEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaactionenum"></a>
+<a id="schema_ActionEnum"></a>
+<a id="tocSactionenum"></a>
+<a id="tocsactionenum"></a>
+
+```json
+"accept"
+
+```
+
+* `accept` - accept
+* `reject` - reject
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `accept` - accept<br>* `reject` - reject|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|accept|
+|*anonymous*|reject|
+
+<h2 id="tocS_AppUsageModeEnum">AppUsageModeEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaappusagemodeenum"></a>
+<a id="schema_AppUsageModeEnum"></a>
+<a id="tocSappusagemodeenum"></a>
+<a id="tocsappusagemodeenum"></a>
+
+```json
+"MENTEE"
+
+```
+
+* `MENTEE` - Mentee
+* `MENTOR` - Mentor
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|MENTEE|
+|*anonymous*|MENTOR|
+
+<h2 id="tocS_AuthProviderEnum">AuthProviderEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaauthproviderenum"></a>
+<a id="schema_AuthProviderEnum"></a>
+<a id="tocSauthproviderenum"></a>
+<a id="tocsauthproviderenum"></a>
+
+```json
+"LOCAL"
+
+```
+
+* `LOCAL` - Local
+* `GOOGLE` - Google
+* `APPLE` - Apple
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `LOCAL` - Local<br>* `GOOGLE` - Google<br>* `APPLE` - Apple|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|LOCAL|
+|*anonymous*|GOOGLE|
+|*anonymous*|APPLE|
+
+<h2 id="tocS_AuthResponse">AuthResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaauthresponse"></a>
+<a id="schema_AuthResponse"></a>
+<a id="tocSauthresponse"></a>
+<a id="tocsauthresponse"></a>
+
+```json
+{
+  "access_token": "string",
+  "refresh_token": "string",
+  "user": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "email": "user@example.com",
+    "username": "string",
+    "role": "GUEST",
+    "auth_provider": "LOCAL",
+    "app_usage_mode": "MENTEE",
+    "is_active": true,
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|access_token|string|true|read-only|none|
+|refresh_token|string|true|read-only|none|
+|user|[UserResponse](#schemauserresponse)|true|read-only|none|
+
+<h2 id="tocS_AvailabilitySlot">AvailabilitySlot</h2>
+<!-- backwards compatibility -->
+<a id="schemaavailabilityslot"></a>
+<a id="schema_AvailabilitySlot"></a>
+<a id="tocSavailabilityslot"></a>
+<a id="tocsavailabilityslot"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z",
+  "is_booked": true,
+  "bookedBy": "string",
+  "bookedAt": "2019-08-24T14:15:22Z",
+  "sessionId": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Read serializer for mentor availability slots.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|date|string(date)|true|read-only|Return slot date in current timezone.|
+|startTime|string(time)|true|read-only|Return slot start time in current timezone.|
+|endTime|string(time)|true|read-only|Return slot end time in current timezone.|
+|is_booked|boolean|true|read-only|none|
+|bookedBy|string|true|read-only|Return booking owner's profile username when available.|
+|bookedAt|string(date-time)|true|read-only|none|
+|sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
+|created_at|string(date-time)|true|read-only|none|
+|updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_AvailabilitySlotWrite">AvailabilitySlotWrite</h2>
+<!-- backwards compatibility -->
+<a id="schemaavailabilityslotwrite"></a>
+<a id="schema_AvailabilitySlotWrite"></a>
+<a id="tocSavailabilityslotwrite"></a>
+<a id="tocsavailabilityslotwrite"></a>
+
+```json
+{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}
+
+```
+
+Create/update serializer for mentor availability slots.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|date|string(date)|false|none|none|
+|startTime|string(time)|false|none|none|
+|endTime|string(time)|false|none|none|
+
+<h2 id="tocS_BannedAwareTokenRefresh">BannedAwareTokenRefresh</h2>
+<!-- backwards compatibility -->
+<a id="schemabannedawaretokenrefresh"></a>
+<a id="schema_BannedAwareTokenRefresh"></a>
+<a id="tocSbannedawaretokenrefresh"></a>
+<a id="tocsbannedawaretokenrefresh"></a>
+
+```json
+{
+  "refresh": "string",
+  "access": "string"
+}
+
+```
+
+Refresh serializer that blocks token refresh for banned users.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|refresh|string|true|none|none|
+|access|string|true|read-only|none|
+
+<h2 id="tocS_BlankEnum">BlankEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemablankenum"></a>
+<a id="schema_BlankEnum"></a>
+<a id="tocSblankenum"></a>
+<a id="tocsblankenum"></a>
+
+```json
+""
+
+```
+
+### Properties
+
+*None*
+
+<h2 id="tocS_CanceledByRoleEnum">CanceledByRoleEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemacanceledbyroleenum"></a>
+<a id="schema_CanceledByRoleEnum"></a>
+<a id="tocScanceledbyroleenum"></a>
+<a id="tocscanceledbyroleenum"></a>
+
+```json
+"MENTOR"
+
+```
+
+* `MENTOR` - Mentor
+* `MENTEE` - Mentee
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `MENTOR` - Mentor<br>* `MENTEE` - Mentee|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|MENTOR|
+|*anonymous*|MENTEE|
+
+<h2 id="tocS_Conversation">Conversation</h2>
+<!-- backwards compatibility -->
+<a id="schemaconversation"></a>
+<a id="schema_Conversation"></a>
+<a id="tocSconversation"></a>
+<a id="tocsconversation"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "match_id": "89006248-1085-4089-ad02-d2cbc517e718",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Serializer for private conversations tied to a mentorship match.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|match_id|string(uuid)|true|read-only|none|
+|mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|created_at|string(date-time)|true|read-only|none|
+|updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_Feedback">Feedback</h2>
+<!-- backwards compatibility -->
+<a id="schemafeedback"></a>
+<a id="schema_Feedback"></a>
+<a id="tocSfeedback"></a>
+<a id="tocsfeedback"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "match": "9e05e465-5e63-4864-ac05-25377f6afb76",
+  "submitted_by": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "rating": 0,
+  "text": "string",
+  "created_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Read serializer for feedback entries.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|match|string(uuid)|true|read-only|none|
+|submitted_by|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|rating|integer|true|read-only|none|
+|text|string|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_FeedbackCreate">FeedbackCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemafeedbackcreate"></a>
+<a id="schema_FeedbackCreate"></a>
+<a id="tocSfeedbackcreate"></a>
+<a id="tocsfeedbackcreate"></a>
+
+```json
+{
+  "rating": 1,
+  "text": ""
+}
+
+```
+
+Write serializer for submitting feedback on a match.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rating|integer|true|none|none|
+|text|string|false|none|none|
+
+<h2 id="tocS_Login">Login</h2>
+<!-- backwards compatibility -->
+<a id="schemalogin"></a>
+<a id="schema_Login"></a>
+<a id="tocSlogin"></a>
+<a id="tocslogin"></a>
+
+```json
+{
+  "email": "user@example.com",
+  "password": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string(email)|true|none|none|
+|password|string|true|write-only|none|
+
+<h2 id="tocS_Logout">Logout</h2>
+<!-- backwards compatibility -->
+<a id="schemalogout"></a>
+<a id="schema_Logout"></a>
+<a id="tocSlogout"></a>
+<a id="tocslogout"></a>
+
+```json
+{
+  "refresh_token": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|refresh_token|string|true|none|none|
+
+<h2 id="tocS_Match">Match</h2>
+<!-- backwards compatibility -->
+<a id="schemamatch"></a>
+<a id="schema_Match"></a>
+<a id="tocSmatch"></a>
+<a id="tocsmatch"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "request_id": "266ea41d-adf5-480b-af50-15b940c2b846",
+  "is_active": true
+}
+
+```
+
+Read serializer for mentorship matches.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|request_id|string(uuid)|true|read-only|none|
+|is_active|boolean|true|read-only|none|
+
+<h2 id="tocS_MeetingSession">MeetingSession</h2>
+<!-- backwards compatibility -->
+<a id="schemameetingsession"></a>
+<a id="schema_MeetingSession"></a>
+<a id="tocSmeetingsession"></a>
+<a id="tocsmeetingsession"></a>
+
+```json
+{
+  "session_id": "1ffd059c-17ea-40a8-8aef-70fd0307db82",
+  "match_id": "89006248-1085-4089-ad02-d2cbc517e718",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "source_slot_id": "f1564187-ea88-4e41-88b7-7fc429683d26",
+  "scheduled_start_at": "string",
+  "scheduled_end_at": "string",
+  "status": "SCHEDULED",
+  "display_status": "string",
+  "my_role": "string",
+  "allowed_actions": [
+    "string"
+  ],
+  "canceled_by_role": "MENTOR",
+  "cancel_reason": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Read serializer for canonical mentorship meeting sessions.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|session_id|string(uuid)|true|read-only|none|
+|match_id|string(uuid)|true|read-only|none|
+|mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|source_slot_id|string(uuid)¦null|true|read-only|none|
+|scheduled_start_at|string|true|read-only|Return session start time in local timezone.|
+|scheduled_end_at|string|true|read-only|Return session end time in local timezone.|
+|status|[MeetingSessionStatusEnum](#schemameetingsessionstatusenum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `RESCHEDULED` - Rescheduled<br>* `CANCELED` - Canceled<br>* `COMPLETED` - Completed|
+|display_status|string|true|read-only|Return computed status including implicit completion for past sessions.|
+|my_role|string|true|read-only|Return the authenticated caller role for this session.|
+|allowed_actions|[string]|true|read-only|Return allowed actions for the authenticated caller.|
+|canceled_by_role|[CanceledByRoleEnum](#schemacanceledbyroleenum)|true|read-only|* `MENTOR` - Mentor<br>* `MENTEE` - Mentee|
+|cancel_reason|string|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_MeetingSessionStatusEnum">MeetingSessionStatusEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemameetingsessionstatusenum"></a>
+<a id="schema_MeetingSessionStatusEnum"></a>
+<a id="tocSmeetingsessionstatusenum"></a>
+<a id="tocsmeetingsessionstatusenum"></a>
+
+```json
+"SCHEDULED"
+
+```
+
+* `SCHEDULED` - Scheduled
+* `RESCHEDULED` - Rescheduled
+* `CANCELED` - Canceled
+* `COMPLETED` - Completed
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `SCHEDULED` - Scheduled<br>* `RESCHEDULED` - Rescheduled<br>* `CANCELED` - Canceled<br>* `COMPLETED` - Completed|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|SCHEDULED|
+|*anonymous*|RESCHEDULED|
+|*anonymous*|CANCELED|
+|*anonymous*|COMPLETED|
+
+<h2 id="tocS_MentorProfileResponse">MentorProfileResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemamentorprofileresponse"></a>
+<a id="schema_MentorProfileResponse"></a>
+<a id="tocSmentorprofileresponse"></a>
+<a id="tocsmentorprofileresponse"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "full_name": "string",
+  "title": "string",
+  "bio": "string",
+  "hidden": true,
+  "picture_url": "http://example.com",
+  "skills": [
+    "string"
+  ],
+  "rating": 0,
+  "total_mentee_count": 0
+}
+
+```
+
+Read serializer for mentor profile data.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|full_name|string|true|read-only|none|
+|title|string|true|read-only|none|
+|bio|string|true|read-only|none|
+|hidden|boolean|true|read-only|none|
+|picture_url|string(uri)|true|read-only|none|
+|skills|[string]|true|read-only|none|
+|rating|integer|true|read-only|none|
+|total_mentee_count|integer|true|read-only|none|
+
+<h2 id="tocS_MentorshipRequest">MentorshipRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemamentorshiprequest"></a>
+<a id="schema_MentorshipRequest"></a>
+<a id="tocSmentorshiprequest"></a>
+<a id="tocsmentorshiprequest"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "mentor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "mentee": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "slot_date": "string",
+  "slot_start_time": "string",
+  "slot_end_time": "string",
+  "status": "PENDING",
+  "cover_letter": "string",
+  "created_at": "2019-08-24T14:15:22Z",
+  "responded_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Read serializer for mentorship requests.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|slot_id|string(uuid)|true|read-only|none|
+|slot_date|string¦null|true|read-only|Return selected slot date in local timezone.|
+|slot_start_time|string¦null|true|read-only|Return selected slot start time in local timezone.|
+|slot_end_time|string¦null|true|read-only|Return selected slot end time in local timezone.|
+|status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
+|cover_letter|string|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|responded_at|string(date-time)¦null|true|read-only|none|
+
+<h2 id="tocS_MentorshipRequestCreate">MentorshipRequestCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemamentorshiprequestcreate"></a>
+<a id="schema_MentorshipRequestCreate"></a>
+<a id="tocSmentorshiprequestcreate"></a>
+<a id="tocsmentorshiprequestcreate"></a>
+
+```json
+{
+  "mentor_username": "string",
+  "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
+  "cover_letter": ""
+}
+
+```
+
+Write serializer for creating a new mentorship request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|mentor_username|string|true|none|none|
+|slot_id|string(uuid)|true|none|none|
+|cover_letter|string|false|none|none|
+
+<h2 id="tocS_MentorshipRequestStatusEnum">MentorshipRequestStatusEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemamentorshiprequeststatusenum"></a>
+<a id="schema_MentorshipRequestStatusEnum"></a>
+<a id="tocSmentorshiprequeststatusenum"></a>
+<a id="tocsmentorshiprequeststatusenum"></a>
+
+```json
+"PENDING"
+
+```
+
+* `PENDING` - Pending
+* `ACCEPTED` - Accepted
+* `REJECTED` - Rejected
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|PENDING|
+|*anonymous*|ACCEPTED|
+|*anonymous*|REJECTED|
+
+<h2 id="tocS_Message">Message</h2>
+<!-- backwards compatibility -->
+<a id="schemamessage"></a>
+<a id="schema_Message"></a>
+<a id="tocSmessage"></a>
+<a id="tocsmessage"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "conversation_id": "cc71b11a-25cd-4c2d-9950-df2cc38e3407",
+  "sender": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
+  "body": "string",
+  "attachment_url": "string",
+  "created_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Serializer for messages inside a private conversation.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|conversation_id|string(uuid)|true|read-only|none|
+|sender|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|body|string|false|none|none|
+|attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
+|created_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_MessageCreate">MessageCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemamessagecreate"></a>
+<a id="schema_MessageCreate"></a>
+<a id="tocSmessagecreate"></a>
+<a id="tocsmessagecreate"></a>
+
+```json
+{
+  "body": "string",
+  "attachment": "http://example.com"
+}
+
+```
+
+Serializer for creating a new message with optional file attachment.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|body|string|false|none|none|
+|attachment|string(uri)¦null|false|none|none|
+
+<h2 id="tocS_MessageReport">MessageReport</h2>
+<!-- backwards compatibility -->
+<a id="schemamessagereport"></a>
+<a id="schema_MessageReport"></a>
+<a id="tocSmessagereport"></a>
+<a id="tocsmessagereport"></a>
+
+```json
+{
+  "reason": "string"
+}
+
+```
+
+Serializer for reporting problematic messages.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|reason|string|true|none|none|
+
+<h2 id="tocS_Notification">Notification</h2>
+<!-- backwards compatibility -->
+<a id="schemanotification"></a>
+<a id="schema_Notification"></a>
+<a id="tocSnotification"></a>
+<a id="tocsnotification"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "type": "new_mentorship_request",
+  "title": "string",
+  "message": "string",
+  "actor": "b4172a54-df0e-4918-8f0c-143e6e6d9830",
+  "resource_type": "string",
+  "resource_id": "4d5215ed-38bb-48ed-879a-fdb9ca58522f",
+  "action_url": "http://example.com",
+  "extra_metadata": null,
+  "is_read": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Serializer for Notification model.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
+|title|string|false|none|none|
+|message|string|true|none|none|
+|actor|string(uuid)¦null|false|none|none|
+|resource_type|string|false|none|none|
+|resource_id|string(uuid)¦null|false|none|none|
+|action_url|string(uri)|false|none|none|
+|extra_metadata|any|false|none|none|
+|is_read|boolean|false|none|none|
+|created_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_PatchedAvailabilitySlotWrite">PatchedAvailabilitySlotWrite</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedavailabilityslotwrite"></a>
+<a id="schema_PatchedAvailabilitySlotWrite"></a>
+<a id="tocSpatchedavailabilityslotwrite"></a>
+<a id="tocspatchedavailabilityslotwrite"></a>
+
+```json
+{
+  "date": "2019-08-24",
+  "startTime": "14:15:22Z",
+  "endTime": "14:15:22Z"
+}
+
+```
+
+Create/update serializer for mentor availability slots.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|date|string(date)|false|none|none|
+|startTime|string(time)|false|none|none|
+|endTime|string(time)|false|none|none|
+
+<h2 id="tocS_PatchedProfileUpdate">PatchedProfileUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedprofileupdate"></a>
+<a id="schema_PatchedProfileUpdate"></a>
+<a id="tocSpatchedprofileupdate"></a>
+<a id="tocspatchedprofileupdate"></a>
+
+```json
+{
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ]
+}
+
+```
+
+Partial update serializer for authenticated user's profile.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|display_name|string|false|none|none|
+|bio|string|false|none|none|
+|picture_url|string(uri)|false|none|none|
+|title|string|false|none|none|
+|location|string¦null|false|none|none|
+|is_visible|boolean|false|none|none|
+|show_initials_only|boolean|false|none|none|
+|skills|[string]|false|none|none|
+
+<h2 id="tocS_PatchedUserAppUsageModeUpdate">PatchedUserAppUsageModeUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatcheduserappusagemodeupdate"></a>
+<a id="schema_PatchedUserAppUsageModeUpdate"></a>
+<a id="tocSpatcheduserappusagemodeupdate"></a>
+<a id="tocspatcheduserappusagemodeupdate"></a>
+
+```json
+{
+  "app_usage_mode": "MENTEE"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|app_usage_mode|any|false|none|none|
+
+oneOf
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[AppUsageModeEnum](#schemaappusagemodeenum)|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
+
+xor
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[BlankEnum](#schemablankenum)|false|none|none|
+
+<h2 id="tocS_ProfileResponse">ProfileResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaprofileresponse"></a>
+<a id="schema_ProfileResponse"></a>
+<a id="tocSprofileresponse"></a>
+<a id="tocsprofileresponse"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ],
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Fallback read serializer for profile data (when app_usage_mode is not set).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|username|string|true|read-only|none|
+|display_name|string|true|read-only|none|
+|bio|string|true|read-only|none|
+|picture_url|string(uri)|true|read-only|none|
+|title|string|true|read-only|none|
+|location|string|true|read-only|none|
+|is_visible|boolean|true|read-only|none|
+|show_initials_only|boolean|true|read-only|none|
+|skills|[string]|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_ProfileSummary">ProfileSummary</h2>
+<!-- backwards compatibility -->
+<a id="schemaprofilesummary"></a>
+<a id="schema_ProfileSummary"></a>
+<a id="tocSprofilesummary"></a>
+<a id="tocsprofilesummary"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "display_name": "string",
+  "picture_url": "http://example.com",
+  "title": "string"
+}
+
+```
+
+Compact profile representation for embedding in request/match responses.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|username|string|true|read-only|none|
+|display_name|string|true|read-only|none|
+|picture_url|string(uri)|true|read-only|none|
+|title|string|true|read-only|none|
+
+<h2 id="tocS_PublicMentorProfileSearchListResponse">PublicMentorProfileSearchListResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemapublicmentorprofilesearchlistresponse"></a>
+<a id="schema_PublicMentorProfileSearchListResponse"></a>
+<a id="tocSpublicmentorprofilesearchlistresponse"></a>
+<a id="tocspublicmentorprofilesearchlistresponse"></a>
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "full_name": "string",
+      "bio": "string",
+      "hidden": true,
+      "picture_url": "http://example.com",
+      "title": "string",
+      "location": "string",
+      "show_initials_only": true,
+      "skills": [
+        "string"
+      ],
+      "rating": 0,
+      "total_mentee_count": 0
+    }
+  ]
+}
+
+```
+
+Paginated response wrapper for public mentor discovery.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|none|none|
+|page|integer|true|none|none|
+|pageSize|integer|true|none|none|
+|results|[[PublicMentorProfileSearchResult](#schemapublicmentorprofilesearchresult)]|true|none|[Public search result serializer for mentor discovery.<br><br>Notes:<br>- Enforces `show_initials_only` by replacing `full_name` with initials.<br>- Includes `hidden` (inverse of `is_visible`) for compatibility with the<br>  existing profile detail endpoints.]|
+
+<h2 id="tocS_PublicMentorProfileSearchResult">PublicMentorProfileSearchResult</h2>
+<!-- backwards compatibility -->
+<a id="schemapublicmentorprofilesearchresult"></a>
+<a id="schema_PublicMentorProfileSearchResult"></a>
+<a id="tocSpublicmentorprofilesearchresult"></a>
+<a id="tocspublicmentorprofilesearchresult"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "full_name": "string",
+  "bio": "string",
+  "hidden": true,
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ],
+  "rating": 0,
+  "total_mentee_count": 0
+}
+
+```
+
+Public search result serializer for mentor discovery.
+
+Notes:
+- Enforces `show_initials_only` by replacing `full_name` with initials.
+- Includes `hidden` (inverse of `is_visible`) for compatibility with the
+  existing profile detail endpoints.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|username|string|true|read-only|none|
+|full_name|string|true|read-only|none|
+|bio|string|true|read-only|none|
+|hidden|boolean|true|read-only|none|
+|picture_url|string(uri)|true|read-only|none|
+|title|string|true|read-only|none|
+|location|string|true|read-only|none|
+|show_initials_only|boolean|true|read-only|none|
+|skills|[string]|true|read-only|none|
+|rating|integer|true|read-only|none|
+|total_mentee_count|integer|true|read-only|none|
+
+<h2 id="tocS_PublicProfileReview">PublicProfileReview</h2>
+<!-- backwards compatibility -->
+<a id="schemapublicprofilereview"></a>
+<a id="schema_PublicProfileReview"></a>
+<a id="tocSpublicprofilereview"></a>
+<a id="tocspublicprofilereview"></a>
+
+```json
+{
+  "rating": 0,
+  "text": "string",
+  "created_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Public-facing text review payload for profile pages.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rating|integer|true|none|none|
+|text|string|true|none|none|
+|created_at|string(date-time)|true|none|none|
+
+<h2 id="tocS_PublicProfileReviewListResponse">PublicProfileReviewListResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemapublicprofilereviewlistresponse"></a>
+<a id="schema_PublicProfileReviewListResponse"></a>
+<a id="tocSpublicprofilereviewlistresponse"></a>
+<a id="tocspublicprofilereviewlistresponse"></a>
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "rating": 0,
+      "text": "string",
+      "created_at": "2019-08-24T14:15:22Z"
+    }
+  ]
+}
+
+```
+
+Paginated response for public profile reviews endpoint.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|none|none|
+|page|integer|true|none|none|
+|pageSize|integer|true|none|none|
+|results|[[PublicProfileReview](#schemapublicprofilereview)]|true|none|[Public-facing text review payload for profile pages.]|
+
+<h2 id="tocS_Register">Register</h2>
+<!-- backwards compatibility -->
+<a id="schemaregister"></a>
+<a id="schema_Register"></a>
+<a id="tocSregister"></a>
+<a id="tocsregister"></a>
+
+```json
+{
+  "email": "user@example.com",
+  "password": "stringst",
+  "confirm_password": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string(email)|true|none|none|
+|password|string|true|write-only|none|
+|confirm_password|string|true|write-only|none|
+
+<h2 id="tocS_RescheduleSession">RescheduleSession</h2>
+<!-- backwards compatibility -->
+<a id="schemareschedulesession"></a>
+<a id="schema_RescheduleSession"></a>
+<a id="tocSreschedulesession"></a>
+<a id="tocsreschedulesession"></a>
+
+```json
+{
+  "new_slot_id": "b8edf5f2-7159-4e28-b148-64e4c515aab0"
+}
+
+```
+
+Write serializer for rescheduling a session to a new availability slot.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|new_slot_id|string(uuid)|true|none|none|
+
+<h2 id="tocS_RespondToRequest">RespondToRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemarespondtorequest"></a>
+<a id="schema_RespondToRequest"></a>
+<a id="tocSrespondtorequest"></a>
+<a id="tocsrespondtorequest"></a>
+
+```json
+{
+  "action": "accept"
+}
+
+```
+
+Write serializer for accepting or rejecting a pending mentorship request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|action|[ActionEnum](#schemaactionenum)|true|none|* `accept` - accept<br>* `reject` - reject|
+
+<h2 id="tocS_RoleEnum">RoleEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaroleenum"></a>
+<a id="schema_RoleEnum"></a>
+<a id="tocSroleenum"></a>
+<a id="tocsroleenum"></a>
+
+```json
+"GUEST"
+
+```
+
+* `GUEST` - Guest
+* `USER` - User
+* `ADMIN` - Admin
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `GUEST` - Guest<br>* `USER` - User<br>* `ADMIN` - Admin|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|GUEST|
+|*anonymous*|USER|
+|*anonymous*|ADMIN|
+
+<h2 id="tocS_Skill">Skill</h2>
+<!-- backwards compatibility -->
+<a id="schemaskill"></a>
+<a id="schema_Skill"></a>
+<a id="tocSskill"></a>
+<a id="tocsskill"></a>
+
+```json
+{
+  "id": 0,
+  "name": "string"
+}
+
+```
+
+Read serializer for skills.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer|true|read-only|none|
+|name|string|true|read-only|none|
+
+<h2 id="tocS_TypeEnum">TypeEnum</h2>
+<!-- backwards compatibility -->
+<a id="schematypeenum"></a>
+<a id="schema_TypeEnum"></a>
+<a id="tocStypeenum"></a>
+<a id="tocstypeenum"></a>
+
+```json
+"new_mentorship_request"
+
+```
+
+* `new_mentorship_request` - New Mentorship Request
+* `mentorship_request_rejected` - Mentorship Request Rejected
+* `new_match` - New Match
+* `slot_booked` - Slot Booked
+* `session_canceled` - Session Canceled
+* `session_rescheduled` - Session Rescheduled
+* `match_deactivated` - Match Deactivated
+* `new_message` - New Message
+* `new_feedback_available` - New Feedback Available
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|new_mentorship_request|
+|*anonymous*|mentorship_request_rejected|
+|*anonymous*|new_match|
+|*anonymous*|slot_booked|
+|*anonymous*|session_canceled|
+|*anonymous*|session_rescheduled|
+|*anonymous*|match_deactivated|
+|*anonymous*|new_message|
+|*anonymous*|new_feedback_available|
+
+<h2 id="tocS_UserResponse">UserResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemauserresponse"></a>
+<a id="schema_UserResponse"></a>
+<a id="tocSuserresponse"></a>
+<a id="tocsuserresponse"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "email": "user@example.com",
+  "username": "string",
+  "role": "GUEST",
+  "auth_provider": "LOCAL",
+  "app_usage_mode": "MENTEE",
+  "is_active": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|email|string(email)|true|read-only|none|
+|username|string|true|read-only|none|
+|role|[RoleEnum](#schemaroleenum)|true|read-only|* `GUEST` - Guest<br>* `USER` - User<br>* `ADMIN` - Admin|
+|auth_provider|[AuthProviderEnum](#schemaauthproviderenum)|true|read-only|* `LOCAL` - Local<br>* `GOOGLE` - Google<br>* `APPLE` - Apple|
+|app_usage_mode|[AppUsageModeEnum](#schemaappusagemodeenum)|true|read-only|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
+|is_active|boolean|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+

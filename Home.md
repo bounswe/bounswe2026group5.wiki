@@ -82,6 +82,11 @@ The platform bridges the gap between university campuses and local communities b
 - [Milestone Review](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-Review)
 - [Individual Contributions](https://github.com/bounswe/bounswe2026group5/wiki/Individual-Contributions)
 
+---
+
+- [Milestone 2 Deliverables](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-2-Deliverables)
+- [Milestone 2 Review](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-2-Review)
+
 ## Weekly Meetings
 | Date | Meeting Link |
 | --- | --- |

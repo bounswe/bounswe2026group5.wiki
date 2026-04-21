@@ -2626,8 +2626,8 @@ Status Code **200**
 |»» picture_url|string(uri)|true|read-only|none|
 |»» title|string|true|read-only|none|
 |» source_slot_id|string(uuid)¦null|true|read-only|none|
-|» scheduled_start_at|string|true|read-only|Return session start time in local timezone.|
-|» scheduled_end_at|string|true|read-only|Return session end time in local timezone.|
+|» scheduled_start_at|string|true|read-only|Return session start time in project local timezone.|
+|» scheduled_end_at|string|true|read-only|Return session end time in project local timezone.|
 |» status|[MeetingSessionStatusEnum](#schemameetingsessionstatusenum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `RESCHEDULED` - Rescheduled<br>* `CANCELED` - Canceled<br>* `COMPLETED` - Completed|
 |» display_status|string|true|read-only|Return computed status including implicit completion for past sessions.|
 |» my_role|string|true|read-only|Return the authenticated caller role for this session.|
@@ -3322,9 +3322,9 @@ Status Code **200**
 |»» picture_url|string(uri)|true|read-only|none|
 |»» title|string|true|read-only|none|
 |» slot_id|string(uuid)|true|read-only|none|
-|» slot_date|string¦null|true|read-only|Return selected slot date in local timezone.|
-|» slot_start_time|string¦null|true|read-only|Return selected slot start time in local timezone.|
-|» slot_end_time|string¦null|true|read-only|Return selected slot end time in local timezone.|
+|» slot_date|string¦null|true|read-only|Return selected slot date in project local timezone.|
+|» slot_start_time|string¦null|true|read-only|Return selected slot start time in project local timezone.|
+|» slot_end_time|string¦null|true|read-only|Return selected slot end time in project local timezone.|
 |» status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
 |» cover_letter|string|true|read-only|none|
 |» created_at|string(date-time)|true|read-only|none|
@@ -4756,8 +4756,10 @@ func main() {
 ```
 
 
-List all unread notifications for the authenticated user,
-ordered by most recent first.
+List recent notifications for the authenticated user.
+Unread notifications are returned first, followed by read notifications,
+with newest items first inside each group. The response is capped to the
+configured notifications history limit.
 
 **Notification Types:**
 * `new_mentorship_request`: User received a mentorship request.
@@ -4781,7 +4783,13 @@ ordered by most recent first.
     "type": "new_mentorship_request",
     "title": "string",
     "message": "string",
-    "actor": "b4172a54-df0e-4918-8f0c-143e6e6d9830",
+    "actor": {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "display_name": "string",
+      "picture_url": "http://example.com",
+      "title": "string"
+    },
     "resource_type": "string",
     "resource_id": "4d5215ed-38bb-48ed-879a-fdb9ca58522f",
     "action_url": "http://example.com",
@@ -4810,7 +4818,12 @@ Status Code **200**
 |» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
 |» title|string|false|none|none|
 |» message|string|true|none|none|
-|» actor|string(uuid)¦null|false|none|none|
+|» actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|»» id|string(uuid)|true|read-only|none|
+|»» username|string|true|read-only|none|
+|»» display_name|string|true|read-only|none|
+|»» picture_url|string(uri)|true|read-only|none|
+|»» title|string|true|read-only|none|
 |» resource_type|string|false|none|none|
 |» resource_id|string(uuid)¦null|false|none|none|
 |» action_url|string(uri)|false|none|none|
@@ -5548,6 +5561,7 @@ List upcoming availability slots for a mentor by username.
     "date": "2019-08-24",
     "startTime": "14:15:22Z",
     "endTime": "14:15:22Z",
+    "status": "AVAILABLE",
     "is_booked": true,
     "bookedBy": "string",
     "bookedAt": "2019-08-24T14:15:22Z",
@@ -5575,15 +5589,24 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[[AvailabilitySlot](#schemaavailabilityslot)]|false|none|[Read serializer for mentor availability slots.]|
 |» id|string(uuid)|true|read-only|none|
-|» date|string(date)|true|read-only|Return slot date in current timezone.|
-|» startTime|string(time)|true|read-only|Return slot start time in current timezone.|
-|» endTime|string(time)|true|read-only|Return slot end time in current timezone.|
+|» date|string(date)|true|read-only|Return slot date in project timezone.|
+|» startTime|string(time)|true|read-only|Return slot start time in project timezone.|
+|» endTime|string(time)|true|read-only|Return slot end time in project timezone.|
+|» status|[AvailabilitySlotStatusEnum](#schemaavailabilityslotstatusenum)|true|read-only|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
 |» is_booked|boolean|true|read-only|none|
 |» bookedBy|string|true|read-only|Return booking owner's profile username when available.|
 |» bookedAt|string(date-time)|true|read-only|none|
 |» sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
 |» created_at|string(date-time)|true|read-only|none|
 |» updated_at|string(date-time)|true|read-only|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|AVAILABLE|
+|status|PENDING|
+|status|BOOKED|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5757,6 +5780,7 @@ Book a mentor availability slot.
   "date": "2019-08-24",
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
+  "status": "AVAILABLE",
   "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
@@ -6722,6 +6746,7 @@ List upcoming availability slots owned by authenticated mentor via canonical `/a
     "date": "2019-08-24",
     "startTime": "14:15:22Z",
     "endTime": "14:15:22Z",
+    "status": "AVAILABLE",
     "is_booked": true,
     "bookedBy": "string",
     "bookedAt": "2019-08-24T14:15:22Z",
@@ -6749,15 +6774,24 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[[AvailabilitySlot](#schemaavailabilityslot)]|false|none|[Read serializer for mentor availability slots.]|
 |» id|string(uuid)|true|read-only|none|
-|» date|string(date)|true|read-only|Return slot date in current timezone.|
-|» startTime|string(time)|true|read-only|Return slot start time in current timezone.|
-|» endTime|string(time)|true|read-only|Return slot end time in current timezone.|
+|» date|string(date)|true|read-only|Return slot date in project timezone.|
+|» startTime|string(time)|true|read-only|Return slot start time in project timezone.|
+|» endTime|string(time)|true|read-only|Return slot end time in project timezone.|
+|» status|[AvailabilitySlotStatusEnum](#schemaavailabilityslotstatusenum)|true|read-only|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
 |» is_booked|boolean|true|read-only|none|
 |» bookedBy|string|true|read-only|Return booking owner's profile username when available.|
 |» bookedAt|string(date-time)|true|read-only|none|
 |» sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
 |» created_at|string(date-time)|true|read-only|none|
 |» updated_at|string(date-time)|true|read-only|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|AVAILABLE|
+|status|PENDING|
+|status|BOOKED|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6958,6 +6992,7 @@ endTime: 14:15:22Z
   "date": "2019-08-24",
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
+  "status": "AVAILABLE",
   "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
@@ -7148,6 +7183,7 @@ Retrieve one availability slot owned by authenticated mentor.
   "date": "2019-08-24",
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
+  "status": "AVAILABLE",
   "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
@@ -7366,6 +7402,7 @@ endTime: 14:15:22Z
   "date": "2019-08-24",
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
+  "status": "AVAILABLE",
   "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
@@ -7585,6 +7622,7 @@ endTime: 14:15:22Z
   "date": "2019-08-24",
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
+  "status": "AVAILABLE",
   "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
@@ -8689,6 +8727,7 @@ bearerAuth, None
   "date": "2019-08-24",
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
+  "status": "AVAILABLE",
   "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
@@ -8706,15 +8745,46 @@ Read serializer for mentor availability slots.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
-|date|string(date)|true|read-only|Return slot date in current timezone.|
-|startTime|string(time)|true|read-only|Return slot start time in current timezone.|
-|endTime|string(time)|true|read-only|Return slot end time in current timezone.|
+|date|string(date)|true|read-only|Return slot date in project timezone.|
+|startTime|string(time)|true|read-only|Return slot start time in project timezone.|
+|endTime|string(time)|true|read-only|Return slot end time in project timezone.|
+|status|[AvailabilitySlotStatusEnum](#schemaavailabilityslotstatusenum)|true|read-only|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
 |is_booked|boolean|true|read-only|none|
 |bookedBy|string|true|read-only|Return booking owner's profile username when available.|
 |bookedAt|string(date-time)|true|read-only|none|
 |sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_AvailabilitySlotStatusEnum">AvailabilitySlotStatusEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaavailabilityslotstatusenum"></a>
+<a id="schema_AvailabilitySlotStatusEnum"></a>
+<a id="tocSavailabilityslotstatusenum"></a>
+<a id="tocsavailabilityslotstatusenum"></a>
+
+```json
+"AVAILABLE"
+
+```
+
+* `AVAILABLE` - Available
+* `PENDING` - Pending
+* `BOOKED` - Booked
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|AVAILABLE|
+|*anonymous*|PENDING|
+|*anonymous*|BOOKED|
 
 <h2 id="tocS_AvailabilitySlotWrite">AvailabilitySlotWrite</h2>
 <!-- backwards compatibility -->
@@ -9053,8 +9123,8 @@ Read serializer for canonical mentorship meeting sessions.
 |mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |source_slot_id|string(uuid)¦null|true|read-only|none|
-|scheduled_start_at|string|true|read-only|Return session start time in local timezone.|
-|scheduled_end_at|string|true|read-only|Return session end time in local timezone.|
+|scheduled_start_at|string|true|read-only|Return session start time in project local timezone.|
+|scheduled_end_at|string|true|read-only|Return session end time in project local timezone.|
 |status|[MeetingSessionStatusEnum](#schemameetingsessionstatusenum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `RESCHEDULED` - Rescheduled<br>* `CANCELED` - Canceled<br>* `COMPLETED` - Completed|
 |display_status|string|true|read-only|Return computed status including implicit completion for past sessions.|
 |my_role|string|true|read-only|Return the authenticated caller role for this session.|
@@ -9184,9 +9254,9 @@ Read serializer for mentorship requests.
 |mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |slot_id|string(uuid)|true|read-only|none|
-|slot_date|string¦null|true|read-only|Return selected slot date in local timezone.|
-|slot_start_time|string¦null|true|read-only|Return selected slot start time in local timezone.|
-|slot_end_time|string¦null|true|read-only|Return selected slot end time in local timezone.|
+|slot_date|string¦null|true|read-only|Return selected slot date in project local timezone.|
+|slot_start_time|string¦null|true|read-only|Return selected slot start time in project local timezone.|
+|slot_end_time|string¦null|true|read-only|Return selected slot end time in project local timezone.|
 |status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
 |cover_letter|string|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
@@ -9345,7 +9415,13 @@ Serializer for reporting problematic messages.
   "type": "new_mentorship_request",
   "title": "string",
   "message": "string",
-  "actor": "b4172a54-df0e-4918-8f0c-143e6e6d9830",
+  "actor": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  },
   "resource_type": "string",
   "resource_id": "4d5215ed-38bb-48ed-879a-fdb9ca58522f",
   "action_url": "http://example.com",
@@ -9366,7 +9442,7 @@ Serializer for Notification model.
 |type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
 |title|string|false|none|none|
 |message|string|true|none|none|
-|actor|string(uuid)¦null|false|none|none|
+|actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |resource_type|string|false|none|none|
 |resource_id|string(uuid)¦null|false|none|none|
 |action_url|string(uri)|false|none|none|

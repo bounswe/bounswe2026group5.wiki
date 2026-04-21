@@ -77,6 +77,10 @@ The platform bridges the gap between university campuses and local communities b
 - [MVP Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Plan)
 - [MVP Demo Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Demo-Plan)
 - [MVP Deliverables](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Deliverables)
+- [Milestone Demo Backup](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-Demo-Backup)
+- [Milestone Feedback Report](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-Feedback-Report)
+- [Milestone Review](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-Review)
+- [Individual Contributions](https://github.com/bounswe/bounswe2026group5/wiki/Individual-Contributions)
 
 ## Weekly Meetings
 | Date | Meeting Link |

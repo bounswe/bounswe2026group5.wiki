@@ -74,6 +74,9 @@ The platform bridges the gap between university campuses and local communities b
 ## Milestone Resources
 
 - [Milestones Roadmap](https://github.com/bounswe/bounswe2026group5/wiki/Milestones-Roadmap)
+
+---
+
 - [MVP Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Plan)
 - [MVP Demo Plan](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Demo-Plan)
 - [MVP Deliverables](https://github.com/bounswe/bounswe2026group5/wiki/MVP-Deliverables)
@@ -134,6 +137,7 @@ The platform bridges the gap between university campuses and local communities b
 - [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group5/wiki/Responsibility-Assignment-Matrix)
 - [Use of Standards](https://github.com/bounswe/bounswe2026group5/wiki/Use-of-Standards)
 - [Project Retrospective](https://github.com/bounswe/bounswe2026group5/wiki/Project-Retrospective)
+- [API Documentation](https://github.com/bounswe/bounswe2026group5/wiki/API-Documentation)
 
 ---
 

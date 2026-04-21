@@ -56,6 +56,7 @@ Neighborship App API Documentation
   - [PUT /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_update)
   - [PATCH /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_partial_update)
   - [DELETE /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_destroy)
+  - [PATCH /api/profiles/me/username/](#opIdprofiles_me_username_partial_update)
   - [GET /api/profiles/popular/](#opIdprofiles_popular_retrieve)
   - [GET /api/profiles/recently-added/](#opIdprofiles_recently_added_retrieve)
   - [GET /api/profiles/skills/](#opIdprofiles_skills_list)
@@ -5354,6 +5355,7 @@ Get profile by username. Returns a mentee or mentor profile shape based on the u
 ```json
 {
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
   "full_name": "string",
   "title": "string",
   "bio": "string",
@@ -6339,6 +6341,7 @@ Accept: application/json
 
 ```javascript
 const inputBody = '{
+  "username": "string",
   "display_name": "string",
   "bio": "string",
   "picture_url": "http://example.com",
@@ -6486,6 +6489,7 @@ Partially update authenticated user's profile using `/api/profiles/me/`.
 
 ```json
 {
+  "username": "string",
   "display_name": "string",
   "bio": "string",
   "picture_url": "http://example.com",
@@ -6500,6 +6504,7 @@ Partially update authenticated user's profile using `/api/profiles/me/`.
 ```
 
 ```yaml
+username: string
 display_name: string
 bio: string
 picture_url: http://example.com
@@ -7766,6 +7771,222 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## PATCH /api/profiles/me/username/
+
+<a id="opIdprofiles_me_username_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/me/username/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/me/username/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "username": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/username/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/me/username/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/me/username/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/me/username/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/username/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/me/username/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Update authenticated user's username using `/api/profiles/me/username/`.
+
+> Body parameter
+
+```json
+{
+  "username": "string"
+}
+```
+
+```yaml
+username: string
+
+```
+
+<h3 id="profiles_me_username_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[PatchedProfileUsernameUpdate](#schemapatchedprofileusernameupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "display_name": "string",
+  "bio": "string",
+  "picture_url": "http://example.com",
+  "title": "string",
+  "location": "string",
+  "is_visible": true,
+  "show_initials_only": true,
+  "skills": [
+    "string"
+  ],
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="profiles_me_username_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[ProfileResponse](#schemaprofileresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## GET /api/profiles/popular/
 
 <a id="opIdprofiles_popular_retrieve"></a>
@@ -8885,6 +9106,7 @@ Read serializer for canonical mentorship meeting sessions.
 ```json
 {
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
   "full_name": "string",
   "title": "string",
   "bio": "string",
@@ -8906,6 +9128,7 @@ Read serializer for mentor profile data.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
+|username|string|true|read-only|none|
 |full_name|string|true|read-only|none|
 |title|string|true|read-only|none|
 |bio|string|true|read-only|none|
@@ -9186,6 +9409,7 @@ Create/update serializer for mentor availability slots.
 
 ```json
 {
+  "username": "string",
   "display_name": "string",
   "bio": "string",
   "picture_url": "http://example.com",
@@ -9206,6 +9430,7 @@ Partial update serializer for authenticated user's profile.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|username|string|false|none|none|
 |display_name|string|false|none|none|
 |bio|string|false|none|none|
 |picture_url|string(uri)|false|none|none|
@@ -9214,6 +9439,28 @@ Partial update serializer for authenticated user's profile.
 |is_visible|boolean|false|none|none|
 |show_initials_only|boolean|false|none|none|
 |skills|[string]|false|none|none|
+
+<h2 id="tocS_PatchedProfileUsernameUpdate">PatchedProfileUsernameUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedprofileusernameupdate"></a>
+<a id="schema_PatchedProfileUsernameUpdate"></a>
+<a id="tocSpatchedprofileusernameupdate"></a>
+<a id="tocspatchedprofileusernameupdate"></a>
+
+```json
+{
+  "username": "string"
+}
+
+```
+
+Dedicated serializer for updating only the username.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|username|string|false|none|none|
 
 <h2 id="tocS_PatchedUserAppUsageModeUpdate">PatchedUserAppUsageModeUpdate</h2>
 <!-- backwards compatibility -->
@@ -9408,7 +9655,7 @@ Notes:
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
 |username|string|true|read-only|none|
-|full_name|string|true|read-only|none|
+|full_name|string|true|read-only|Return display name or initials based on 'show_initials_only' setting.|
 |bio|string|true|read-only|none|
 |hidden|boolean|true|read-only|none|
 |picture_url|string(uri)|true|read-only|none|

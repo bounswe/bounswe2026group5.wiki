@@ -1,24 +1,4 @@
----
-title: Neighborship App API v1.0.0
-language_tabs:
-  - shell: Shell
-  - http: HTTP
-  - javascript: JavaScript
-  - ruby: Ruby
-  - python: Python
-  - php: PHP
-  - java: Java
-  - go: Go
-toc_footers: []
-includes: []
-search: true
-highlight_theme: darkula
-headingLevel: 2
-
----
-
 <!-- Generator: Widdershins v4.0.1 -->
-
 <h1 id="neighborship-app-api">Neighborship App API v1.0.0</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
@@ -29,15 +9,60 @@ Neighborship App API Documentation
 
 - HTTP Authentication, scheme: bearer 
 
-<!-- TOC START -->
+
 ## Table of Contents
 
+- [Admin](#neighborship-app-api-admin)
+  - [GET /api/auth/admin/users/](#opIdauth_admin_users_retrieve)
+- [Auth](#neighborship-app-api-auth)
+  - [POST /api/auth/login/](#opIdauth_login_create)
+  - [POST /api/auth/logout/](#opIdauth_logout_create)
+  - [GET /api/auth/me/](#opIdauth_me_retrieve)
+  - [PATCH /api/auth/me/role/](#opIdauth_me_role_partial_update)
+  - [POST /api/auth/register/](#opIdauth_register_create)
+  - [POST /api/auth/token/refresh/](#opIdauth_token_refresh_create)
+- [Mentorship](#neighborship-app-api-mentorship)
+  - [POST /api/mentorship/matches/{match_id}/deactivate/](#opIdmentorship_matches_deactivate_create)
+  - [GET /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_list)
+  - [POST /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_create)
+  - [GET /api/mentorship/matches/me/](#opIdmentorship_matches_me_list)
+  - [GET /api/mentorship/meeting-sessions/me/](#opIdmentorship_meeting_sessions_me_list)
+  - [POST /api/mentorship/requests/](#opIdmentorship_requests_create)
+  - [POST /api/mentorship/requests/{request_id}/respond/](#opIdmentorship_requests_respond_create)
+  - [GET /api/mentorship/requests/me/](#opIdmentorship_requests_me_list)
+  - [POST /api/mentorship/sessions/{session_id}/cancel/](#opIdmentorship_sessions_cancel_create)
+  - [POST /api/mentorship/sessions/{session_id}/reschedule/](#opIdmentorship_sessions_reschedule_create)
+- [Messages](#neighborship-app-api-messages)
+  - [GET /api/messages/conversations/](#opIdmessages_conversations_list)
+  - [GET /api/messages/conversations/{conversation_id}/](#opIdmessages_conversations_list_2)
+  - [POST /api/messages/conversations/{conversation_id}/](#opIdmessages_conversations_create)
+  - [POST /api/messages/messages/{message_id}/report/](#opIdmessages_messages_report_create)
+- [Notifications](#neighborship-app-api-notifications)
+  - [GET /api/notifications/](#opIdnotifications_list)
+  - [PUT /api/notifications/{notification_id}/read/](#opIdnotifications_read_update)
+- [Profiles](#neighborship-app-api-profiles)
+  - [GET /api/profiles/](#opIdprofiles_public_mentor_search)
+  - [GET /api/profiles/{username}/](#opIdprofiles_retrieve)
+  - [GET /api/profiles/{username}/availability-slots/](#opIdprofiles_availability_slots_list)
+  - [POST /api/profiles/{username}/availability-slots/{slot_id}/book/](#opIdprofiles_availability_slots_book_create)
+  - [GET /api/profiles/{username}/rating/](#opIdprofiles_rating_retrieve)
+  - [GET /api/profiles/me/](#opIdprofiles_me_retrieve)
+  - [PATCH /api/profiles/me/](#opIdprofiles_me_partial_update)
+  - [GET /api/profiles/me/availability-slots/](#opIdprofiles_me_availability_slots_list)
+  - [POST /api/profiles/me/availability-slots/](#opIdprofiles_me_availability_slots_create)
+  - [GET /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_retrieve)
+  - [PUT /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_update)
+  - [PATCH /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_partial_update)
+  - [DELETE /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_destroy)
+  - [GET /api/profiles/popular/](#opIdprofiles_popular_retrieve)
+  - [GET /api/profiles/recently-added/](#opIdprofiles_recently_added_retrieve)
+  - [GET /api/profiles/skills/](#opIdprofiles_skills_list)
 
-<!-- TOC END -->
+
 
 <h1 id="neighborship-app-api-admin">Admin</h1>
 
-## auth_admin_users_retrieve
+## GET /api/auth/admin/users/
 
 <a id="opIdauth_admin_users_retrieve"></a>
 
@@ -176,7 +201,6 @@ func main() {
 
 ```
 
-`GET /api/auth/admin/users/`
 
 Admin only: list all users and their roles.
 
@@ -195,7 +219,7 @@ bearerAuth
 
 <h1 id="neighborship-app-api-auth">Auth</h1>
 
-## auth_login_create
+## POST /api/auth/login/
 
 <a id="opIdauth_login_create"></a>
 
@@ -352,7 +376,6 @@ func main() {
 
 ```
 
-`POST /api/auth/login/`
 
 Authenticate an existing local account and return JWT tokens.
 
@@ -410,7 +433,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## auth_logout_create
+## POST /api/auth/logout/
 
 <a id="opIdauth_logout_create"></a>
 
@@ -559,7 +582,6 @@ func main() {
 
 ```
 
-`POST /api/auth/logout/`
 
 Logout by blacklisting the provided refresh token.
 
@@ -596,7 +618,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## auth_me_retrieve
+## GET /api/auth/me/
 
 <a id="opIdauth_me_retrieve"></a>
 
@@ -743,7 +765,6 @@ func main() {
 
 ```
 
-`GET /api/auth/me/`
 
 Get authenticated user details from the canonical `/api/auth/me/` route.
 
@@ -777,7 +798,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## auth_me_role_partial_update
+## PATCH /api/auth/me/role/
 
 <a id="opIdauth_me_role_partial_update"></a>
 
@@ -933,7 +954,6 @@ func main() {
 
 ```
 
-`PATCH /api/auth/me/role/`
 
 Set app usage mode for the authenticated user. Role can be assigned once and cannot be switched after assignment.
 
@@ -986,7 +1006,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## auth_register_create
+## POST /api/auth/register/
 
 <a id="opIdauth_register_create"></a>
 
@@ -1144,7 +1164,6 @@ func main() {
 
 ```
 
-`POST /api/auth/register/`
 
 Register a new local user account and return JWT tokens.
 
@@ -1204,7 +1223,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## auth_token_refresh_create
+## POST /api/auth/token/refresh/
 
 <a id="opIdauth_token_refresh_create"></a>
 
@@ -1347,7 +1366,6 @@ func main() {
 
 ```
 
-`POST /api/auth/token/refresh/`
 
 Refresh access token using refresh token. Banned users are blocked.
 
@@ -1384,7 +1402,7 @@ This operation does not require authentication
 
 <h1 id="neighborship-app-api-mentorship">Mentorship</h1>
 
-## mentorship_matches_deactivate_create
+## POST /api/mentorship/matches/{match_id}/deactivate/
 
 <a id="opIdmentorship_matches_deactivate_create"></a>
 
@@ -1531,7 +1549,6 @@ func main() {
 
 ```
 
-`POST /api/mentorship/matches/{match_id}/deactivate/`
 
 Deactivate a mentorship match, formally ending the relationship. Either the mentor or the mentee of the match may call this endpoint. The operation is idempotent: deactivating an already-inactive match returns 200.
 
@@ -1581,7 +1598,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_matches_feedback_list
+## GET /api/mentorship/matches/{match_id}/feedback/
 
 <a id="opIdmentorship_matches_feedback_list"></a>
 
@@ -1728,7 +1745,6 @@ func main() {
 
 ```
 
-`GET /api/mentorship/matches/{match_id}/feedback/`
 
 List all feedback submitted for the given match. Only the mentor or mentee of the match can view feedback.
 
@@ -1794,7 +1810,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_matches_feedback_create
+## POST /api/mentorship/matches/{match_id}/feedback/
 
 <a id="opIdmentorship_matches_feedback_create"></a>
 
@@ -1951,7 +1967,6 @@ func main() {
 
 ```
 
-`POST /api/mentorship/matches/{match_id}/feedback/`
 
 Submit feedback (rating 1–5 and optional text) for a match. Each participant (mentor and mentee) can submit feedback once. When the mentee submits, the mentor's public rating may be updated once the review count reaches a configured threshold.
 
@@ -2013,170 +2028,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_matches_feedback_destroy
-
-<a id="opIdmentorship_matches_feedback_destroy"></a>
-
-> Code samples
-
-```shell
-# You can also use wget
-curl -X DELETE /api/mentorship/matches/{match_id}/feedback/ \
-  -H 'Authorization: Bearer {access-token}'
-
-```
-
-```http
-DELETE /api/mentorship/matches/{match_id}/feedback/ HTTP/1.1
-
-```
-
-```javascript
-
-const headers = {
-  'Authorization':'Bearer {access-token}'
-};
-
-fetch('/api/mentorship/matches/{match_id}/feedback/',
-{
-  method: 'DELETE',
-
-  headers: headers
-})
-.then(function(res) {
-    return res.json();
-}).then(function(body) {
-    console.log(body);
-});
-
-```
-
-```ruby
-require 'rest-client'
-require 'json'
-
-headers = {
-  'Authorization' => 'Bearer {access-token}'
-}
-
-result = RestClient.delete '/api/mentorship/matches/{match_id}/feedback/',
-  params: {
-  }, headers: headers
-
-p JSON.parse(result)
-
-```
-
-```python
-import requests
-headers = {
-  'Authorization': 'Bearer {access-token}'
-}
-
-r = requests.delete('/api/mentorship/matches/{match_id}/feedback/', headers = headers)
-
-print(r.json())
-
-```
-
-```php
-<?php
-
-require 'vendor/autoload.php';
-
-$headers = array(
-    'Authorization' => 'Bearer {access-token}',
-);
-
-$client = new \GuzzleHttp\Client();
-
-// Define array of request body.
-$request_body = array();
-
-try {
-    $response = $client->request('DELETE','/api/mentorship/matches/{match_id}/feedback/', array(
-        'headers' => $headers,
-        'json' => $request_body,
-       )
-    );
-    print_r($response->getBody()->getContents());
- }
- catch (\GuzzleHttp\Exception\BadResponseException $e) {
-    // handle exception or api errors.
-    print_r($e->getMessage());
- }
-
- // ...
-
-```
-
-```java
-URL obj = new URL("/api/mentorship/matches/{match_id}/feedback/");
-HttpURLConnection con = (HttpURLConnection) obj.openConnection();
-con.setRequestMethod("DELETE");
-int responseCode = con.getResponseCode();
-BufferedReader in = new BufferedReader(
-    new InputStreamReader(con.getInputStream()));
-String inputLine;
-StringBuffer response = new StringBuffer();
-while ((inputLine = in.readLine()) != null) {
-    response.append(inputLine);
-}
-in.close();
-System.out.println(response.toString());
-
-```
-
-```go
-package main
-
-import (
-       "bytes"
-       "net/http"
-)
-
-func main() {
-
-    headers := map[string][]string{
-        "Authorization": []string{"Bearer {access-token}"},
-    }
-
-    data := bytes.NewBuffer([]byte{jsonReq})
-    req, err := http.NewRequest("DELETE", "/api/mentorship/matches/{match_id}/feedback/", data)
-    req.Header = headers
-
-    client := &http.Client{}
-    resp, err := client.Do(req)
-    // ...
-}
-
-```
-
-`DELETE /api/mentorship/matches/{match_id}/feedback/`
-
-Delete authenticated participant's own feedback for the given match. Deleting pre-threshold feedback removes it from pending batch counts, while deleting already visible feedback does not reduce batch visibility.
-
-<h3 id="mentorship_matches_feedback_destroy-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|match_id|path|string(uuid)|true|none|
-
-<h3 id="mentorship_matches_feedback_destroy-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Feedback deleted.|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can delete feedback.|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match or feedback not found.|None|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-bearerAuth
-</aside>
-
-## mentorship_matches_me_list
+## GET /api/mentorship/matches/me/
 
 <a id="opIdmentorship_matches_me_list"></a>
 
@@ -2323,7 +2175,6 @@ func main() {
 
 ```
 
-`GET /api/mentorship/matches/me/`
 
 List all active mentorship matches where the authenticated user is either the mentor or the mentee.
 
@@ -2390,7 +2241,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_meeting_sessions_me_list
+## GET /api/mentorship/meeting-sessions/me/
 
 <a id="opIdmentorship_meeting_sessions_me_list"></a>
 
@@ -2537,7 +2388,6 @@ func main() {
 
 ```
 
-`GET /api/mentorship/meeting-sessions/me/`
 
 List canonical mentorship sessions for the authenticated user. Optional query params: role={mentor|mentee|all} and status={upcoming|past|scheduled|rescheduled|canceled|completed}.
 
@@ -2638,7 +2488,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_requests_create
+## POST /api/mentorship/requests/
 
 <a id="opIdmentorship_requests_create"></a>
 
@@ -2796,7 +2646,6 @@ func main() {
 
 ```
 
-`POST /api/mentorship/requests/`
 
 Send a mentorship request to a mentor by their username. The caller must have a MENTEE profile. Only one pending request per mentor is allowed at a time.
 
@@ -2870,7 +2719,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_requests_respond_create
+## POST /api/mentorship/requests/{request_id}/respond/
 
 <a id="opIdmentorship_requests_respond_create"></a>
 
@@ -3026,7 +2875,6 @@ func main() {
 
 ```
 
-`POST /api/mentorship/requests/{request_id}/respond/`
 
 Accept or reject a pending mentorship request. Only the mentor targeted by the request can respond. Accepting automatically creates a Match record.
 
@@ -3097,7 +2945,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_requests_me_list
+## GET /api/mentorship/requests/me/
 
 <a id="opIdmentorship_requests_me_list"></a>
 
@@ -3244,7 +3092,6 @@ func main() {
 
 ```
 
-`GET /api/mentorship/requests/me/`
 
 List all mentorship requests where the authenticated user is either the mentor or the mentee. Ordered by most recent first.
 
@@ -3331,7 +3178,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_sessions_cancel_create
+## POST /api/mentorship/sessions/{session_id}/cancel/
 
 <a id="opIdmentorship_sessions_cancel_create"></a>
 
@@ -3478,7 +3325,6 @@ func main() {
 
 ```
 
-`POST /api/mentorship/sessions/{session_id}/cancel/`
 
 Cancel the booked session for an active match. Both the mentor and the mentee can cancel. The slot is freed and the match's request slot reference is cleared.
 
@@ -3535,7 +3381,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## mentorship_sessions_reschedule_create
+## POST /api/mentorship/sessions/{session_id}/reschedule/
 
 <a id="opIdmentorship_sessions_reschedule_create"></a>
 
@@ -3691,7 +3537,6 @@ func main() {
 
 ```
 
-`POST /api/mentorship/sessions/{session_id}/reschedule/`
 
 Reschedule the session for an active match to a new mentor availability slot. Only the mentee can reschedule. The old slot is freed and the new slot is booked atomically.
 
@@ -3764,7 +3609,7 @@ bearerAuth
 
 <h1 id="neighborship-app-api-messages">Messages</h1>
 
-## messages_conversations_list
+## GET /api/messages/conversations/
 
 <a id="opIdmessages_conversations_list"></a>
 
@@ -3911,7 +3756,6 @@ func main() {
 
 ```
 
-`GET /api/messages/conversations/`
 
 List all private conversations where the authenticated user is a participant.
 
@@ -3980,7 +3824,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## messages_conversations_list_2
+## GET /api/messages/conversations/{conversation_id}/
 
 <a id="opIdmessages_conversations_list_2"></a>
 
@@ -4127,7 +3971,6 @@ func main() {
 
 ```
 
-`GET /api/messages/conversations/{conversation_id}/`
 
 List messages in a private conversation.Supports pagination via `page` and `pageSize` query params.
 
@@ -4193,7 +4036,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## messages_conversations_create
+## POST /api/messages/conversations/{conversation_id}/
 
 <a id="opIdmessages_conversations_create"></a>
 
@@ -4350,7 +4193,6 @@ func main() {
 
 ```
 
-`POST /api/messages/conversations/{conversation_id}/`
 
 Send a new message in a private conversation.
 
@@ -4412,7 +4254,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## messages_messages_report_create
+## POST /api/messages/messages/{message_id}/report/
 
 <a id="opIdmessages_messages_report_create"></a>
 
@@ -4561,7 +4403,6 @@ func main() {
 
 ```
 
-`POST /api/messages/messages/{message_id}/report/`
 
 Report a problematic message for admin review.
 
@@ -4602,7 +4443,7 @@ bearerAuth
 
 <h1 id="neighborship-app-api-notifications">Notifications</h1>
 
-## notifications_list
+## GET /api/notifications/
 
 <a id="opIdnotifications_list"></a>
 
@@ -4749,7 +4590,6 @@ func main() {
 
 ```
 
-`GET /api/notifications/`
 
 List all unread notifications for the authenticated user,
 ordered by most recent first.
@@ -4832,7 +4672,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## notifications_read_update
+## PUT /api/notifications/{notification_id}/read/
 
 <a id="opIdnotifications_read_update"></a>
 
@@ -4971,7 +4811,6 @@ func main() {
 
 ```
 
-`PUT /api/notifications/{notification_id}/read/`
 
 Mark the specified notification as read. Only the owner can mark it.
 
@@ -4997,7 +4836,7 @@ bearerAuth
 
 <h1 id="neighborship-app-api-profiles">Profiles</h1>
 
-## profiles_public_mentor_search
+## GET /api/profiles/
 
 <a id="opIdprofiles_public_mentor_search"></a>
 
@@ -5144,7 +4983,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/`
 
 Public listing of visible mentor profiles with optional search and filters. Supports pagination via `page` and `pageSize` query params.
 
@@ -5189,7 +5027,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## profiles_retrieve
+## GET /api/profiles/{username}/
 
 <a id="opIdprofiles_retrieve"></a>
 
@@ -5336,7 +5174,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/{username}/`
 
 Get profile by username. Returns a mentee or mentor profile shape based on the user's app usage mode. Returns profile when requester is the owner or when the profile is marked visible.
 
@@ -5378,7 +5215,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## profiles_availability_slots_list
+## GET /api/profiles/{username}/availability-slots/
 
 <a id="opIdprofiles_availability_slots_list"></a>
 
@@ -5525,7 +5362,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/{username}/availability-slots/`
 
 List upcoming availability slots for a mentor by username.
 
@@ -5588,7 +5424,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_availability_slots_book_create
+## POST /api/profiles/{username}/availability-slots/{slot_id}/book/
 
 <a id="opIdprofiles_availability_slots_book_create"></a>
 
@@ -5735,7 +5571,6 @@ func main() {
 
 ```
 
-`POST /api/profiles/{username}/availability-slots/{slot_id}/book/`
 
 Book a mentor availability slot.
 
@@ -5780,7 +5615,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_rating_retrieve
+## GET /api/profiles/{username}/rating/
 
 <a id="opIdprofiles_rating_retrieve"></a>
 
@@ -5919,7 +5754,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/{username}/rating/`
 
 Return the public average rating and review count for a mentor profile. The average rating is updated in batches (per the configured threshold), not on every individual review.
 
@@ -5941,196 +5775,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## profiles_public_reviews
-
-<a id="opIdprofiles_public_reviews"></a>
-
-> Code samples
-
-```shell
-# You can also use wget
-curl -X GET /api/profiles/{username}/reviews/ \
-  -H 'Accept: application/json' \
-  -H 'Authorization: Bearer {access-token}'
-
-```
-
-```http
-GET /api/profiles/{username}/reviews/ HTTP/1.1
-
-Accept: application/json
-
-```
-
-```javascript
-
-const headers = {
-  'Accept':'application/json',
-  'Authorization':'Bearer {access-token}'
-};
-
-fetch('/api/profiles/{username}/reviews/',
-{
-  method: 'GET',
-
-  headers: headers
-})
-.then(function(res) {
-    return res.json();
-}).then(function(body) {
-    console.log(body);
-});
-
-```
-
-```ruby
-require 'rest-client'
-require 'json'
-
-headers = {
-  'Accept' => 'application/json',
-  'Authorization' => 'Bearer {access-token}'
-}
-
-result = RestClient.get '/api/profiles/{username}/reviews/',
-  params: {
-  }, headers: headers
-
-p JSON.parse(result)
-
-```
-
-```python
-import requests
-headers = {
-  'Accept': 'application/json',
-  'Authorization': 'Bearer {access-token}'
-}
-
-r = requests.get('/api/profiles/{username}/reviews/', headers = headers)
-
-print(r.json())
-
-```
-
-```php
-<?php
-
-require 'vendor/autoload.php';
-
-$headers = array(
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer {access-token}',
-);
-
-$client = new \GuzzleHttp\Client();
-
-// Define array of request body.
-$request_body = array();
-
-try {
-    $response = $client->request('GET','/api/profiles/{username}/reviews/', array(
-        'headers' => $headers,
-        'json' => $request_body,
-       )
-    );
-    print_r($response->getBody()->getContents());
- }
- catch (\GuzzleHttp\Exception\BadResponseException $e) {
-    // handle exception or api errors.
-    print_r($e->getMessage());
- }
-
- // ...
-
-```
-
-```java
-URL obj = new URL("/api/profiles/{username}/reviews/");
-HttpURLConnection con = (HttpURLConnection) obj.openConnection();
-con.setRequestMethod("GET");
-int responseCode = con.getResponseCode();
-BufferedReader in = new BufferedReader(
-    new InputStreamReader(con.getInputStream()));
-String inputLine;
-StringBuffer response = new StringBuffer();
-while ((inputLine = in.readLine()) != null) {
-    response.append(inputLine);
-}
-in.close();
-System.out.println(response.toString());
-
-```
-
-```go
-package main
-
-import (
-       "bytes"
-       "net/http"
-)
-
-func main() {
-
-    headers := map[string][]string{
-        "Accept": []string{"application/json"},
-        "Authorization": []string{"Bearer {access-token}"},
-    }
-
-    data := bytes.NewBuffer([]byte{jsonReq})
-    req, err := http.NewRequest("GET", "/api/profiles/{username}/reviews/", data)
-    req.Header = headers
-
-    client := &http.Client{}
-    resp, err := client.Do(req)
-    // ...
-}
-
-```
-
-`GET /api/profiles/{username}/reviews/`
-
-Return anonymous text reviews for a visible mentor profile. Only complete batches of reviews are exposed based on the configured rating update threshold. Supports pagination via `page` and `pageSize`.
-
-<h3 id="profiles_public_reviews-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|username|path|string|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "count": 0,
-  "page": 0,
-  "pageSize": 0,
-  "results": [
-    {
-      "rating": 0,
-      "text": "string",
-      "created_at": "2019-08-24T14:15:22Z"
-    }
-  ]
-}
-```
-
-<h3 id="profiles_public_reviews-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicProfileReviewListResponse](#schemapublicprofilereviewlistresponse)|
-|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid pagination params.|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-bearerAuth, None
-</aside>
-
-## profiles_me_retrieve
+## GET /api/profiles/me/
 
 <a id="opIdprofiles_me_retrieve"></a>
 
@@ -6277,7 +5922,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/me/`
 
 Get authenticated user's own profile using canonical `/api/profiles/me/`.
 
@@ -6318,7 +5962,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_partial_update
+## PATCH /api/profiles/me/
 
 <a id="opIdprofiles_me_partial_update"></a>
 
@@ -6483,7 +6127,6 @@ func main() {
 
 ```
 
-`PATCH /api/profiles/me/`
 
 Partially update authenticated user's profile using `/api/profiles/me/`.
 
@@ -6561,7 +6204,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_availability_slots_list
+## GET /api/profiles/me/availability-slots/
 
 <a id="opIdprofiles_me_availability_slots_list"></a>
 
@@ -6708,7 +6351,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/me/availability-slots/`
 
 List upcoming availability slots owned by authenticated mentor via canonical `/api/profiles/me/availability-slots/`.
 
@@ -6765,7 +6407,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_availability_slots_create
+## POST /api/profiles/me/availability-slots/
 
 <a id="opIdprofiles_me_availability_slots_create"></a>
 
@@ -6923,7 +6565,6 @@ func main() {
 
 ```
 
-`POST /api/profiles/me/availability-slots/`
 
 Create an availability slot for the authenticated mentor using canonical `/api/profiles/me/availability-slots/`.
 
@@ -6984,7 +6625,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_availability_slots_retrieve
+## GET /api/profiles/me/availability-slots/{slot_id}/
 
 <a id="opIdprofiles_me_availability_slots_retrieve"></a>
 
@@ -7131,7 +6772,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/me/availability-slots/{slot_id}/`
 
 Retrieve one availability slot owned by authenticated mentor.
 
@@ -7174,7 +6814,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_availability_slots_update
+## PUT /api/profiles/me/availability-slots/{slot_id}/
 
 <a id="opIdprofiles_me_availability_slots_update"></a>
 
@@ -7332,7 +6972,6 @@ func main() {
 
 ```
 
-`PUT /api/profiles/me/availability-slots/{slot_id}/`
 
 Replace one availability slot owned by authenticated mentor.
 
@@ -7394,7 +7033,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_availability_slots_partial_update
+## PATCH /api/profiles/me/availability-slots/{slot_id}/
 
 <a id="opIdprofiles_me_availability_slots_partial_update"></a>
 
@@ -7552,7 +7191,6 @@ func main() {
 
 ```
 
-`PATCH /api/profiles/me/availability-slots/{slot_id}/`
 
 Partially update one availability slot owned by authenticated mentor.
 
@@ -7614,7 +7252,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_me_availability_slots_destroy
+## DELETE /api/profiles/me/availability-slots/{slot_id}/
 
 <a id="opIdprofiles_me_availability_slots_destroy"></a>
 
@@ -7753,7 +7391,6 @@ func main() {
 
 ```
 
-`DELETE /api/profiles/me/availability-slots/{slot_id}/`
 
 Delete one availability slot owned by authenticated mentor.
 
@@ -7777,7 +7414,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## profiles_popular_retrieve
+## GET /api/profiles/popular/
 
 <a id="opIdprofiles_popular_retrieve"></a>
 
@@ -7924,7 +7561,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/popular/`
 
 Return the most popular visible mentor profiles, sorted by rating descending with total mentee count as a tiebreaker. Use `limit` (1–50, default 10) to control the list size.
 
@@ -7970,7 +7606,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## profiles_recently_added_retrieve
+## GET /api/profiles/recently-added/
 
 <a id="opIdprofiles_recently_added_retrieve"></a>
 
@@ -8117,7 +7753,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/recently-added/`
 
 Return the most recently created visible mentor profiles, sorted by creation date descending. Use `limit` (1–50, default 10) to control the list size.
 
@@ -8163,7 +7798,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
-## profiles_skills_list
+## GET /api/profiles/skills/
 
 <a id="opIdprofiles_skills_list"></a>
 
@@ -8310,7 +7945,6 @@ func main() {
 
 ```
 
-`GET /api/profiles/skills/`
 
 Get a list of all available skills stored in the system catalog.
 
@@ -9432,66 +9066,6 @@ Notes:
 |skills|[string]|true|read-only|none|
 |rating|integer|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
-
-<h2 id="tocS_PublicProfileReview">PublicProfileReview</h2>
-<!-- backwards compatibility -->
-<a id="schemapublicprofilereview"></a>
-<a id="schema_PublicProfileReview"></a>
-<a id="tocSpublicprofilereview"></a>
-<a id="tocspublicprofilereview"></a>
-
-```json
-{
-  "rating": 0,
-  "text": "string",
-  "created_at": "2019-08-24T14:15:22Z"
-}
-
-```
-
-Public-facing text review payload for profile pages.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|rating|integer|true|none|none|
-|text|string|true|none|none|
-|created_at|string(date-time)|true|none|none|
-
-<h2 id="tocS_PublicProfileReviewListResponse">PublicProfileReviewListResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemapublicprofilereviewlistresponse"></a>
-<a id="schema_PublicProfileReviewListResponse"></a>
-<a id="tocSpublicprofilereviewlistresponse"></a>
-<a id="tocspublicprofilereviewlistresponse"></a>
-
-```json
-{
-  "count": 0,
-  "page": 0,
-  "pageSize": 0,
-  "results": [
-    {
-      "rating": 0,
-      "text": "string",
-      "created_at": "2019-08-24T14:15:22Z"
-    }
-  ]
-}
-
-```
-
-Paginated response for public profile reviews endpoint.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|count|integer|true|none|none|
-|page|integer|true|none|none|
-|pageSize|integer|true|none|none|
-|results|[[PublicProfileReview](#schemapublicprofilereview)]|true|none|[Public-facing text review payload for profile pages.]|
 
 <h2 id="tocS_Register">Register</h2>
 <!-- backwards compatibility -->

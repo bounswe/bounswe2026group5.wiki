@@ -14,6 +14,9 @@
 <h2><b>Milestone Resources</b></h2>
 <ul>
   <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>
+
+---
+
   <li><a href="MVP-Plan">MVP Plan</a></li>
   <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
   <li><a href="MVP-Deliverables">MVP Deliverables</a></li>
@@ -21,6 +24,12 @@
   <li><a href="Milestone-Feedback-Report">MVP Feedback Report</a></li>
   <li><a href="Milestone-Review">MVP Milestone Review</a></li>
   <li><a href="Individual-Contributions">MVP Individual Contributions</a></li>
+
+---
+
+  <li><a href="Milestone-2-Deliverables">Milestone 2 Deliverables</a></li>
+  <li><a href="Milestone-2-Review">Milestone 2 Review</a></li>
+
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

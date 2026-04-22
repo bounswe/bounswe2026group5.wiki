@@ -4,99 +4,87 @@
 
 | 📆 Date | 📍 Location | ⏰ Time | 📝 Note Taker |
 |:---------:|:--------------:|:---------:|:---------:|
-| 18.02.2026 | Meet | 19.00-19.30 | Enes Öztürk |
+| April 22, 2026 | Microsoft Teams | 14.00-14.55 | Mehmet Ali Özdemir |
 
 ---
 
 ## 👥 Participants
 
 | Name                     | Status |
-|--------------------------|:--------:|
+|--------------------------|:------:|
 | Barkın Akkol             | ✅     |
-| Ebubekir Sıddık Erden    | ✅     |
-| Turgut Gürel             | ✅     |
-| Enes Öztürk              | ✅     |
+| Mehmet Emin Algül        | ✅     |
 | Göksel Deniz Çelik       | ✅     |
+| Ebubekir Sıddık Erden    | ❌     |
+| Turgut Gürel             | ✅     |
 | İnan Kazancı             | ✅     |
+| Enes Öztürk              | ✅     |
 | Mehmet Ali Özdemir       | ✅     |
 
 ---
 
-📋 Agenda
+## 📋 Agenda
 
-- Evaluate the friction points in the user onboarding and mentor discovery phases.
-- Discuss the psychological and practical dynamics of the "Mutual Mentorship" and "Time Tunnel" features.
-- Validate the manual matching (cover letter) process vs. user drop-off rates.
-- Assess the effectiveness of our planned feedback and privacy mechanisms from an expert standpoint.
-- Address the full user journey: from "cold start" to the natural end of a mentorship relationship.
+1. Review overlapping concepts with the experts' "Mentruva" project (connecting retired/EYT professionals with youth).
+2. Evaluate the friction points in user onboarding, specifically the "Cover Letter" application process.
+3. Discuss technical and UX approaches to the "Time Tunnel" milestone tracking.
+4. Assess community-based mentor discovery vs. global search.
+5. Address data privacy (KVKK) and safety for physical meetups.
+6. Explore advanced mentorship frameworks (T-Shape, M-Shape, Situational Leadership).
 
-💬 Elicitation Questions for Experts
+## 💬 Discussion Summary & Decisions
 
-Part 1: Mentorship Dynamics & Human Interaction
-1. The "Cover Letter" Barrier vs. Quality
+### Onboarding Barrier & The "Cover Letter"
+- **The Problem:** Relying strictly on written "cover letters" for initial contact can be tedious. Users (especially older mentors) often dislike reading or writing long paragraphs, which could lead to high drop-off rates.
 
-Context: Instead of algorithmic matching, we decided that mentees will apply to mentors by writing a short "cover letter" introducing themselves. However, we did not make this field mandatory (it can be left blank).
+- **Expert Insight:** Since mentors on this platform are essentially volunteers offering their time for free, imposing strict, high-effort entry requirements could deter them.
 
-Question: What do you want to see in the initial contact? How should we balance preventing mentee drop-off during the application phase with creating a high-quality matching filter? How should the UI encourage the mentee to write a thoughtful message?
+- **Decision/Recommendation:** Provide multiple, low-friction options for self-introduction. Instead of forcing text, allow users to present themselves via:
 
-2. Mutual Mentorship Dynamics
+  - A short 2-minute introduction video.
+  - An audio recording.
+  - Linking an external professional profile (e.g., LinkedIn).
+  - A quick gamified personality/color test to assess teaching and learning styles.
 
-Context: On our platform, a user has the flexibility where Person A can teach coding to Person B, while Person B teaches archery to Person A.
+### Matching Mechanism & AI Integration
 
-Question: In the real world, what are the power dynamics or expectation mismatches that arise in such "skill exchange" or mutual mentorship scenarios? Would it be healthier for the system to treat this relationship as two separate, independent processes or as a single "partnership"?
+- **Current State:** Manual search and filtering based on user preferences.
 
-3. The "Time Tunnel" and Milestone Tracking
+- **Expert Insight:** Relying solely on user self-reporting (which often mimics exaggerated LinkedIn success stories) is not always an accurate measure of a good mentor-mentee fit.
 
-Context: We are designing a "Time Tunnel" to visualize the journey between a mentor and mentee (e.g., "had coffee," "learned Python basics," "got a job").
+- **Recommendation:** Consider introducing an AI layer in the future to recommend matches based on analyzed personality traits, learning styles, and communication habits (derived from the onboarding games/videos) to pair people scientifically, much like complementary zodiac signs.
 
-Question: In a mentorship relationship, what are the motivating milestones that are truly worth tracking? How should failures, pauses, or "deviations from the goal" be reflected in this tunnel so that the user doesn't feel punished?
+### Community-Based Discovery Focus
+- **Project Shift:** The team noted that as the project reaches its final milestones, the focus is shifting heavily toward localized "neighborhood/campus" communities.
 
-Part 2: User Experience & Behavioral Design
-4. Map View vs. Cognitive Overload
+- **Mechanism:** Rather than purely searching "I want to learn Python," mentees will see a community feed showing which local mentors are actively teaching nearby, naturally incentivizing users to reach out to active, visible members in their vicinity.
 
-Context: To discover mentors, we are planning a Pinterest-style interest selection and a location-based (e.g., 10 km radius) Map View.
+### "Time Tunnel" & Real-World Tracking
+- **The Concept:** A timeline interface tracking the mentorship journey (e.g., "Met for coffee," "Learned React").
 
-Question: How does showing a service that requires trust and professionalism, like mentorship, as a "pin" on a map affect user perception (e.g., does it feel too much like Uber or Tinder)? In a platform aiming for a clean, well-structured interface, what would be the most elegant UX solution to combine "Virtual Communities" with physical locations on a map?
+- **Expert Insight:** Users often forget to manually log real-world meetups, or malicious users might fake them.
 
-5. "Guest" User Teasing (Guest User Limitations)
+- **Recommendation:** Implement a geolocation-based verification system. If the app is open during a scheduled calendar session and detects that both the mentor and mentee share the same physical location, the system should automatically "tick" the meetup as completed and add it to the Time Tunnel without requiring manual user input.
 
-Context: We decided that unregistered Guest users can search for mentors and view the "public" parts of their profiles, but they cannot initiate communication.
+### Feedback Mechanisms
+- **Current State:** Mentors and mentees can leave mutual reviews and star ratings.
 
-Question: What is the critical "breaking point" that convinces a guest user to register? When showing profiles, what information (e.g., reviews, time tunnel achievements, calendar availability) should be hidden or shown to create a "Fear of Missing Out" (FOMO) and increase the conversion rate?
+- **Recommendation:** Further down the line, an AI agent could silently evaluate online sessions (e.g., tracking the frequency of questions asked, engagement levels) to provide objective, scientific feedback to both parties on how productive the session was, supplementing the subjective human reviews.
 
-6. The 5-Review Threshold for Feedback Visibility
+### Security & Data Privacy (KVKK)
+- **The Problem:** Displaying full names, photos, and locations to unverified strangers on a web application is highly risky.
 
-Context: To prevent mentors from being dogpiled or losing motivation after their first bad review, we decided that average ratings will only update after 5 reviews have been accumulated.
+- **Expert Insight:** Bad actors could use the platform to stalk or harass users.
 
-Question: From a UX perspective, would a mentee who doesn't see the rating change immediately perceive the system as "not transparent" or feel like "my feedback doesn't matter"? What are the best UI patterns to motivate users to give honest feedback while remaining anonymous?
+- **Decision:**
 
-Part 3: Advanced Interaction and System Loop (UX & Mentorship)
-7. The "Cold Start" Problem and Trust Building
+  - Implement strict, legally compliant KVKK (Data Privacy) consent forms during onboarding.
+  - Strongly encourage or enforce the use of nicknames rather than real full names on public-facing profiles.
+  - Reveal sensitive data only after a match is mutually accepted.
 
-Context: When the platform first launches or a new mentor joins, their "Time Tunnel" will be empty, and they will have no feedback/reviews.
+### Advanced Mentorship Frameworks
+- **Takeaway:** To improve how mentors define themselves and how the system categorizes them, the team should research established career and learning models:
 
-Question: How should we create an illusion or incentive in the interface to make an empty mentor profile look trustworthy and appealing to a mentee? From a UX perspective, how can we lower the barrier to sending that first message to an expert with zero reviews?
+  - **I-Shape, T-Shape, and M-Shape (Swiss Army Knife):** Frameworks to identify if a mentor is deeply specialized in one single thing (I), specialized in one thing but capable in many (T), or a multi-disciplinary expert (M).
 
-8. The Psychology of Rejection and Preventing Churn
-
-Context: Mentors have the right to reject "cover letter" applications from mentees.
-
-Question: When a mentee is rejected, how should the application communicate this (UX writing and flow) so the user doesn't get frustrated and delete the app (churn)? Instead of bluntly saying "You were rejected," what kind of "soft landing" can be designed to guide them to other mentors?
-
-9. Natural Death: The End of a Mentorship Relationship
-
-Context: Many mentorship relationships eventually go quiet (ghosting) and are left hanging. In our system, we celebrate achievements with the "Time Tunnel," but it is not clear how we handle the end.
-
-Question: How "should" a healthy mentorship relationship end? Is it a good idea for the system to detect when the relationship has run its course and offer both parties an official "Graduation" or "Closure," or should it be allowed to end naturally (silently)?
-
-10. "Ghosting" and Loss of Momentum
-
-Context: We have a messaging module, but people typically lose momentum after the 3rd or 4th meeting/message.
-
-Question: In your experience, when does the energy drop the most during the mentorship process? How can the system provide "elegant nudges" to re-engage users without overwhelming them (e.g., avoiding cheap notifications)?
-
-11. Physical Meetup Safety and Psychological Boundaries
-
-Context: With the "Neighborhood/Campus" concept, we are connecting people within a 15 km radius and potentially encouraging them to get coffee or do workshops (physical meetups).
-
-Question: Without imposing formal and boring Terms of Service, how do we make physical meetup boundaries (e.g., "meet in public places") feel like a natural part of the interface? How can we weave safety into the UI without making the user paranoid?
+  - **Situational Leadership:** Understanding that different mentees require entirely different styles of guidance based on their current stage of learning.

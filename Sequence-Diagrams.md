@@ -1,7 +1,7 @@
 # Sequence Diagrams
 
 ## Admin Ban Flow
-<img width="732" height="782" alt="Admin Ban Flow" src="https://github.com/user-attachments/assets/8362fe89-5da9-4207-9e3c-8820e70fd8b5" />
+<img alt="Admin Ban Flow" src="https://github.com/user-attachments/assets/8362fe89-5da9-4207-9e3c-8820e70fd8b5" />
 
 ## Edit Profile Page
 ![Edit Profile Page](https://github.com/user-attachments/assets/51586c01-957a-45cc-8c12-b1449cb1a4fd)
@@ -47,3 +47,10 @@
 
 ## Submit Report
 ![Submit Report](https://github.com/user-attachments/assets/9c0da851-8619-4e7b-a76a-c3d9b690531a)
+
+## Time Tunnel Visualization
+<img alt="Time Tunnel Visualization" src="https://github.com/user-attachments/assets/3cc10877-73ff-4442-90d1-5a1c03a44611" />
+
+## Notification Lifecycle
+<img alt="Notification Lifecycle" src="https://github.com/user-attachments/assets/cd82d271-e3a3-4baf-a8e9-da639f72ffdd" />
+

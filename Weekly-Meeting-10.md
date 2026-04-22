@@ -24,9 +24,9 @@
 
 ## 📋 Agenda
 
-1. <Agenda Item 1>  
-2. <Agenda Item 2>  
-3. <Agenda Item 3>  
+1. Finalize Milestone 2 and review
+2. Discuss stakeholder meeting 2 notes
+3. Planning for the next milestone
 
 ---
 

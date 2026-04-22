@@ -30,7 +30,7 @@ For Milestone 2, the team prioritized features that transition the platform from
 | [Class Diagram](Class-Diagram)                        | ☑️ |
 | [Use Case Diagram](Use-Case-Diagram-(Final))                     | ☑️ |
 | [Sequence Diagrams](Sequence-Diagrams)                    | ☑️ |
-| [Prerelease (0.2.0-alpha)]() |  |
+| [Prerelease (0.2.0-alpha)](https://github.com/bounswe/bounswe2026group5/releases/tag/milestone-2) | ☑️ |
 | [Milestone 2 Review](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-2-Review) | ☑️ |
 
 ## Requirements
@@ -94,7 +94,7 @@ To ensure a high standard of code quality and maintainability, test coverage was
 | **Lines** | Execution of executable lines of code | **53.05%** | 3313 / 6245 |
 | **Statements** | Execution of individual code statements | **53.05%** | 3313 / 6245 |
 | **Functions** | Execution of defined functions/methods | **60.31%** | 152 / 252 |
-| **Branches** | Execution of control structures (if/else, switch) | **79.15** | 448 / 566 |
+| **Branches** | Execution of control structures (if/else, switch) | **79.15%** | 448 / 566 |
 
 #### Mobile Application Coverage
 *Generated via Jest (jest-expo) coverage reporters.*

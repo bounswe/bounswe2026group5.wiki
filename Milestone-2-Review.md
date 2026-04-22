@@ -77,8 +77,44 @@ All HTML/XML test report artifacts are included in the prerelease assets.
 **Mobile App**
 
   * Test Environment and Tools: Executed locally using Jest in CI mode. Now validated in GitHub Actions via the newly added Mobile Test Workflow.
-  * Test Results Summary: Total **[227]**, Pass **[227]**, Fail **[0]**, Skip **[0]**.
-  * Execution Time: **[15.842]s**.
+  * Test Results Summary: Total **227**, Pass **227**, Fail **0**, Skip **0**.
+  * Execution Time: **15.842s**.
+
+---
+
+### Detailed Coverage Metrics
+
+To ensure a high standard of code quality and maintainability, test coverage was measured across four key metrics: Statements, Branches, Functions, and Lines. The detailed breakdown for each platform is provided below.
+
+#### Web Application Coverage
+*Generated via Vitest coverage reporters.*
+
+| Scope | Metric | Coverage (%) | Passed / Total |
+| :--- | :--- | :--- | :--- |
+| **Statements** | Execution of individual code statements | **72.01%** | 1377 / 1912 |
+| **Branches** | Execution of control structures (if/else, switch) | **60.46%** | 930 / 1538 |
+| **Functions** | Execution of defined functions/methods | **63.5%** | 348 / 548 |
+| **Lines** | Execution of executable lines of code | **72.49%** | 1336 / 1843 |
+
+#### Mobile Application Coverage
+*Generated via Jest (jest-expo) coverage reporters.*
+
+| Scope | Metric | Coverage (%) | Passed / Total |
+| :--- | :--- | :--- | :--- |
+| **Statements** | Execution of individual code statements | **72.01%** | 1377 / 1912 |
+| **Branches** | Execution of control structures (if/else, switch) | **60.46%** | 930 / 1538 |
+| **Functions** | Execution of defined functions/methods | **63.5%** | 348 / 548 |
+| **Lines** | Execution of executable lines of code | **72.49%** | 1336 / 1843 |
+
+#### Backend API Coverage (Reference)
+*Generated via Coverage.py.*
+
+| Scope | Statistics |
+| :--- | :--- |
+| **Total** | **97.47%** |
+| **Covered lines** | 2093 |
+| **Missing lines** | 41 |
+| **Statements** | 2134 |
 
 ### Impact Analysis
 

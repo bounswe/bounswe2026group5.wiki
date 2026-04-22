@@ -77,8 +77,8 @@ All HTML/XML test report artifacts are included in the prerelease assets.
 **Mobile App**
 
   * Test Environment and Tools: Executed locally using Jest in CI mode. Now validated in GitHub Actions via the newly added Mobile Test Workflow.
-  * Test Results Summary: Total **[X]**, Pass **[X]**, Fail **[0]**, Skip **[0]**.
-  * Execution Time: **[X]s**.
+  * Test Results Summary: Total **[227]**, Pass **[227]**, Fail **[0]**, Skip **[0]**.
+  * Execution Time: **[15.842]s**.
 
 ### Impact Analysis
 

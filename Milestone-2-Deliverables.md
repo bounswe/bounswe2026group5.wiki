@@ -1,5 +1,3 @@
-# **Milestone 2 Deliverables**
-
 ## D1: Software Requirements Specification:
 - [Software Requirements Documentation](Requirements)
 

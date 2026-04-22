@@ -51,7 +51,7 @@ Context: We are designing a "Time Tunnel" to visualize the journey between a men
 
 Question: In a mentorship relationship, what are the motivating milestones that are truly worth tracking? How should failures, pauses, or "deviations from the goal" be reflected in this tunnel so that the user doesn't feel punished?
 
-Part 2: User Experience & Behavioral Design (For UX Experts)
+Part 2: User Experience & Behavioral Design
 4. Map View vs. Cognitive Overload
 
 Context: To discover mentors, we are planning a Pinterest-style interest selection and a location-based (e.g., 10 km radius) Map View.

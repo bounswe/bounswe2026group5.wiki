@@ -5187,7 +5187,7 @@ Public listing of visible mentor profiles with optional search and filters. Supp
       "skills": [
         "string"
       ],
-      "rating": 0,
+      "average_rating": "string",
       "total_mentee_count": 0
     }
   ]
@@ -5377,7 +5377,7 @@ Get profile by username. Returns a mentee or mentor profile shape based on the u
   "skills": [
     "string"
   ],
-  "rating": 0,
+  "average_rating": "string",
   "total_mentee_count": 0
 }
 ```
@@ -5957,7 +5957,7 @@ Return the public average rating and review count for a mentor profile. The aver
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Public rating data.|None|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Public average rating data.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
 
 <aside class="warning">
@@ -8173,7 +8173,7 @@ func main() {
 ```
 
 
-Return the most popular visible mentor profiles, sorted by rating descending with total mentee count as a tiebreaker. Use `limit` (1–50, default 10) to control the list size.
+Return the most popular visible mentor profiles, sorted by average rating descending with total mentee count as a tiebreaker. Use `limit` (1–50, default 10) to control the list size.
 
 > Example responses
 
@@ -8198,7 +8198,7 @@ Return the most popular visible mentor profiles, sorted by rating descending wit
       "skills": [
         "string"
       ],
-      "rating": 0,
+      "average_rating": "string",
       "total_mentee_count": 0
     }
   ]
@@ -8390,7 +8390,7 @@ Return the most recently created visible mentor profiles, sorted by creation dat
       "skills": [
         "string"
       ],
-      "rating": 0,
+      "average_rating": "string",
       "total_mentee_count": 0
     }
   ]
@@ -9185,7 +9185,7 @@ Read serializer for canonical mentorship meeting sessions.
   "skills": [
     "string"
   ],
-  "rating": 0,
+  "average_rating": "string",
   "total_mentee_count": 0
 }
 
@@ -9205,7 +9205,7 @@ Read serializer for mentor profile data.
 |hidden|boolean|true|read-only|none|
 |picture_url|string(uri)|true|read-only|none|
 |skills|[string]|true|read-only|none|
-|rating|integer|true|read-only|none|
+|average_rating|string(decimal)|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
 
 <h2 id="tocS_MentorshipRequest">MentorshipRequest</h2>
@@ -9672,7 +9672,7 @@ Compact profile representation for embedding in request/match responses.
       "skills": [
         "string"
       ],
-      "rating": 0,
+      "average_rating": "string",
       "total_mentee_count": 0
     }
   ]
@@ -9712,7 +9712,7 @@ Paginated response wrapper for public mentor discovery.
   "skills": [
     "string"
   ],
-  "rating": 0,
+  "average_rating": "string",
   "total_mentee_count": 0
 }
 
@@ -9739,7 +9739,7 @@ Notes:
 |location|string|true|read-only|none|
 |show_initials_only|boolean|true|read-only|none|
 |skills|[string]|true|read-only|none|
-|rating|integer|true|read-only|none|
+|average_rating|string(decimal)|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
 
 <h2 id="tocS_PublicProfileReview">PublicProfileReview</h2>

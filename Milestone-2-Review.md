@@ -31,7 +31,7 @@ For Milestone 2, the team prioritized features that transition the platform from
 | [Use Case Diagram](Use-Case-Diagram-(Final))                     | ☑️ |
 | [Sequence Diagrams](Sequence-Diagrams)                    | ☑️ |
 | [Prerelease (0.2.0-alpha)]() |  |
-| [Milestone 2 Review](https://www.google.com/search?q=Milestone-Review) | ☑️ |
+| [Milestone 2 Review](https://github.com/bounswe/bounswe2026group5/wiki/Milestone-2-Review) | ☑️ |
 
 ## Requirements
 
@@ -65,14 +65,14 @@ All HTML/XML test report artifacts are included in the prerelease assets.
 **Backend API**
 
   * Test Environment and Tools: Executed locally in Docker Compose with a PostGIS test database using Django test runner. Validated in GitHub Actions.
-  * Test Results Summary: Total **[X]**, Pass **[X]**, Fail **[0]**, Skip **[0]**.
-  * Execution Time: **[X]s**.
+  * Test Results Summary: Total **379**, Pass **379**, Fail **0**, Skip **0**.
+  * Execution Time: **423.741s**.
 
 **Web App**
 
   * Test Environment and Tools: Executed locally with Vitest and coverage reporters. Validated in GitHub Actions.
-  * Test Results Summary: Total **[X]**, Pass **[X]**, Fail **[0]**, Skip **[0]**.
-  * Execution Time: **[X]s**.
+  * Test Results Summary: Total **135**, Pass **135**, Fail **0**, Skip **0**.
+  * Execution Time: **20.84s**.
 
 **Mobile App**
 
@@ -91,22 +91,22 @@ To ensure a high standard of code quality and maintainability, test coverage was
 
 | Scope | Metric | Coverage (%) | Passed / Total |
 | :--- | :--- | :--- | :--- |
-| **Statements** | Execution of individual code statements | **72.01%** | 1377 / 1912 |
-| **Branches** | Execution of control structures (if/else, switch) | **60.46%** | 930 / 1538 |
-| **Functions** | Execution of defined functions/methods | **63.5%** | 348 / 548 |
-| **Lines** | Execution of executable lines of code | **72.49%** | 1336 / 1843 |
+| **Lines** | Execution of executable lines of code | **53.05%** | 3313 / 6245 |
+| **Statements** | Execution of individual code statements | **53.05%** | 3313 / 6245 |
+| **Functions** | Execution of defined functions/methods | **60.31%** | 152 / 252 |
+| **Branches** | Execution of control structures (if/else, switch) | **79.15** | 448 / 566 |
 
 #### Mobile Application Coverage
 *Generated via Jest (jest-expo) coverage reporters.*
 
 | Scope | Metric | Coverage (%) | Passed / Total |
 | :--- | :--- | :--- | :--- |
-| **Statements** | Execution of individual code statements | **72.01%** | 1377 / 1912 |
-| **Branches** | Execution of control structures (if/else, switch) | **60.46%** | 930 / 1538 |
-| **Functions** | Execution of defined functions/methods | **63.5%** | 348 / 548 |
 | **Lines** | Execution of executable lines of code | **72.49%** | 1336 / 1843 |
+| **Statements** | Execution of individual code statements | **72.01%** | 1377 / 1912 |
+| **Functions** | Execution of defined functions/methods | **63.5%** | 348 / 548 |
+| **Branches** | Execution of control structures (if/else, switch) | **60.46%** | 930 / 1538 |
 
-#### Backend API Coverage (Reference)
+#### Backend API Coverage
 *Generated via Coverage.py.*
 
 | Scope | Statistics |
@@ -120,7 +120,7 @@ To ensure a high standard of code quality and maintainability, test coverage was
 
 **Coverage Enhancements:**
 
-  * **Backend API:** Coverage remains exceptionally high (**[X]%**). Dedicated suites were added for endpoints handling dynamic discovery lists, session rescheduling, match deactivation, and messaging, ensuring that edge cases in authorization and data integrity are thoroughly protected.
+  * **Backend API:** Coverage remains exceptionally high (**97.47%**). Dedicated suites were added for endpoints handling dynamic discovery lists, session rescheduling, match deactivation, and messaging, ensuring that edge cases in authorization and data integrity are thoroughly protected.
   * **Web & Mobile Apps:** Targeted efforts were made to increase meaningful test coverage on the frontend. The conversion of raw API responses to user-friendly UI messages and complex state changes (like the pending/booked slot indicators) are now verified programmatically.
 
 **Bug Detection & Resolution:**

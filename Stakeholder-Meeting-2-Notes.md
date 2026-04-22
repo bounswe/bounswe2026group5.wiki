@@ -32,12 +32,12 @@
 
 💬 Elicitation Questions for Experts
 
-Part 1: Mentorship Dynamics & Human Interaction (For Mentorship Experts)
+Part 1: Mentorship Dynamics & Human Interaction
 1. The "Cover Letter" Barrier vs. Quality
 
 Context: Instead of algorithmic matching, we decided that mentees will apply to mentors by writing a short "cover letter" introducing themselves. However, we did not make this field mandatory (it can be left blank).
 
-Question: As someone with years of mentorship experience, what do you want to see in the initial contact? How should we balance preventing mentee drop-off during the application phase with creating a high-quality matching filter? How should the UI encourage the mentee to write a thoughtful message?
+Question: What do you want to see in the initial contact? How should we balance preventing mentee drop-off during the application phase with creating a high-quality matching filter? How should the UI encourage the mentee to write a thoughtful message?
 
 2. Mutual Mentorship Dynamics
 

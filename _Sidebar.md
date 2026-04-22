@@ -50,6 +50,7 @@
   <li><a href="Customer-Meeting-1">Customer Meeting 1</a></li>
   <li><a href="Customer-Meeting-2">Customer Meeting 2</a></li>
   <li><a href="Stakeholder-Meeting-Notes">Stakeholder Meeting Notes</a></li>
+  <li><a href="Stakeholder-Meeting-2-Notes">Stakeholder Meeting 2 Notes</a></li>
 </ul>
 
 <h2><b>Other Meetings</b></h2>

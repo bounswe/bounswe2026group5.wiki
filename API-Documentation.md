@@ -72,6 +72,7 @@ Neighborship App API Documentation
   - [DELETE /api/profiles/tags/{tag_id}/](#opIdcommunity_tags_delete)
   - [POST /api/profiles/tags/{tag_id}/join/](#opIdcommunity_tags_join)
   - [DELETE /api/profiles/tags/{tag_id}/leave/](#opIdcommunity_tags_leave)
+  - [GET /api/profiles/tags/{tag_id}/members/](#opIdcommunity_tags_members_list)
 
 
 
@@ -10600,6 +10601,205 @@ Leave a community tag. Authenticated users only.
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
+</aside>
+
+## GET /api/profiles/tags/{tag_id}/members/
+
+<a id="opIdcommunity_tags_members_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/members/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/members/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/members/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/members/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/members/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/members/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/members/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/members/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List the profiles that have joined a given community tag, ordered by most recently joined first. Hidden profiles are excluded. Pagination via `page` and `pageSize`.
+
+<h3 id="community_tags_members_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "page": 0,
+  "pageSize": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "username": "string",
+      "full_name": "string",
+      "bio": "string",
+      "hidden": true,
+      "picture_url": "http://example.com",
+      "title": "string",
+      "location": "string",
+      "show_initials_only": true,
+      "skills": [
+        "string"
+      ],
+      "average_rating": "string",
+      "total_mentee_count": 0
+    }
+  ]
+}
+```
+
+<h3 id="community_tags_members_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicMentorProfileSearchListResponse](#schemapublicmentorprofilesearchlistresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid pagination params.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
 </aside>
 
 # Schemas

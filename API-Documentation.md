@@ -15,11 +15,13 @@ Neighborship App API Documentation
 - [Admin](#neighborship-app-api-admin)
   - [GET /api/auth/admin/users/](#opIdauth_admin_users_retrieve)
 - [Auth](#neighborship-app-api-auth)
+  - [POST /api/auth/forgot-password/](#opIdauth_forgot_password_create)
   - [POST /api/auth/login/](#opIdauth_login_create)
   - [POST /api/auth/logout/](#opIdauth_logout_create)
   - [GET /api/auth/me/](#opIdauth_me_retrieve)
   - [PATCH /api/auth/me/role/](#opIdauth_me_role_partial_update)
   - [POST /api/auth/register/](#opIdauth_register_create)
+  - [POST /api/auth/reset-password/](#opIdauth_reset_password_create)
   - [POST /api/auth/token/refresh/](#opIdauth_token_refresh_create)
 - [Mentorship](#neighborship-app-api-mentorship)
   - [POST /api/mentorship/matches/{match_id}/deactivate/](#opIdmentorship_matches_deactivate_create)
@@ -221,6 +223,189 @@ bearerAuth
 </aside>
 
 <h1 id="neighborship-app-api-auth">Auth</h1>
+
+## POST /api/auth/forgot-password/
+
+<a id="opIdauth_forgot_password_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/forgot-password/ \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/forgot-password/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "email": "user@example.com"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/forgot-password/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/forgot-password/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/forgot-password/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/forgot-password/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/forgot-password/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/forgot-password/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Request a password reset link. Always returns a generic success response, regardless of whether the email matches an account, to avoid user enumeration.
+
+> Body parameter
+
+```json
+{
+  "email": "user@example.com"
+}
+```
+
+```yaml
+email: user@example.com
+
+```
+
+<h3 id="auth_forgot_password_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[ForgotPassword](#schemaforgotpassword)|true|none|
+
+<h3 id="auth_forgot_password_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Generic acknowledgement (no account enumeration).|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
 
 ## POST /api/auth/login/
 
@@ -1220,6 +1405,195 @@ confirm_password: string
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[AuthResponse](#schemaauthresponse)|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## POST /api/auth/reset-password/
+
+<a id="opIdauth_reset_password_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/reset-password/ \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/reset-password/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "token": "string",
+  "new_password": "stringst",
+  "confirm_password": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/reset-password/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/reset-password/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/reset-password/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/reset-password/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/reset-password/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/reset-password/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Reset the user's password using a token delivered via email. On success the token is invalidated and existing JWT refresh tokens for the user are blacklisted.
+
+> Body parameter
+
+```json
+{
+  "token": "string",
+  "new_password": "stringst",
+  "confirm_password": "string"
+}
+```
+
+```yaml
+token: string
+new_password: stringst
+confirm_password: string
+
+```
+
+<h3 id="auth_reset_password_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[ResetPassword](#schemaresetpassword)|true|none|
+
+<h3 id="auth_reset_password_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Password reset successful.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid or expired token, or validation error.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8986,6 +9360,26 @@ Write serializer for submitting feedback on a match.
 |rating|integer|true|none|none|
 |text|string|false|none|none|
 
+<h2 id="tocS_ForgotPassword">ForgotPassword</h2>
+<!-- backwards compatibility -->
+<a id="schemaforgotpassword"></a>
+<a id="schema_ForgotPassword"></a>
+<a id="tocSforgotpassword"></a>
+<a id="tocsforgotpassword"></a>
+
+```json
+{
+  "email": "user@example.com"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string(email)|true|none|none|
+
 <h2 id="tocS_Login">Login</h2>
 <!-- backwards compatibility -->
 <a id="schemalogin"></a>
@@ -9847,6 +10241,30 @@ Write serializer for rescheduling a session to a new availability slot.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |new_slot_id|string(uuid)|true|none|none|
+
+<h2 id="tocS_ResetPassword">ResetPassword</h2>
+<!-- backwards compatibility -->
+<a id="schemaresetpassword"></a>
+<a id="schema_ResetPassword"></a>
+<a id="tocSresetpassword"></a>
+<a id="tocsresetpassword"></a>
+
+```json
+{
+  "token": "string",
+  "new_password": "stringst",
+  "confirm_password": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|token|string|true|write-only|none|
+|new_password|string|true|write-only|none|
+|confirm_password|string|true|write-only|none|
 
 <h2 id="tocS_RespondToRequest">RespondToRequest</h2>
 <!-- backwards compatibility -->

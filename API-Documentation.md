@@ -21,8 +21,10 @@ Neighborship App API Documentation
   - [GET /api/auth/me/](#opIdauth_me_retrieve)
   - [PATCH /api/auth/me/role/](#opIdauth_me_role_partial_update)
   - [POST /api/auth/register/](#opIdauth_register_create)
+  - [POST /api/auth/resend-verification/](#opIdauth_resend_verification_create)
   - [POST /api/auth/reset-password/](#opIdauth_reset_password_create)
   - [POST /api/auth/token/refresh/](#opIdauth_token_refresh_create)
+  - [GET /api/auth/verify-email/](#opIdauth_verify_email_retrieve)
 - [Mentorship](#neighborship-app-api-mentorship)
   - [POST /api/mentorship/matches/{match_id}/deactivate/](#opIdmentorship_matches_deactivate_create)
   - [GET /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_list)
@@ -604,6 +606,7 @@ password: string
     "auth_provider": "LOCAL",
     "app_usage_mode": "MENTEE",
     "is_active": true,
+    "is_email_verified": true,
     "created_at": "2019-08-24T14:15:22Z"
   }
 }
@@ -969,6 +972,7 @@ Get authenticated user details from the canonical `/api/auth/me/` route.
   "auth_provider": "LOCAL",
   "app_usage_mode": "MENTEE",
   "is_active": true,
+  "is_email_verified": true,
   "created_at": "2019-08-24T14:15:22Z"
 }
 ```
@@ -1177,6 +1181,7 @@ app_usage_mode: MENTEE
   "auth_provider": "LOCAL",
   "app_usage_mode": "MENTEE",
   "is_active": true,
+  "is_email_verified": true,
   "created_at": "2019-08-24T14:15:22Z"
 }
 ```
@@ -1394,6 +1399,7 @@ confirm_password: string
     "auth_provider": "LOCAL",
     "app_usage_mode": "MENTEE",
     "is_active": true,
+    "is_email_verified": true,
     "created_at": "2019-08-24T14:15:22Z"
   }
 }
@@ -1409,6 +1415,161 @@ confirm_password: string
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth, None
+</aside>
+
+## POST /api/auth/resend-verification/
+
+<a id="opIdauth_resend_verification_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/resend-verification/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/resend-verification/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/resend-verification/',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/resend-verification/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/resend-verification/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/resend-verification/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/resend-verification/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/resend-verification/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Issue a new email-verification token for the authenticated user and send the verification link. Returns a generic success response even when the account is already verified, to avoid leaking state.
+
+<h3 id="auth_resend_verification_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Verification email sent if the account is unverified.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
 </aside>
 
 ## POST /api/auth/reset-password/
@@ -1775,6 +1936,169 @@ refresh: string
 
 <aside class="success">
 This operation does not require authentication
+</aside>
+
+## GET /api/auth/verify-email/
+
+<a id="opIdauth_verify_email_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/auth/verify-email/?token=string \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/auth/verify-email/?token=string HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/verify-email/?token=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/auth/verify-email/',
+  params: {
+  'token' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/auth/verify-email/', params={
+  'token': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/auth/verify-email/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/verify-email/?token=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/auth/verify-email/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Verify a user's email address using a token delivered via email. On success the user's `is_email_verified` flag is set and the token is invalidated.
+
+<h3 id="auth_verify_email_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|token|query|string|true|none|
+
+<h3 id="auth_verify_email_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Email verification successful.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid or expired token.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
 </aside>
 
 <h1 id="neighborship-app-api-mentorship">Mentorship</h1>
@@ -3250,7 +3574,7 @@ cover_letter: ""
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[MentorshipRequest](#schemamentorshiprequest)|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error or duplicate pending request.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Caller's profile does not support the mentee role.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Caller's profile does not support the mentee role, or the caller has not verified their email.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Caller's profile not found.|None|
 
 <aside class="warning">
@@ -9074,6 +9398,7 @@ bearerAuth, None
     "auth_provider": "LOCAL",
     "app_usage_mode": "MENTEE",
     "is_active": true,
+    "is_email_verified": true,
     "created_at": "2019-08-24T14:15:22Z"
   }
 }
@@ -10400,6 +10725,7 @@ Read serializer for skills.
   "auth_provider": "LOCAL",
   "app_usage_mode": "MENTEE",
   "is_active": true,
+  "is_email_verified": true,
   "created_at": "2019-08-24T14:15:22Z"
 }
 
@@ -10416,5 +10742,6 @@ Read serializer for skills.
 |auth_provider|[AuthProviderEnum](#schemaauthproviderenum)|true|read-only|* `LOCAL` - Local<br>* `GOOGLE` - Google<br>* `APPLE` - Apple|
 |app_usage_mode|[AppUsageModeEnum](#schemaappusagemodeenum)|true|read-only|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
 |is_active|boolean|true|read-only|none|
+|is_email_verified|boolean|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
 

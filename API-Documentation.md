@@ -5524,7 +5524,7 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[[Notification](#schemanotification)]|false|none|[Serializer for Notification model.]|
 |» id|string(uuid)|true|read-only|none|
-|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
+|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest|
 |» title|string|false|none|none|
 |» message|string|true|none|none|
 |» actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
@@ -5553,6 +5553,10 @@ Status Code **200**
 |type|match_deactivated|
 |type|new_message|
 |type|new_feedback_available|
+|type|tag_new_member|
+|type|tag_description_updated|
+|type|tag_deleted|
+|type|tag_matches_interest|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -12232,7 +12236,7 @@ Serializer for Notification model.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
-|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
+|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest|
 |title|string|false|none|none|
 |message|string|true|none|none|
 |actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
@@ -12787,12 +12791,16 @@ Read serializer for skills.
 * `match_deactivated` - Match Deactivated
 * `new_message` - New Message
 * `new_feedback_available` - New Feedback Available
+* `tag_new_member` - Tag New Member
+* `tag_description_updated` - Tag Description Updated
+* `tag_deleted` - Tag Deleted
+* `tag_matches_interest` - Tag Matches Interest
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available|
+|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest|
 
 #### Enumerated Values
 
@@ -12807,6 +12815,10 @@ Read serializer for skills.
 |*anonymous*|match_deactivated|
 |*anonymous*|new_message|
 |*anonymous*|new_feedback_available|
+|*anonymous*|tag_new_member|
+|*anonymous*|tag_description_updated|
+|*anonymous*|tag_deleted|
+|*anonymous*|tag_matches_interest|
 
 <h2 id="tocS_UserResponse">UserResponse</h2>
 <!-- backwards compatibility -->

@@ -69,6 +69,7 @@ Neighborship App API Documentation
   - [GET /api/profiles/tags/](#opIdcommunity_tags_list)
   - [POST /api/profiles/tags/](#opIdcommunity_tags_create)
   - [GET /api/profiles/tags/{tag_id}/](#opIdcommunity_tags_detail)
+  - [PATCH /api/profiles/tags/{tag_id}/](#opIdcommunity_tags_update)
   - [DELETE /api/profiles/tags/{tag_id}/](#opIdcommunity_tags_delete)
   - [POST /api/profiles/tags/{tag_id}/join/](#opIdcommunity_tags_join)
   - [DELETE /api/profiles/tags/{tag_id}/leave/](#opIdcommunity_tags_leave)
@@ -10076,6 +10077,217 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
+## PATCH /api/profiles/tags/{tag_id}/
+
+<a id="opIdcommunity_tags_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/tags/{tag_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/tags/{tag_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "description": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/tags/{tag_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/tags/{tag_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/tags/{tag_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/tags/{tag_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Update a community tag's description. Only the tag's creator and admins can edit. The tag name and slug are immutable; any attempt to change them is silently ignored to keep tag URLs stable.
+
+> Body parameter
+
+```json
+{
+  "description": "string"
+}
+```
+
+```yaml
+description: string
+
+```
+
+<h3 id="community_tags_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|body|body|[PatchedCommunityTagUpdate](#schemapatchedcommunitytagupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "name": "string",
+  "slug": "string",
+  "description": "string",
+  "member_count": 0,
+  "created_by_username": "string",
+  "is_member": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="community_tags_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[CommunityTagDetail](#schemacommunitytagdetail)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## DELETE /api/profiles/tags/{tag_id}/
 
 <a id="opIdcommunity_tags_delete"></a>
@@ -12056,6 +12268,31 @@ Create/update serializer for mentor availability slots.
 |date|string(date)|false|none|none|
 |startTime|string(time)|false|none|none|
 |endTime|string(time)|false|none|none|
+
+<h2 id="tocS_PatchedCommunityTagUpdate">PatchedCommunityTagUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedcommunitytagupdate"></a>
+<a id="schema_PatchedCommunityTagUpdate"></a>
+<a id="tocSpatchedcommunitytagupdate"></a>
+<a id="tocspatchedcommunitytagupdate"></a>
+
+```json
+{
+  "description": "string"
+}
+
+```
+
+Write serializer for updating an existing community tag.
+
+Only `description` is writable. Any other fields in the payload
+(e.g. `name`, `slug`) are silently ignored to keep tag URLs stable.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|description|string|false|none|none|
 
 <h2 id="tocS_PatchedProfileUpdate">PatchedProfileUpdate</h2>
 <!-- backwards compatibility -->

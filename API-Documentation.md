@@ -73,6 +73,7 @@ Neighborship App API Documentation
   - [POST /api/profiles/tags/{tag_id}/join/](#opIdcommunity_tags_join)
   - [DELETE /api/profiles/tags/{tag_id}/leave/](#opIdcommunity_tags_leave)
   - [GET /api/profiles/tags/{tag_id}/members/](#opIdcommunity_tags_members_list)
+  - [GET /api/profiles/tags/popular/](#opIdcommunity_tags_popular)
 
 
 
@@ -10796,6 +10797,199 @@ List the profiles that have joined a given community tag, ordered by most recent
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[PublicMentorProfileSearchListResponse](#schemapublicmentorprofilesearchlistresponse)|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid pagination params.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
+## GET /api/profiles/tags/popular/
+
+<a id="opIdcommunity_tags_popular"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/popular/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/popular/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/popular/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/popular/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/popular/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/popular/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/popular/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/popular/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List the top community tags by member count. Supports `limit` (default 10, capped at 50) and `window` (`all`, `7d`, `30d`; defaults to `all`). Ties break on most recent creation.
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "name": "string",
+    "slug": "string",
+    "description": "string",
+    "member_count": 0,
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+]
+```
+
+<h3 id="community_tags_popular-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid limit or window value.|None|
+
+<h3 id="community_tags_popular-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[CommunityTagList](#schemacommunitytaglist)]|false|none|[Read serializer for community tag list items.]|
+|» id|string(uuid)|true|read-only|none|
+|» name|string|true|read-only|none|
+|» slug|string|true|read-only|none|
+|» description|string|true|read-only|none|
+|» member_count|integer|true|read-only|none|
+|» created_at|string(date-time)|true|read-only|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:

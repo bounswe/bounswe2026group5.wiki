@@ -42,6 +42,7 @@ Building upon the MVP's foundational matching system, this milestone focuses on 
 *   Basic, private text-based messaging between matched users.
 *   Integration of system-wide action feedback (e.g., Toast notifications or alerts) for success/failure states on all user interactions.
 *   Mutual feedback and rating system tied to specific mentorship relationships.
+*   Algorithm to withhold updating a mentor's public rating until a specific threshold of new reviews is met (preserving anonymity).
 
 **Scheduling & Calendar Integration (Core)**
 *   Implementation of user availability schedules and an interactive calendar view for upcoming sessions.
@@ -83,7 +84,6 @@ This final phase focuses on expanding the project's scope, completing external i
 
 **Advanced Communication & Privacy**
 *   Upgrading the messaging interface to support Markdown formatting and in-chat file sharing (PDFs, images, audio).
-*   Algorithm to withhold updating a mentor's public rating until a specific threshold of new reviews is met (preserving anonymity).
 
 **Platform Delivery & Polish**
 *   Implementation of the community forum for guest reading and user posting.

@@ -293,7 +293,7 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 5 | As a Mentor, return to the `/notifications` screen. | The system should keep the same notification in recent history, but it should now appear as read and no longer count toward unread alerts (Req: read-state persistence and read history retention). |  |  |
 | 6 | As a Mentor, wait for the normal refresh cycle or revisit the notifications screen after navigating away and back. | The system should keep the notification in the read state and should not show it as unread again unless a new event occurs (Req: stable persistence of notification status across refreshes). |  |  |
 
-5) ## Acceptance Test — Meeting Session Management: Viewing, rescheduling, and canceling sessions.
+## 5) Acceptance Test — Meeting Session Management: Viewing, rescheduling, and canceling sessions.
 
 **Acceptance Test Details:**
 * **Feature/Epic:** Meeting Session Management
@@ -321,3 +321,6 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 ## Individual Contributions
 ### İnan Kazancı
 - Wrote Acceptance test 2 and decided on data strategy with Ebubekir.
+
+### Ebubekir Sıddık Erden
+- Wrote Acceptance test 5 and decided on data strategy with İnan

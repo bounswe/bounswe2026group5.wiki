@@ -68,7 +68,7 @@
 
 #### 1.1.4 Mentorship Roles and Relationships
 
-- 1.1.4.1 The system shall support many-to-many mentorship relationships (a user may have multiple mentors and multiple mentees).
+- 1.1.4.1 The system shall support many-to-many mentorship relationships (a user may have multiple mentors ~~and~~ or multiple mentees).
 - 1.1.4.2 The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill).
 - 1.1.4.3 The system shall support mentorship topics/skills as metadata for matching and discovery.
 - 1.1.4.4 The system shall allow users to send mentorship requests to mentors.

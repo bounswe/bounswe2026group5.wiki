@@ -4,6 +4,21 @@
 
 ### How will you structure your acceptance tests?
 
+**Acceptance Test Details:**
+* **Feature/Epic:** [Epic Name]
+* **Name:** [Test Case Name focusing on User Goal]
+* **Id:** [e.g., AT-001]
+* **Description:** [A business-oriented explanation of the user value being verified]
+* **Prerequisite:** [The required system/user state, e.g., "A registered user with a 'Mentee' role is logged in, and there is at least one active Mentor offering 'Python' skills."]
+
+**Test Steps:**
+Generate a markdown table with the following columns: `#`, `Instruction`, `Expectation`, `Result`, and `Note`. 
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 1 | [e.g., As a Mentee, navigate to the mentor discovery page and filter by the 'Python' skill.] | [e.g., The system lists active Python mentors. The user can view their public profile cards.] | | |
+| 2 | [e.g., Click 'Request Mentorship' on a mentor's profile, leave the cover letter empty, and submit.] | [e.g., The system successfully submits the request, shows a success notification, and limits the mentee to one active request per mentor (Req: 1.1.4.7 & 1.1.4.8).] | | |
+
 
 ### What is your acceptance testing strategy?
 
@@ -425,11 +440,3 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 14 | As "other_mentee", send a fresh mentorship request to sara_mentor for a different available slot (if one exists). | The request is accepted by the system normally. This confirms the one-request rule is scoped per mentee–mentor pair and does not globally block other mentees from sending requests to the same mentor. | | Validates rule is per-pair, not global; prevents over-restriction |
 | 15 | Switch back to "sara_mentor". Navigate to the Pending Requests section and attempt to click "Accept" or "Decline" on leo_mentee's already-accepted request. | Both "Accept" and "Decline" buttons are disabled and non-interactive. Hovering over them shows a tooltip: "This request has already been responded to." No duplicate action is processed. | | Validates idempotency of request response actions; prevents accidental double-processing |
 
-
-
-## Individual Contributions
-### İnan Kazancı
-- Wrote Acceptance test 2 and decided on data strategy with Ebubekir.
-
-### Ebubekir Sıddık Erden
-- Wrote Acceptance test 5 and decided on data strategy with İnan

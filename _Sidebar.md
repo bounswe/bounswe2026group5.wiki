@@ -84,6 +84,7 @@
   <li><a href="Use-of-Standards">Use of Standards</a></li>
   <li><a href="Project-Retrospective">Project Retrospective</a></li>
   <li><a href="API-Documentation">API Documentation</a></li>
+  <li><a href="Acceptance-Testing-Strategy">Acceptance Testing Strategy</a></li>
   <hr>
   <li><a href="Project-Standards-&-Workflow">Project Standards & Workflow</a></li>
   <li><a href="Knowledge-Base">Knowledge Base</a></li>

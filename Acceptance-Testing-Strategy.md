@@ -1,7 +1,6 @@
 ## Requirements Review
+
 ## Acceptance Testing Strategy
-
-
 
 ## Data Strategy
 
@@ -77,3 +76,133 @@ For realism, we will check that:
 We use **fully synthetic but realistic data** to avoid ethical concerns while still enabling effective testing. By combining structured generation, realistic constraints, and validation, the dataset supports both functional correctness and realistic usage scenarios.
 
 ## Example Acceptance Tests
+
+## Acceptance Test — Authentication & Onboarding
+
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Authentication & Onboarding |
+| **Name** | New User Registers, Completes Profile Onboarding, and Accesses the Platform |
+| **Id** | AT-001 |
+| **Description** | Validates that a brand-new guest can create an account with a unique email and strong password, is guided through a step-by-step onboarding wizard to set up their profile (name, role, bio, skills, username), and is then granted access to the main dashboard. Additionally, validates that a returning user can log in, log out, and that the system enforces role immutability and rejects banned users. This test ensures the platform delivers a seamless first-time experience while enforcing all registration, security, and onboarding requirements defined in the SRS. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. No existing account uses the email `alice.newuser@university.edu`. <br> 3. At least one skill (e.g., "Python") exists in the skill catalog. <br> 4. An admin account is available for the ban-verification sub-scenario. |
+
+---
+
+### Part A — Registration (Guest → Authenticated User)
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 1 | As a Guest, open the application root URL (`/`). | The system displays the landing page. The top navigation bar shows an **"UnauthorizedHeader"** with links to 'Login' and 'Register'. The guest is **not** redirected to `/dashboard` (Req: 1.1.1.1.1, 1.1.1.1.2). | | |
+| 2 | Click the **'Register'** link or navigate directly to `/register`. | The system displays the registration form with the heading "Create your account" containing fields: **Email**, **Password**, **Confirm password**, a **Terms of Service** checkbox, and a **'Create Account'** button (Req: 1.1.2.1). | | |
+| 3 | Leave all fields empty and click the **'Create Account'** button. | The system does **not** submit the form. Inline validation errors appear below the Email ("Email is required"), Password ("Password is required"), and Confirm password ("Please confirm your password") fields, plus a terms error. No network request is made (Req: 1.1.13.1). | | |
+| 4 | Enter `alice.newuser@university.edu` in the **Email** field, type `short` in the **Password** field, type `short` in the **Confirm password** field, check the **Terms** checkbox, and click **'Create Account'**. | The system rejects the submission and displays a validation error indicating the password must be at least 8 characters. The form is not submitted to the backend (Req: 1.1.2.3). | | |
+| 5 | Clear the Password and Confirm password fields. Enter `SecurePass123!` in the **Password** field and `DifferentPass456!` in the **Confirm password** field, and click **'Create Account'**. | The system displays an inline validation error: "Passwords do not match" below the Confirm password field. The form does **not** submit (Req: 1.1.2.3). | | |
+| 6 | Correct the **Confirm password** field to `SecurePass123!` so both password fields match, and click **'Create Account'**. | The system submits the registration request. The button text changes to "Creating account..." while the request is in flight. Upon success, the system: <br> 1. Returns an `access_token` and `refresh_token` in the response (Req: 1.2.6.1). <br> 2. Sets HttpOnly auth cookies for the tokens. <br> 3. Auto-generates a `username` from the email prefix (e.g., `alice_newuser`). <br> 4. Creates a Profile record with a `display_name` derived from the email (e.g., "Alice Newuser"). <br> 5. Redirects the user to the `/gettingToKnowYou` onboarding page (Req: 1.1.2.1, 1.1.3.1, 2.3.1). | | Password is stored as a hash, not plaintext (Req: 2.3.1). |
+| 7 | Open a second browser tab and attempt to register again with the **same** email `alice.newuser@university.edu`. | The system rejects the registration with a validation error: "A user with this email already exists." The second registration is **not** created (Req: 1.1.2.2, 2.3.2). | | |
+
+---
+
+### Part B — Onboarding Wizard (Profile Setup)
+
+> [!IMPORTANT]
+> The user should be at the `/gettingToKnowYou` route after a successful registration from Part A.
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 8 | Verify the onboarding page has loaded at `/gettingToKnowYou`. | The system displays a wizard-style interface with a **progress bar** at the top. The first question shown is: **"What's your first name?"** with the clarification text "This will appear on your profile." A **'Continue →'** button and a **'← Back'** button are visible (Req: 1.1.3.1, 1.1.3.2). | | |
+| 9 | Leave the first name field empty and click **'Continue →'**. | The system displays an inline error: "First name must be at least 2 characters." The wizard does **not** advance to the next step (Req: 1.1.13.1, 1.1.13.2). | | |
+| 10 | Type `Alice` in the first name field and click **'Continue →'**. | The wizard advances. The progress bar updates. The second question is shown: **"What's your last name?"** (Req: 1.1.3.2). | | |
+| 11 | Type `Newuser` in the last name field and click **'Continue →'**. | The wizard advances to the third question: **"How will you use Campus Tutor?"** Two large option buttons are shown: **'mentee'** and **'mentor'** (Req: 1.1.1.2.2). | | |
+| 12 | Click **'Continue →'** without selecting either option. | The system displays an inline error: "Please select an option." The wizard does not advance (Req: 1.1.13.1). | | |
+| 13 | Click the **'mentee'** button to select the Mentee role. | The 'mentee' button becomes visually highlighted (primary color, filled background). The 'mentor' button remains unselected (Req: 1.1.1.2.2). | | |
+| 14 | Click **'Continue →'**. | The wizard advances to the fourth question: **"Tell us a bit about yourself."** A textarea is shown with placeholder text "Write a short bio..." (Req: 1.1.3.2). | | |
+| 15 | Type `Short` (fewer than 10 characters) and click **'Continue →'**. | The system displays an inline error: "Bio must be at least 10 characters." The wizard does not advance (Req: 1.1.13.1). | | |
+| 16 | Clear the bio field and type `I am a computer science student looking for mentorship in Python and algorithms.` Click **'Continue →'**. | The wizard advances to the skills question: **"What topics do you want to learn?"** A **SkillPicker** component is displayed showing available skills from the catalog. Because the user selected 'mentee', the question is specifically about learning topics (Req: 1.1.4.3). | | |
+| 17 | Click **'Continue →'** without selecting any skill. | The system displays an inline error: "Please select at least one topic." The wizard does not advance. | | |
+| 18 | Select the skill **'Python'** from the skill picker (and optionally additional skills), then click **'Continue →'**. | The wizard advances to the final question: **"Choose a username."** An input field is pre-populated with the email prefix (e.g., `alice_newuser`). Below it, a preview shows: `https://neighborship.app/profiles/alice_newuser` (Req: 1.1.3.1). | | |
+| 19 | Clear the username field and type `a` (fewer than 3 characters), then click **'Continue →'** (now labeled **'Finish'**). | The system displays an inline error: "Username must be at least 3 characters." The wizard does not submit (Req: 1.1.13.2). | | |
+| 20 | Clear the username field and type `alice@invalid!` (contains special characters), then click **'Finish'**. | The system displays an inline error: "Username can only contain letters, numbers, underscores, and hyphens." The wizard does not submit (Req: 1.1.13.2). | | |
+| 21 | Clear the username field and type `alice_newuser`, then click **'Finish'**. | The system sequentially: <br> 1. Calls `PATCH /api/auth/me/role/` to set `app_usage_mode` to `MENTEE` (Req: 1.1.1.2.2). <br> 2. Calls `PATCH /api/profiles/me/` to update `display_name` to "Alice Newuser", `bio`, and `skills` (Req: 1.1.3.2, 1.1.3.5). <br> 3. Calls `PATCH /api/profiles/me/username/` to set the username (Req: 1.1.3.1). <br> 4. Redirects the user to `/dashboard`. <br> The button shows "Saving..." during submission (Req: 1.1.13.1). | | |
+| 22 | Verify the `/dashboard` page has loaded. | The system displays the main authorized layout with the **AuthorizedHeader** navigation bar. The user's avatar/initials and the dashboard content are visible. The user has completed onboarding successfully (Req: 1.1.10.1, 1.2.4.1). | | |
+
+---
+
+### Part C — Login & Session Management (Returning User)
+
+> [!IMPORTANT]
+> Prerequisite: The user `alice.newuser@university.edu` exists with password `SecurePass123!`, role `MENTEE`, and has completed onboarding.
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 23 | Log out from the current session by triggering the logout action. | The system: <br> 1. Blacklists the current refresh token on the backend (HTTP 205). <br> 2. Clears auth cookies from the browser. <br> 3. Removes the stored user from local storage. <br> 4. Redirects the user to `/login` (Req: 1.1.2.4). | | |
+| 24 | While logged out, attempt to navigate directly to `/dashboard` by typing the URL in the address bar. | The system **redirects** the user to `/login` because no stored user/token is present. The dashboard content is not accessible to unauthenticated users (Req: 1.2.7.2). | | |
+| 25 | On the `/login` page, verify the form structure. | The system displays a card with the title "Login to your account", an **Email** input, a **Password** input, a **'Sign in'** button, a 'Continue with Google' OAuth button, and a "No account yet? Sign up free" link (Req: 1.1.2.4, 1.1.2.5). | | |
+| 26 | Enter `wrong@university.edu` in the **Email** field and `SecurePass123!` in the **Password** field, then click **'Sign in'**. | The system displays an error message: "Invalid email or password." The user is **not** authenticated (Req: 1.1.2.4, 1.1.13.1). | | |
+| 27 | Correct the email to `alice.newuser@university.edu` but enter the wrong password `WrongPassword!`, then click **'Sign in'**. | The system displays an error message: "Invalid email or password." The user is **not** authenticated. The system does not reveal whether the email or password was incorrect (Req: 1.1.2.4). | | |
+| 28 | Enter the correct password `SecurePass123!` and click **'Sign in'**. | The system: <br> 1. Returns `access_token` and `refresh_token` (Req: 1.2.6.1). <br> 2. Sets HttpOnly auth cookies. <br> 3. The button shows "Signing in..." during the request. <br> 4. Redirects the user directly to `/dashboard` (since `app_usage_mode` is already set, the onboarding page is skipped) (Req: 1.1.2.4, 1.1.10.1). | | |
+| 29 | On the dashboard, verify the account context by calling `GET /api/auth/me/`. | The response includes: `id`, `email` (`alice.newuser@university.edu`), `username` (`alice_newuser`), `role` (`USER`), `app_usage_mode` (`MENTEE`), `is_active` (`true`), and `created_at` timestamp (Req: 1.1.10.1, 2.5.2). | | |
+
+---
+
+### Part D — Role Immutability
+
+> [!IMPORTANT]
+> The user `alice.newuser@university.edu` is logged in with `app_usage_mode = MENTEE`.
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 30 | As Alice (a Mentee), attempt to change role to Mentor by sending `PATCH /api/auth/me/role/` with `{"app_usage_mode": "MENTOR"}`. | The system rejects the request with a **400 Bad Request** and error message: "Account role is immutable. Create a separate account to use the other role." The `app_usage_mode` remains `MENTEE` (Req: 1.1.1.2.2). | | This enforces the one-role-per-account policy. |
+| 31 | Send the same `PATCH` request but with `{"app_usage_mode": "MENTEE"}` (the current role). | The system accepts the request with **200 OK** and returns the user object unchanged. Setting the same role is idempotent (Req: 1.1.1.2.2). | | |
+
+---
+
+### Part E — Banned User Rejection
+
+> [!IMPORTANT]
+> Prerequisite: An admin bans the account `alice.newuser@university.edu` via `PUT /api/auth/admin/users/` or the admin panel.
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 32 | As an Admin, ban Alice's account by setting `is_banned = true`. | The admin action succeeds. Alice's `is_banned` field is now `true` in the database (Req: 1.1.1.3.1, 1.2.6.4). | | |
+| 33 | As Alice (using her existing tokens), attempt to call `GET /api/auth/me/`. | The system returns **403 Forbidden** because the `IsNotBanned` permission check blocks the request (Req: 1.2.6.5). | | |
+| 34 | As Alice, attempt to refresh the access token by calling `POST /api/auth/token/refresh/` with a valid refresh token. | The system returns **403 Forbidden** with message: "This account has been banned." The `BannedAwareTokenRefreshSerializer` blocks token refresh for banned users (Req: 1.2.6.2, 1.2.6.5). | | |
+| 35 | Clear Alice's local tokens/cookies and attempt a fresh login at `/login` with the correct email and password. | The system rejects the login with the error: "This account is banned." No tokens are issued. The user cannot access any authenticated route (Req: 1.2.6.5). | | |
+
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Summary | Covered in Step(s) |
+|---|---|---|
+| 1.1.1.1 | Three user types (guests, users, admins) | 1, 32 |
+| 1.1.1.1.1 | Guests cannot initiate communication | 1 |
+| 1.1.1.1.2 | Guests can register | 2, 6 |
+| 1.1.1.2.1 | Users authenticate with email and password | 28 |
+| 1.1.1.2.2 | One role per account (Mentor or Mentee) | 13, 21, 30, 31 |
+| 1.1.1.3.1 | Admins manage user accounts | 32 |
+| 1.1.2.1 | Sign up with email and password | 2, 6 |
+| 1.1.2.2 | Email uniqueness | 7 |
+| 1.1.2.3 | Password minimum safety criteria | 4, 5 |
+| 1.1.2.4 | Login and logout | 23, 25, 28 |
+| 1.1.2.5 | Third-party OAuth support | 25 |
+| 1.1.3.1 | Users have profile pages | 6, 18, 22 |
+| 1.1.3.2 | Profile description/about section | 8, 10, 11, 14, 16, 21 |
+| 1.1.3.5 | Users can edit profile information | 21 |
+| 1.1.4.3 | Skills/topics as metadata | 16, 18 |
+| 1.1.10.1 | Retrieve current account context | 22, 29 |
+| 1.1.13.1 | Clear success/failure notifications | 3, 9, 12, 15, 21, 26 |
+| 1.1.13.2 | Stricter form validation | 9, 19, 20 |
+| 1.2.4.1 | Web application interface | 22 |
+| 1.2.6.1 | Access and refresh tokens upon auth | 6, 28 |
+| 1.2.6.2 | Refresh expired tokens | 34 |
+| 1.2.6.4 | Account-level moderation (ban/suspend) | 32 |
+| 1.2.6.5 | Banned users blocked from interactions | 33, 34, 35 |
+| 1.2.7.2 | Authorization on protected endpoints | 24, 33 |
+| 2.3.1 | Passwords stored as hashes | 6 |
+| 2.3.2 | One email per account | 7 |
+| 2.5.2 | Auditable timestamps on entities | 29 |

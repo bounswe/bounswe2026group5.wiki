@@ -92,7 +92,7 @@
 #### 1.1.6 Feedback
 
 - 1.1.6.1 The system shall allow mentors and mentees to provide feedback to each other after an interaction.
-- ~~1.1.6.2 Feedback shall be associated with the relevant mentorship relationship.~~
+- 1.1.6.2 Feedback shall be associated with the relevant mentorship relationship.
 - 1.1.6.3 The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity.
 - 1.1.6.4 Feedback shall be anonymized.
 
@@ -114,9 +114,9 @@
 - 1.1.8.2 Users shall be able to view their upcoming mentorship sessions in the form of a calendar.
 - 1.1.8.3 ~~Users~~ Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar.
 - 1.1.8.4 Users shall be able to cancel their upcoming mentorship sessions from the calendar.
-- 1.1.8.5 ~~Users~~ Mentees should be able to open the mentor's profile page from the classes shown on the calendar.
+- ~~1.1.8. Users should be able to open the mentor's profile page from the classes shown on the calendar.~~
 - ~~1.1.8.6 The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.~~
-- 1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.
+- ~~1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.~~
 
 ---
 

@@ -2,6 +2,7 @@
 
 ## Acceptance Testing Strategy
 
+
 ## Data Strategy
 
 Our project will use **fully synthetic data** for testing. We avoid using real user data due to privacy and ethical concerns, as mentor–mentee platforms may include sensitive personal information such as profiles, schedules, and interactions. 

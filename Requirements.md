@@ -116,7 +116,7 @@
 - 1.1.8.4 Users shall be able to cancel their upcoming mentorship sessions from the calendar.
 - ~~1.1.8. Users should be able to open the mentor's profile page from the classes shown on the calendar.~~
 - ~~1.1.8.6 The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.~~
-- ~~1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.~~
+- 1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.
 
 ---
 

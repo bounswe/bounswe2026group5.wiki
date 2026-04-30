@@ -80,7 +80,7 @@
 | 1.2.1.2 | The system shall allow viewing mentor profiles as search results. | Implemented|
 | 1.2.1.3 | The system shall allow guests to search and view mentors without authentication. | Will Be Implemented |
 | 1.2.1.4 | The system shall allow filtering the mentors by criteria. | Implemented|
-| 1.2.1.5 | The system should allow users to view mentor listings on an interactive map interface. | Might Implement|
+| 1.2.1.5 | The system should allow users to view mentor listings on an interactive map interface. | Might Be Implemented|
 | 1.2.1.6 | The system should allow users to filter mentors by geographical distance or radius. | Will Be Implemented|
 | 1.2.1.7 | The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors". |Implemented |
 | 1.2.1.8 | The system shall treat "Groups" or "Campuses" as public tags to facilitate discovery and real-world encounters (e.g., workshops) rather than strictly isolated silos. |Will Be Implemented |
@@ -91,7 +91,7 @@
 | 1.2.3.2 | The forum shall support reading content by guests and posting by users. | Will Be Implemented|
 | 1.2.4.1 | The system shall provide a web application interface. |Implemented |
 | 1.2.4.2 | The system shall provide a mobile application interface. | Implemented|
-| 1.2.5.1 | The system should utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery. | Might Implement |
+| 1.2.5.1 | The system should utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery. | Might Be Implemented |
 | 1.2.6.1 | The system shall issue both access and refresh tokens upon successful authentication. |Implemented |
 | 1.2.6.2 | The system shall allow users to refresh expired access tokens using a valid refresh token. | Implemented|
 | 1.2.6.3 | The system shall allow admins to view a manageable list of user accounts for moderation workflows. | Will Be Implemented |

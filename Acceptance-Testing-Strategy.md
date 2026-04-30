@@ -12,7 +12,6 @@
 * **Prerequisite:** [The required system/user state, e.g., "A registered user with a 'Mentee' role is logged in, and there is at least one active Mentor offering 'Python' skills."]
 
 **Test Steps:**
-Generate a markdown table with the following columns: `#`, `Instruction`, `Expectation`, `Result`, and `Note`. 
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|

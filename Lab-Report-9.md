@@ -445,22 +445,22 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 - Wrote Acceptance test 2 and decided on data strategy with Ebubekir.
 
 ### Ebubekir Sıddık Erden
-- Wrote Acceptance test 5 and decided on data strategy with İnan
+- Wrote Acceptance test 3 and decided on data strategy with İnan
 
 ### Turgut Gürel
-- Wrote Acceptance test 6 and decided on acceptance test strategy with Enes.
+- Wrote Acceptance test 4 and decided on acceptance test strategy with Enes.
 
 ### Enes Öztürk
-- Wrote Acceptance test 7 and decided on acceptance test strategy with Turgut.
+- Wrote Acceptance test 5 and decided on acceptance test strategy with Turgut.
 
 ### Göksel Deniz Çelik
-- Wrote Acceptance test 8 and review requirements with Barkın.
+- Wrote Acceptance test 6 and review requirements with Barkın.
 
 ### Mehmet Ali Özdemir
 - Wrote Acceptance test 1 and review other tasks.
 
 ### Barkın Akkol
-- Wrote Acceptance test 3 and review requirements with Göksel.
+- Wrote Acceptance test 7 and review requirements with Göksel.
 
 ### Mehmet Emin Algül
-- Wrote Acceptance test 
+- Wrote Acceptance test 8.

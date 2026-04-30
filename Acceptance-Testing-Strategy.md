@@ -231,12 +231,12 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 
 
 
-## 1) Acceptance Test — Notifications: Checking and marking real-time alerts.
+## 2) Acceptance Test — Notifications: Checking and marking real-time alerts.
 
 **Acceptance Test Details:**
 * **Feature/Epic:** Notifications: Checking and marking real-time alerts
 * **Name:** Mentor reviews a new mentorship request alert and clears it after checking
-* **Id:** AT-001
+* **Id:** AT-002
 * **Description:** This test verifies that a mentor can notice a newly arrived alert for an important mentorship event, review it quickly, continue to the related workflow, and keep a readable history after the alert is checked. This confirms the notification flow supports timely mentor response and reduces the risk of missed requests.
 * **Prerequisite:** A registered user with a `Mentor` role is logged in on the mobile app, has no unread notifications, has at least one older read notification in history, and a `Mentee` account is ready to submit a new mentorship request to that mentor.
 

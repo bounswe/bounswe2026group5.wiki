@@ -2,6 +2,8 @@
 
 ## Acceptance Testing Strategy
 
+### How will you structure your acceptance tests?
+
 **Acceptance Test Details:**
 * **Feature/Epic:** Meeting Session Management
 * **Name:** Participants Keep a Shared, Accurate Schedule When a Session Is Viewed, Rescheduled, and Canceled
@@ -23,6 +25,67 @@
 | 8 | As a Mentor, open the rescheduled session and click `Cancel`. | The system should present a clear confirmation step before canceling the upcoming mentorship session for both participants. (Req: 1.1.8.4, 1.1.13.1) | | |
 | 9 | As a Mentor, confirm the cancellation. | The system should cancel the session, show a clear success notification, mark the session as canceled, release the booked slot, and prevent further reschedule or cancel actions on that canceled session. (Req: 1.1.8.4, 1.1.12.4, 1.1.13.1) | | |
 | 10 | As a Mentee, refresh the calendar and open notifications. | The system should show the session as canceled rather than active/upcoming, and should notify the mentee that the session was canceled. The notification should not be visible to unrelated users. (Req: 1.1.7.1, 1.1.7.2, 1.1.8.2, 1.1.8.4) | | |
+
+### What is your acceptance testing strategy?
+
+We will implement a Behavior-Driven Testing (BDD) approach with the following characteristics:
+
+- **Core Principles:**
+
+	- **Stakeholder-centric:** Writing tests from customer and user perspectives
+	- **Real-world scenarios:** Simulating genuine user workflows and edge cases
+	- **Automated verification:** All tests run automatically on every deployment
+	- **Test-first mentality:** Acceptance criteria defined before feature development starts
+
+- **Test Execution Cycle:**
+
+	- **Sprint Planning:** Acceptance criteria defined collaboratively with stakeholders
+	- **Feature Development:** Implementation guided by acceptance criteria
+	- **Acceptance Testing:** Automated test suite executes against the feature
+	- **Reporting:** Test results documented with pass/fail status and notes
+
+- **Testing Methodologies:**
+
+	- **Functional Testing:** Verify that features work as specified
+	- **Regression Testing:** Ensure new changes don't break existing functionality
+	- **User Journey Testing:** Test complete workflows from user perspective
+	- **Edge Case Testing:** Test boundary conditions and error scenarios
+	- **Performance Testing:** Verify response times and system performance (<2s for searches)
+
+- **Testing Tools:**
+
+	- **Playright:** Primary end-to-end and acceptance testing framework
+
+		- Cross-browser testing (Chromium, Firefox, WebKit)
+		- Headless & headed execution modes
+		- Built-in test runner (@playwright/test) with parallel execution support
+		- Screenshot & video capture on test failure for debugging
+		- Network interception for mocking API responses
+		- Accessibility testing via axe-core integration
+
+	- **Comparing Playwright Against Selenium:**
+
+    	- **Waiting mechanism:** Auto-wait built-in vs manual `WebDriverWait` in Selenium
+    	- **Speed:** Faster execution via CDP protocol vs Selenium's slower WebDriver protocol
+    	- **Test runner:** Built-in `@playwright/test` vs requires separate JUnit/pytest/TestNG setup
+    	- **Network mocking:** Native support vs requires BrowserMob Proxy in Selenium
+    	- **Browser drivers:** No separate drivers needed vs chromedriver/geckodriver per browser
+    	- **Failure debugging:** Auto screenshot, video & trace viewer vs manual implementation in Selenium
+    	- **TypeScript support:** First-class support vs limited in Selenium
+    	- **Flakiness:** Low (smart waiting) vs high (timing sensitive) in Selenium
+    	- **Cross-browser API:** Single unified API vs inconsistent across browsers in Selenium
+
+
+### What acceptance criteria will you use to validate that you are building "the right thing" from a stakeholder/user perspective?
+
+- **Stakeholder-defined criteria:** Acceptance criteria are defined collaboratively with stakeholders during sprint planning meetings, ensuring alignment with business goals before development begins
+
+- **Requirement traceability:** Each acceptance criterion is directly mapped to a functional requirement gathered from stakeholder meetings, ensuring no requirement is left unverified
+
+- **User story validation:** Criteria are written in user story format ("As a [user], I want [feature], so that [benefit]") reflecting real stakeholder needs discussed in meetings
+
+- **Iterative refinement:** Acceptance criteria are reviewed and updated after each stakeholder meeting to incorporate feedback and changing requirements
+
 
 ## Data Strategy
 

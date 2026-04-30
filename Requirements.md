@@ -69,11 +69,11 @@
 #### 1.1.4 Mentorship Roles and Relationships
 
 - 1.1.4.1 The system shall support many-to-many mentorship relationships (a user may have multiple mentors ~~and~~ or multiple mentees).
-- 1.1.4.2 The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill).
+- ~~1.1.4.2 The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill).~~
 - 1.1.4.3 The system shall support mentorship topics/skills as metadata for matching and discovery.
 - 1.1.4.4 The system shall allow users to send mentorship requests to mentors.
 - 1.1.4.5 The system shall allow mentors to accept or reject received mentorship requests.
-- 1.1.4.6 The system shall allow mentors to create specific mentorship "packages" or listings, detailing distinct academic/skill levels and custom cover photos.
+- ~~1.1.4.6 The system shall allow mentors to create specific mentorship "packages" or listings, detailing distinct academic/skill levels and custom cover photos.~~
 - 1.1.4.7 The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request, but shall accept submissions where this field is left empty (an empty string).
 - 1.1.4.8 The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time to prevent spam.
 
@@ -92,8 +92,9 @@
 #### 1.1.6 Feedback
 
 - 1.1.6.1 The system shall allow mentors and mentees to provide feedback to each other after an interaction.
-- 1.1.6.2 Feedback shall be associated with the relevant mentorship relationship.
+- ~~1.1.6.2 Feedback shall be associated with the relevant mentorship relationship.~~
 - 1.1.6.3 The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity.
+- 1.1.6.4 Feedback shall be anonymized.
 
 ---
 
@@ -101,17 +102,20 @@
 
 - 1.1.7.1 The system shall provide a notification mechanism to inform users about relevant events.
 - 1.1.7.2 Notifications shall be delivered only to users directly affected by the triggering event.
-
+- 1.1.7.3 Following events shall create a notification for the Mentor: Receiving a new mentorship request, a Mentee booking a meeting, a Mentee canceling a meeting, a Mentee rescheduling a meeting, a match with a Mentee being deactivated, a new batch of feedback becoming available.
+- 1.1.7.4 Following events shall create a notification for the Mentee: Rejection of a mentorship request, acception of a mentorship request, A Mentor cancelling a meeting, a match with a Mentor being deactivated.
+- 1.1.7.5 Following events shall create a notification for all users: New message received.
+- 1.1.7.6 Following events shall create a notification for Admins: New report received.
 ---
 
 #### 1.1.8 Scheduling
 
-- 1.1.8.1 Users shall be able to create and manage availability schedules.
+- 1.1.8.1 ~~Users~~ Mentors shall be able to create and manage availability schedules.
 - 1.1.8.2 Users shall be able to view their upcoming mentorship sessions in the form of a calendar.
-- 1.1.8.3 Users shall be able to reschedule their upcoming mentorship sessions from the calendar.
+- 1.1.8.3 ~~Users~~ Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar.
 - 1.1.8.4 Users shall be able to cancel their upcoming mentorship sessions from the calendar.
-- 1.1.8.5 Users should be able to open the mentor's profile page from the classes shown on the calendar.
-- 1.1.8.6 The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.
+- 1.1.8.5 ~~Users~~ Mentees should be able to open the mentor's profile page from the classes shown on the calendar.
+- ~~1.1.8.6 The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.~~
 - 1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.
 
 ---
@@ -241,7 +245,8 @@
 ### 2.2 Privacy
 
 - 2.2.1 Private messages shall not be publicly visible.
-- 2.2.2 The system shall allow users to control the visibility of optional profile fields.
+- ~~2.2.2 The system shall allow users to control the visibility of optional profile fields.~~
+- 2.2.3 The system shall allow users to control the visibility of their profile page.
 
 ### 2.3 Security
 

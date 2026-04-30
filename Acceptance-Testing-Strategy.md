@@ -1,5 +1,124 @@
 ## Requirements Review
 
+### Requirements Table
+
+| # | Requirement | Status |
+|---|-------------|--------|
+| 1.1.1.1 | There shall be 3 types of users: guests, users, and admins. | Implemented |
+| 1.1.1.1.1 | Guests shall not be able to initiate communication (e.g., messages) with registered users. | Will Be Implemented |
+| 1.1.1.1.2 | Guests shall be able to register as a user account. |Implemented |
+| 1.1.1.2.1 | Users shall be able to authenticate using an email and password. |Implemented |
+| 1.1.1.2.2 | A user shall have only one role (Mentor or Mentee) per account. Users wishing to perform both roles must register with separate email addresses. |Implemented |
+| 1.1.1.2.3 | Users shall be able to have multiple mentorship relationships concurrently. |Implemented |
+| 1.1.1.3.1 | Admins shall be able to manage user accounts (e.g., suspend/ban). | Will Be Implemented |
+| 1.1.1.3.2 | Admins shall be able to review and process user reports. | Will Be Implemented |
+| 1.1.1.3.3 | Admins shall not be able to read private user-to-user messages by default. | Will Be Implemented |
+| 1.1.2.1 | Users shall be able to sign up by providing an email address and a password. |Implemented |
+| 1.1.2.2 | Email addresses shall be unique across all accounts. |Implemented |
+| 1.1.2.3 | User passwords shall meet minimum safety criteria. |Implemented |
+| 1.1.2.4 | Users shall be able to log in and log out of the system. | Implemented|
+| 1.1.2.5 | The system shall support user authentication via third-party OAuth providers (e.g., Google, Apple, Facebook) in addition to email and password. | Will Be Implemented|
+| 1.1.3.1 | Users shall have profile pages. |Implemented |
+| 1.1.3.2 | Users shall be able to provide profile information including a description/about section. | Implemented|
+| 1.1.3.3 | The system shall support profile fields with visibility settings (public vs. hidden/optional). | Will Be Implemented |
+| 1.1.3.4 | Guests shall be able to view only the public parts of user profiles. | Implemented|
+| 1.1.3.5 | Users shall be able to edit their profile information. | Implemented|
+| 1.1.3.6 | User profiles should include a picture field. |Implemented |
+| 1.1.3.7 | The system shall allow users to choose to display only their initials publicly, revealing their full name only to matched users. |Implemented |
+| 1.1.4.1 | The system shall support many-to-many mentorship relationships (a user may have multiple mentors ~~and~~ or multiple mentees). | Implemented|
+| 1.1.4.2 | The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill). | Won't Be Implemented |
+| 1.1.4.3 | The system shall support mentorship topics/skills as metadata for matching and discovery. | Implemented|
+| 1.1.4.4 | The system shall allow users to send mentorship requests to mentors. |Implemented |
+| 1.1.4.5 | The system shall allow mentors to accept or reject received mentorship requests. | Implemented|
+| 1.1.4.6 | The system shall allow mentors to create specific mentorship "packages" or listings, detailing distinct academic/skill levels and custom cover photos. | Won't Be Implemented |
+| 1.1.4.7 | The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request, but shall accept submissions where this field is left empty (an empty string). |Implemented |
+| 1.1.4.8 | The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time to prevent spam. |Implemented |
+| 1.1.5.1 | Users shall be able to exchange messages with other users. | Implemented |
+| 1.1.5.2 | Messages shall be private between the communicating users. | Implemented |
+| 1.1.5.3 | The system shall provide a mechanism for users to report problematic communication. | Will Be Implemented|
+| 1.1.5.4 | The system shall allow users to share files (e.g., PDFs, images, text, and audio) within the messaging interface and display these files directly within the message history. | Will Be Implemented|
+| 1.1.5.5 | The system shall support Markdown formatting for user messages and simple note-taking areas. |Will Be Implemented |
+| 1.1.6.1 | The system shall allow mentors and mentees to provide feedback to each other after an interaction. |Implemented |
+| 1.1.6.2 | Feedback shall be associated with the relevant mentorship relationship. |Implemented|
+| 1.1.6.3 | The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity. |Implemented |
+| 1.1.6.4 | Feedback shall be anonymized. |Implemented |
+| 1.1.7.1 | The system shall provide a notification mechanism to inform users about relevant events. |Implemented |
+| 1.1.7.2 | Notifications shall be delivered only to users directly affected by the triggering event. | Implemented|
+| 1.1.7.3 | Following events shall create a notification for the Mentor: Receiving a new mentorship request, a Mentee booking a meeting, a Mentee canceling a meeting, a Mentee rescheduling a meeting, a match with a Mentee being deactivated, a new batch of feedback becoming available. | Implemented |
+| 1.1.7.4 | Following events shall create a notification for the Mentee: Rejection of a mentorship request, acception of a mentorship request, A Mentor cancelling a meeting, a match with a Mentor being deactivated. | Implemented |
+| 1.1.7.5 | Following events shall create a notification for all users: New message received. | Will Be Implemented |
+| 1.1.7.6 | Following events shall create a notification for Admins: New report received. | Will Be Implemented |
+| 1.1.8.1 | ~~Users~~ Mentors shall be able to create and manage availability schedules. | Implemented|
+| 1.1.8.2 | Users shall be able to view their upcoming mentorship sessions in the form of a calendar. | Implemented|
+| 1.1.8.3 | ~~Users~~ Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar. |Implemented |
+| 1.1.8.4 | Users shall be able to cancel their upcoming mentorship sessions from the calendar. | Implemented|
+| 1.1.8.5 | Users should be able to open the mentor's profile page from the classes shown on the calendar. |Won't Be Implemented |
+| 1.1.8.6 | The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments. |Won't Be Implemented |
+| 1.1.8.7 | The system shall support scheduling for both one-time meetings and recurring mentorship sessions. | Might Be Implemented|
+| 1.1.9.1 | The system should allow mentors to create and schedule collective training sessions (workshops). | Will Be Implemented |
+| 1.1.9.2 | The system should allow mentors to define minimum and maximum participant thresholds for workshops. | Will Be Implemented|
+| 1.1.9.3 | The system should allow mentees to request group attendance (e.g., bringing friends) for a session, subject to mentor approval. | Will Be Implemented|
+| 1.1.10.1 | The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags). | Implemented|
+| 1.1.10.2 | The system shall allow users to set their active usage mode preference (mentor, mentee, or both) for UI personalization. | Won't Be Implemented|
+| 1.1.11.1 | The system shall prevent users from sending mentorship requests to themselves. | Implemented |
+| 1.1.11.2 | The system shall support a clear request lifecycle with status transitions (at minimum: pending, accepted, rejected). |Implemented |
+| 1.1.11.3 | When a mentor accepts a mentorship request tied to a specific slot, the system shall mark that slot as booked. | Implemented|
+| 1.1.11.4 | When a mentorship request is accepted, the system shall create a corresponding match record linking mentor and mentee. | Implemented|
+| 1.1.11.5 | When a mentorship request is rejected, the system shall not create a match. | Implemented|
+| 1.1.12.1 | The system shall reject availability slots where end time is earlier than or equal to start time. |Implemented |
+| 1.1.12.2 | The system shall prevent overlapping availability slots for the same mentor. |Implemented |
+| 1.1.12.3 | The system shall not allow booking of an already booked slot. | Implemented|
+| 1.1.12.4 | The system shall allow cancellation of booked slots only by authorized users (e.g., booked mentee and/or slot owner). | Implemented|
+| 1.1.12.5 | The system shall preserve booking metadata (e.g., who booked and when booked) for booked slots. | Implemented|
+| 1.1.13.1 | The system shall provide clear success and failure notifications (e.g., Toast messages or alerts) for all key actions, such as sending mentorship requests, profile updates, or form errors. |Implemented |
+| 1.1.13.2 | The system shall enforce stricter validation on all forms to prevent the use of special characters in name fields and numeric-only names. | Will Be Implemented|
+| 1.1.14.1 | The system shall provide a "Time Tunnel" interface for matches to visualize their mentorship history. | Will Be Implemented |
+| 1.1.14.2 | The Time Tunnel shall display specific data points including session dates, major milestones (e.g., "Learned Python basics," "Hired at Tech Corp"), and human-dimension encounters (e.g., "Met for coffee"). | Will Be Implemented|
+| 1.1.15.1 | The system shall issue notifications or warnings to Mentees if they exceed a reasonable number of active mentorships, though no hard limit will be enforced. | Will Be Implemented|
+| 1.1.15.2 | The system shall rely on a natural balancing mechanism where Mentor ratings and feedback reflect their capacity to handle multiple mentees. | Implemented|
+| 1.2.1.1 | The system shall allow searching mentors by skill/topic. |Implemented |
+| 1.2.1.2 | The system shall allow viewing mentor profiles as search results. | Implemented|
+| 1.2.1.3 | The system shall allow guests to search and view mentors without authentication. | Will Be Implemented |
+| 1.2.1.4 | The system shall allow filtering the mentors by criteria. | Implemented|
+| 1.2.1.5 | The system should allow users to view mentor listings on an interactive map interface. | Might Implement|
+| 1.2.1.6 | The system should allow users to filter mentors by geographical distance or radius. | Will Be Implemented|
+| 1.2.1.7 | The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors". |Implemented |
+| 1.2.1.8 | The system shall treat "Groups" or "Campuses" as public tags to facilitate discovery and real-world encounters (e.g., workshops) rather than strictly isolated silos. |Will Be Implemented |
+| 1.2.1.9 | The system shall support the creation of "virtual communities" to bridge geographical gaps between users with similar interests. | Will Be Implemented|
+| 1.2.2.1 | The system shall provide admins with a report review interface. |Will Be Implemented |
+| 1.2.2.2 | The system shall not provide admins direct access to read user messages unless required by a report workflow. |Will Be Implemented |
+| 1.2.3.1 | The system shall include a forum feature. | Will Be Implemented|
+| 1.2.3.2 | The forum shall support reading content by guests and posting by users. | Will Be Implemented|
+| 1.2.4.1 | The system shall provide a web application interface. |Implemented |
+| 1.2.4.2 | The system shall provide a mobile application interface. | Implemented|
+| 1.2.5.1 | The system should utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery. | Might Implement |
+| 1.2.6.1 | The system shall issue both access and refresh tokens upon successful authentication. |Implemented |
+| 1.2.6.2 | The system shall allow users to refresh expired access tokens using a valid refresh token. | Implemented|
+| 1.2.6.3 | The system shall allow admins to view a manageable list of user accounts for moderation workflows. | Will Be Implemented |
+| 1.2.6.4 | The system shall support account-level moderation actions such as banning/suspending users. |Will Be Implemented |
+| 1.2.6.5 | The system shall prevent banned/suspended users from continuing normal platform interactions according to policy. | Will Be Implemented|
+| 1.2.7.1 | The system shall provide OpenAPI-compatible API documentation for backend endpoints. | Implemented|
+| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. |Implemented |
+| 2.1.1 | The system shall not include monetization features. |Implemented |
+| 2.1.2 | The system shall not include skill verification mechanisms (e.g., certification checks). |Implemented |
+| 2.1.3 | All third-party libraries used in the project shall be open-source. |Implemented |
+| 2.2.1 | Private messages shall not be publicly visible. | Implemented|
+| 2.2.2 | The system shall allow users to control the visibility of optional profile fields. | Won't Be Implemented|
+| 2.2.3 | The system shall allow users to control the visibility of their profile page | Implemented|
+| 2.3.1 | User passwords shall be stored as hashed in the database. | Implemented|
+| 2.3.2 | The system shall ensure that one email corresponds to one account. |Implemented |
+| 2.4.1 | The system shall comply with the WCAG 2.1 AA accessibility standards. |Implemented |
+| 2.5.1 | Critical lifecycle operations (e.g., request acceptance and slot booking) shall be executed atomically to avoid inconsistent states. | Implemented|
+| 2.5.2 | Core entities (e.g., mentorship requests, matches, slots, reports) shall include auditable timestamps. |Implemented |
+| 2.5.3 | The system shall enforce data integrity constraints to prevent duplicate or conflicting lifecycle records. |Implemented |
+
+- **Prioritization by sprint:** Unimplemented requirements are categorized and assigned to upcoming sprints based on stakeholder priority and dependency order
+- **"Will Be Implemented" items** (e.g., OAuth login, admin moderation, file sharing, forum, notifications) are scheduled in the next development cycles with defined acceptance criteria already established
+- **"Might Be Implemented" items** (e.g., map-based mentor discovery, recurring sessions) will be evaluated based on remaining time and team capacity before the final release
+- **"Won't Be Implemented" items** (e.g., mutual mentorship, Google Calendar sync, monetization) have been formally documented and communicated to stakeholders as out of scope for the current release
+- **Regression safety:** As new requirements are implemented, the existing Playwright test suite will be extended to ensure previously passing functionality is not broken
+- **Stakeholder transparency:** Implementation status is tracked and reported to stakeholders after each sprint, ensuring no surprises at final delivery
+
 ## Acceptance Testing Strategy
 
 ### How will you structure your acceptance tests?
@@ -12,6 +131,7 @@
 * **Prerequisite:** [The required system/user state, e.g., "A registered user with a 'Mentee' role is logged in, and there is at least one active Mentor offering 'Python' skills."]
 
 **Test Steps:**
+Generate a markdown table with the following columns: `#`, `Instruction`, `Expectation`, `Result`, and `Note`. 
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
@@ -175,12 +295,12 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
-| 1 | As a Guest, open the application root URL (`http://neighborship.app/`). | The system displays the landing page. The top navigation bar shows a header with links to 'Login' and 'Register'. The guest is **not** redirected to `/dashboard` (Req: 1.1.1.1.1, 1.1.1.1.2). | | |
-| 2 | Click the **'Get started'** button or navigate directly to `http://neighborship.app/register`. | The system displays the registration form with the heading "Create your account" containing fields: **Email**, **Password**, **Confirm password**, a **Terms of Service** checkbox, and a **'Create Account'** button (Req: 1.1.2.1). | | |
+| 1 | As a Guest, open the application root URL (`/`). | The system displays the landing page. The top navigation bar shows an **"UnauthorizedHeader"** with links to 'Login' and 'Register'. The guest is **not** redirected to `/dashboard` (Req: 1.1.1.1.1, 1.1.1.1.2). | | |
+| 2 | Click the **'Register'** link or navigate directly to `/register`. | The system displays the registration form with the heading "Create your account" containing fields: **Email**, **Password**, **Confirm password**, a **Terms of Service** checkbox, and a **'Create Account'** button (Req: 1.1.2.1). | | |
 | 3 | Leave all fields empty and click the **'Create Account'** button. | The system does **not** submit the form. Inline validation errors appear below the Email ("Email is required"), Password ("Password is required"), and Confirm password ("Please confirm your password") fields, plus a terms error. No network request is made (Req: 1.1.13.1). | | |
 | 4 | Enter `alice.newuser@university.edu` in the **Email** field, type `short` in the **Password** field, type `short` in the **Confirm password** field, check the **Terms** checkbox, and click **'Create Account'**. | The system rejects the submission and displays a validation error indicating the password must be at least 8 characters. The form is not submitted to the backend (Req: 1.1.2.3). | | |
 | 5 | Clear the Password and Confirm password fields. Enter `SecurePass123!` in the **Password** field and `DifferentPass456!` in the **Confirm password** field, and click **'Create Account'**. | The system displays an inline validation error: "Passwords do not match" below the Confirm password field. The form does **not** submit (Req: 1.1.2.3). | | |
-| 6 | Correct the **Confirm password** field to `SecurePass123!` so both password fields match, and click **'Create Account'**. | The system submits the registration request. Upon success, the system: <br> 1. Returns an `access_token` and `refresh_token` in the response (Req: 1.2.6.1). <br> 2. Sets HttpOnly auth cookies for the tokens. <br> 3. Auto-generates a `username` from the email prefix (e.g., `alice_newuser`). <br> 4. Creates a Profile record with a `display_name` derived from the email (e.g., "Alice Newuser"). <br> 5. Redirects the user to the `/gettingToKnowYou` onboarding page (Req: 1.1.2.1, 1.1.3.1, 2.3.1). | | Password is stored as a hash, not plaintext (Req: 2.3.1). |
+| 6 | Correct the **Confirm password** field to `SecurePass123!` so both password fields match, and click **'Create Account'**. | The system submits the registration request. The button text changes to "Creating account..." while the request is in flight. Upon success, the system: <br> 1. Returns an `access_token` and `refresh_token` in the response (Req: 1.2.6.1). <br> 2. Sets HttpOnly auth cookies for the tokens. <br> 3. Auto-generates a `username` from the email prefix (e.g., `alice_newuser`). <br> 4. Creates a Profile record with a `display_name` derived from the email (e.g., "Alice Newuser"). <br> 5. Redirects the user to the `/gettingToKnowYou` onboarding page (Req: 1.1.2.1, 1.1.3.1, 2.3.1). | | Password is stored as a hash, not plaintext (Req: 2.3.1). |
 | 7 | Open a second browser tab and attempt to register again with the **same** email `alice.newuser@university.edu`. | The system rejects the registration with a validation error: "A user with this email already exists." The second registration is **not** created (Req: 1.1.2.2, 2.3.2). | | |
 
 ---
@@ -307,7 +427,6 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 5 | As a Mentor, return to the `/notifications` screen. | The system should keep the same notification in recent history, but it should now appear as read and no longer count toward unread alerts (Req: read-state persistence and read history retention). |  |  |
 | 6 | As a Mentor, wait for the normal refresh cycle or revisit the notifications screen after navigating away and back. | The system should keep the notification in the read state and should not show it as unread again unless a new event occurs (Req: stable persistence of notification status across refreshes). |  |  |
 
-
 ## 3) Acceptance Test — Meeting Session Management: Viewing, rescheduling, and canceling sessions.
 
 **Acceptance Test Details:**
@@ -332,7 +451,7 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 9 | As a Mentor, confirm the cancellation. | The system should cancel the session, show a clear success notification, mark the session as canceled, release the booked slot, and prevent further reschedule or cancel actions on that canceled session. (Req: 1.1.8.4, 1.1.12.4, 1.1.13.1) | | |
 | 10 | As a Mentee, refresh the calendar and open notifications. | The system should show the session as canceled rather than active/upcoming, and should notify the mentee that the session was canceled. The notification should not be visible to unrelated users. (Req: 1.1.7.1, 1.1.7.2, 1.1.8.2, 1.1.8.4) | | |
 
-### 4) Availability & Booking 
+## 4) Availability & Booking 
 
 **Feature/Epic:** Availability & Booking: Slot management and booking workflows, including conflict resolution
 
@@ -369,7 +488,7 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 14 | As the Mentor, click the "Accept" button on cem_mentee's request. | The system updates the request status to "ACCEPTED". A success toast displays: "Request accepted. Session confirmed with cem_mentee for May 10, 14:00–15:00." The May 10 14:00–15:00 slot status changes from AVAILABLE to BOOKED and is no longer displayed as bookable to other mentees. A notification is sent to cem_mentee. | | Validates Req 1.1.4.10: acceptance creates a confirmed session and slot becomes unavailable |
 | 15 | Switch back to the Mentee session ("cem_mentee"). Check the Dashboard and the notification center. | The Dashboard's "Upcoming Sessions" section shows: "Session with dr_ayse — May 10, 2026, 14:00–15:00 — CONFIRMED." A notification reads: "dr_ayse has accepted your mentorship request. Your session is scheduled for May 10, 2026 at 14:00." The previously PENDING request badge has updated to ACCEPTED. | | Validates Req 1.1.4.11: mentee is notified of acceptance and session appears in their calendar |
 
-### 5) Messaging
+## 5) Messaging
 **Feature/Epic:** Messaging: In-app conversation management and moderation (reporting)
 
 **Name:** Matched Mentor and Mentee Exchange Messages in a Private Conversation and Mentee Successfully Reports an Abusive Message
@@ -404,7 +523,7 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 14 | As "cem_mentee", attempt to report the same message a second time. | The "Report Message" option is either disabled on the already-reported message, or clicking it shows: "You have already reported this message." A duplicate report is NOT created. | | Validates idempotency of the report action; prevents spam-reporting |
 | 15 | As "cem_mentee", send five more messages in rapid succession to dr_ayse. | All five messages are sent and appear in the conversation in the correct order, without duplication or missing messages. The system handles rapid input gracefully with no errors or dropped messages. | | Validates message ordering and system stability under quick sequential sends |
 
-### 6) Mentorship Requests & Matching
+## 6) Mentorship Requests & Matching
 
 **Feature/Epic:** Mentorship Requests & Matching: Sending, accepting, declining requests, and managing active matches
 
@@ -439,6 +558,28 @@ We use **fully synthetic but realistic data** to avoid ethical concerns while st
 | 13 | Switch to the "other_mentee" session. Navigate to sara_mentor's profile page and observe the May 12 slot. | The May 12, 10:00–11:00 slot is no longer displayed as AVAILABLE. It is either hidden from public view, shown as BOOKED/UNAVAILABLE with a disabled "Book" button, or excluded from the calendar entirely. "other_mentee" cannot book the already-confirmed slot. | | Validates slot is removed from public availability after acceptance; Req 1.1.4.10 |
 | 14 | As "other_mentee", send a fresh mentorship request to sara_mentor for a different available slot (if one exists). | The request is accepted by the system normally. This confirms the one-request rule is scoped per mentee–mentor pair and does not globally block other mentees from sending requests to the same mentor. | | Validates rule is per-pair, not global; prevents over-restriction |
 | 15 | Switch back to "sara_mentor". Navigate to the Pending Requests section and attempt to click "Accept" or "Decline" on leo_mentee's already-accepted request. | Both "Accept" and "Decline" buttons are disabled and non-interactive. Hovering over them shows a tooltip: "This request has already been responded to." No duplicate action is processed. | | Validates idempotency of request response actions; prevents accidental double-processing |
+
+## 7) Mentor Discovery
+
+**Acceptance Test Details:**
+* **Feature/Epic:** Mentor Discovery
+* **Name:** As a Mentee, Find the Right Mentor by Skill, Popularity, and Recency
+* **Id:** AT-001
+* **Description:** This acceptance test verifies that a mentee can efficiently discover relevant mentors based on learning goals, trust signals, and freshness of mentor supply. It confirms business value by ensuring the mentee can move from broad browsing to confident mentor shortlisting using skill filters, popularity ranking, and recently added criteria.
+* **Prerequisite:** A registered user with a Mentee role is logged in. There are at least 6 active and visible Mentor profiles in the system, including: (1) mentors with the skill "Python", (2) mentors with different average ratings and mentee counts, and (3) mentors created at different dates/times (at least one newly added mentor in the last 7 days).
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|---|---|
+| 1 | As a Mentee, tap the "Discover" tab from the main navigation. | The system should open the mentor discovery view and show mentor profile cards that can be browsed without errors. (Req: Mentor Discovery - Browse Mentors) |  |  |
+| 2 | As a Mentee, verify the default discovery list before applying any filters. | The system should show only active, visible Mentor profiles in the default list, so hidden or non-mentor accounts are not displayed. (Req: Mentor Discovery - Visibility and Role Constraints) |  |  |
+| 3 | As a Mentee, select the "Python" skill from the skill filter control. | The system should refresh results and show only mentors who provide the selected skill, matching the user’s learning intent. (Req: Mentor Discovery - Skill-Based Search/Filtering) |  |  |
+| 4 | As a Mentee, add another skill filter (for example, "Django") while keeping "Python" selected. | The system should keep results relevant to the selected skill criteria and clearly reflect active filters so the user understands why mentors are shown. (Req: Mentor Discovery - Multi-Criteria Filtering Usability) |  |  |
+| 5 | As a Mentee, clear all selected skill filters. | The system should remove filter constraints and return to the broader mentor list without requiring page reload or re-login. (Req: Mentor Discovery - Filter Reset) |  |  |
+| 6 | As a Mentee, switch to the "Popular" mentor browsing criterion. | The system should show mentors ordered by popularity signals, with higher-rated and higher-engagement mentors appearing before lower-ranked ones. (Req: Mentor Discovery - Popularity-Based Ranking) |  |  |
+| 7 | As a Mentee, compare the first two mentors in "Popular" view. | The system should present ranking that is consistent with popularity indicators (rating and mentee engagement), supporting trust-based decision-making. (Req: Mentor Discovery - Popularity Ordering Consistency) |  |  |
+| 8 | As a Mentee, switch to the "Recently Added" mentor browsing criterion. | The system should show mentors ordered from newest to oldest additions, allowing discovery of newly available mentors. (Req: Mentor Discovery - Recently Added Sorting) |  |  |
+| 9 | As a Mentee, open the top mentor card in "Recently Added" and then return to the list. | The system should open the mentor’s public profile details and preserve the selected "Recently Added" context when returning, so exploration remains seamless. (Req: Mentor Discovery - Profile Drill-Down and Context Retention) |  |  |
+| 10 | As a Mentee, repeat discovery by entering a skill keyword in search (for example, "python") using different letter casing. | The system should return relevant mentors regardless of input case, ensuring natural and forgiving search behavior. (Req: Mentor Discovery - Case-Insensitive Skill Search) |  |  |
 
 ## 8) Acceptance Test — Feedback & Reviews
 

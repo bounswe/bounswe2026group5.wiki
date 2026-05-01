@@ -30,6 +30,7 @@ Neighborship App API Documentation
   - [GET /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_list)
   - [POST /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_create)
   - [DELETE /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_destroy)
+  - [GET /api/mentorship/matches/{match_id}/journey/](#opIdmentorship_matches_journey_retrieve)
   - [GET /api/mentorship/matches/me/](#opIdmentorship_matches_me_list)
   - [GET /api/mentorship/meeting-sessions/me/](#opIdmentorship_meeting_sessions_me_list)
   - [POST /api/mentorship/requests/](#opIdmentorship_requests_create)
@@ -2896,6 +2897,212 @@ Delete authenticated participant's own feedback for the given match. Deleting pr
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can delete feedback.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match or feedback not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/mentorship/matches/{match_id}/journey/
+
+<a id="opIdmentorship_matches_journey_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/mentorship/matches/{match_id}/journey/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/mentorship/matches/{match_id}/journey/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/journey/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/mentorship/matches/{match_id}/journey/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/mentorship/matches/{match_id}/journey/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/mentorship/matches/{match_id}/journey/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/journey/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/mentorship/matches/{match_id}/journey/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Return the journey timeline for a single match. The feed is assembled server-side by merging three source tables — MentorshipRequest, MeetingSession, and Notification — so clients receive a single chronological list instead of stitching several endpoints together.
+
+**Ordering:** All events are sorted newest-first (descending by timestamp) across all source types before pagination is applied.
+
+**Pagination:** Use `offset` (zero-based start index, default 0) and `limit` (page size, default 50, max 200). Slicing is applied after the global merge-sort, so page boundaries are stable across calls.
+
+**Event types and payloads:**
+- `request_accepted` — emitted when the mentor accepts the request; payload: `request_id`, `initial_session_start_at`, `initial_session_end_at`.
+- `session_scheduled` — emitted when a MeetingSession is created in SCHEDULED; payload: `session_id`, `scheduled_start_at_utc`, `scheduled_end_at_utc`.
+- `session_rescheduled` — emitted when a session is moved to a new slot; payload: `session_id`, `scheduled_start_at_utc`, `scheduled_end_at_utc`.
+- `session_canceled` — emitted when a session is canceled; payload adds `cancel_reason` to the standard session fields.
+- `session_completed` — emitted when a session transitions to COMPLETED; payload: `session_id`, `scheduled_start_at_utc`, `scheduled_end_at_utc`.
+- `mentorship_ended` — emitted when the match is deactivated; payload: `match_id`, `notification_id`.
+
+<h3 id="mentorship_matches_journey_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|match_id|path|string(uuid)|true|none|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "ordering": "desc",
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "string",
+      "type": "string",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "actor_role": "string",
+      "payload": null
+    }
+  ]
+}
+```
+
+<h3 id="mentorship_matches_journey_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[JourneyFeed](#schemajourneyfeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid offset/limit query params.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11783,6 +11990,74 @@ Write serializer for submitting feedback on a match.
 |---|---|---|---|---|
 |email|string(email)|true|none|none|
 
+<h2 id="tocS_JourneyEvent">JourneyEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemajourneyevent"></a>
+<a id="schema_JourneyEvent"></a>
+<a id="tocSjourneyevent"></a>
+<a id="tocsjourneyevent"></a>
+
+```json
+{
+  "id": "string",
+  "type": "string",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "actor_role": "string",
+  "payload": null
+}
+
+```
+
+Read serializer for a single match journey event item.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|read-only|none|
+|type|string|true|read-only|none|
+|timestamp|string(date-time)|true|read-only|none|
+|actor_role|string|true|read-only|none|
+|payload|any|true|read-only|none|
+
+<h2 id="tocS_JourneyFeed">JourneyFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemajourneyfeed"></a>
+<a id="schema_JourneyFeed"></a>
+<a id="tocSjourneyfeed"></a>
+<a id="tocsjourneyfeed"></a>
+
+```json
+{
+  "ordering": "desc",
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "string",
+      "type": "string",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "actor_role": "string",
+      "payload": null
+    }
+  ]
+}
+
+```
+
+Read serializer for the paginated match journey feed envelope.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|ordering|[OrderingEnum](#schemaorderingenum)|true|read-only|* `desc` - desc|
+|count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[JourneyEvent](#schemajourneyevent)]|true|read-only|[Read serializer for a single match journey event item.]|
+
 <h2 id="tocS_Login">Login</h2>
 <!-- backwards compatibility -->
 <a id="schemalogin"></a>
@@ -12246,6 +12521,32 @@ Serializer for Notification model.
 |extra_metadata|any|false|none|none|
 |is_read|boolean|false|none|none|
 |created_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_OrderingEnum">OrderingEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaorderingenum"></a>
+<a id="schema_OrderingEnum"></a>
+<a id="tocSorderingenum"></a>
+<a id="tocsorderingenum"></a>
+
+```json
+"desc"
+
+```
+
+* `desc` - desc
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `desc` - desc|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|desc|
 
 <h2 id="tocS_PatchedAvailabilitySlotWrite">PatchedAvailabilitySlotWrite</h2>
 <!-- backwards compatibility -->

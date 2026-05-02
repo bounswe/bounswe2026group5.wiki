@@ -71,7 +71,7 @@ This final phase focuses on expanding the project's scope, completing external i
 **Key Objectives:**
 
 **Advanced Authentication & Security**
-*   Integration of third-party OAuth providers (Google, Apple, Facebook).
+*   Integration of third-party OAuth providers (Google, ~~Apple~~, ~~Facebook~~).
 *   Admin moderation interface for reviewing and processing user reports without breaking private message encapsulation (unless required by the workflow).
 *    (Low Priority/End-of-Cycle) Implementation of automated email confirmations and "Forgot Password" flows.
 

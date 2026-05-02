@@ -32,6 +32,10 @@ Neighborship App API Documentation
   - [POST /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_create)
   - [DELETE /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_destroy)
   - [GET /api/mentorship/matches/{match_id}/journey/](#opIdmentorship_matches_journey_retrieve)
+  - [GET /api/mentorship/matches/{match_id}/journey/events/](#opIdmentorship_matches_journey_events_retrieve)
+  - [POST /api/mentorship/matches/{match_id}/journey/events/](#opIdmentorship_matches_journey_events_create)
+  - [PATCH /api/mentorship/matches/{match_id}/journey/events/{event_id}/](#opIdmentorship_matches_journey_events_partial_update)
+  - [DELETE /api/mentorship/matches/{match_id}/journey/events/{event_id}/](#opIdmentorship_matches_journey_events_destroy)
   - [GET /api/mentorship/matches/me/](#opIdmentorship_matches_me_list)
   - [GET /api/mentorship/meeting-sessions/me/](#opIdmentorship_meeting_sessions_me_list)
   - [POST /api/mentorship/requests/](#opIdmentorship_requests_create)
@@ -3274,7 +3278,10 @@ func main() {
 ```
 
 
-Return the journey timeline for a single match. The feed is read from stored AGTE timeline records materialized from mentorship lifecycle changes, so clients receive a single chronological list without stitching multiple endpoints together.
+Return the journey timeline for a single match. The feed combines two categories of timeline event into one chronological list:
+
+- **AGTE** (Auto-Generated Timeline Events) — materialized automatically from mentorship lifecycle changes.
+- **MCTE** (Manually-Created Timeline Events) — user-authored notes that either participant can add to the shared journey log.
 
 **Ordering:** All events are sorted newest-first (descending by timestamp) before pagination is applied.
 
@@ -3282,13 +3289,28 @@ Return the journey timeline for a single match. The feed is read from stored AGT
 
 **Visibility:** Journey events are private to the mentorship relationship and can only be accessed by the mentor or mentee of the match.
 
-**Event types and payloads:**
+**Common response fields (all events):**
+- `category` — `"AGTE"` or `"MCTE"`.
+- `event_type` — discriminator string (see per-category lists below).
+- `timestamp` — ISO 8601 UTC timestamp of the event.
+- `is_editable` — `true` only for MCTE events authored by the requesting user; `false` for all AGTE events and MCTE events owned by the other participant.
+- `content` — free-text body; always present for MCTE, empty string for AGTE.
+- `show_on_profile` — boolean; controls whether the event appears on the author's public profile. Relevant for MCTE only.
+- `author` — serialized profile summary (`id`, `full_name`, `avatar`) for MCTE events; `null` for AGTE events.
+- `media_url` — optional URL for event media or visuals; can be `null`. Currently only present on MCTE events.
+
+**AGTE event types and payloads:**
 - `request_accepted` — emitted when the mentor accepts the request; payload: `request_id`, `initial_session_start_at`, `initial_session_end_at`.
 - `session_scheduled` — emitted when a MeetingSession is created in SCHEDULED; payload: `session_id`, `scheduled_start_at_utc`, `scheduled_end_at_utc`.
 - `session_rescheduled` — emitted when a session is moved to a new slot; payload: `session_id`, `scheduled_start_at_utc`, `scheduled_end_at_utc`.
 - `session_canceled` — emitted when a session is canceled; payload adds `cancel_reason` to the standard session fields.
 - `session_completed` — emitted when a session transitions to COMPLETED; payload: `session_id`, `scheduled_start_at_utc`, `scheduled_end_at_utc`.
 - `mentorship_ended` — emitted when the match is deactivated; payload: `match_id`, `notification_id`.
+
+**MCTE event types** (no structured payload; narrative is carried in `content`):
+- `achievement` — a milestone or accomplishment reached during the mentorship.
+- `social` — a social interaction or informal meeting between participants.
+- `progress` — an incremental update on an ongoing goal or skill.
 
 <h3 id="mentorship_matches_journey_retrieve-parameters">Parameters</h3>
 
@@ -3312,9 +3334,18 @@ Return the journey timeline for a single match. The feed is read from stored AGT
     {
       "id": "string",
       "type": "string",
+      "category": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "actor_role": "string",
-      "payload": null
+      "payload": null,
+      "content": "",
+      "media_url": "http://example.com",
+      "show_on_profile": false,
+      "author": {
+        "property1": null,
+        "property2": null
+      },
+      "is_editable": true
     }
   ]
 }
@@ -3329,6 +3360,834 @@ Return the journey timeline for a single match. The feed is read from stored AGT
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can view journey events.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/mentorship/matches/{match_id}/journey/events/
+
+<a id="opIdmentorship_matches_journey_events_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/mentorship/matches/{match_id}/journey/events/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/mentorship/matches/{match_id}/journey/events/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/journey/events/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/mentorship/matches/{match_id}/journey/events/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/mentorship/matches/{match_id}/journey/events/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/mentorship/matches/{match_id}/journey/events/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/journey/events/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/mentorship/matches/{match_id}/journey/events/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List manually-created timeline events (milestones) for a match. Both the mentor and mentee can read all milestones on their match. Ordered newest-first. Optionally filter by event_type (achievement, social, progress).
+
+<h3 id="mentorship_matches_journey_events_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_type|query|string|false|Filter results to a specific event type.|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|match_id|path|string(uuid)|true|none|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|event_type|achievement|
+|event_type|progress|
+|event_type|social|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "source_id": "string",
+      "event_type": "string",
+      "content": "string",
+      "media_url": "http://example.com",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "actor_role": "string",
+      "author": {
+        "property1": null,
+        "property2": null
+      }
+    }
+  ]
+}
+```
+
+<h3 id="mentorship_matches_journey_events_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[MCTEFeed](#schemamctefeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can view milestones.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/mentorship/matches/{match_id}/journey/events/
+
+<a id="opIdmentorship_matches_journey_events_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/mentorship/matches/{match_id}/journey/events/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/mentorship/matches/{match_id}/journey/events/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "show_on_profile": false
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/journey/events/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/mentorship/matches/{match_id}/journey/events/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/mentorship/matches/{match_id}/journey/events/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/mentorship/matches/{match_id}/journey/events/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/journey/events/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/mentorship/matches/{match_id}/journey/events/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Log a manually-created timeline event (milestone) on a match. The author is always derived from the authenticated user's profile and cannot be overridden via the request body. event_type must be one of: achievement, social, progress. Optional fields include `media_url` (URL string for event media/visuals, can be null) and `show_on_profile` (boolean, default false).
+
+> Body parameter
+
+```json
+{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "show_on_profile": false
+}
+```
+
+```yaml
+event_type: achievement
+content: string
+media_url: http://example.com
+timestamp: 2019-08-24T14:15:22Z
+show_on_profile: false
+
+```
+
+<h3 id="mentorship_matches_journey_events_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match_id|path|string(uuid)|true|none|
+|body|body|[MCTECreate](#schemamctecreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "actor_role": "string",
+  "author": {
+    "property1": null,
+    "property2": null
+  }
+}
+```
+
+<h3 id="mentorship_matches_journey_events_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[MCTEEvent](#schemamcteevent)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can log milestones.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/mentorship/matches/{match_id}/journey/events/{event_id}/
+
+<a id="opIdmentorship_matches_journey_events_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/mentorship/matches/{match_id}/journey/events/{event_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/mentorship/matches/{match_id}/journey/events/{event_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "content": "string",
+  "media_url": "http://example.com",
+  "show_on_profile": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/journey/events/{event_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/mentorship/matches/{match_id}/journey/events/{event_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/mentorship/matches/{match_id}/journey/events/{event_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/mentorship/matches/{match_id}/journey/events/{event_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/journey/events/{event_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/mentorship/matches/{match_id}/journey/events/{event_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Partially update a manually-created timeline event. Only 'content', 'media_url', and 'show_on_profile' may be changed. Only the original author can edit.
+
+> Body parameter
+
+```json
+{
+  "content": "string",
+  "media_url": "http://example.com",
+  "show_on_profile": true
+}
+```
+
+```yaml
+content: string
+media_url: http://example.com
+show_on_profile: true
+
+```
+
+<h3 id="mentorship_matches_journey_events_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_id|path|string(uuid)|true|none|
+|match_id|path|string(uuid)|true|none|
+|body|body|[PatchedMCTEUpdate](#schemapatchedmcteupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "actor_role": "string",
+  "author": {
+    "property1": null,
+    "property2": null
+  }
+}
+```
+
+<h3 id="mentorship_matches_journey_events_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[MCTEEvent](#schemamcteevent)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error or no fields provided.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only the author can edit this milestone.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match or event not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/mentorship/matches/{match_id}/journey/events/{event_id}/
+
+<a id="opIdmentorship_matches_journey_events_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/mentorship/matches/{match_id}/journey/events/{event_id}/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/mentorship/matches/{match_id}/journey/events/{event_id}/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/mentorship/matches/{match_id}/journey/events/{event_id}/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/mentorship/matches/{match_id}/journey/events/{event_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/mentorship/matches/{match_id}/journey/events/{event_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/mentorship/matches/{match_id}/journey/events/{event_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/mentorship/matches/{match_id}/journey/events/{event_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/mentorship/matches/{match_id}/journey/events/{event_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Soft-delete a manually-created timeline event. The event is hidden from the feed but not permanently removed. Only the original author can delete.
+
+<h3 id="mentorship_matches_journey_events_destroy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_id|path|string(uuid)|true|none|
+|match_id|path|string(uuid)|true|none|
+
+<h3 id="mentorship_matches_journey_events_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Milestone deleted.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only the author can delete this milestone.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match or event not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -12134,6 +12993,36 @@ Serializer for private conversations tied to a mentorship match.
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
 
+<h2 id="tocS_EventTypeEnum">EventTypeEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaeventtypeenum"></a>
+<a id="schema_EventTypeEnum"></a>
+<a id="tocSeventtypeenum"></a>
+<a id="tocseventtypeenum"></a>
+
+```json
+"achievement"
+
+```
+
+* `achievement` - achievement
+* `social` - social
+* `progress` - progress
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|achievement|
+|*anonymous*|social|
+|*anonymous*|progress|
+
 <h2 id="tocS_Feedback">Feedback</h2>
 <!-- backwards compatibility -->
 <a id="schemafeedback"></a>
@@ -12227,9 +13116,18 @@ Write serializer for submitting feedback on a match.
 {
   "id": "string",
   "type": "string",
+  "category": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "actor_role": "string",
-  "payload": null
+  "payload": null,
+  "content": "",
+  "media_url": "http://example.com",
+  "show_on_profile": false,
+  "author": {
+    "property1": null,
+    "property2": null
+  },
+  "is_editable": true
 }
 
 ```
@@ -12242,9 +13140,16 @@ Read serializer for a single match journey event item.
 |---|---|---|---|---|
 |id|string|true|read-only|none|
 |type|string|true|read-only|none|
+|category|string|true|read-only|none|
 |timestamp|string(date-time)|true|read-only|none|
 |actor_role|string|true|read-only|none|
 |payload|any|true|read-only|none|
+|content|string|true|read-only|none|
+|media_url|string(uri)¦null|true|read-only|none|
+|show_on_profile|boolean|true|read-only|none|
+|author|object¦null|true|read-only|Return compact profile summary for the event author, or None for AGTE events.|
+|» **additionalProperties**|any|false|none|none|
+|is_editable|boolean|true|read-only|Return True only for MCTE events (soft-deleted ones are excluded from feed).|
 
 <h2 id="tocS_JourneyFeed">JourneyFeed</h2>
 <!-- backwards compatibility -->
@@ -12263,9 +13168,18 @@ Read serializer for a single match journey event item.
     {
       "id": "string",
       "type": "string",
+      "category": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "actor_role": "string",
-      "payload": null
+      "payload": null,
+      "content": "",
+      "media_url": "http://example.com",
+      "show_on_profile": false,
+      "author": {
+        "property1": null,
+        "property2": null
+      },
+      "is_editable": true
     }
   ]
 }
@@ -12325,6 +13239,127 @@ Read serializer for the paginated match journey feed envelope.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |refresh_token|string|true|none|none|
+
+<h2 id="tocS_MCTECreate">MCTECreate</h2>
+<!-- backwards compatibility -->
+<a id="schemamctecreate"></a>
+<a id="schema_MCTECreate"></a>
+<a id="tocSmctecreate"></a>
+<a id="tocsmctecreate"></a>
+
+```json
+{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "show_on_profile": false
+}
+
+```
+
+Write serializer for creating a manually-created timeline event.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
+|content|string|true|none|none|
+|media_url|string(uri)¦null|false|none|none|
+|timestamp|string(date-time)|true|none|none|
+|show_on_profile|boolean|false|none|none|
+
+<h2 id="tocS_MCTEEvent">MCTEEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemamcteevent"></a>
+<a id="schema_MCTEEvent"></a>
+<a id="tocSmcteevent"></a>
+<a id="tocsmcteevent"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "actor_role": "string",
+  "author": {
+    "property1": null,
+    "property2": null
+  }
+}
+
+```
+
+Read serializer for a single MCTE event item.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|source_id|string|true|read-only|none|
+|event_type|string|true|read-only|none|
+|content|string|true|read-only|none|
+|media_url|string(uri)¦null|true|read-only|none|
+|timestamp|string(date-time)|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|last_edited|string(date-time)¦null|true|read-only|none|
+|show_on_profile|boolean|true|read-only|none|
+|actor_role|string|true|read-only|none|
+|author|object¦null|true|read-only|Return compact profile summary for the event author.|
+|» **additionalProperties**|any|false|none|none|
+
+<h2 id="tocS_MCTEFeed">MCTEFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemamctefeed"></a>
+<a id="schema_MCTEFeed"></a>
+<a id="tocSmctefeed"></a>
+<a id="tocsmctefeed"></a>
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "source_id": "string",
+      "event_type": "string",
+      "content": "string",
+      "media_url": "http://example.com",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "actor_role": "string",
+      "author": {
+        "property1": null,
+        "property2": null
+      }
+    }
+  ]
+}
+
+```
+
+Read serializer for the paginated MCTE event list envelope.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[MCTEEvent](#schemamcteevent)]|true|read-only|[Read serializer for a single MCTE event item.]|
 
 <h2 id="tocS_Match">Match</h2>
 <!-- backwards compatibility -->
@@ -12849,6 +13884,32 @@ Only `description` is writable. Any other fields in the payload
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |description|string|false|none|none|
+
+<h2 id="tocS_PatchedMCTEUpdate">PatchedMCTEUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedmcteupdate"></a>
+<a id="schema_PatchedMCTEUpdate"></a>
+<a id="tocSpatchedmcteupdate"></a>
+<a id="tocspatchedmcteupdate"></a>
+
+```json
+{
+  "content": "string",
+  "media_url": "http://example.com",
+  "show_on_profile": true
+}
+
+```
+
+Write serializer for partially updating a manually-created timeline event.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|content|string|false|none|none|
+|media_url|string(uri)¦null|false|none|none|
+|show_on_profile|boolean|false|none|none|
 
 <h2 id="tocS_PatchedProfileUpdate">PatchedProfileUpdate</h2>
 <!-- backwards compatibility -->

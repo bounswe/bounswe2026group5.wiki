@@ -16,6 +16,7 @@ Neighborship App API Documentation
   - [GET /api/auth/admin/users/](#opIdauth_admin_users_retrieve)
 - [Auth](#neighborship-app-api-auth)
   - [POST /api/auth/forgot-password/](#opIdauth_forgot_password_create)
+  - [POST /api/auth/google/](#opIdauth_google_create)
   - [POST /api/auth/login/](#opIdauth_login_create)
   - [POST /api/auth/logout/](#opIdauth_logout_create)
   - [GET /api/auth/me/](#opIdauth_me_retrieve)
@@ -421,6 +422,220 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
+## POST /api/auth/google/
+
+<a id="opIdauth_google_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/google/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/google/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "id_token": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/google/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/google/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/google/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/google/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/google/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/google/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Authenticate using a Google-issued ID token. If no account exists for the token's email, a new user and profile are created automatically. Returns JWT tokens.
+
+> Body parameter
+
+```json
+{
+  "id_token": "string"
+}
+```
+
+```yaml
+id_token: string
+
+```
+
+<h3 id="auth_google_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[OAuthLogin](#schemaoauthlogin)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "access_token": "string",
+  "refresh_token": "string",
+  "user": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "email": "user@example.com",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "role": "GUEST",
+    "auth_provider": "LOCAL",
+    "app_usage_mode": "MENTEE",
+    "is_active": true,
+    "is_email_verified": true,
+    "created_at": "2019-08-24T14:15:22Z"
+  }
+}
+```
+
+<h3 id="auth_google_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AuthResponse](#schemaauthresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid or expired token.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, None
+</aside>
+
 ## POST /api/auth/login/
 
 <a id="opIdauth_login_create"></a>
@@ -614,6 +829,8 @@ password: string
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "email": "user@example.com",
     "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
     "role": "GUEST",
     "auth_provider": "LOCAL",
     "app_usage_mode": "MENTEE",
@@ -980,6 +1197,8 @@ Get authenticated user details from the canonical `/api/auth/me/` route.
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "email": "user@example.com",
   "username": "string",
+  "display_name": "string",
+  "picture_url": "string",
   "role": "GUEST",
   "auth_provider": "LOCAL",
   "app_usage_mode": "MENTEE",
@@ -1189,6 +1408,8 @@ app_usage_mode: MENTEE
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "email": "user@example.com",
   "username": "string",
+  "display_name": "string",
+  "picture_url": "string",
   "role": "GUEST",
   "auth_provider": "LOCAL",
   "app_usage_mode": "MENTEE",
@@ -1407,6 +1628,8 @@ confirm_password: string
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "email": "user@example.com",
     "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
     "role": "GUEST",
     "auth_provider": "LOCAL",
     "app_usage_mode": "MENTEE",
@@ -11494,13 +11717,12 @@ bearerAuth, None
 
 * `LOCAL` - Local
 * `GOOGLE` - Google
-* `APPLE` - Apple
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string|false|none|* `LOCAL` - Local<br>* `GOOGLE` - Google<br>* `APPLE` - Apple|
+|*anonymous*|string|false|none|* `LOCAL` - Local<br>* `GOOGLE` - Google|
 
 #### Enumerated Values
 
@@ -11508,7 +11730,6 @@ bearerAuth, None
 |---|---|
 |*anonymous*|LOCAL|
 |*anonymous*|GOOGLE|
-|*anonymous*|APPLE|
 
 <h2 id="tocS_AuthResponse">AuthResponse</h2>
 <!-- backwards compatibility -->
@@ -11525,6 +11746,8 @@ bearerAuth, None
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "email": "user@example.com",
     "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
     "role": "GUEST",
     "auth_provider": "LOCAL",
     "app_usage_mode": "MENTEE",
@@ -12525,6 +12748,31 @@ Serializer for Notification model.
 |is_read|boolean|false|none|none|
 |created_at|string(date-time)|true|read-only|none|
 
+<h2 id="tocS_OAuthLogin">OAuthLogin</h2>
+<!-- backwards compatibility -->
+<a id="schemaoauthlogin"></a>
+<a id="schema_OAuthLogin"></a>
+<a id="tocSoauthlogin"></a>
+<a id="tocsoauthlogin"></a>
+
+```json
+{
+  "id_token": "string"
+}
+
+```
+
+Write serializer for OAuth token exchange.
+
+Provider selection is determined by the URL route, so the serializer
+only validates the presence of the ``id_token`` field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id_token|string|true|none|none|
+
 <h2 id="tocS_OrderingEnum">OrderingEnum</h2>
 <!-- backwards compatibility -->
 <a id="schemaorderingenum"></a>
@@ -13136,6 +13384,8 @@ Read serializer for skills.
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "email": "user@example.com",
   "username": "string",
+  "display_name": "string",
+  "picture_url": "string",
   "role": "GUEST",
   "auth_provider": "LOCAL",
   "app_usage_mode": "MENTEE",
@@ -13153,8 +13403,10 @@ Read serializer for skills.
 |id|string(uuid)|true|read-only|none|
 |email|string(email)|true|read-only|none|
 |username|string|true|read-only|none|
+|display_name|string|true|read-only|none|
+|picture_url|string|true|read-only|none|
 |role|[RoleEnum](#schemaroleenum)|true|read-only|* `GUEST` - Guest<br>* `USER` - User<br>* `ADMIN` - Admin|
-|auth_provider|[AuthProviderEnum](#schemaauthproviderenum)|true|read-only|* `LOCAL` - Local<br>* `GOOGLE` - Google<br>* `APPLE` - Apple|
+|auth_provider|[AuthProviderEnum](#schemaauthproviderenum)|true|read-only|* `LOCAL` - Local<br>* `GOOGLE` - Google|
 |app_usage_mode|[AppUsageModeEnum](#schemaappusagemodeenum)|true|read-only|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
 |is_active|boolean|true|read-only|none|
 |is_email_verified|boolean|true|read-only|none|

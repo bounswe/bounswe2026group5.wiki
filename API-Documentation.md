@@ -56,6 +56,7 @@ Neighborship App API Documentation
   - [GET /api/profiles/{username}/](#opIdprofiles_retrieve)
   - [GET /api/profiles/{username}/availability-slots/](#opIdprofiles_availability_slots_list)
   - [POST /api/profiles/{username}/availability-slots/{slot_id}/book/](#opIdprofiles_availability_slots_book_create)
+  - [GET /api/profiles/{username}/posts/](#opIdprofiles_posts_retrieve)
   - [GET /api/profiles/{username}/rating/](#opIdprofiles_rating_retrieve)
   - [GET /api/profiles/{username}/reviews/](#opIdprofiles_public_reviews)
   - [GET /api/profiles/me/](#opIdprofiles_me_retrieve)
@@ -66,6 +67,9 @@ Neighborship App API Documentation
   - [PUT /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_update)
   - [PATCH /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_partial_update)
   - [DELETE /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_destroy)
+  - [POST /api/profiles/me/posts/](#opIdprofiles_me_posts_create)
+  - [PATCH /api/profiles/me/posts/{event_id}/](#opIdprofiles_me_posts_partial_update)
+  - [DELETE /api/profiles/me/posts/{event_id}/](#opIdprofiles_me_posts_destroy)
   - [PATCH /api/profiles/me/username/](#opIdprofiles_me_username_partial_update)
   - [GET /api/profiles/popular/](#opIdprofiles_popular_retrieve)
   - [GET /api/profiles/recently-added/](#opIdprofiles_recently_added_retrieve)
@@ -3739,7 +3743,7 @@ func main() {
 ```
 
 
-Log a manually-created timeline event (milestone) on a match. The author is always derived from the authenticated user's profile and cannot be overridden via the request body. event_type must be one of: achievement, social, progress. Optional fields include `media_url` (URL string for event media/visuals, can be null) and `show_on_profile` (boolean, default false).
+Log a manually-created timeline event (milestone) on a match. The author is always derived from the authenticated user's profile and cannot be overridden via the request body. event_type must be one of: achievement, social, progress. `timestamp` is optional; if omitted, null, or empty, it is set to the event's creation time. If provided, it cannot be more than 1 day in the future. Optional fields include `media_url` (URL string for event media/visuals, can be null) and `show_on_profile` (boolean, default false).
 
 > Body parameter
 
@@ -7810,6 +7814,224 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## GET /api/profiles/{username}/posts/
+
+<a id="opIdprofiles_posts_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/{username}/posts/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/{username}/posts/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/posts/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/{username}/posts/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/{username}/posts/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/{username}/posts/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/posts/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/{username}/posts/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Return profile posts for a username. Includes both PrP posts authored by the profile and MCTE events authored by the profile where `show_on_profile=true`. If profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`.
+
+<h3 id="profiles_posts_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|category|query|string|false|Filter by event category.|
+|event_type|query|string|false|Filter by event type.|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+|username|path|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|category|MCTE|
+|category|PrP|
+|event_type|achievement|
+|event_type|progress|
+|event_type|social|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "source_id": "string",
+      "category": "string",
+      "event_type": "string",
+      "content": "string",
+      "media_url": "http://example.com",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "actor_role": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "http://example.com",
+        "title": "string"
+      }
+    }
+  ]
+}
+```
+
+<h3 id="profiles_posts_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[ProfilePostFeed](#schemaprofilepostfeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## GET /api/profiles/{username}/rating/
 
 <a id="opIdprofiles_rating_retrieve"></a>
@@ -9808,6 +10030,621 @@ Delete one availability slot owned by authenticated mentor.
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Permission denied.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Availability slot not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/me/posts/
+
+<a id="opIdprofiles_me_posts_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/me/posts/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/me/posts/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/posts/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/me/posts/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/me/posts/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/me/posts/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/posts/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/me/posts/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Create a profile post (PrP) for the authenticated user. `timestamp` is optional; if omitted, null, or empty, it is set to the event's creation time. If provided, it cannot be more than 1 day in the future.
+
+> Body parameter
+
+```json
+{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z"
+}
+```
+
+```yaml
+event_type: achievement
+content: string
+media_url: http://example.com
+timestamp: 2019-08-24T14:15:22Z
+
+```
+
+<h3 id="profiles_me_posts_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[PrPCreate](#schemaprpcreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "category": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "actor_role": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  }
+}
+```
+
+<h3 id="profiles_me_posts_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[ProfilePost](#schemaprofilepost)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/profiles/me/posts/{event_id}/
+
+<a id="opIdprofiles_me_posts_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/me/posts/{event_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/me/posts/{event_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "content": "string",
+  "event_type": "achievement",
+  "media_url": "http://example.com"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/posts/{event_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/me/posts/{event_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/me/posts/{event_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/me/posts/{event_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/posts/{event_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/me/posts/{event_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Partially update an owned profile post. Only `content`, `event_type`, and `media_url` may be changed.
+
+> Body parameter
+
+```json
+{
+  "content": "string",
+  "event_type": "achievement",
+  "media_url": "http://example.com"
+}
+```
+
+```yaml
+content: string
+event_type: achievement
+media_url: http://example.com
+
+```
+
+<h3 id="profiles_me_posts_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_id|path|string(uuid)|true|none|
+|body|body|[PatchedPrPUpdate](#schemapatchedprpupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "category": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "actor_role": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  }
+}
+```
+
+<h3 id="profiles_me_posts_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[ProfilePost](#schemaprofilepost)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error or no fields provided.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile post not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/me/posts/{event_id}/
+
+<a id="opIdprofiles_me_posts_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/me/posts/{event_id}/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/me/posts/{event_id}/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/posts/{event_id}/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/me/posts/{event_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/me/posts/{event_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/me/posts/{event_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/posts/{event_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/me/posts/{event_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Soft-delete an owned profile post.
+
+<h3 id="profiles_me_posts_destroy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_id|path|string(uuid)|true|none|
+
+<h3 id="profiles_me_posts_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Profile post deleted.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile post not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -13267,7 +14104,7 @@ Write serializer for creating a manually-created timeline event.
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
 |content|string|true|none|none|
 |media_url|string(uri)¦null|false|none|none|
-|timestamp|string(date-time)|true|none|none|
+|timestamp|string(date-time)¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 
 <h2 id="tocS_MCTEEvent">MCTEEvent</h2>
@@ -13911,6 +14748,32 @@ Write serializer for partially updating a manually-created timeline event.
 |media_url|string(uri)¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 
+<h2 id="tocS_PatchedPrPUpdate">PatchedPrPUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedprpupdate"></a>
+<a id="schema_PatchedPrPUpdate"></a>
+<a id="tocSpatchedprpupdate"></a>
+<a id="tocspatchedprpupdate"></a>
+
+```json
+{
+  "content": "string",
+  "event_type": "achievement",
+  "media_url": "http://example.com"
+}
+
+```
+
+Write serializer for partially updating a profile post.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|content|string|false|none|none|
+|event_type|[EventTypeEnum](#schemaeventtypeenum)|false|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
+|media_url|string(uri)¦null|false|none|none|
+
 <h2 id="tocS_PatchedProfileUpdate">PatchedProfileUpdate</h2>
 <!-- backwards compatibility -->
 <a id="schemapatchedprofileupdate"></a>
@@ -14004,6 +14867,163 @@ xor
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[BlankEnum](#schemablankenum)|false|none|none|
+
+<h2 id="tocS_PrPCreate">PrPCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemaprpcreate"></a>
+<a id="schema_PrPCreate"></a>
+<a id="tocSprpcreate"></a>
+<a id="tocsprpcreate"></a>
+
+```json
+{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Write serializer for creating a profile post (PrP).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
+|content|string|true|none|none|
+|media_url|string(uri)¦null|false|none|none|
+|timestamp|string(date-time)¦null|false|none|none|
+
+<h2 id="tocS_ProfilePost">ProfilePost</h2>
+<!-- backwards compatibility -->
+<a id="schemaprofilepost"></a>
+<a id="schema_ProfilePost"></a>
+<a id="tocSprofilepost"></a>
+<a id="tocsprofilepost"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "category": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "actor_role": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  }
+}
+
+```
+
+Read serializer for profile feed items (PrP + visible MCTE).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|source_id|string|true|read-only|none|
+|category|string|true|read-only|none|
+|event_type|string|true|read-only|none|
+|content|string|true|read-only|none|
+|media_url|string(uri)¦null|true|read-only|none|
+|timestamp|string(date-time)|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|last_edited|string(date-time)¦null|true|read-only|none|
+|show_on_profile|boolean|true|read-only|none|
+|actor_role|string|true|read-only|none|
+|author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
+
+<h2 id="tocS_ProfilePostAuthor">ProfilePostAuthor</h2>
+<!-- backwards compatibility -->
+<a id="schemaprofilepostauthor"></a>
+<a id="schema_ProfilePostAuthor"></a>
+<a id="tocSprofilepostauthor"></a>
+<a id="tocsprofilepostauthor"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "username": "string",
+  "display_name": "string",
+  "picture_url": "http://example.com",
+  "title": "string"
+}
+
+```
+
+Compact profile representation for profile post responses.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|username|string|true|read-only|none|
+|display_name|string|true|read-only|none|
+|picture_url|string(uri)|true|read-only|none|
+|title|string|true|read-only|none|
+
+<h2 id="tocS_ProfilePostFeed">ProfilePostFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemaprofilepostfeed"></a>
+<a id="schema_ProfilePostFeed"></a>
+<a id="tocSprofilepostfeed"></a>
+<a id="tocsprofilepostfeed"></a>
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "source_id": "string",
+      "category": "string",
+      "event_type": "string",
+      "content": "string",
+      "media_url": "http://example.com",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "actor_role": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "http://example.com",
+        "title": "string"
+      }
+    }
+  ]
+}
+
+```
+
+Paginated response wrapper for profile posts feed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP + visible MCTE).]|
 
 <h2 id="tocS_ProfileResponse">ProfileResponse</h2>
 <!-- backwards compatibility -->

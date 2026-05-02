@@ -3051,11 +3051,13 @@ func main() {
 ```
 
 
-Return the journey timeline for a single match. The feed is assembled server-side by merging three source tables — MentorshipRequest, MeetingSession, and Notification — so clients receive a single chronological list instead of stitching several endpoints together.
+Return the journey timeline for a single match. The feed is read from stored AGTE timeline records materialized from mentorship lifecycle changes, so clients receive a single chronological list without stitching multiple endpoints together.
 
-**Ordering:** All events are sorted newest-first (descending by timestamp) across all source types before pagination is applied.
+**Ordering:** All events are sorted newest-first (descending by timestamp) before pagination is applied.
 
-**Pagination:** Use `offset` (zero-based start index, default 0) and `limit` (page size, default 50, max 200). Slicing is applied after the global merge-sort, so page boundaries are stable across calls.
+**Pagination:** Use `offset` (zero-based start index, default 0) and `limit` (page size, default 50, max 200). Slicing is applied at the database level, so page boundaries are stable across calls.
+
+**Visibility:** Journey events are private to the mentorship relationship and can only be accessed by the mentor or mentee of the match.
 
 **Event types and payloads:**
 - `request_accepted` — emitted when the mentor accepts the request; payload: `request_id`, `initial_session_start_at`, `initial_session_end_at`.
@@ -3102,6 +3104,7 @@ Return the journey timeline for a single match. The feed is assembled server-sid
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[JourneyFeed](#schemajourneyfeed)|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid offset/limit query params.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only match participants can view journey events.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Match not found.|None|
 
 <aside class="warning">

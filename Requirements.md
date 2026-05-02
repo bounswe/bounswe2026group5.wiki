@@ -50,7 +50,7 @@
 - 1.1.2.2 Email addresses shall be unique across all accounts.
 - 1.1.2.3 User passwords shall meet minimum safety criteria.
 - 1.1.2.4 Users shall be able to log in and log out of the system.
-- 1.1.2.5 The system shall support user authentication via third-party OAuth providers (e.g., Google, Apple, Facebook) in addition to email and password.
+- 1.1.2.5 The system shall support user authentication via third-party OAuth providers (e.g., Google, ~~Apple~~, ~~Facebook~~) in addition to email and password.
 
 ---
 

@@ -71,7 +71,7 @@
 - 1.1.4.1 The system shall support many-to-many mentorship relationships (a user may have multiple mentors ~~and~~ or multiple mentees).
 - ~~1.1.4.2 The system shall allow mutual mentorship between two users (a user may mentor another user in one skill while being mentored by the same user in another skill).~~
 - 1.1.4.3 The system shall support mentorship topics/skills as metadata for matching and discovery.
-- 1.1.4.4 The system shall allow users to send mentorship requests to mentors.
+- 1.1.4.4 The system shall allow ~~users~~ mentees to send mentorship requests to mentors.
 - 1.1.4.5 The system shall allow mentors to accept or reject received mentorship requests.
 - ~~1.1.4.6 The system shall allow mentors to create specific mentorship "packages" or listings, detailing distinct academic/skill levels and custom cover photos.~~
 - 1.1.4.7 The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request, but shall accept submissions where this field is left empty (an empty string).
@@ -114,7 +114,7 @@
 - 1.1.8.2 Users shall be able to view their upcoming mentorship sessions in the form of a calendar.
 - 1.1.8.3 ~~Users~~ Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar.
 - 1.1.8.4 Users shall be able to cancel their upcoming mentorship sessions from the calendar.
-- ~~1.1.8. Users should be able to open the mentor's profile page from the classes shown on the calendar.~~
+- ~~1.1.8.5 Users should be able to open the mentor's profile page from the classes shown on the calendar.~~
 - ~~1.1.8.6 The system should integrate with external calendar services (e.g., Google Calendar) to sync availability and appointments.~~
 - 1.1.8.7 The system shall support scheduling for both one-time meetings and recurring mentorship sessions.
 
@@ -183,8 +183,8 @@
 - 1.2.1.1 The system shall allow searching mentors by skill/topic.
 - 1.2.1.2 The system shall allow viewing mentor profiles as search results.
 - 1.2.1.3 The system shall allow guests to search and view mentors without authentication.
-- 1.2.1.4 The system shall allow filtering the mentors by criteria
-- 1.2.1.5 The system should allow users to view mentor listings on an interactive map interface.
+- 1.2.1.4 The system shall allow filtering the mentors by criteria.
+- ~~1.2.1.5 The system should allow users to view mentor listings on an interactive map interface.~~
 - 1.2.1.6 The system should allow users to filter mentors by geographical distance or radius.
 - 1.2.1.7 The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors".
 - 1.2.1.8 The system shall treat "Groups" or "Campuses" as public tags to facilitate discovery and real-world encounters (e.g., workshops) rather than strictly isolated silos.
@@ -213,7 +213,7 @@
 
 #### 1.2.5 External Service Integrations
 
-- 1.2.5.1 The system should utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery.
+- ~~1.2.5.1 The system should utilize a mapping API (e.g., Google Maps API, OpenStreetMap, or Mapbox) to render location-based mentor discovery.~~
 
 ---
 

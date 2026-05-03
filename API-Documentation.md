@@ -3287,7 +3287,7 @@ Return the journey timeline for a single match. The feed combines two categories
 - **AGTE** (Auto-Generated Timeline Events) — materialized automatically from mentorship lifecycle changes.
 - **MCTE** (Manually-Created Timeline Events) — user-authored notes that either participant can add to the shared journey log.
 
-**Ordering:** All events are sorted newest-first (descending by timestamp) before pagination is applied.
+**Ordering:** All events are sorted newest-first by action metadata (descending by `created_at`, then `last_edited`) before pagination is applied.
 
 **Pagination:** Use `offset` (zero-based start index, default 0) and `limit` (page size, default 50, max 200). Slicing is applied at the database level, so page boundaries are stable across calls.
 
@@ -3296,7 +3296,9 @@ Return the journey timeline for a single match. The feed combines two categories
 **Common response fields (all events):**
 - `category` — `"AGTE"` or `"MCTE"`.
 - `event_type` — discriminator string (see per-category lists below).
-- `timestamp` — ISO 8601 UTC timestamp of the event.
+- `timestamp` — ISO 8601 UTC timestamp of the event itself (session time for session_* AGTE records).
+- `created_at` — ISO 8601 UTC timestamp for when the timeline action record was created.
+- `last_edited` — ISO 8601 UTC timestamp for latest update metadata. For AGTE, it is always equal to `created_at`.
 - `is_editable` — `true` only for MCTE events authored by the requesting user; `false` for all AGTE events and MCTE events owned by the other participant.
 - `content` — free-text body; always present for MCTE, empty string for AGTE.
 - `show_on_profile` — boolean; controls whether the event appears on the author's public profile. Relevant for MCTE only.
@@ -3340,6 +3342,8 @@ Return the journey timeline for a single match. The feed combines two categories
       "type": "string",
       "category": "string",
       "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
       "actor_role": "string",
       "payload": null,
       "content": "",
@@ -7962,7 +7966,7 @@ func main() {
 ```
 
 
-Return profile posts for a username. Includes both PrP posts authored by the profile and MCTE events authored by the profile where `show_on_profile=true`. If profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`.
+Return profile posts for a username. Includes both PrP posts authored by the profile and MCTE events authored by the profile where `show_on_profile=true`. If profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker.
 
 <h3 id="profiles_posts_retrieve-parameters">Parameters</h3>
 
@@ -10196,7 +10200,7 @@ func main() {
 ```
 
 
-Create a profile post (PrP) for the authenticated user. `timestamp` is optional; if omitted, null, or empty, it is set to the event's creation time. If provided, it cannot be more than 1 day in the future.
+Create a profile post (PrP) for the authenticated user. `timestamp` is optional; if omitted, null, or empty, it is set to the event's creation time. If provided, it cannot be more than 1 day in the future. `timestamp` represents event time, while `created_at` represents action time.
 
 > Body parameter
 
@@ -13955,6 +13959,8 @@ Write serializer for submitting feedback on a match.
   "type": "string",
   "category": "string",
   "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
   "actor_role": "string",
   "payload": null,
   "content": "",
@@ -13979,6 +13985,8 @@ Read serializer for a single match journey event item.
 |type|string|true|read-only|none|
 |category|string|true|read-only|none|
 |timestamp|string(date-time)|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|last_edited|string(date-time)¦null|true|read-only|none|
 |actor_role|string|true|read-only|none|
 |payload|any|true|read-only|none|
 |content|string|true|read-only|none|
@@ -14007,6 +14015,8 @@ Read serializer for a single match journey event item.
       "type": "string",
       "category": "string",
       "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
       "actor_role": "string",
       "payload": null,
       "content": "",

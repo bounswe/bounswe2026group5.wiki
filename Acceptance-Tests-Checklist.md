@@ -128,18 +128,29 @@
 | 2.3.2 | One email per account | 7 |
 | 2.5.2 | Auditable timestamps on entities | 29 |
 
+---
 
+### Summary of User Value Delivered
 
-## 2) Acceptance Test — Notifications: Checking and marking real-time alerts.
+This test ensures the platform delivers a seamless first-time experience while enforcing all registration, security, and onboarding requirements defined in the SRS.
 
-**Acceptance Test Details:**
-* **Feature/Epic:** Notifications: Checking and marking real-time alerts
-* **Name:** Mentor reviews a new mentorship request alert and clears it after checking
-* **Id:** AT-002
-* **Description:** This test verifies that a mentor can notice a newly arrived alert for an important mentorship event, review it quickly, continue to the related workflow, and keep a readable history after the alert is checked. This confirms the notification flow supports timely mentor response and reduces the risk of missed requests.
-* **Prerequisite:** A registered user with a `Mentor` role is logged in on the mobile app, has no unread notifications, has at least one older read notification in history, and a `Mentee` account is ready to submit a new mentorship request to that mentor.
+## 2) Acceptance Test — Notifications
 
-**Test Steps:**
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Notifications: Checking and marking real-time alerts |
+| **Name** | Mentor reviews a new mentorship request alert and clears it after checking |
+| **Id** | AT-002 |
+| **Description** | This test verifies that a mentor can notice a newly arrived alert for an important mentorship event, review it quickly, continue to the related workflow, and keep a readable history after the alert is checked. This confirms the notification flow supports timely mentor response and reduces the risk of missed requests. |
+| **Prerequisite** | A registered user with a `Mentor` role is logged in on the mobile app, has no unread notifications, has at least one older read notification in history, and a `Mentee` account is ready to submit a new mentorship request to that mentor. |
+
+---
+
+### Part A — Notifications Flow
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
@@ -150,48 +161,102 @@
 | 5 | As a Mentor, return to the `/notifications` screen. | The system should keep the same notification in recent history, but it should now appear as read and no longer count toward unread alerts (Req: read-state persistence and read history retention). |  |  |
 | 6 | As a Mentor, wait for the normal refresh cycle or revisit the notifications screen after navigating away and back. | The system should keep the notification in the read state and should not show it as unread again unless a new event occurs (Req: stable persistence of notification status across refreshes). |  |  |
 
-## 3) Acceptance Test — Meeting Session Management: Viewing, rescheduling, and canceling sessions.
+---
 
-**Acceptance Test Details:**
-* **Feature/Epic:** Meeting Session Management
-* **Name:** Participants Keep a Shared, Accurate Schedule When a Session Is Viewed, Rescheduled, and Canceled
-* **Id:** AT-001
-* **Description:** This test verifies that mentor and mentee can rely on the platform as the source of truth for upcoming mentorship sessions when plans change. It confirms that users can view their sessions from the calendar, reschedule to a valid mentor availability slot, receive relevant notifications, and cancel the session without leaving stale bookings behind.
-* **Prerequisite:** A registered user with a `Mentee` role and a registered user with a `Mentor` role are logged in on separate devices or browser sessions. They have an accepted mentorship match with one upcoming session on **June 3, 2026, 14:00-15:00**. The mentor also has an available future slot on **June 5, 2026, 10:00-11:00**, and at least one already-booked slot that must not be selectable.
+### Traceability Matrix
 
-**Test Steps:**
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.7.1 | The system shall provide a notification mechanism to inform users about relevant events. | 1, 2, 3, 4, 5, 6 | Full |
+| 1.1.7.3 | Following events shall create a notification for the Mentor: Receiving a new mentorship request. | 1 | Full |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that the platform:
+1. **Ensures Timely Response** — Mentors are promptly notified of new mentorship requests.
+2. **Improves Organization** — Notifications are prioritized by unread status and keep a persistent history.
+3. **Enhances Engagement** — Mentors can quickly jump to the relevant workflow directly from the notification.
+
+## 3) Acceptance Test — Meeting Session Management
+
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Meeting Session Management |
+| **Name** | Participants Keep a Shared, Accurate Schedule When a Session Is Viewed, Rescheduled, and Canceled |
+| **Id** | AT-003 |
+| **Description** | This test verifies that mentor and mentee can rely on the platform as the source of truth for upcoming mentorship sessions when plans change. It confirms that users can view their sessions from the calendar, reschedule to a valid mentor availability slot, receive relevant notifications, and cancel the session without leaving stale bookings behind. |
+| **Prerequisite** | A registered user with a `Mentee` role and a registered user with a `Mentor` role are logged in on separate devices or browser sessions. They have an accepted mentorship match with one upcoming session on **June 3, 2026, 14:00-15:00**. The mentor also has an available future slot on **June 5, 2026, 10:00-11:00**, and at least one already-booked slot that must not be selectable. |
+
+---
+
+### Part A — Session Management
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
 | 1 | As a Mentee, click the `Schedule` navigation item and open the calendar view. | The system should show the mentee’s upcoming mentorship session with the mentor name, session date, start time, end time, and current scheduled status. The system should show only sessions involving this mentee. (Req: 1.1.8.2, 1.2.7.2) | | |
 | 2 | As a Mentee, open the session scheduled for June 3, 2026, 14:00-15:00. | The system should display the session details and provide clear actions to reschedule or cancel the upcoming session from the calendar context. (Req: 1.1.8.3, 1.1.8.4) | | |
-| 3 | As a Mentee, click the mentor profile link from the session details or calendar entry. | The system should open the mentor’s profile page so the mentee can review mentor context before changing the session. (Req: 1.1.8.5, 1.1.3.1) | | |
+| 3 | As a Mentee, click the mentor profile link from the session details or calendar entry. | The system should open the mentor’s profile page so the mentee can review mentor context before changing the session. (Req: 1.1.3.1) | | |
 | 4 | As a Mentee, return to the session details and click `Reschedule`. | The system should show valid future availability slots for the same mentor, including June 5, 2026, 10:00-11:00, and should not allow selection of already-booked or unavailable slots. (Req: 1.1.8.3, 1.1.12.3) | | |
-| 5 | As a Mentee, select June 5, 2026, 10:00-11:00 and confirm the reschedule. | The system should successfully reschedule the session, show a clear success notification, update the mentee calendar to the new date and time, free the old slot, and book the new slot. (Req: 1.1.8.3, 1.1.11.3, 1.1.12.5, 1.1.13.1) | | |
+| 5 | As a Mentee, select June 5, 2026, 10:00-11:00 and confirm the reschedule. | The system should successfully reschedule the session, show a clear success notification, update the mentee calendar to the new date and time, free the old slot, and book the new slot. (Req: 1.1.8.3, 1.1.12.5, 1.1.13.1) | | |
 | 6 | As a Mentor, open notifications after the mentee reschedules the session. | The system should notify the mentor that the affected session was rescheduled, and the notification should be delivered only to users directly involved in the session. (Req: 1.1.7.1, 1.1.7.2) | | |
 | 7 | As a Mentor, click the `Schedule` navigation item and open the calendar view. | The system should show the same session at June 5, 2026, 10:00-11:00 in the mentor’s calendar, matching the mentee’s updated session details. (Req: 1.1.8.2, 1.1.8.3) | | |
 | 8 | As a Mentor, open the rescheduled session and click `Cancel`. | The system should present a clear confirmation step before canceling the upcoming mentorship session for both participants. (Req: 1.1.8.4, 1.1.13.1) | | |
 | 9 | As a Mentor, confirm the cancellation. | The system should cancel the session, show a clear success notification, mark the session as canceled, release the booked slot, and prevent further reschedule or cancel actions on that canceled session. (Req: 1.1.8.4, 1.1.12.4, 1.1.13.1) | | |
 | 10 | As a Mentee, refresh the calendar and open notifications. | The system should show the session as canceled rather than active/upcoming, and should notify the mentee that the session was canceled. The notification should not be visible to unrelated users. (Req: 1.1.7.1, 1.1.7.2, 1.1.8.2, 1.1.8.4) | | |
 
-## 4) Availability & Booking 
+---
 
-**Feature/Epic:** Availability & Booking: Slot management and booking workflows, including conflict resolution
+### Traceability Matrix
 
-**Name:** Mentor Publishes Weekly Availability and Mentee Successfully Books a Session Within Business Rules
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.8.2 | Users shall be able to view their upcoming mentorship sessions in the form of a calendar. | 1, 7, 10 | Full |
+| 1.1.8.3 | Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar. | 2, 4, 5, 7 | Full |
+| 1.1.8.4 | Users shall be able to cancel their upcoming mentorship sessions from the calendar. | 2, 8, 9, 10 | Full |
+| 1.1.3.1 | Users shall have profile pages. | 3 | Partial |
+| 1.1.12.3 | The system shall not allow booking of an already booked slot. | 4 | Full |
+| 1.1.12.4 | The system shall allow cancellation of booked slots only by authorized users. | 9 | Full |
+| 1.1.12.5 | The system shall preserve booking metadata for booked slots. | 5, 9 | Partial |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for all key actions. | 5, 8, 9 | Full |
+| 1.1.7.1 | The system shall provide a notification mechanism to inform users about relevant events. | 6, 10 | Full |
+| 1.1.7.2 | Notifications shall be delivered only to users directly affected by the triggering event. | 6, 10 | Full |
+| 1.1.7.3 | Following events shall create a notification for the Mentor: a Mentee rescheduling a meeting. | 6 | Full |
+| 1.1.7.4 | Following events shall create a notification for the Mentee: A Mentor cancelling a meeting. | 10 | Full |
+| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. | 1 | Partial |
 
-**Id:** AT-AVAIL-004
+---
 
-**Description:** This test validates the end-to-end collaborative booking workflow from both sides of the platform. It confirms that a mentor can define and publish their weekly availability, that a mentee can discover and book a specific slot with or without a cover letter, and that both parties receive correct system feedback at each step. The test explicitly validates the business rules preventing expired bookings, duplicate requests, and unauthorized slot access — ensuring the platform delivers its core value of structured, conflict-free mentorship scheduling.
+### Summary of User Value Delivered
 
-**Prerequisite:**
-- A registered Mentor user (role: MENTOR, app_usage_mode: MENTOR, username: "dr_ayse") is logged in, has completed profile setup with at least one skill: "Machine Learning"
-- A registered Mentee user (role: MENTEE, app_usage_mode: MENTEE, username: "cem_mentee") is logged in (separate session)
-- Current system date is April 30, 2026
-- No availability slots exist yet for "dr_ayse"
-- No prior mentorship requests or sessions exist between these two users
+This acceptance test validates that the platform:
+1. **Maintains Source of Truth** — Both parties see accurate, synchronized schedules.
+2. **Handles Changes Gracefully** — Users can reschedule or cancel sessions intuitively from the calendar.
+3. **Prevents Conflicts** — Double booking is prevented, and canceled slots are properly released.
+4. **Keeps Users Informed** — Real-time notifications ensure no schedule changes are missed.
 
-**Test Steps:**
+## 4) Acceptance Test — Availability & Booking 
+
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Availability & Booking: Slot management and booking workflows, including conflict resolution |
+| **Name** | Mentor Publishes Weekly Availability and Mentee Successfully Books a Session Within Business Rules |
+| **Id** | AT-004 |
+| **Description** | This test validates the end-to-end collaborative booking workflow from both sides of the platform. It confirms that a mentor can define and publish their weekly availability, that a mentee can discover and book a specific slot with or without a cover letter, and that both parties receive correct system feedback at each step. The test explicitly validates the business rules preventing expired bookings, duplicate requests, and unauthorized slot access — ensuring the platform delivers its core value of structured, conflict-free mentorship scheduling. |
+| **Prerequisite** | 1. A registered Mentor user (role: MENTOR, app_usage_mode: MENTOR, username: "dr_ayse") is logged in, has completed profile setup with at least one skill: "Machine Learning".<br>2. A registered Mentee user (role: MENTEE, app_usage_mode: MENTEE, username: "cem_mentee") is logged in (separate session).<br>3. Current system date is April 30, 2026.<br>4. No availability slots exist yet for "dr_ayse".<br>5. No prior mentorship requests or sessions exist between these two users. |
+
+---
+
+### Part A — Availability Management & Booking Workflow
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
@@ -211,22 +276,56 @@
 | 14 | As the Mentor, click the "Accept" button on cem_mentee's request. | The system updates the request status to "ACCEPTED". A success toast displays: "Request accepted. Session confirmed with cem_mentee for May 10, 14:00–15:00." The May 10 14:00–15:00 slot status changes from AVAILABLE to BOOKED and is no longer displayed as bookable to other mentees. A notification is sent to cem_mentee. | | Validates Req 1.1.4.10: acceptance creates a confirmed session and slot becomes unavailable |
 | 15 | Switch back to the Mentee session ("cem_mentee"). Check the Dashboard and the notification center. | The Dashboard's "Upcoming Sessions" section shows: "Session with dr_ayse — May 10, 2026, 14:00–15:00 — CONFIRMED." A notification reads: "dr_ayse has accepted your mentorship request. Your session is scheduled for May 10, 2026 at 14:00." The previously PENDING request badge has updated to ACCEPTED. | | Validates Req 1.1.4.11: mentee is notified of acceptance and session appears in their calendar |
 
-## 5) Messaging
-**Feature/Epic:** Messaging: In-app conversation management and moderation (reporting)
+---
 
-**Name:** Matched Mentor and Mentee Exchange Messages in a Private Conversation and Mentee Successfully Reports an Abusive Message
+### Traceability Matrix
 
-**Id:** AT-MSG-001
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.8.1 | Mentors shall be able to create and manage availability schedules. | 2, 4 | Full |
+| 1.1.4.3 | The system shall support mentorship topics/skills as metadata. | 6 | Partial |
+| 1.1.4.4 | The system shall allow mentees to send mentorship requests to mentors. | 9, 10 | Full |
+| 1.1.4.5 | The system shall allow mentors to accept or reject received mentorship requests. | 13, 14 | Full |
+| 1.1.4.7 | The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request... | 9, 10 | Full |
+| 1.1.4.8 | The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time... | 12 | Full |
+| 1.1.12.2 | The system shall prevent overlapping availability slots for the same mentor. | 3 | Full |
+| 1.1.12.1 | The system shall reject availability slots where end time is earlier than or equal to start time. | 5, 8 | Partial |
+| 1.1.11.2 | The system shall support a clear request lifecycle with status transitions. | 11, 14 | Full |
+| 1.1.11.3 | When a mentor accepts a mentorship request tied to a specific slot, the system shall mark that slot as booked. | 14 | Full |
+| 1.1.11.4 | When a mentorship request is accepted, the system shall create a corresponding match record linking mentor and mentee. | 14 | Full |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for all key actions. | 2, 3, 10, 14 | Full |
+| 1.2.1.1 | The system shall allow searching mentors by skill/topic. | 6 | Partial |
+| 1.2.1.2 | The system shall allow viewing mentor profiles as search results. | 7 | Partial |
+| 1.1.7.3 | Following events shall create a notification for the Mentor: Receiving a new mentorship request. | 13 | Full |
+| 1.1.7.4 | Following events shall create a notification for the Mentee: ...acception of a mentorship request. | 15 | Full |
 
-**Description:** This test validates that the in-app messaging system serves its core business purpose: enabling trusted, private communication exclusively between users who have an active mentorship relationship, while providing a safe reporting mechanism to protect users from harassment or abuse. It confirms that unmatched users cannot initiate conversations, message history is persisted and accessible, and that a reported message is flagged for moderation — upholding the platform's commitment to a safe mentoring environment.
+---
 
-**Prerequisite:**
-- A confirmed mentorship match exists between Mentor user "dr_ayse" (role: MENTOR) and Mentee user "cem_mentee" (role: MENTEE) — their mentorship request has been ACCEPTED and a session is in CONFIRMED state
-- A third user "unrelated_user" (role: MENTEE) exists but has NO mentorship relationship with "dr_ayse"
-- All three users are registered and active
-- No prior messages exist between any of these users
+### Summary of User Value Delivered
 
-**Test Steps:**
+This acceptance test validates that the platform:
+1. **Empowers Mentors** — Mentors easily control and publish their schedules.
+2. **Streamlines Booking** — Mentees can effortlessly discover and book slots.
+3. **Prevents Abuse** — Spam is prevented by limiting active requests per mentor.
+4. **Ensures Data Integrity** — Overlapping slots and expired bookings are strictly forbidden.
+
+## 5) Acceptance Test — Messaging
+
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Messaging: In-app conversation management and moderation (reporting) |
+| **Name** | Matched Mentor and Mentee Exchange Messages in a Private Conversation and Mentee Successfully Reports an Abusive Message |
+| **Id** | AT-005 |
+| **Description** | This test validates that the in-app messaging system serves its core business purpose: enabling trusted, private communication exclusively between users who have an active mentorship relationship, while providing a safe reporting mechanism to protect users from harassment or abuse. It confirms that unmatched users cannot initiate conversations, message history is persisted and accessible, and that a reported message is flagged for moderation — upholding the platform's commitment to a safe mentoring environment. |
+| **Prerequisite** | 1. A confirmed mentorship match exists between Mentor user "dr_ayse" (role: MENTOR) and Mentee user "cem_mentee" (role: MENTEE) — their mentorship request has been ACCEPTED and a session is in CONFIRMED state.<br>2. A third user "unrelated_user" (role: MENTEE) exists but has NO mentorship relationship with "dr_ayse".<br>3. All three users are registered and active.<br>4. No prior messages exist between any of these users. |
+
+---
+
+### Part A — Secure Communication & Reporting
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
@@ -246,23 +345,47 @@
 | 14 | As "cem_mentee", attempt to report the same message a second time. | The "Report Message" option is either disabled on the already-reported message, or clicking it shows: "You have already reported this message." A duplicate report is NOT created. | | Validates idempotency of the report action; prevents spam-reporting |
 | 15 | As "cem_mentee", send five more messages in rapid succession to dr_ayse. | All five messages are sent and appear in the conversation in the correct order, without duplication or missing messages. The system handles rapid input gracefully with no errors or dropped messages. | | Validates message ordering and system stability under quick sequential sends |
 
-## 6) Mentorship Requests & Matching
+---
 
-**Feature/Epic:** Mentorship Requests & Matching: Sending, accepting, declining requests, and managing active matches
+### Traceability Matrix
 
-**Name:** Mentee Sends a Mentorship Request with a Cover Letter, Mentor Accepts It to Form an Active Match, and System Enforces One-Request-Per-Mentor Rule
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.5.1 | Users shall be able to exchange messages with other users. | 3, 6, 7 | Full |
+| 1.1.5.2 | Messages shall be private between the communicating users. | 9, 10 | Full |
+| 1.1.5.3 | The system shall provide a mechanism for users to report problematic communication. | 11, 12, 13, 14 | Full |
+| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. | 10 | Full |
+| 2.2.1 | Private messages shall not be publicly visible. | 10 | Full |
+| 1.1.7.5 | Following events shall create a notification for all users: New message received. | 4, 7 | Partial |
+| 1.1.7.6 | Following events shall create a notification for Admins: New report received. | 13 | Partial |
 
-**Id:** AT-REQ-001
+---
 
-**Description:** This test validates the full lifecycle of a mentorship request from both the mentee's and mentor's perspectives. It confirms that a mentee can express genuine intent by writing a cover letter, that the mentor receives the request with all necessary context to make an informed decision, and that upon acceptance a formal active match is established between the two users. It also validates the platform's integrity rules — specifically that a mentee cannot flood a single mentor with multiple requests — ensuring the system builds trustworthy, intentional mentorship relationships rather than transactional spam.
+### Summary of User Value Delivered
 
-**Prerequisite:**
-- Mentor user "sara_mentor" (role: MENTOR, app_usage_mode: MENTOR) is registered, active, and has completed profile setup with skill "Web Development" and at least one AVAILABLE slot on May 12, 2026, 10:00–11:00
-- Mentee user "leo_mentee" (role: MENTEE, app_usage_mode: MENTEE) is registered and active
-- A second Mentee user "other_mentee" (role: MENTEE) is registered and active
-- No prior mentorship requests or matches exist between any of these users
+This acceptance test validates that the platform:
+1. **Fosters Safe Communication** — Messages are restricted exclusively to established mentorship matches.
+2. **Protects Users** — Easy-to-use reporting mechanisms are available to flag abusive content.
+3. **Preserves History** — Conversation history is accurately maintained and retrieved.
+4. **Ensures Privacy** — Unrelated users cannot snoop on or access private threads.
 
-**Test Steps:**
+## 6) Acceptance Test — Mentorship Requests & Matching
+
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Mentorship Requests & Matching: Sending, accepting, declining requests, and managing active matches |
+| **Name** | Mentee Sends a Mentorship Request with a Cover Letter, Mentor Accepts It to Form an Active Match, and System Enforces One-Request-Per-Mentor Rule |
+| **Id** | AT-006 |
+| **Description** | This test validates the full lifecycle of a mentorship request from both the mentee's and mentor's perspectives. It confirms that a mentee can express genuine intent by writing a cover letter, that the mentor receives the request with all necessary context to make an informed decision, and that upon acceptance a formal active match is established between the two users. It also validates the platform's integrity rules — specifically that a mentee cannot flood a single mentor with multiple requests — ensuring the system builds trustworthy, intentional mentorship relationships rather than transactional spam. |
+| **Prerequisite** | 1. Mentor user "sara_mentor" (role: MENTOR, app_usage_mode: MENTOR) is registered, active, and has completed profile setup with skill "Web Development" and at least one AVAILABLE slot on May 12, 2026, 10:00–11:00.<br>2. Mentee user "leo_mentee" (role: MENTEE, app_usage_mode: MENTEE) is registered and active.<br>3. A second Mentee user "other_mentee" (role: MENTEE) is registered and active.<br>4. No prior mentorship requests or matches exist between any of these users. |
+
+---
+
+### Part A — Request Workflow and Match Formation
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
@@ -279,17 +402,54 @@
 | 11 | Switch back to the "leo_mentee" session. Check the notification center by clicking the bell icon in the navigation bar. | An unread notification is present: "sara_mentor has accepted your mentorship request. Your session is confirmed for May 12, 2026 at 10:00." The notification includes sara_mentor's name and links to the session detail or dashboard. | | Validates mentee is notified of acceptance in real time; Req 1.1.4.11 |
 | 12 | As "leo_mentee", navigate to the Dashboard and locate the "Upcoming Sessions" section. | The confirmed session is listed: "Session with sara_mentor — May 12, 2026, 10:00–11:00 — Status: CONFIRMED." The session entry is NOT shown as PENDING anymore. | | Confirms session appears on mentee dashboard post-acceptance; Req 1.1.4.11 |
 | 13 | Switch to the "other_mentee" session. Navigate to sara_mentor's profile page and observe the May 12 slot. | The May 12, 10:00–11:00 slot is no longer displayed as AVAILABLE. It is either hidden from public view, shown as BOOKED/UNAVAILABLE with a disabled "Book" button, or excluded from the calendar entirely. "other_mentee" cannot book the already-confirmed slot. | | Validates slot is removed from public availability after acceptance; Req 1.1.4.10 |
-| 14 | As "other_mentee", send a fresh mentorship request to sara_mentor for a different available slot (if one exists). | The request is accepted by the system normally. This confirms the one-request rule is scoped per mentee–mentor pair and does not globally block other mentees from sending requests to the same mentor. | | Validates rule is per-pair, not global; prevents over-restriction |
+| 14 | As "other_mentee", send a fresh mentorship request to sara_mentor for a different available slot (if one exists). | The request is accepted by the system normally. This confirms the one-request rule is scoped per-pair and does not globally block other mentees from sending requests. | | Validates rule is per-pair, not global; prevents over-restriction |
 | 15 | Switch back to "sara_mentor". Navigate to the Pending Requests section and attempt to click "Accept" or "Decline" on leo_mentee's already-accepted request. | Both "Accept" and "Decline" buttons are disabled and non-interactive. Hovering over them shows a tooltip: "This request has already been responded to." No duplicate action is processed. | | Validates idempotency of request response actions; prevents accidental double-processing |
 
-## 7) Mentor Discovery
+---
 
-**Acceptance Test Details:**
-* **Feature/Epic:** Mentor Discovery
-* **Name:** As a Mentee, Find the Right Mentor by Skill, Popularity, and Recency
-* **Id:** AT-001
-* **Description:** This acceptance test verifies that a mentee can efficiently discover relevant mentors based on learning goals, trust signals, and freshness of mentor supply. It confirms business value by ensuring the mentee can move from broad browsing to confident mentor shortlisting using skill filters, popularity ranking, and recently added criteria.
-* **Prerequisite:** A registered user with a Mentee role is logged in. There are at least 6 active and visible Mentor profiles in the system, including: (1) mentors with the skill "Python", (2) mentors with different average ratings and mentee counts, and (3) mentors created at different dates/times (at least one newly added mentor in the last 7 days).
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.2.1.1 | The system shall allow searching mentors by skill/topic. | 1 | Partial |
+| 1.2.1.2 | The system shall allow viewing mentor profiles as search results. | 2 | Partial |
+| 1.1.4.7 | The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request. | 3, 4 | Full |
+| 1.1.4.8 | The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time to prevent spam. | 6 | Full |
+| 1.1.11.2 | The system shall support a clear request lifecycle with status transitions. | 5, 7, 9, 12 | Full |
+| 1.1.4.5 | The system shall allow mentors to accept or reject received mentorship requests. | 9 | Full |
+| 1.1.11.3 | When a mentor accepts a mentorship request tied to a specific slot, the system shall mark that slot as booked. | 9, 13 | Full |
+| 1.1.11.4 | When a mentorship request is accepted, the system shall create a corresponding match record linking mentor and mentee. | 10 | Full |
+| 1.1.7.3 | Following events shall create a notification for the Mentor: Receiving a new mentorship request. | 7 | Full |
+| 1.1.7.4 | Following events shall create a notification for the Mentee: ...acception of a mentorship request. | 11 | Full |
+| 2.5.3 | The system shall enforce data integrity constraints to prevent duplicate or conflicting lifecycle records. | 15 | Full |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that the platform:
+1. **Facilitates Meaningful Connections** — Mentees can express intent via cover letters.
+2. **Empowers Mentors** — Mentors have full context to decide on requests.
+3. **Prevents Spam** — Built-in limits protect mentors from request floods.
+4. **Ensures Integrity** — Accepted requests safely convert into booked slots and formal matches.
+
+## 7) Acceptance Test — Mentor Discovery
+
+---
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Mentor Discovery |
+| **Name** | As a Mentee, Find the Right Mentor by Skill, Popularity, and Recency |
+| **Id** | AT-007 |
+| **Description** | This acceptance test verifies that a mentee can efficiently discover relevant mentors based on learning goals, trust signals, and freshness of mentor supply. It confirms business value by ensuring the mentee can move from broad browsing to confident mentor shortlisting using skill filters, popularity ranking, and recently added criteria. |
+| **Prerequisite** | A registered user with a Mentee role is logged in. There are at least 6 active and visible Mentor profiles in the system, including: (1) mentors with the skill "Python", (2) mentors with different average ratings and mentee counts, and (3) mentors created at different dates/times (at least one newly added mentor in the last 7 days). |
+
+---
+
+### Part A — Discovery and Search
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|---|---|
@@ -304,6 +464,27 @@
 | 9 | As a Mentee, open the top mentor card in "Recently Added" and then return to the list. | The system should open the mentor’s public profile details and preserve the selected "Recently Added" context when returning, so exploration remains seamless. (Req: Mentor Discovery - Profile Drill-Down and Context Retention) |  |  |
 | 10 | As a Mentee, repeat discovery by entering a skill keyword in search (for example, "python") using different letter casing. | The system should return relevant mentors regardless of input case, ensuring natural and forgiving search behavior. (Req: Mentor Discovery - Case-Insensitive Skill Search) |  |  |
 
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.2.1.1 | The system shall allow searching mentors by skill/topic. | 3, 4, 10 | Full |
+| 1.2.1.2 | The system shall allow viewing mentor profiles as search results. | 9 | Full |
+| 1.2.1.4 | The system shall allow filtering the mentors by criteria. | 3, 4, 5 | Full |
+| 1.2.1.7 | The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings" and "Popular Mentors". | 6, 7, 8 | Full |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that the platform:
+1. **Accelerates Matching** — Mentees can rapidly find mentors that match their specific learning goals.
+2. **Builds Trust** — Popularity indicators guide mentees to highly-rated mentors.
+3. **Highlights New Supply** — Fresh mentors are easily discoverable.
+4. **Provides Flexibility** — Advanced filtering handles multi-criteria and case-insensitive searches seamlessly.
+
 ## 8) Acceptance Test — Feedback & Reviews
 
 ---
@@ -314,7 +495,7 @@
 |---|---|
 | **Feature / Epic** | Feedback & Reviews: Post-session feedback and public profile rating aggregation |
 | **Name** | Mentees and Mentors Provide Mutual Feedback After Mentorship Session, and Public Ratings Aggregate Transparently |
-| **Id** | AT-FB-001 |
+| **Id** | AT-008 |
 | **Description** | Validates that after a mentorship session concludes, both mentor and mentee can provide confidential feedback and ratings to each other. The feedback is recorded with immutable timestamps and associated with the mentorship relationship. Critically, public ratings only update and become visible after a defined feedback threshold (e.g., 5 reviews) is reached, preserving mentor anonymity early in their journey. This test ensures the platform builds trust through transparent rating aggregation while preventing undue influence from single low/high reviews. |
 | **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. Two accounts exist: one Mentor (`john.mentor@university.edu`) with role `MENTOR` and one Mentee (`alice.mentee@university.edu`) with role `MENTEE`. <br> 3. Both accounts have completed onboarding and have profile information (bio, skills). <br> 4. An active mentorship relationship (Match) exists between John (Mentor) and Alice (Mentee) in the skill "Python" with status `ACCEPTED`. <br> 5. The mentorship session has been scheduled and marked as completed (past end time). <br> 6. John the Mentor currently has 0 to 4 feedback entries (below the threshold of 5). <br> 7. Alice can identify John's profile and the completed session in her dashboard. |
 

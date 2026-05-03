@@ -76,11 +76,11 @@ This final phase focuses on expanding the project's scope, completing external i
 *    (Low Priority/End-of-Cycle) Implementation of automated email confirmations and "Forgot Password" flows.
 
 **Advanced Scheduling & Integrations**
-*   Integration with external APIs (e.g., Google Calendar) for availability syncing.
+*   ~~Integration with external APIs (e.g., Google Calendar) for availability syncing.~~
 *   Creation and management of group sessions and workshops with participant thresholds.
 
 **Advanced Discovery & UI**
-*   Integration of a mapping API (e.g., OpenStreetMap or Google Maps) for location-based mentor discovery and radius filtering.
+*   ~~Integration of a mapping API (e.g., OpenStreetMap or Google Maps) for location-based mentor discovery and radius filtering.~~
 
 **Advanced Communication & Privacy**
 *   Upgrading the messaging interface to support Markdown formatting and in-chat file sharing (PDFs, images, audio).

@@ -67,9 +67,12 @@ Neighborship App API Documentation
   - [PUT /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_update)
   - [PATCH /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_partial_update)
   - [DELETE /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_destroy)
+  - [POST /api/profiles/me/picture/](#opIdprofiles_me_picture_create)
+  - [DELETE /api/profiles/me/picture/](#opIdprofiles_me_picture_destroy)
   - [POST /api/profiles/me/posts/](#opIdprofiles_me_posts_create)
   - [PATCH /api/profiles/me/posts/{event_id}/](#opIdprofiles_me_posts_partial_update)
   - [DELETE /api/profiles/me/posts/{event_id}/](#opIdprofiles_me_posts_destroy)
+  - [POST /api/profiles/me/uploads/](#opIdprofiles_me_uploads_create)
   - [PATCH /api/profiles/me/username/](#opIdprofiles_me_username_partial_update)
   - [GET /api/profiles/popular/](#opIdprofiles_popular_retrieve)
   - [GET /api/profiles/recently-added/](#opIdprofiles_recently_added_retrieve)
@@ -2513,14 +2516,14 @@ Deactivate a mentorship match, formally ending the relationship. Either the ment
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "request_id": "266ea41d-adf5-480b-af50-15b940c2b846",
@@ -2711,7 +2714,7 @@ List all feedback submitted for the given match. Only the mentor or mentee of th
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "rating": 0,
@@ -2743,7 +2746,7 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» rating|integer|true|read-only|none|
 |» text|string|true|read-only|none|
@@ -2948,7 +2951,7 @@ text: ""
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "rating": 0,
@@ -4364,14 +4367,14 @@ List all active mentorship matches where the authenticated user is either the me
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "mentee": {
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "request_id": "266ea41d-adf5-480b-af50-15b940c2b846",
@@ -4399,13 +4402,13 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» request_id|string(uuid)|true|read-only|none|
 |» is_active|boolean|true|read-only|none|
@@ -4578,14 +4581,14 @@ List canonical mentorship sessions for the authenticated user. Optional query pa
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "mentee": {
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "source_slot_id": "f1564187-ea88-4e41-88b7-7fc429683d26",
@@ -4626,13 +4629,13 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» source_slot_id|string(uuid)¦null|true|read-only|none|
 |» scheduled_start_at|string|true|read-only|Return session start time in project local timezone.|
@@ -4857,14 +4860,14 @@ cover_letter: ""
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
@@ -5083,14 +5086,14 @@ action: accept
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
@@ -5281,14 +5284,14 @@ List all mentorship requests where the authenticated user is either the mentor o
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "mentee": {
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
@@ -5322,13 +5325,13 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» slot_id|string(uuid)|true|read-only|none|
 |» slot_date|string¦null|true|read-only|Return selected slot date in project local timezone.|
@@ -5519,14 +5522,14 @@ Cancel the booked session for an active match. Both the mentor and the mentee ca
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
@@ -5745,14 +5748,14 @@ new_slot_id: b8edf5f2-7159-4e28-b148-64e4c515aab0
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
@@ -5946,14 +5949,14 @@ List all private conversations where the authenticated user is a participant.
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "mentee": {
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "created_at": "2019-08-24T14:15:22Z",
@@ -5982,13 +5985,13 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» created_at|string(date-time)|true|read-only|none|
 |» updated_at|string(date-time)|true|read-only|none|
@@ -6167,7 +6170,7 @@ List messages in a private conversation.Supports pagination via `page` and `page
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "body": "string",
@@ -6199,7 +6202,7 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» body|string|false|none|none|
 |» attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
@@ -6219,7 +6222,7 @@ bearerAuth
 ```shell
 # You can also use wget
 curl -X POST /api/messages/conversations/{conversation_id}/ \
-  -H 'Content-Type: application/json' \
+  -H 'Content-Type: multipart/form-data' \
   -H 'Accept: application/json' \
   -H 'Authorization: Bearer {access-token}'
 
@@ -6228,7 +6231,7 @@ curl -X POST /api/messages/conversations/{conversation_id}/ \
 ```http
 POST /api/messages/conversations/{conversation_id}/ HTTP/1.1
 
-Content-Type: application/json
+Content-Type: multipart/form-data
 Accept: application/json
 
 ```
@@ -6236,10 +6239,10 @@ Accept: application/json
 ```javascript
 const inputBody = '{
   "body": "string",
-  "attachment": "http://example.com"
+  "attachment": "string"
 }';
 const headers = {
-  'Content-Type':'application/json',
+  'Content-Type':'multipart/form-data',
   'Accept':'application/json',
   'Authorization':'Bearer {access-token}'
 };
@@ -6263,7 +6266,7 @@ require 'rest-client'
 require 'json'
 
 headers = {
-  'Content-Type' => 'application/json',
+  'Content-Type' => 'multipart/form-data',
   'Accept' => 'application/json',
   'Authorization' => 'Bearer {access-token}'
 }
@@ -6279,7 +6282,7 @@ p JSON.parse(result)
 ```python
 import requests
 headers = {
-  'Content-Type': 'application/json',
+  'Content-Type': 'multipart/form-data',
   'Accept': 'application/json',
   'Authorization': 'Bearer {access-token}'
 }
@@ -6296,7 +6299,7 @@ print(r.json())
 require 'vendor/autoload.php';
 
 $headers = array(
-    'Content-Type' => 'application/json',
+    'Content-Type' => 'multipart/form-data',
     'Accept' => 'application/json',
     'Authorization' => 'Bearer {access-token}',
 );
@@ -6351,7 +6354,7 @@ import (
 func main() {
 
     headers := map[string][]string{
-        "Content-Type": []string{"application/json"},
+        "Content-Type": []string{"multipart/form-data"},
         "Accept": []string{"application/json"},
         "Authorization": []string{"Bearer {access-token}"},
     }
@@ -6368,20 +6371,13 @@ func main() {
 ```
 
 
-Send a new message in a private conversation.
+Send a new message in a private conversation. Supports text, file attachments, or both.
 
 > Body parameter
 
-```json
-{
-  "body": "string",
-  "attachment": "http://example.com"
-}
-```
-
 ```yaml
 body: string
-attachment: http://example.com
+attachment: string
 
 ```
 
@@ -6390,7 +6386,9 @@ attachment: http://example.com
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |conversation_id|path|string(uuid)|true|none|
-|body|body|[MessageCreate](#schemamessagecreate)|false|none|
+|body|body|object|false|none|
+|» body|body|string|false|none|
+|» attachment|body|string(binary)|false|none|
 
 > Example responses
 
@@ -6404,7 +6402,7 @@ attachment: http://example.com
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "body": "string",
@@ -6796,7 +6794,7 @@ configured notifications history limit.
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "username": "string",
       "display_name": "string",
-      "picture_url": "http://example.com",
+      "picture_url": "string",
       "title": "string"
     },
     "resource_type": "string",
@@ -6831,7 +6829,7 @@ Status Code **200**
 |»» id|string(uuid)|true|read-only|none|
 |»» username|string|true|read-only|none|
 |»» display_name|string|true|read-only|none|
-|»» picture_url|string(uri)|true|read-only|none|
+|»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» resource_type|string|false|none|none|
 |» resource_id|string(uuid)¦null|false|none|none|
@@ -10040,6 +10038,341 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## POST /api/profiles/me/picture/
+
+<a id="opIdprofiles_me_picture_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/me/picture/ \
+  -H 'Content-Type: multipart/form-data' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/me/picture/ HTTP/1.1
+
+Content-Type: multipart/form-data
+
+```
+
+```javascript
+const inputBody = '{
+  "picture": "string"
+}';
+const headers = {
+  'Content-Type':'multipart/form-data',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/picture/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'multipart/form-data',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/me/picture/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'multipart/form-data',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/me/picture/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'multipart/form-data',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/me/picture/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/picture/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"multipart/form-data"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/me/picture/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Upload a profile picture for the authenticated user. The image is auto-resized to 512×512 px (longest side) and converted to JPEG. Accepts JPEG, PNG, GIF, and WebP. Maximum 5 MB.
+
+> Body parameter
+
+```yaml
+picture: string
+
+```
+
+<h3 id="profiles_me_picture_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|false|none|
+|» picture|body|string(binary)|true|none|
+
+<h3 id="profiles_me_picture_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Profile picture uploaded.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/me/picture/
+
+<a id="opIdprofiles_me_picture_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/me/picture/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/me/picture/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/picture/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/me/picture/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/me/picture/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/me/picture/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/picture/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/me/picture/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Remove the uploaded profile picture. Falls back to OAuth avatar if set.
+
+<h3 id="profiles_me_picture_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Profile picture removed.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## POST /api/profiles/me/posts/
 
 <a id="opIdprofiles_me_posts_create"></a>
@@ -10649,6 +10982,186 @@ Soft-delete an owned profile post.
 |204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Profile post deleted.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile post not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/me/uploads/
+
+<a id="opIdprofiles_me_uploads_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/me/uploads/ \
+  -H 'Content-Type: multipart/form-data' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/me/uploads/ HTTP/1.1
+
+Content-Type: multipart/form-data
+
+```
+
+```javascript
+const inputBody = '{
+  "file": "string"
+}';
+const headers = {
+  'Content-Type':'multipart/form-data',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/uploads/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'multipart/form-data',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/me/uploads/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'multipart/form-data',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/me/uploads/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'multipart/form-data',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/me/uploads/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/uploads/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"multipart/form-data"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/me/uploads/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Upload a media file (image or PDF) for use in posts. Images are auto-resized to 1920 px (longest side). Maximum 10 MB. Returns a public URL that can be used as `media_url` when creating or updating posts.
+
+> Body parameter
+
+```yaml
+file: string
+
+```
+
+<h3 id="profiles_me_uploads_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|false|none|
+|» file|body|string(binary)|true|none|
+
+<h3 id="profiles_me_uploads_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Media file uploaded. Returns the public URL.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -13805,14 +14318,14 @@ Response serializer for join/leave operations.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "created_at": "2019-08-24T14:15:22Z",
@@ -13879,7 +14392,7 @@ Serializer for private conversations tied to a mentorship match.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "rating": 0,
@@ -14222,14 +14735,14 @@ Read serializer for the paginated MCTE event list envelope.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "request_id": "266ea41d-adf5-480b-af50-15b940c2b846",
@@ -14265,14 +14778,14 @@ Read serializer for mentorship matches.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "source_slot_id": "f1564187-ea88-4e41-88b7-7fc429683d26",
@@ -14383,7 +14896,7 @@ Read serializer for mentor profile data.
 |title|string|true|read-only|none|
 |bio|string|true|read-only|none|
 |hidden|boolean|true|read-only|none|
-|picture_url|string(uri)|true|read-only|none|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
@@ -14402,14 +14915,14 @@ Read serializer for mentor profile data.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "mentee": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "slot_id": "d523579d-6c79-4c6c-b245-75caa273f86e",
@@ -14513,7 +15026,7 @@ Write serializer for creating a new mentorship request.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "body": "string",
@@ -14535,30 +15048,6 @@ Serializer for messages inside a private conversation.
 |body|string|false|none|none|
 |attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
 |created_at|string(date-time)|true|read-only|none|
-
-<h2 id="tocS_MessageCreate">MessageCreate</h2>
-<!-- backwards compatibility -->
-<a id="schemamessagecreate"></a>
-<a id="schema_MessageCreate"></a>
-<a id="tocSmessagecreate"></a>
-<a id="tocsmessagecreate"></a>
-
-```json
-{
-  "body": "string",
-  "attachment": "http://example.com"
-}
-
-```
-
-Serializer for creating a new message with optional file attachment.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|body|string|false|none|none|
-|attachment|string(uri)¦null|false|none|none|
 
 <h2 id="tocS_MessageReport">MessageReport</h2>
 <!-- backwards compatibility -->
@@ -14599,7 +15088,7 @@ Serializer for reporting problematic messages.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
     "display_name": "string",
-    "picture_url": "http://example.com",
+    "picture_url": "string",
     "title": "string"
   },
   "resource_type": "string",
@@ -14983,7 +15472,7 @@ Compact profile representation for profile post responses.
 |id|string(uuid)|true|read-only|none|
 |username|string|true|read-only|none|
 |display_name|string|true|read-only|none|
-|picture_url|string(uri)|true|read-only|none|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
 |title|string|true|read-only|none|
 
 <h2 id="tocS_ProfilePostFeed">ProfilePostFeed</h2>
@@ -15072,7 +15561,7 @@ Fallback read serializer for profile data (when app_usage_mode is not set).
 |username|string|true|read-only|none|
 |display_name|string|true|read-only|none|
 |bio|string|true|read-only|none|
-|picture_url|string(uri)|true|read-only|none|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
 |title|string|true|read-only|none|
 |location|string|true|read-only|none|
 |is_visible|boolean|true|read-only|none|
@@ -15093,7 +15582,7 @@ Fallback read serializer for profile data (when app_usage_mode is not set).
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "username": "string",
   "display_name": "string",
-  "picture_url": "http://example.com",
+  "picture_url": "string",
   "title": "string"
 }
 
@@ -15108,7 +15597,7 @@ Compact profile representation for embedding in request/match responses.
 |id|string(uuid)|true|read-only|none|
 |username|string|true|read-only|none|
 |display_name|string|true|read-only|none|
-|picture_url|string(uri)|true|read-only|none|
+|picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |title|string|true|read-only|none|
 
 <h2 id="tocS_PublicMentorProfileSearchListResponse">PublicMentorProfileSearchListResponse</h2>
@@ -15199,7 +15688,7 @@ Notes:
 |full_name|string|true|read-only|Return display name or initials based on 'show_initials_only' setting.|
 |bio|string|true|read-only|none|
 |hidden|boolean|true|read-only|none|
-|picture_url|string(uri)|true|read-only|none|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
 |title|string|true|read-only|none|
 |location|string|true|read-only|none|
 |show_initials_only|boolean|true|read-only|none|

@@ -87,6 +87,7 @@
   <li><a href="API-Documentation">API Documentation</a></li>
   <li><a href="Acceptance-Testing-Strategy">Acceptance Testing Strategy</a></li>
   <li><a href="Acceptance-Tests-Checklist">Acceptance Tests Checklist</a></li>
+  <li><a href="Last-Week-Checklist">Last Week Checklist</a></li>
   <hr>
   <li><a href="Project-Standards-&-Workflow">Project Standards & Workflow</a></li>
   <li><a href="Knowledge-Base">Knowledge Base</a></li>

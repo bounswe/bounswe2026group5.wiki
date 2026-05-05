@@ -13,7 +13,12 @@ Neighborship App API Documentation
 ## Table of Contents
 
 - [Admin](#neighborship-app-api-admin)
+  - [GET /api/auth/admin/reports/](#opIdauth_admin_reports_retrieve)
+  - [PATCH /api/auth/admin/reports/{report_id}/](#opIdauth_admin_reports_partial_update)
   - [GET /api/auth/admin/users/](#opIdauth_admin_users_retrieve)
+  - [PATCH /api/auth/admin/users/{user_id}/](#opIdauth_admin_users_partial_update)
+- [auth](#neighborship-app-api-auth)
+  - [PUT /api/auth/admin/users/{user_id}/](#opIdauth_admin_users_update)
 - [Auth](#neighborship-app-api-auth)
   - [POST /api/auth/forgot-password/](#opIdauth_forgot_password_create)
   - [POST /api/auth/google/](#opIdauth_google_create)
@@ -26,6 +31,8 @@ Neighborship App API Documentation
   - [POST /api/auth/reset-password/](#opIdauth_reset_password_create)
   - [POST /api/auth/token/refresh/](#opIdauth_token_refresh_create)
   - [GET /api/auth/verify-email/](#opIdauth_verify_email_retrieve)
+- [Reports](#neighborship-app-api-reports)
+  - [POST /api/auth/reports/](#opIdauth_reports_create)
 - [Mentorship](#neighborship-app-api-mentorship)
   - [POST /api/mentorship/matches/{match_id}/deactivate/](#opIdmentorship_matches_deactivate_create)
   - [GET /api/mentorship/matches/{match_id}/feedback/](#opIdmentorship_matches_feedback_list)
@@ -45,7 +52,7 @@ Neighborship App API Documentation
   - [POST /api/mentorship/sessions/{session_id}/reschedule/](#opIdmentorship_sessions_reschedule_create)
 - [Messages](#neighborship-app-api-messages)
   - [GET /api/messages/conversations/](#opIdmessages_conversations_list)
-  - [GET /api/messages/conversations/{conversation_id}/](#opIdmessages_conversations_list_2)
+  - [GET /api/messages/conversations/{conversation_id}/](#opIdmessages_conversation_messages_list)
   - [POST /api/messages/conversations/{conversation_id}/](#opIdmessages_conversations_create)
   - [POST /api/messages/messages/{message_id}/report/](#opIdmessages_messages_report_create)
 - [Notifications](#neighborship-app-api-notifications)
@@ -92,6 +99,386 @@ Neighborship App API Documentation
 
 
 <h1 id="neighborship-app-api-admin">Admin</h1>
+
+## GET /api/auth/admin/reports/
+
+<a id="opIdauth_admin_reports_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/auth/admin/reports/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/auth/admin/reports/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/admin/reports/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/auth/admin/reports/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/auth/admin/reports/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/auth/admin/reports/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/admin/reports/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/auth/admin/reports/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Admin only: list all reports. Filterable by ?status=OPEN.
+
+<h3 id="auth_admin_reports_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|List of reports.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/auth/admin/reports/{report_id}/
+
+<a id="opIdauth_admin_reports_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/auth/admin/reports/{report_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/auth/admin/reports/{report_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "status": "IN_REVIEW",
+  "resolution_note": ""
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/admin/reports/{report_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/auth/admin/reports/{report_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/auth/admin/reports/{report_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/auth/admin/reports/{report_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/admin/reports/{report_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/auth/admin/reports/{report_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Admin only: update a report's status and resolution note.
+
+> Body parameter
+
+```json
+{
+  "status": "IN_REVIEW",
+  "resolution_note": ""
+}
+```
+
+```yaml
+status: IN_REVIEW
+resolution_note: ""
+
+```
+
+<h3 id="auth_admin_reports_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|report_id|path|string(uuid)|true|none|
+|body|body|[PatchedReportResolve](#schemapatchedreportresolve)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "submitted_by": {
+    "property1": null,
+    "property2": null
+  },
+  "reported_user": {
+    "property1": null,
+    "property2": null
+  },
+  "reason": "string",
+  "description": "string",
+  "status": "string",
+  "resolution_note": "string",
+  "resolved_by": {
+    "property1": null,
+    "property2": null
+  },
+  "created_at": "2019-08-24T14:15:22Z",
+  "resolved_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="auth_admin_reports_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[ReportList](#schemareportlist)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Report not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
 
 ## GET /api/auth/admin/users/
 
@@ -242,6 +629,420 @@ Admin only: list all users and their roles.
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|List of all users (admin only).|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/auth/admin/users/{user_id}/
+
+<a id="opIdauth_admin_users_partial_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/auth/admin/users/{user_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/auth/admin/users/{user_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "is_banned": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/admin/users/{user_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/auth/admin/users/{user_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/auth/admin/users/{user_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/auth/admin/users/{user_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/admin/users/{user_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/auth/admin/users/{user_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Admin only: update a user's ban status.
+
+> Body parameter
+
+```json
+{
+  "is_banned": true
+}
+```
+
+```yaml
+is_banned: true
+
+```
+
+<h3 id="auth_admin_users_partial_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|user_id|path|string(uuid)|true|none|
+|body|body|[PatchedAdminUserUpdate](#schemapatchedadminuserupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "email": "user@example.com",
+  "username": "string",
+  "display_name": "string",
+  "picture_url": "string",
+  "role": "GUEST",
+  "auth_provider": "LOCAL",
+  "app_usage_mode": "MENTEE",
+  "is_active": true,
+  "is_email_verified": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="auth_admin_users_partial_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[UserResponse](#schemauserresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|User not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+<h1 id="neighborship-app-api-auth">auth</h1>
+
+## PUT /api/auth/admin/users/{user_id}/
+
+<a id="opIdauth_admin_users_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PUT /api/auth/admin/users/{user_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PUT /api/auth/admin/users/{user_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "is_banned": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/admin/users/{user_id}/',
+{
+  method: 'PUT',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.put '/api/auth/admin/users/{user_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.put('/api/auth/admin/users/{user_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PUT','/api/auth/admin/users/{user_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/admin/users/{user_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PUT");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PUT", "/api/auth/admin/users/{user_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+> Body parameter
+
+```json
+{
+  "is_banned": true
+}
+```
+
+```yaml
+is_banned: true
+
+```
+
+<h3 id="auth_admin_users_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|user_id|path|string(uuid)|true|none|
+|body|body|[AdminUserUpdate](#schemaadminuserupdate)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "is_banned": true
+}
+```
+
+<h3 id="auth_admin_users_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AdminUserUpdate](#schemaadminuserupdate)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2345,6 +3146,239 @@ Verify a user's email address using a token delivered via email. On success the 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth, None
+</aside>
+
+<h1 id="neighborship-app-api-reports">Reports</h1>
+
+## POST /api/auth/reports/
+
+<a id="opIdauth_reports_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/auth/reports/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/auth/reports/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/reports/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/auth/reports/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/auth/reports/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/auth/reports/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/reports/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/auth/reports/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Submit a report against another user.
+
+> Body parameter
+
+```json
+{
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
+}
+```
+
+```yaml
+reported_user_id: f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce
+reported_username: string
+reason: SPAM
+description: ""
+related_message_id: 41c0c21c-e79c-4881-b9dd-0d57318658fa
+
+```
+
+<h3 id="auth_reports_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[ReportCreate](#schemareportcreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "submitted_by": {
+    "property1": null,
+    "property2": null
+  },
+  "reported_user": {
+    "property1": null,
+    "property2": null
+  },
+  "reason": "string",
+  "description": "string",
+  "status": "string",
+  "resolution_note": "string",
+  "resolved_by": {
+    "property1": null,
+    "property2": null
+  },
+  "created_at": "2019-08-24T14:15:22Z",
+  "resolved_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="auth_reports_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[ReportList](#schemareportlist)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
 </aside>
 
 <h1 id="neighborship-app-api-mentorship">Mentorship</h1>
@@ -6003,7 +7037,7 @@ bearerAuth
 
 ## GET /api/messages/conversations/{conversation_id}/
 
-<a id="opIdmessages_conversations_list_2"></a>
+<a id="opIdmessages_conversation_messages_list"></a>
 
 > Code samples
 
@@ -6151,7 +7185,7 @@ func main() {
 
 List messages in a private conversation.Supports pagination via `page` and `pageSize` query params.
 
-<h3 id="messages_conversations_list_2-parameters">Parameters</h3>
+<h3 id="messages_conversation_messages_list-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -6180,7 +7214,7 @@ List messages in a private conversation.Supports pagination via `page` and `page
 ]
 ```
 
-<h3 id="messages_conversations_list_2-responses">Responses</h3>
+<h3 id="messages_conversation_messages_list-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -6189,7 +7223,7 @@ List messages in a private conversation.Supports pagination via `page` and `page
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Access denied.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Conversation not found.|None|
 
-<h3 id="messages_conversations_list_2-responseschema">Response Schema</h3>
+<h3 id="messages_conversation_messages_list-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -7193,7 +8227,10 @@ Public listing of visible mentor profiles with optional search and filters. Supp
       "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
-      "location": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "show_initials_only": true,
       "skills": [
         "string"
@@ -8544,7 +9581,10 @@ Get authenticated user's own profile using canonical `/api/profiles/me/`.
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -8599,7 +9639,10 @@ const inputBody = '{
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -8747,7 +9790,10 @@ Partially update authenticated user's profile using `/api/profiles/me/`.
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -8762,7 +9808,9 @@ display_name: string
 bio: string
 picture_url: http://example.com
 title: string
-location: string
+location:
+  latitude: 0.1
+  longitude: 0.1
 is_visible: true
 show_initials_only: true
 skills:
@@ -8788,7 +9836,10 @@ skills:
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -11358,7 +12409,10 @@ username: string
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -11552,7 +12606,10 @@ Return the most popular visible mentor profiles, sorted by average rating descen
       "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
-      "location": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "show_initials_only": true,
       "skills": [
         "string"
@@ -11744,7 +12801,10 @@ Return the most recently created visible mentor profiles, sorted by creation dat
       "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
-      "location": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "show_initials_only": true,
       "skills": [
         "string"
@@ -13640,7 +14700,10 @@ List the profiles that have joined a given community tag, ordered by most recent
       "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
-      "location": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "show_initials_only": true,
       "skills": [
         "string"
@@ -13888,6 +14951,28 @@ bearerAuth, None
 |*anonymous*|accept|
 |*anonymous*|reject|
 
+<h2 id="tocS_AdminUserUpdate">AdminUserUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemaadminuserupdate"></a>
+<a id="schema_AdminUserUpdate"></a>
+<a id="tocSadminuserupdate"></a>
+<a id="tocsadminuserupdate"></a>
+
+```json
+{
+  "is_banned": true
+}
+
+```
+
+Serializer for admin user update (ban/unban).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|is_banned|boolean|true|none|none|
+
 <h2 id="tocS_AppUsageModeEnum">AppUsageModeEnum</h2>
 <!-- backwards compatibility -->
 <a id="schemaappusagemodeenum"></a>
@@ -13902,12 +14987,13 @@ bearerAuth, None
 
 * `MENTEE` - Mentee
 * `MENTOR` - Mentor
+* `ADMIN` - Admin
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
+|*anonymous*|string|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor<br>* `ADMIN` - Admin|
 
 #### Enumerated Values
 
@@ -13915,6 +15001,7 @@ bearerAuth, None
 |---|---|
 |*anonymous*|MENTEE|
 |*anonymous*|MENTOR|
+|*anonymous*|ADMIN|
 
 <h2 id="tocS_AuthProviderEnum">AuthProviderEnum</h2>
 <!-- backwards compatibility -->
@@ -15170,6 +16257,28 @@ only validates the presence of the ``id_token`` field.
 |---|---|
 |*anonymous*|desc|
 
+<h2 id="tocS_PatchedAdminUserUpdate">PatchedAdminUserUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedadminuserupdate"></a>
+<a id="schema_PatchedAdminUserUpdate"></a>
+<a id="tocSpatchedadminuserupdate"></a>
+<a id="tocspatchedadminuserupdate"></a>
+
+```json
+{
+  "is_banned": true
+}
+
+```
+
+Serializer for admin user update (ban/unban).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|is_banned|boolean|false|none|none|
+
 <h2 id="tocS_PatchedAvailabilitySlotWrite">PatchedAvailabilitySlotWrite</h2>
 <!-- backwards compatibility -->
 <a id="schemapatchedavailabilityslotwrite"></a>
@@ -15287,7 +16396,10 @@ Write serializer for partially updating a profile post.
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -15308,7 +16420,9 @@ Partial update serializer for authenticated user's profile.
 |bio|string|false|none|none|
 |picture_url|string(uri)|false|none|none|
 |title|string|false|none|none|
-|location|string¦null|false|none|none|
+|location|object¦null|false|none|none|
+|» latitude|number(float)|false|none|none|
+|» longitude|number(float)|false|none|none|
 |is_visible|boolean|false|none|none|
 |show_initials_only|boolean|false|none|none|
 |skills|[string]|false|none|none|
@@ -15335,6 +16449,30 @@ Dedicated serializer for updating only the username.
 |---|---|---|---|---|
 |username|string|false|none|none|
 
+<h2 id="tocS_PatchedReportResolve">PatchedReportResolve</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedreportresolve"></a>
+<a id="schema_PatchedReportResolve"></a>
+<a id="tocSpatchedreportresolve"></a>
+<a id="tocspatchedreportresolve"></a>
+
+```json
+{
+  "status": "IN_REVIEW",
+  "resolution_note": ""
+}
+
+```
+
+Serializer for admin to resolve/dismiss a report.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[ReportResolveStatusEnum](#schemareportresolvestatusenum)|false|none|* `IN_REVIEW` - IN_REVIEW<br>* `RESOLVED` - RESOLVED<br>* `DISMISSED` - DISMISSED|
+|resolution_note|string|false|none|none|
+
 <h2 id="tocS_PatchedUserAppUsageModeUpdate">PatchedUserAppUsageModeUpdate</h2>
 <!-- backwards compatibility -->
 <a id="schemapatcheduserappusagemodeupdate"></a>
@@ -15359,7 +16497,7 @@ oneOf
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[AppUsageModeEnum](#schemaappusagemodeenum)|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
+|» *anonymous*|[AppUsageModeEnum](#schemaappusagemodeenum)|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor<br>* `ADMIN` - Admin|
 
 xor
 
@@ -15539,7 +16677,10 @@ Paginated response wrapper for profile posts feed.
   "bio": "string",
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -15563,7 +16704,9 @@ Fallback read serializer for profile data (when app_usage_mode is not set).
 |bio|string|true|read-only|none|
 |picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
 |title|string|true|read-only|none|
-|location|string|true|read-only|none|
+|location|object¦null|true|read-only|none|
+|» latitude|number(float)|false|none|none|
+|» longitude|number(float)|false|none|none|
 |is_visible|boolean|true|read-only|none|
 |show_initials_only|boolean|true|read-only|none|
 |skills|[string]|true|read-only|none|
@@ -15621,7 +16764,10 @@ Compact profile representation for embedding in request/match responses.
       "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
-      "location": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "show_initials_only": true,
       "skills": [
         "string"
@@ -15661,7 +16807,10 @@ Paginated response wrapper for public mentor discovery.
   "hidden": true,
   "picture_url": "http://example.com",
   "title": "string",
-  "location": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "show_initials_only": true,
   "skills": [
     "string"
@@ -15690,7 +16839,9 @@ Notes:
 |hidden|boolean|true|read-only|none|
 |picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
 |title|string|true|read-only|none|
-|location|string|true|read-only|none|
+|location|object¦null|true|read-only|none|
+|» latitude|number(float)|false|none|none|
+|» longitude|number(float)|false|none|none|
 |show_initials_only|boolean|true|read-only|none|
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
@@ -15756,6 +16907,38 @@ Paginated response for public profile reviews endpoint.
 |pageSize|integer|true|none|none|
 |results|[[PublicProfileReview](#schemapublicprofilereview)]|true|none|[Public-facing text review payload for profile pages.]|
 
+<h2 id="tocS_ReasonEnum">ReasonEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemareasonenum"></a>
+<a id="schema_ReasonEnum"></a>
+<a id="tocSreasonenum"></a>
+<a id="tocsreasonenum"></a>
+
+```json
+"SPAM"
+
+```
+
+* `SPAM` - SPAM
+* `HARASSMENT` - HARASSMENT
+* `INAPPROPRIATE_CONTENT` - INAPPROPRIATE_CONTENT
+* `OTHER` - OTHER
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `SPAM` - SPAM<br>* `HARASSMENT` - HARASSMENT<br>* `INAPPROPRIATE_CONTENT` - INAPPROPRIATE_CONTENT<br>* `OTHER` - OTHER|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|SPAM|
+|*anonymous*|HARASSMENT|
+|*anonymous*|INAPPROPRIATE_CONTENT|
+|*anonymous*|OTHER|
+
 <h2 id="tocS_Register">Register</h2>
 <!-- backwards compatibility -->
 <a id="schemaregister"></a>
@@ -15779,6 +16962,118 @@ Paginated response for public profile reviews endpoint.
 |email|string(email)|true|none|none|
 |password|string|true|write-only|none|
 |confirm_password|string|true|write-only|none|
+
+<h2 id="tocS_ReportCreate">ReportCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemareportcreate"></a>
+<a id="schema_ReportCreate"></a>
+<a id="tocSreportcreate"></a>
+<a id="tocsreportcreate"></a>
+
+```json
+{
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
+}
+
+```
+
+Serializer for users to submit a report.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|reported_user_id|string(uuid)|false|none|none|
+|reported_username|string|false|none|none|
+|reason|[ReasonEnum](#schemareasonenum)|true|none|* `SPAM` - SPAM<br>* `HARASSMENT` - HARASSMENT<br>* `INAPPROPRIATE_CONTENT` - INAPPROPRIATE_CONTENT<br>* `OTHER` - OTHER|
+|description|string|false|none|none|
+|related_message_id|string(uuid)¦null|false|none|none|
+
+<h2 id="tocS_ReportList">ReportList</h2>
+<!-- backwards compatibility -->
+<a id="schemareportlist"></a>
+<a id="schema_ReportList"></a>
+<a id="tocSreportlist"></a>
+<a id="tocsreportlist"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "submitted_by": {
+    "property1": null,
+    "property2": null
+  },
+  "reported_user": {
+    "property1": null,
+    "property2": null
+  },
+  "reason": "string",
+  "description": "string",
+  "status": "string",
+  "resolution_note": "string",
+  "resolved_by": {
+    "property1": null,
+    "property2": null
+  },
+  "created_at": "2019-08-24T14:15:22Z",
+  "resolved_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Read-only serializer for listing reports.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|none|none|
+|submitted_by|object|true|read-only|none|
+|» **additionalProperties**|any|false|none|none|
+|reported_user|object|true|read-only|none|
+|» **additionalProperties**|any|false|none|none|
+|reason|string|true|none|none|
+|description|string|true|none|none|
+|status|string|true|none|none|
+|resolution_note|string|true|none|none|
+|resolved_by|object|true|read-only|none|
+|» **additionalProperties**|any|false|none|none|
+|created_at|string(date-time)|true|none|none|
+|resolved_at|string(date-time)|true|none|none|
+
+<h2 id="tocS_ReportResolveStatusEnum">ReportResolveStatusEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemareportresolvestatusenum"></a>
+<a id="schema_ReportResolveStatusEnum"></a>
+<a id="tocSreportresolvestatusenum"></a>
+<a id="tocsreportresolvestatusenum"></a>
+
+```json
+"IN_REVIEW"
+
+```
+
+* `IN_REVIEW` - IN_REVIEW
+* `RESOLVED` - RESOLVED
+* `DISMISSED` - DISMISSED
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `IN_REVIEW` - IN_REVIEW<br>* `RESOLVED` - RESOLVED<br>* `DISMISSED` - DISMISSED|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|IN_REVIEW|
+|*anonymous*|RESOLVED|
+|*anonymous*|DISMISSED|
 
 <h2 id="tocS_RescheduleSession">RescheduleSession</h2>
 <!-- backwards compatibility -->
@@ -15987,7 +17282,7 @@ Read serializer for skills.
 |picture_url|string|true|read-only|none|
 |role|[RoleEnum](#schemaroleenum)|true|read-only|* `GUEST` - Guest<br>* `USER` - User<br>* `ADMIN` - Admin|
 |auth_provider|[AuthProviderEnum](#schemaauthproviderenum)|true|read-only|* `LOCAL` - Local<br>* `GOOGLE` - Google|
-|app_usage_mode|[AppUsageModeEnum](#schemaappusagemodeenum)|true|read-only|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor|
+|app_usage_mode|[AppUsageModeEnum](#schemaappusagemodeenum)|true|read-only|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor<br>* `ADMIN` - Admin|
 |is_active|boolean|true|read-only|none|
 |is_email_verified|boolean|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|

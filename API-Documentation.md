@@ -13756,7 +13756,7 @@ Retrieve a community tag by ID, including member count and creator info.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|tag_id|path|string(uuid)|true|none|
+|tag_id|path|string|true|none|
 
 > Example responses
 
@@ -13963,7 +13963,7 @@ description: string
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|tag_id|path|string(uuid)|true|none|
+|tag_id|path|string|true|none|
 |body|body|[PatchedCommunityTagUpdate](#schemapatchedcommunitytagupdate)|false|none|
 
 > Example responses
@@ -14144,7 +14144,7 @@ Delete a community tag. Admins can delete any tag. Regular creators can only del
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|tag_id|path|string(uuid)|true|none|
+|tag_id|path|string|true|none|
 
 <h3 id="community_tags_delete-responses">Responses</h3>
 
@@ -14314,7 +14314,7 @@ Join a community tag. Authenticated users only.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|tag_id|path|string(uuid)|true|none|
+|tag_id|path|string|true|none|
 
 > Example responses
 
@@ -14497,7 +14497,7 @@ Leave a community tag. Authenticated users only.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|tag_id|path|string(uuid)|true|none|
+|tag_id|path|string|true|none|
 
 > Example responses
 
@@ -14680,7 +14680,7 @@ List the profiles that have joined a given community tag, ordered by most recent
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|tag_id|path|string(uuid)|true|none|
+|tag_id|path|string|true|none|
 
 > Example responses
 

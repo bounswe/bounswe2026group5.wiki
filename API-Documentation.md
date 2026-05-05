@@ -16,9 +16,8 @@ Neighborship App API Documentation
   - [GET /api/auth/admin/reports/](#opIdauth_admin_reports_retrieve)
   - [PATCH /api/auth/admin/reports/{report_id}/](#opIdauth_admin_reports_partial_update)
   - [GET /api/auth/admin/users/](#opIdauth_admin_users_retrieve)
-  - [PATCH /api/auth/admin/users/{user_id}/](#opIdauth_admin_users_partial_update)
-- [auth](#neighborship-app-api-auth)
   - [PUT /api/auth/admin/users/{user_id}/](#opIdauth_admin_users_update)
+  - [PATCH /api/auth/admin/users/{user_id}/](#opIdauth_admin_users_partial_update)
 - [Auth](#neighborship-app-api-auth)
   - [POST /api/auth/forgot-password/](#opIdauth_forgot_password_create)
   - [POST /api/auth/google/](#opIdauth_google_create)
@@ -94,6 +93,10 @@ Neighborship App API Documentation
   - [POST /api/profiles/tags/{tag_id}/join/](#opIdcommunity_tags_join)
   - [DELETE /api/profiles/tags/{tag_id}/leave/](#opIdcommunity_tags_leave)
   - [GET /api/profiles/tags/{tag_id}/members/](#opIdcommunity_tags_members_list)
+  - [GET /api/profiles/tags/{tag_id}/posts/](#opIdcommunity_tag_posts_list)
+  - [POST /api/profiles/tags/{tag_id}/posts/](#opIdcommunity_tag_posts_create)
+  - [PATCH /api/profiles/tags/{tag_id}/posts/{event_id}/](#opIdcommunity_tag_posts_update)
+  - [DELETE /api/profiles/tags/{tag_id}/posts/{event_id}/](#opIdcommunity_tag_posts_delete)
   - [GET /api/profiles/tags/popular/](#opIdcommunity_tags_popular)
 
 
@@ -635,6 +638,220 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## PUT /api/auth/admin/users/{user_id}/
+
+<a id="opIdauth_admin_users_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PUT /api/auth/admin/users/{user_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PUT /api/auth/admin/users/{user_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "is_banned": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/auth/admin/users/{user_id}/',
+{
+  method: 'PUT',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.put '/api/auth/admin/users/{user_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.put('/api/auth/admin/users/{user_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PUT','/api/auth/admin/users/{user_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/auth/admin/users/{user_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PUT");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PUT", "/api/auth/admin/users/{user_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Admin only: update a user's ban status.
+
+> Body parameter
+
+```json
+{
+  "is_banned": true
+}
+```
+
+```yaml
+is_banned: true
+
+```
+
+<h3 id="auth_admin_users_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|user_id|path|string(uuid)|true|none|
+|body|body|[AdminUserUpdate](#schemaadminuserupdate)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "email": "user@example.com",
+  "username": "string",
+  "display_name": "string",
+  "picture_url": "string",
+  "role": "GUEST",
+  "auth_provider": "LOCAL",
+  "app_usage_mode": "MENTEE",
+  "is_active": true,
+  "is_email_verified": true,
+  "created_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="auth_admin_users_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[UserResponse](#schemauserresponse)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|User not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## PATCH /api/auth/admin/users/{user_id}/
 
 <a id="opIdauth_admin_users_partial_update"></a>
@@ -843,206 +1060,6 @@ is_banned: true
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|User not found.|None|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-bearerAuth
-</aside>
-
-<h1 id="neighborship-app-api-auth">auth</h1>
-
-## PUT /api/auth/admin/users/{user_id}/
-
-<a id="opIdauth_admin_users_update"></a>
-
-> Code samples
-
-```shell
-# You can also use wget
-curl -X PUT /api/auth/admin/users/{user_id}/ \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H 'Authorization: Bearer {access-token}'
-
-```
-
-```http
-PUT /api/auth/admin/users/{user_id}/ HTTP/1.1
-
-Content-Type: application/json
-Accept: application/json
-
-```
-
-```javascript
-const inputBody = '{
-  "is_banned": true
-}';
-const headers = {
-  'Content-Type':'application/json',
-  'Accept':'application/json',
-  'Authorization':'Bearer {access-token}'
-};
-
-fetch('/api/auth/admin/users/{user_id}/',
-{
-  method: 'PUT',
-  body: inputBody,
-  headers: headers
-})
-.then(function(res) {
-    return res.json();
-}).then(function(body) {
-    console.log(body);
-});
-
-```
-
-```ruby
-require 'rest-client'
-require 'json'
-
-headers = {
-  'Content-Type' => 'application/json',
-  'Accept' => 'application/json',
-  'Authorization' => 'Bearer {access-token}'
-}
-
-result = RestClient.put '/api/auth/admin/users/{user_id}/',
-  params: {
-  }, headers: headers
-
-p JSON.parse(result)
-
-```
-
-```python
-import requests
-headers = {
-  'Content-Type': 'application/json',
-  'Accept': 'application/json',
-  'Authorization': 'Bearer {access-token}'
-}
-
-r = requests.put('/api/auth/admin/users/{user_id}/', headers = headers)
-
-print(r.json())
-
-```
-
-```php
-<?php
-
-require 'vendor/autoload.php';
-
-$headers = array(
-    'Content-Type' => 'application/json',
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer {access-token}',
-);
-
-$client = new \GuzzleHttp\Client();
-
-// Define array of request body.
-$request_body = array();
-
-try {
-    $response = $client->request('PUT','/api/auth/admin/users/{user_id}/', array(
-        'headers' => $headers,
-        'json' => $request_body,
-       )
-    );
-    print_r($response->getBody()->getContents());
- }
- catch (\GuzzleHttp\Exception\BadResponseException $e) {
-    // handle exception or api errors.
-    print_r($e->getMessage());
- }
-
- // ...
-
-```
-
-```java
-URL obj = new URL("/api/auth/admin/users/{user_id}/");
-HttpURLConnection con = (HttpURLConnection) obj.openConnection();
-con.setRequestMethod("PUT");
-int responseCode = con.getResponseCode();
-BufferedReader in = new BufferedReader(
-    new InputStreamReader(con.getInputStream()));
-String inputLine;
-StringBuffer response = new StringBuffer();
-while ((inputLine = in.readLine()) != null) {
-    response.append(inputLine);
-}
-in.close();
-System.out.println(response.toString());
-
-```
-
-```go
-package main
-
-import (
-       "bytes"
-       "net/http"
-)
-
-func main() {
-
-    headers := map[string][]string{
-        "Content-Type": []string{"application/json"},
-        "Accept": []string{"application/json"},
-        "Authorization": []string{"Bearer {access-token}"},
-    }
-
-    data := bytes.NewBuffer([]byte{jsonReq})
-    req, err := http.NewRequest("PUT", "/api/auth/admin/users/{user_id}/", data)
-    req.Header = headers
-
-    client := &http.Client{}
-    resp, err := client.Do(req)
-    // ...
-}
-
-```
-
-
-> Body parameter
-
-```json
-{
-  "is_banned": true
-}
-```
-
-```yaml
-is_banned: true
-
-```
-
-<h3 id="auth_admin_users_update-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|user_id|path|string(uuid)|true|none|
-|body|body|[AdminUserUpdate](#schemaadminuserupdate)|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "is_banned": true
-}
-```
-
-<h3 id="auth_admin_users_update-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[AdminUserUpdate](#schemaadminuserupdate)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9001,7 +9018,7 @@ func main() {
 ```
 
 
-Return profile posts for a username. Includes both PrP posts authored by the profile and MCTE events authored by the profile where `show_on_profile=true`. If profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker.
+Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. Each result includes a `community_id` field: populated with the community tag UUID for CoP posts (use it to link to `GET /api/profiles/tags/{community_id}/` or `GET /api/profiles/tags/{community_id}/posts/`), and `null` for PrP and MCTE.
 
 <h3 id="profiles_posts_retrieve-parameters">Parameters</h3>
 
@@ -9017,6 +9034,7 @@ Return profile posts for a username. Includes both PrP posts authored by the pro
 
 |Parameter|Value|
 |---|---|
+|category|CoP|
 |category|MCTE|
 |category|PrP|
 |event_type|achievement|
@@ -9044,6 +9062,7 @@ Return profile posts for a username. Includes both PrP posts authored by the pro
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
       "show_on_profile": true,
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
       "actor_role": "string",
       "author": {
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -11627,6 +11646,7 @@ timestamp: 2019-08-24T14:15:22Z
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "actor_role": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -11853,6 +11873,7 @@ media_url: http://example.com
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "actor_role": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -14728,6 +14749,846 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
+## GET /api/profiles/tags/{tag_id}/posts/
+
+<a id="opIdcommunity_tag_posts_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/posts/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/posts/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/posts/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/posts/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/posts/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/posts/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/posts/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/posts/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List community posts for a tag, ordered newest-first. Authenticated users can view all non-deleted posts. Supports filtering by `event_type`. Pagination via `offset` and `limit`.
+
+<h3 id="community_tag_posts_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_type|query|string|false|Filter by event type.|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+|tag_id|path|string(uuid)|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|event_type|achievement|
+|event_type|progress|
+|event_type|social|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "source_id": "string",
+      "category": "string",
+      "event_type": "string",
+      "content": "string",
+      "media_url": "http://example.com",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "http://example.com",
+        "title": "string"
+      }
+    }
+  ]
+}
+```
+
+<h3 id="community_tag_posts_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[CommunityPostFeed](#schemacommunitypostfeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/tags/{tag_id}/posts/
+
+<a id="opIdcommunity_tag_posts_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/tags/{tag_id}/posts/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/tags/{tag_id}/posts/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "show_on_profile": false,
+  "timestamp": "2019-08-24T14:15:22Z"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/posts/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/tags/{tag_id}/posts/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/tags/{tag_id}/posts/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/tags/{tag_id}/posts/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/posts/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/tags/{tag_id}/posts/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Create a community post (CoP) in a tag. Requester must be a member. `show_on_profile` defaults to `false`; set to `true` to also display this post on the author's profile feed. `timestamp` is optional; defaults to creation time.
+
+> Body parameter
+
+```json
+{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "show_on_profile": false,
+  "timestamp": "2019-08-24T14:15:22Z"
+}
+```
+
+```yaml
+event_type: achievement
+content: string
+media_url: http://example.com
+show_on_profile: false
+timestamp: 2019-08-24T14:15:22Z
+
+```
+
+<h3 id="community_tag_posts_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|body|body|[CoPCreate](#schemacopcreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "category": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  }
+}
+```
+
+<h3 id="community_tag_posts_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[CommunityPost](#schemacommunitypost)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Not a member of this community.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/profiles/tags/{tag_id}/posts/{event_id}/
+
+<a id="opIdcommunity_tag_posts_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/tags/{tag_id}/posts/{event_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/tags/{tag_id}/posts/{event_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "content": "string",
+  "event_type": "achievement",
+  "media_url": "http://example.com",
+  "show_on_profile": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/posts/{event_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/tags/{tag_id}/posts/{event_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/tags/{tag_id}/posts/{event_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/tags/{tag_id}/posts/{event_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/posts/{event_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/tags/{tag_id}/posts/{event_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Partially update a community post. Only the original author can edit. Editable fields: `content`, `event_type`, `media_url`, `show_on_profile`.
+
+> Body parameter
+
+```json
+{
+  "content": "string",
+  "event_type": "achievement",
+  "media_url": "http://example.com",
+  "show_on_profile": true
+}
+```
+
+```yaml
+content: string
+event_type: achievement
+media_url: http://example.com
+show_on_profile: true
+
+```
+
+<h3 id="community_tag_posts_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_id|path|string(uuid)|true|none|
+|tag_id|path|string(uuid)|true|none|
+|body|body|[PatchedCoPUpdate](#schemapatchedcopupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "category": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  }
+}
+```
+
+<h3 id="community_tag_posts_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[CommunityPost](#schemacommunitypost)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Post not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/tags/{tag_id}/posts/{event_id}/
+
+<a id="opIdcommunity_tag_posts_delete"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/tags/{tag_id}/posts/{event_id}/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/tags/{tag_id}/posts/{event_id}/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/posts/{event_id}/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/tags/{tag_id}/posts/{event_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/tags/{tag_id}/posts/{event_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/tags/{tag_id}/posts/{event_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/posts/{event_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/tags/{tag_id}/posts/{event_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Soft-delete a community post. Only the original author can delete.
+
+<h3 id="community_tag_posts_delete-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|event_id|path|string(uuid)|true|none|
+|tag_id|path|string(uuid)|true|none|
+
+<h3 id="community_tag_posts_delete-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Post deleted.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Post not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## GET /api/profiles/tags/popular/
 
 <a id="opIdcommunity_tags_popular"></a>
@@ -15232,6 +16093,135 @@ Refresh serializer that blocks token refresh for banned users.
 |---|---|
 |*anonymous*|MENTOR|
 |*anonymous*|MENTEE|
+
+<h2 id="tocS_CoPCreate">CoPCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemacopcreate"></a>
+<a id="schema_CoPCreate"></a>
+<a id="tocScopcreate"></a>
+<a id="tocscopcreate"></a>
+
+```json
+{
+  "event_type": "achievement",
+  "content": "string",
+  "media_url": "http://example.com",
+  "show_on_profile": false,
+  "timestamp": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Write serializer for creating a community post (CoP).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
+|content|string|true|none|none|
+|media_url|string(uri)¦null|false|none|none|
+|show_on_profile|boolean|false|none|none|
+|timestamp|string(date-time)¦null|false|none|none|
+
+<h2 id="tocS_CommunityPost">CommunityPost</h2>
+<!-- backwards compatibility -->
+<a id="schemacommunitypost"></a>
+<a id="schema_CommunityPost"></a>
+<a id="tocScommunitypost"></a>
+<a id="tocscommunitypost"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "source_id": "string",
+  "category": "string",
+  "event_type": "string",
+  "content": "string",
+  "media_url": "http://example.com",
+  "timestamp": "2019-08-24T14:15:22Z",
+  "created_at": "2019-08-24T14:15:22Z",
+  "last_edited": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "http://example.com",
+    "title": "string"
+  }
+}
+
+```
+
+Read serializer for community feed items (CoP).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|source_id|string|true|read-only|none|
+|category|string|true|read-only|none|
+|event_type|string|true|read-only|none|
+|content|string|true|read-only|none|
+|media_url|string(uri)¦null|true|read-only|none|
+|timestamp|string(date-time)|true|read-only|none|
+|created_at|string(date-time)|true|read-only|none|
+|last_edited|string(date-time)¦null|true|read-only|none|
+|show_on_profile|boolean|true|read-only|none|
+|community_id|string(uuid)|true|read-only|none|
+|author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
+
+<h2 id="tocS_CommunityPostFeed">CommunityPostFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemacommunitypostfeed"></a>
+<a id="schema_CommunityPostFeed"></a>
+<a id="tocScommunitypostfeed"></a>
+<a id="tocscommunitypostfeed"></a>
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "source_id": "string",
+      "category": "string",
+      "event_type": "string",
+      "content": "string",
+      "media_url": "http://example.com",
+      "timestamp": "2019-08-24T14:15:22Z",
+      "created_at": "2019-08-24T14:15:22Z",
+      "last_edited": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "http://example.com",
+        "title": "string"
+      }
+    }
+  ]
+}
+
+```
+
+Paginated response wrapper for community posts feed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[CommunityPost](#schemacommunitypost)]|true|read-only|[Read serializer for community feed items (CoP).]|
 
 <h2 id="tocS_CommunityTagCreate">CommunityTagCreate</h2>
 <!-- backwards compatibility -->
@@ -16305,6 +17295,34 @@ Create/update serializer for mentor availability slots.
 |startTime|string(time)|false|none|none|
 |endTime|string(time)|false|none|none|
 
+<h2 id="tocS_PatchedCoPUpdate">PatchedCoPUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedcopupdate"></a>
+<a id="schema_PatchedCoPUpdate"></a>
+<a id="tocSpatchedcopupdate"></a>
+<a id="tocspatchedcopupdate"></a>
+
+```json
+{
+  "content": "string",
+  "event_type": "achievement",
+  "media_url": "http://example.com",
+  "show_on_profile": true
+}
+
+```
+
+Write serializer for partially updating a community post.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|content|string|false|none|none|
+|event_type|[EventTypeEnum](#schemaeventtypeenum)|false|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
+|media_url|string(uri)¦null|false|none|none|
+|show_on_profile|boolean|false|none|none|
+
 <h2 id="tocS_PatchedCommunityTagUpdate">PatchedCommunityTagUpdate</h2>
 <!-- backwards compatibility -->
 <a id="schemapatchedcommunitytagupdate"></a>
@@ -16552,6 +17570,7 @@ Write serializer for creating a profile post (PrP).
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "actor_role": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -16564,7 +17583,11 @@ Write serializer for creating a profile post (PrP).
 
 ```
 
-Read serializer for profile feed items (PrP + visible MCTE).
+Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).
+
+``community_id`` is populated only for CoP posts and is ``null`` for PrP and MCTE.
+Clients can use it to navigate to ``/api/profiles/tags/{community_id}/`` or link
+to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
 
 ### Properties
 
@@ -16580,6 +17603,7 @@ Read serializer for profile feed items (PrP + visible MCTE).
 |created_at|string(date-time)|true|read-only|none|
 |last_edited|string(date-time)¦null|true|read-only|none|
 |show_on_profile|boolean|true|read-only|none|
+|community_id|string(uuid)¦null|true|read-only|none|
 |actor_role|string|true|read-only|none|
 |author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
 
@@ -16637,6 +17661,7 @@ Compact profile representation for profile post responses.
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
       "show_on_profile": true,
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
       "actor_role": "string",
       "author": {
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -16660,7 +17685,7 @@ Paginated response wrapper for profile posts feed.
 |count|integer|true|read-only|none|
 |offset|integer|true|read-only|none|
 |limit|integer|true|read-only|none|
-|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP + visible MCTE).]|
+|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id`` is populated only for CoP posts and is ``null`` for PrP and MCTE.<br>Clients can use it to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
 
 <h2 id="tocS_ProfileResponse">ProfileResponse</h2>
 <!-- backwards compatibility -->

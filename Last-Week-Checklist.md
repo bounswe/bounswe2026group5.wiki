@@ -1,7 +1,7 @@
 ## General Information
 
 | Date | Location | Release Target |
-| :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- |
 | May 5, 2026 | WhatsApp | **May 12, 2026** |
 
 **Upcoming Deadlines:**

@@ -45,6 +45,7 @@
   <li><a href="Weekly-Meeting-9">Weekly Meeting 9 (15/04/2026)</a></li>
   <li><a href="Weekly-Meeting-10">Weekly Meeting 10 (22/04/2026)</a></li>
   <li><a href="Weekly-Meeting-11">Weekly Meeting 11 (29/04/2026)</a></li>
+  <li><a href="Weekly-Meeting-12">Weekly Meeting 12 (06/05/2026)</a></li>
 </ul>
 
 <h2><b>Customer Meetings</b></h2>

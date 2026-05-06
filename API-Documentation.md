@@ -2288,7 +2288,11 @@ Accept: application/json
 const inputBody = '{
   "email": "user@example.com",
   "password": "stringst",
-  "confirm_password": "string"
+  "confirm_password": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  }
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -2428,7 +2432,11 @@ Register a new local user account and return JWT tokens.
 {
   "email": "user@example.com",
   "password": "stringst",
-  "confirm_password": "string"
+  "confirm_password": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  }
 }
 ```
 
@@ -2436,6 +2444,9 @@ Register a new local user account and return JWT tokens.
 email: user@example.com
 password: stringst
 confirm_password: string
+location:
+  latitude: 0.1
+  longitude: 0.1
 
 ```
 
@@ -8224,7 +8235,20 @@ func main() {
 ```
 
 
-Public listing of visible mentor profiles with optional search and filters. Supports pagination via `page` and `pageSize` query params.
+Public listing of visible mentor profiles with optional search and filters. Supports pagination via `page` and `pageSize` query params. If `lat` and `lng` are provided without `distanceKm`, a default radius of 15km is applied.
+
+<h3 id="profiles_public_mentor_search-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|distanceKm|query|number(float)|false|Radius in km (default 15.0 if lat/lng provided).|
+|lat|query|number(float)|false|Latitude for distance filtering.|
+|lng|query|number(float)|false|Longitude for distance filtering.|
+|page|query|integer|false|Page number (default 1).|
+|pageSize|query|integer|false|Results per page (default 6, max 50).|
+|q|query|string|false|Search by name, title, bio, or skills.|
+|skill|query|string|false|Filter by specific skill (comma-separated).|
+|tag|query|string|false|Filter by community tag slug or name (comma-separated).|
 
 > Example responses
 
@@ -8253,7 +8277,8 @@ Public listing of visible mentor profiles with optional search and filters. Supp
         "string"
       ],
       "average_rating": "string",
-      "total_mentee_count": 0
+      "total_mentee_count": 0,
+      "distance_km": 0.1
     }
   ]
 }
@@ -9662,6 +9687,7 @@ const inputBody = '{
     "latitude": 0.1,
     "longitude": 0.1
   },
+  "share_precise_location": true,
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -9813,6 +9839,7 @@ Partially update authenticated user's profile using `/api/profiles/me/`.
     "latitude": 0.1,
     "longitude": 0.1
   },
+  "share_precise_location": true,
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -9830,6 +9857,7 @@ title: string
 location:
   latitude: 0.1
   longitude: 0.1
+share_precise_location: true
 is_visible: true
 show_initials_only: true
 skills:
@@ -12636,7 +12664,8 @@ Return the most popular visible mentor profiles, sorted by average rating descen
         "string"
       ],
       "average_rating": "string",
-      "total_mentee_count": 0
+      "total_mentee_count": 0,
+      "distance_km": 0.1
     }
   ]
 }
@@ -12831,7 +12860,8 @@ Return the most recently created visible mentor profiles, sorted by creation dat
         "string"
       ],
       "average_rating": "string",
-      "total_mentee_count": 0
+      "total_mentee_count": 0,
+      "distance_km": 0.1
     }
   ]
 }
@@ -13196,6 +13226,10 @@ List community tags the authenticated user has joined.
     "name": "string",
     "slug": "string",
     "description": "string",
+    "location": {
+      "latitude": 0.1,
+      "longitude": 0.1
+    },
     "member_count": 0,
     "created_at": "2019-08-24T14:15:22Z"
   }
@@ -13221,6 +13255,9 @@ Status Code **200**
 |» name|string|true|read-only|none|
 |» slug|string|true|read-only|none|
 |» description|string|true|read-only|none|
+|» location|object¦null|true|read-only|none|
+|»» latitude|number(float)|false|none|none|
+|»» longitude|number(float)|false|none|none|
 |» member_count|integer|true|read-only|none|
 |» created_at|string(date-time)|true|read-only|none|
 
@@ -13394,6 +13431,10 @@ List all community tags, ordered by name. Supports search via `q` query param an
       "name": "string",
       "slug": "string",
       "description": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "member_count": 0,
       "created_at": "2019-08-24T14:15:22Z"
     }
@@ -13603,6 +13644,10 @@ description: ""
   "name": "string",
   "slug": "string",
   "description": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "member_count": 0,
   "created_by_username": "string",
   "is_member": true,
@@ -13789,6 +13834,10 @@ Retrieve a community tag by ID, including member count and creator info.
   "name": "string",
   "slug": "string",
   "description": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "member_count": 0,
   "created_by_username": "string",
   "is_member": true,
@@ -13997,6 +14046,10 @@ description: string
   "name": "string",
   "slug": "string",
   "description": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "member_count": 0,
   "created_by_username": "string",
   "is_member": true,
@@ -14730,7 +14783,8 @@ List the profiles that have joined a given community tag, ordered by most recent
         "string"
       ],
       "average_rating": "string",
-      "total_mentee_count": 0
+      "total_mentee_count": 0,
+      "distance_km": 0.1
     }
   ]
 }
@@ -15750,6 +15804,10 @@ List the top community tags by member count. Supports `limit` (default 10, cappe
     "name": "string",
     "slug": "string",
     "description": "string",
+    "location": {
+      "latitude": 0.1,
+      "longitude": 0.1
+    },
     "member_count": 0,
     "created_at": "2019-08-24T14:15:22Z"
   }
@@ -15774,6 +15832,9 @@ Status Code **200**
 |» name|string|true|read-only|none|
 |» slug|string|true|read-only|none|
 |» description|string|true|read-only|none|
+|» location|object¦null|true|read-only|none|
+|»» latitude|number(float)|false|none|none|
+|»» longitude|number(float)|false|none|none|
 |» member_count|integer|true|read-only|none|
 |» created_at|string(date-time)|true|read-only|none|
 
@@ -16260,6 +16321,10 @@ Write serializer for creating a new community tag.
   "name": "string",
   "slug": "string",
   "description": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "member_count": 0,
   "created_by_username": "string",
   "is_member": true,
@@ -16278,6 +16343,9 @@ Read serializer for community tag detail, includes creator info.
 |name|string|true|read-only|none|
 |slug|string|true|read-only|none|
 |description|string|true|read-only|none|
+|location|object¦null|true|read-only|none|
+|» latitude|number(float)|false|none|none|
+|» longitude|number(float)|false|none|none|
 |member_count|integer|true|read-only|none|
 |created_by_username|string|true|read-only|none|
 |is_member|boolean|true|read-only|none|
@@ -16296,6 +16364,10 @@ Read serializer for community tag detail, includes creator info.
   "name": "string",
   "slug": "string",
   "description": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  },
   "member_count": 0,
   "created_at": "2019-08-24T14:15:22Z"
 }
@@ -16312,6 +16384,9 @@ Read serializer for community tag list items.
 |name|string|true|read-only|none|
 |slug|string|true|read-only|none|
 |description|string|true|read-only|none|
+|location|object¦null|true|read-only|none|
+|» latitude|number(float)|false|none|none|
+|» longitude|number(float)|false|none|none|
 |member_count|integer|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
 
@@ -16333,6 +16408,10 @@ Read serializer for community tag list items.
       "name": "string",
       "slug": "string",
       "description": "string",
+      "location": {
+        "latitude": 0.1,
+        "longitude": 0.1
+      },
       "member_count": 0,
       "created_at": "2019-08-24T14:15:22Z"
     }
@@ -17418,6 +17497,7 @@ Write serializer for partially updating a profile post.
     "latitude": 0.1,
     "longitude": 0.1
   },
+  "share_precise_location": true,
   "is_visible": true,
   "show_initials_only": true,
   "skills": [
@@ -17441,6 +17521,7 @@ Partial update serializer for authenticated user's profile.
 |location|object¦null|false|none|none|
 |» latitude|number(float)|false|none|none|
 |» longitude|number(float)|false|none|none|
+|share_precise_location|boolean|false|none|none|
 |is_visible|boolean|false|none|none|
 |show_initials_only|boolean|false|none|none|
 |skills|[string]|false|none|none|
@@ -17798,7 +17879,8 @@ Compact profile representation for embedding in request/match responses.
         "string"
       ],
       "average_rating": "string",
-      "total_mentee_count": 0
+      "total_mentee_count": 0,
+      "distance_km": 0.1
     }
   ]
 }
@@ -17841,7 +17923,8 @@ Paginated response wrapper for public mentor discovery.
     "string"
   ],
   "average_rating": "string",
-  "total_mentee_count": 0
+  "total_mentee_count": 0,
+  "distance_km": 0.1
 }
 
 ```
@@ -17871,6 +17954,7 @@ Notes:
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
+|distance_km|number(float)|true|read-only|Return distance annotated by the view.|
 
 <h2 id="tocS_PublicProfileReview">PublicProfileReview</h2>
 <!-- backwards compatibility -->
@@ -17975,7 +18059,11 @@ Paginated response for public profile reviews endpoint.
 {
   "email": "user@example.com",
   "password": "stringst",
-  "confirm_password": "string"
+  "confirm_password": "string",
+  "location": {
+    "latitude": 0.1,
+    "longitude": 0.1
+  }
 }
 
 ```
@@ -17987,6 +18075,9 @@ Paginated response for public profile reviews endpoint.
 |email|string(email)|true|none|none|
 |password|string|true|write-only|none|
 |confirm_password|string|true|write-only|none|
+|location|object¦null|false|write-only|none|
+|» latitude|number(float)|false|none|none|
+|» longitude|number(float)|false|none|none|
 
 <h2 id="tocS_ReportCreate">ReportCreate</h2>
 <!-- backwards compatibility -->

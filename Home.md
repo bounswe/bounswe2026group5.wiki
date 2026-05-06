@@ -104,6 +104,7 @@ The platform bridges the gap between university campuses and local communities b
 | 15/04/2026 | [Weekly Meeting 9](Weekly-Meeting-9) |
 | 22/04/2026 | [Weekly Meeting 10](Weekly-Meeting-10) |
 | 29/04/2026 | [Weekly Meeting 11](Weekly-Meeting-11) |
+| 06/05/2026 | [Weekly Meeting 12](Weekly-Meeting-12) |
 
 ## Customer Meetings
 | Date | Meeting Link |

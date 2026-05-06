@@ -9044,7 +9044,7 @@ func main() {
 ```
 
 
-Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. For CoP posts, `community_id`, `community_name`, and `tagged_users` are returned; `community_name` is resolved from the live community and falls back to the snapshotted payload value if the community has been deleted. `tagged_users` is a list of `{user_id, username}` objects; usernames are snapshots captured at tag-time and fall back to the stored snapshot if a user was deleted. For MCTE posts, `mentorship_partner` is resolved from the active mentorship relation and is `null` for PrP and CoP. Deleting a mentorship cascades to its timeline events, so deleted mentorship events are not included in this feed.
+Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. For CoP posts, `community_id`, `community_name`, `community_slug`, and `tagged_users` are returned; `community_name` and `community_slug` are resolved from the live community and fall back to snapshotted payload values if the community has been deleted. `tagged_users` is a list of `{user_id, username}` objects; usernames are snapshots captured at tag-time and fall back to the stored snapshot if a user was deleted. For MCTE posts, `mentorship_partner` is resolved from the active mentorship relation and is `null` for PrP and CoP. Deleting a mentorship cascades to its timeline events, so deleted mentorship events are not included in this feed.
 
 <h3 id="profiles_posts_retrieve-parameters">Parameters</h3>
 
@@ -9090,6 +9090,7 @@ Return profile posts for a username. Includes PrP posts authored by the profile,
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
       "community_name": "string",
+      "community_slug": "string",
       "tagged_users": [
         {
           "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
@@ -11685,6 +11686,7 @@ timestamp: 2019-08-24T14:15:22Z
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "community_name": "string",
+  "community_slug": "string",
   "tagged_users": [
     {
       "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
@@ -11920,6 +11922,7 @@ media_url: http://example.com
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "community_name": "string",
+  "community_slug": "string",
   "tagged_users": [
     {
       "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
@@ -15017,6 +15020,7 @@ List community posts for a tag, ordered newest-first. Authenticated users can vi
       "last_edited": "2019-08-24T14:15:22Z",
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_slug": "string",
       "author": {
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "username": "string",
@@ -15267,6 +15271,7 @@ tagged_users:
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_slug": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
@@ -15518,6 +15523,7 @@ tagged_users:
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_slug": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
@@ -16462,6 +16468,7 @@ Write serializer for creating a community post (CoP).
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_slug": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
@@ -16496,6 +16503,7 @@ Read serializer for community feed items (CoP).
 |last_edited|string(date-time)¦null|true|read-only|none|
 |show_on_profile|boolean|true|read-only|none|
 |community_id|string(uuid)|true|read-only|none|
+|community_slug|string¦null|true|read-only|none|
 |author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
 |tagged_users|[object]|true|read-only|Extract and return tagged users from payload.<br><br>Returns only user_id and username fields for each tagged user.|
 |» **additionalProperties**|string|false|none|none|
@@ -16525,6 +16533,7 @@ Read serializer for community feed items (CoP).
       "last_edited": "2019-08-24T14:15:22Z",
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_slug": "string",
       "author": {
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "username": "string",
@@ -17928,6 +17937,7 @@ Write serializer for creating a profile post (PrP).
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "community_name": "string",
+  "community_slug": "string",
   "tagged_users": [
     {
       "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
@@ -17949,9 +17959,10 @@ Write serializer for creating a profile post (PrP).
 
 Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).
 
-``community_id``, ``community_name``, and ``tagged_users`` are populated only for
-CoP posts. ``community_name`` is fetched live; if the community has been deleted it
-falls back to the name snapshotted in ``payload`` at creation time. ``tagged_users``
+``community_id``, ``community_name``, ``community_slug``, and ``tagged_users`` are
+populated only for CoP posts. ``community_name`` and ``community_slug`` are fetched
+live; if the community has been deleted they fall back to snapshotted values in
+``payload`` at creation time. ``tagged_users``
 is a list of ``{user_id, username}`` dicts; usernames are snapshots captured at
 tag-time and fall back to the stored snapshot if a user was later deleted.
 ``mentorship_partner`` is populated only for MCTE posts and contains the username of
@@ -17975,6 +17986,7 @@ to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
 |show_on_profile|boolean|true|read-only|none|
 |community_id|string(uuid)¦null|true|read-only|none|
 |community_name|string¦null|true|read-only|none|
+|community_slug|string¦null|true|read-only|none|
 |tagged_users|[object]¦null|true|read-only|none|
 |» user_id|string(uuid)|false|none|none|
 |» username|string|false|none|none|
@@ -18038,6 +18050,7 @@ Compact profile representation for profile post responses.
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
       "community_name": "string",
+      "community_slug": "string",
       "tagged_users": [
         {
           "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
@@ -18068,7 +18081,7 @@ Paginated response wrapper for profile posts feed.
 |count|integer|true|read-only|none|
 |offset|integer|true|read-only|none|
 |limit|integer|true|read-only|none|
-|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id``, ``community_name``, and ``tagged_users`` are populated only for<br>CoP posts. ``community_name`` is fetched live; if the community has been deleted it<br>falls back to the name snapshotted in ``payload`` at creation time. ``tagged_users``<br>is a list of ``{user_id, username}`` dicts; usernames are snapshots captured at<br>tag-time and fall back to the stored snapshot if a user was later deleted.<br>``mentorship_partner`` is populated only for MCTE posts and contains the username of<br>the mentorship partner (mentor or mentee, depending on the author's role).<br>Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
+|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id``, ``community_name``, ``community_slug``, and ``tagged_users`` are<br>populated only for CoP posts. ``community_name`` and ``community_slug`` are fetched<br>live; if the community has been deleted they fall back to snapshotted values in<br>``payload`` at creation time. ``tagged_users``<br>is a list of ``{user_id, username}`` dicts; usernames are snapshots captured at<br>tag-time and fall back to the stored snapshot if a user was later deleted.<br>``mentorship_partner`` is populated only for MCTE posts and contains the username of<br>the mentorship partner (mentor or mentee, depending on the author's role).<br>Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
 
 <h2 id="tocS_ProfileResponse">ProfileResponse</h2>
 <!-- backwards compatibility -->

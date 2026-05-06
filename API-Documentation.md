@@ -97,6 +97,7 @@ Neighborship App API Documentation
   - [POST /api/profiles/tags/{tag_id}/posts/](#opIdcommunity_tag_posts_create)
   - [PATCH /api/profiles/tags/{tag_id}/posts/{event_id}/](#opIdcommunity_tag_posts_update)
   - [DELETE /api/profiles/tags/{tag_id}/posts/{event_id}/](#opIdcommunity_tag_posts_delete)
+  - [GET /api/profiles/tags/{tag_id}/taggable-users/](#opIdcommunity_tag_taggable_users_list)
   - [GET /api/profiles/tags/popular/](#opIdcommunity_tags_popular)
 
 
@@ -9043,7 +9044,7 @@ func main() {
 ```
 
 
-Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. For CoP posts, `community_id` and `community_name` are returned; `community_name` is resolved from the live community and falls back to the snapshotted payload value if the community has been deleted. For MCTE posts, `mentorship_partner` is resolved from the active mentorship relation and is `null` for PrP and CoP. Deleting a mentorship cascades to its timeline events, so deleted mentorship events are not included in this feed.
+Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. For CoP posts, `community_id`, `community_name`, and `tagged_users` are returned; `community_name` is resolved from the live community and falls back to the snapshotted payload value if the community has been deleted. `tagged_users` is a list of `{user_id, username}` objects; usernames are snapshots captured at tag-time and fall back to the stored snapshot if a user was deleted. For MCTE posts, `mentorship_partner` is resolved from the active mentorship relation and is `null` for PrP and CoP. Deleting a mentorship cascades to its timeline events, so deleted mentorship events are not included in this feed.
 
 <h3 id="profiles_posts_retrieve-parameters">Parameters</h3>
 
@@ -9089,6 +9090,12 @@ Return profile posts for a username. Includes PrP posts authored by the profile,
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
       "community_name": "string",
+      "tagged_users": [
+        {
+          "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
+          "username": "string"
+        }
+      ],
       "actor_role": "string",
       "mentorship_partner": "string",
       "author": {
@@ -11678,6 +11685,12 @@ timestamp: 2019-08-24T14:15:22Z
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "community_name": "string",
+  "tagged_users": [
+    {
+      "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
+      "username": "string"
+    }
+  ],
   "actor_role": "string",
   "mentorship_partner": "string",
   "author": {
@@ -11907,6 +11920,12 @@ media_url: http://example.com
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "community_name": "string",
+  "tagged_users": [
+    {
+      "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
+      "username": "string"
+    }
+  ],
   "actor_role": "string",
   "mentorship_partner": "string",
   "author": {
@@ -14957,7 +14976,7 @@ func main() {
 ```
 
 
-List community posts for a tag, ordered newest-first. Authenticated users can view all non-deleted posts. Supports filtering by `event_type`. Pagination via `offset` and `limit`.
+List community posts for a tag, ordered newest-first. Authenticated users can view all non-deleted posts. Supports filtering by `event_type`. Pagination via `offset` and `limit`. Each post includes a `tagged_users` array with `user_id` and `username` for any users tagged in that post.
 
 <h3 id="community_tag_posts_list-parameters">Parameters</h3>
 
@@ -15004,7 +15023,13 @@ List community posts for a tag, ordered newest-first. Authenticated users can vi
         "display_name": "string",
         "picture_url": "http://example.com",
         "title": "string"
-      }
+      },
+      "tagged_users": [
+        {
+          "property1": "string",
+          "property2": "string"
+        }
+      ]
     }
   ]
 }
@@ -15053,7 +15078,10 @@ const inputBody = '{
   "content": "string",
   "media_url": "http://example.com",
   "show_on_profile": false,
-  "timestamp": "2019-08-24T14:15:22Z"
+  "timestamp": "2019-08-24T14:15:22Z",
+  "tagged_users": [
+    "string"
+  ]
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -15185,7 +15213,9 @@ func main() {
 ```
 
 
-Create a community post (CoP) in a tag. Requester must be a member. `show_on_profile` defaults to `false`; set to `true` to also display this post on the author's profile feed. `timestamp` is optional; defaults to creation time.
+Create a community post (CoP) in a tag. Requester must be a member. `show_on_profile` defaults to `false`; set to `true` to also display this post on the author's profile feed. `timestamp` is optional; defaults to creation time. 
+
+**User Tagging** — optional `tagged_users` field accepts a list of usernames (up to `COP_MAX_TAGS`, currently 5). Only the author's active mentorship connections (bidirectional) and members of this community may be tagged. The author may not tag themselves. The response includes a `tagged_users` array with `user_id` and `username` for each tagged user (username captured as a snapshot at creation time).
 
 > Body parameter
 
@@ -15195,7 +15225,10 @@ Create a community post (CoP) in a tag. Requester must be a member. `show_on_pro
   "content": "string",
   "media_url": "http://example.com",
   "show_on_profile": false,
-  "timestamp": "2019-08-24T14:15:22Z"
+  "timestamp": "2019-08-24T14:15:22Z",
+  "tagged_users": [
+    "string"
+  ]
 }
 ```
 
@@ -15205,6 +15238,8 @@ content: string
 media_url: http://example.com
 show_on_profile: false
 timestamp: 2019-08-24T14:15:22Z
+tagged_users:
+  - string
 
 ```
 
@@ -15238,7 +15273,13 @@ timestamp: 2019-08-24T14:15:22Z
     "display_name": "string",
     "picture_url": "http://example.com",
     "title": "string"
-  }
+  },
+  "tagged_users": [
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+  ]
 }
 ```
 
@@ -15247,7 +15288,7 @@ timestamp: 2019-08-24T14:15:22Z
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[CommunityPost](#schemacommunitypost)|
-|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error. Possible causes: (1) invalid `event_type`; (2) `tagged_users` contains more than `COP_MAX_TAGS` (default 5) entries; (3) author attempted to tag themselves; (4) a tagged username is not a current mentorship connection or member of this community.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Not a member of this community.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Community tag not found.|None|
@@ -15285,7 +15326,10 @@ const inputBody = '{
   "content": "string",
   "event_type": "achievement",
   "media_url": "http://example.com",
-  "show_on_profile": true
+  "show_on_profile": true,
+  "tagged_users": [
+    "string"
+  ]
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -15417,7 +15461,13 @@ func main() {
 ```
 
 
-Partially update a community post. Only the original author can edit. Editable fields: `content`, `event_type`, `media_url`, `show_on_profile`.
+Partially update a community post. Only the original author can edit. Editable fields: `content`, `event_type`, `media_url`, `show_on_profile`, `tagged_users`. 
+
+**Updating Tags** — when `tagged_users` is provided it replaces the current tag list subject to the following rules:
+- Users newly added to the list must be a current mentorship connection (bidirectional) or a current member of this community.
+- Previously tagged users who are still included in the new list are accepted even if their connection/membership has since lapsed (e.g., mentorship deactivated, user left the community).
+- Omitting a user from the new list removes their tag. Once removed, an untaggable user cannot be re-added.
+- Omitting `tagged_users` entirely leaves existing tags unchanged.
 
 > Body parameter
 
@@ -15426,7 +15476,10 @@ Partially update a community post. Only the original author can edit. Editable f
   "content": "string",
   "event_type": "achievement",
   "media_url": "http://example.com",
-  "show_on_profile": true
+  "show_on_profile": true,
+  "tagged_users": [
+    "string"
+  ]
 }
 ```
 
@@ -15435,6 +15488,8 @@ content: string
 event_type: achievement
 media_url: http://example.com
 show_on_profile: true
+tagged_users:
+  - string
 
 ```
 
@@ -15469,7 +15524,13 @@ show_on_profile: true
     "display_name": "string",
     "picture_url": "http://example.com",
     "title": "string"
-  }
+  },
+  "tagged_users": [
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+  ]
 }
 ```
 
@@ -15478,7 +15539,7 @@ show_on_profile: true
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[CommunityPost](#schemacommunitypost)|
-|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error. Possible causes: (1) no editable field provided; (2) invalid `event_type`; (3) `tagged_users` contains more than `COP_MAX_TAGS` (default 5) entries; (4) author attempted to tag themselves; (5) a newly added tagged user is not a current mentorship connection or member of this community.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Post not found.|None|
 
@@ -15643,6 +15704,192 @@ Soft-delete a community post. Only the original author can delete.
 |204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Post deleted.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Post not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/tags/{tag_id}/taggable-users/
+
+<a id="opIdcommunity_tag_taggable_users_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/taggable-users/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/taggable-users/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/taggable-users/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/taggable-users/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/taggable-users/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/taggable-users/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/taggable-users/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/taggable-users/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Return users the authenticated author can tag in CoP posts for this community. Includes active mentorship connections (bidirectional) and community members. The requester is excluded from results. Use `username` values from this response when sending `tagged_users` in CoP create/update payloads.
+
+<h3 id="community_tag_taggable_users_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "results": [
+    {
+      "username": "string",
+      "display_name": "string"
+    }
+  ]
+}
+```
+
+<h3 id="community_tag_taggable_users_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[TaggableUsersResponse](#schemataggableusersresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Not a member of this community.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Community tag not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16174,7 +16421,10 @@ Refresh serializer that blocks token refresh for banned users.
   "content": "string",
   "media_url": "http://example.com",
   "show_on_profile": false,
-  "timestamp": "2019-08-24T14:15:22Z"
+  "timestamp": "2019-08-24T14:15:22Z",
+  "tagged_users": [
+    "string"
+  ]
 }
 
 ```
@@ -16190,6 +16440,7 @@ Write serializer for creating a community post (CoP).
 |media_url|string(uri)¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 |timestamp|string(date-time)¦null|false|none|none|
+|tagged_users|[string]|false|none|none|
 
 <h2 id="tocS_CommunityPost">CommunityPost</h2>
 <!-- backwards compatibility -->
@@ -16217,7 +16468,13 @@ Write serializer for creating a community post (CoP).
     "display_name": "string",
     "picture_url": "http://example.com",
     "title": "string"
-  }
+  },
+  "tagged_users": [
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+  ]
 }
 
 ```
@@ -16240,6 +16497,8 @@ Read serializer for community feed items (CoP).
 |show_on_profile|boolean|true|read-only|none|
 |community_id|string(uuid)|true|read-only|none|
 |author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
+|tagged_users|[object]|true|read-only|Extract and return tagged users from payload.<br><br>Returns only user_id and username fields for each tagged user.|
+|» **additionalProperties**|string|false|none|none|
 
 <h2 id="tocS_CommunityPostFeed">CommunityPostFeed</h2>
 <!-- backwards compatibility -->
@@ -16272,7 +16531,13 @@ Read serializer for community feed items (CoP).
         "display_name": "string",
         "picture_url": "http://example.com",
         "title": "string"
-      }
+      },
+      "tagged_users": [
+        {
+          "property1": "string",
+          "property2": "string"
+        }
+      ]
     }
   ]
 }
@@ -17392,7 +17657,10 @@ Create/update serializer for mentor availability slots.
   "content": "string",
   "event_type": "achievement",
   "media_url": "http://example.com",
-  "show_on_profile": true
+  "show_on_profile": true,
+  "tagged_users": [
+    "string"
+  ]
 }
 
 ```
@@ -17407,6 +17675,7 @@ Write serializer for partially updating a community post.
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|false|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
 |media_url|string(uri)¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
+|tagged_users|[string]|false|none|none|
 
 <h2 id="tocS_PatchedCommunityTagUpdate">PatchedCommunityTagUpdate</h2>
 <!-- backwards compatibility -->
@@ -17659,6 +17928,12 @@ Write serializer for creating a profile post (PrP).
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
   "community_name": "string",
+  "tagged_users": [
+    {
+      "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
+      "username": "string"
+    }
+  ],
   "actor_role": "string",
   "mentorship_partner": "string",
   "author": {
@@ -17674,9 +17949,11 @@ Write serializer for creating a profile post (PrP).
 
 Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).
 
-``community_id`` and ``community_name`` are populated only for CoP posts.
-``community_name`` is fetched live; if the community has been deleted it falls back
-to the name snapshotted in ``payload`` at creation time.
+``community_id``, ``community_name``, and ``tagged_users`` are populated only for
+CoP posts. ``community_name`` is fetched live; if the community has been deleted it
+falls back to the name snapshotted in ``payload`` at creation time. ``tagged_users``
+is a list of ``{user_id, username}`` dicts; usernames are snapshots captured at
+tag-time and fall back to the stored snapshot if a user was later deleted.
 ``mentorship_partner`` is populated only for MCTE posts and contains the username of
 the mentorship partner (mentor or mentee, depending on the author's role).
 Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link
@@ -17698,6 +17975,9 @@ to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
 |show_on_profile|boolean|true|read-only|none|
 |community_id|string(uuid)¦null|true|read-only|none|
 |community_name|string¦null|true|read-only|none|
+|tagged_users|[object]¦null|true|read-only|none|
+|» user_id|string(uuid)|false|none|none|
+|» username|string|false|none|none|
 |actor_role|string|true|read-only|none|
 |mentorship_partner|string¦null|true|read-only|none|
 |author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
@@ -17758,6 +18038,12 @@ Compact profile representation for profile post responses.
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
       "community_name": "string",
+      "tagged_users": [
+        {
+          "user_id": "a169451c-8525-4352-b8ca-070dd449a1a5",
+          "username": "string"
+        }
+      ],
       "actor_role": "string",
       "mentorship_partner": "string",
       "author": {
@@ -17782,7 +18068,7 @@ Paginated response wrapper for profile posts feed.
 |count|integer|true|read-only|none|
 |offset|integer|true|read-only|none|
 |limit|integer|true|read-only|none|
-|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id`` and ``community_name`` are populated only for CoP posts.<br>``community_name`` is fetched live; if the community has been deleted it falls back<br>to the name snapshotted in ``payload`` at creation time.<br>``mentorship_partner`` is populated only for MCTE posts and contains the username of<br>the mentorship partner (mentor or mentee, depending on the author's role).<br>Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
+|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id``, ``community_name``, and ``tagged_users`` are populated only for<br>CoP posts. ``community_name`` is fetched live; if the community has been deleted it<br>falls back to the name snapshotted in ``payload`` at creation time. ``tagged_users``<br>is a list of ``{user_id, username}`` dicts; usernames are snapshots captured at<br>tag-time and fall back to the stored snapshot if a user was later deleted.<br>``mentorship_partner`` is populated only for MCTE posts and contains the username of<br>the mentorship partner (mentor or mentee, depending on the author's role).<br>Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
 
 <h2 id="tocS_ProfileResponse">ProfileResponse</h2>
 <!-- backwards compatibility -->
@@ -18328,6 +18614,59 @@ Read serializer for skills.
 |---|---|---|---|---|
 |id|integer|true|read-only|none|
 |name|string|true|read-only|none|
+
+<h2 id="tocS_TaggableUser">TaggableUser</h2>
+<!-- backwards compatibility -->
+<a id="schemataggableuser"></a>
+<a id="schema_TaggableUser"></a>
+<a id="tocStaggableuser"></a>
+<a id="tocstaggableuser"></a>
+
+```json
+{
+  "username": "string",
+  "display_name": "string"
+}
+
+```
+
+Response item for a user taggable in a community post.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|username|string|true|read-only|none|
+|display_name|string|true|read-only|none|
+
+<h2 id="tocS_TaggableUsersResponse">TaggableUsersResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemataggableusersresponse"></a>
+<a id="schema_TaggableUsersResponse"></a>
+<a id="tocStaggableusersresponse"></a>
+<a id="tocstaggableusersresponse"></a>
+
+```json
+{
+  "count": 0,
+  "results": [
+    {
+      "username": "string",
+      "display_name": "string"
+    }
+  ]
+}
+
+```
+
+Response wrapper for taggable users in a community.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|results|[[TaggableUser](#schemataggableuser)]|true|read-only|[Response item for a user taggable in a community post.]|
 
 <h2 id="tocS_TypeEnum">TypeEnum</h2>
 <!-- backwards compatibility -->

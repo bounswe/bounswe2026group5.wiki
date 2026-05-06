@@ -9043,7 +9043,7 @@ func main() {
 ```
 
 
-Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. Each result includes a `community_id` field: populated with the community tag UUID for CoP posts (use it to link to `GET /api/profiles/tags/{community_id}/` or `GET /api/profiles/tags/{community_id}/posts/`), and `null` for PrP and MCTE.
+Return profile posts for a username. Includes PrP posts authored by the profile, MCTE events authored by the profile where `show_on_profile=true`, and CoP events authored by the profile where `show_on_profile=true`. If the profile is private, only the owner can access this feed. Supports optional filtering by `category` and `event_type`. Results are ordered newest-first by action metadata: `created_at`, then `last_edited` as a tie-breaker. For CoP posts, `community_id` and `community_name` are returned; `community_name` is resolved from the live community and falls back to the snapshotted payload value if the community has been deleted. For MCTE posts, `mentorship_partner` is resolved from the active mentorship relation and is `null` for PrP and CoP. Deleting a mentorship cascades to its timeline events, so deleted mentorship events are not included in this feed.
 
 <h3 id="profiles_posts_retrieve-parameters">Parameters</h3>
 
@@ -9088,7 +9088,9 @@ Return profile posts for a username. Includes PrP posts authored by the profile,
       "last_edited": "2019-08-24T14:15:22Z",
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
       "actor_role": "string",
+      "mentorship_partner": "string",
       "author": {
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "username": "string",
@@ -11675,7 +11677,9 @@ timestamp: 2019-08-24T14:15:22Z
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
   "actor_role": "string",
+  "mentorship_partner": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
@@ -11902,7 +11906,9 @@ media_url: http://example.com
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
   "actor_role": "string",
+  "mentorship_partner": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
@@ -17652,7 +17658,9 @@ Write serializer for creating a profile post (PrP).
   "last_edited": "2019-08-24T14:15:22Z",
   "show_on_profile": true,
   "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
   "actor_role": "string",
+  "mentorship_partner": "string",
   "author": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "username": "string",
@@ -17666,8 +17674,12 @@ Write serializer for creating a profile post (PrP).
 
 Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).
 
-``community_id`` is populated only for CoP posts and is ``null`` for PrP and MCTE.
-Clients can use it to navigate to ``/api/profiles/tags/{community_id}/`` or link
+``community_id`` and ``community_name`` are populated only for CoP posts.
+``community_name`` is fetched live; if the community has been deleted it falls back
+to the name snapshotted in ``payload`` at creation time.
+``mentorship_partner`` is populated only for MCTE posts and contains the username of
+the mentorship partner (mentor or mentee, depending on the author's role).
+Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link
 to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
 
 ### Properties
@@ -17685,7 +17697,9 @@ to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
 |last_edited|string(date-time)¦null|true|read-only|none|
 |show_on_profile|boolean|true|read-only|none|
 |community_id|string(uuid)¦null|true|read-only|none|
+|community_name|string¦null|true|read-only|none|
 |actor_role|string|true|read-only|none|
+|mentorship_partner|string¦null|true|read-only|none|
 |author|[ProfilePostAuthor](#schemaprofilepostauthor)|true|read-only|Compact profile representation for profile post responses.|
 
 <h2 id="tocS_ProfilePostAuthor">ProfilePostAuthor</h2>
@@ -17743,7 +17757,9 @@ Compact profile representation for profile post responses.
       "last_edited": "2019-08-24T14:15:22Z",
       "show_on_profile": true,
       "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
       "actor_role": "string",
+      "mentorship_partner": "string",
       "author": {
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "username": "string",
@@ -17766,7 +17782,7 @@ Paginated response wrapper for profile posts feed.
 |count|integer|true|read-only|none|
 |offset|integer|true|read-only|none|
 |limit|integer|true|read-only|none|
-|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id`` is populated only for CoP posts and is ``null`` for PrP and MCTE.<br>Clients can use it to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
+|results|[[ProfilePost](#schemaprofilepost)]|true|read-only|[Read serializer for profile feed items (PrP, visible MCTE, and visible CoP).<br><br>``community_id`` and ``community_name`` are populated only for CoP posts.<br>``community_name`` is fetched live; if the community has been deleted it falls back<br>to the name snapshotted in ``payload`` at creation time.<br>``mentorship_partner`` is populated only for MCTE posts and contains the username of<br>the mentorship partner (mentor or mentee, depending on the author's role).<br>Clients can use ``community_id`` to navigate to ``/api/profiles/tags/{community_id}/`` or link<br>to the community feed at ``/api/profiles/tags/{community_id}/posts/``.]|
 
 <h2 id="tocS_ProfileResponse">ProfileResponse</h2>
 <!-- backwards compatibility -->

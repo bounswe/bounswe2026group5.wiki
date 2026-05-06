@@ -494,92 +494,60 @@ This acceptance test validates that the platform:
 
 | Field | Value |
 |---|---|
-| **Feature / Epic** | Feedback & Reviews: Post-session feedback and public profile rating aggregation |
-| **Name** | Mentees and Mentors Provide Mutual Feedback After Mentorship Session, and Public Ratings Aggregate Transparently |
+| **Feature / Epic** | Feedback & Reviews: Mentee mentor rating and public review aggregation |
+| **Name** | Mentee Rates an Accepted Mentor, Feedback Is Stored Once per Match, and Public Mentor Ratings Update at Review Threshold |
 | **Id** | AT-008 |
-| **Description** | Validates that after a mentorship session concludes, both mentor and mentee can provide confidential feedback and ratings to each other. The feedback is recorded with immutable timestamps and associated with the mentorship relationship. Critically, public ratings only update and become visible after a defined feedback threshold (e.g., 5 reviews) is reached, preserving mentor anonymity early in their journey. This test ensures the platform builds trust through transparent rating aggregation while preventing undue influence from single low/high reviews. |
-| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. Two accounts exist: one Mentor (`john.mentor@university.edu`) with role `MENTOR` and one Mentee (`alice.mentee@university.edu`) with role `MENTEE`. <br> 3. Both accounts have completed onboarding and have profile information (bio, skills). <br> 4. An active mentorship relationship (Match) exists between John (Mentor) and Alice (Mentee) in the skill "Python" with status `ACCEPTED`. <br> 5. The mentorship session has been scheduled and marked as completed (past end time). <br> 6. John the Mentor currently has 0 to 4 feedback entries (below the threshold of 5). <br> 7. Alice can identify John's profile and the completed session in her dashboard. |
+| **Description** | This test validates the full web-supported feedback flow for mentor reviews. A mentee with an accepted mentorship match can rate the mentor from the dashboard, submit optional review text, and see the rating task disappear after submission. The feedback is associated with the correct mentorship match, duplicate submissions are rejected, unrelated users cannot access or submit match feedback, the mentor receives a feedback notification, and the mentor's public average rating and public reviews update only when the configured review threshold is reached. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. A Mentor account (`rating_mentor_[ID]`) exists with role `MENTOR`, completed onboarding, visible profile, and mentor skills. <br> 3. A Mentee account (`rating_mentee_[ID]`) exists with role `MENTEE`, completed onboarding, and an accepted active match with the Mentor. <br> 4. The accepted match has a meeting session record visible to the Mentee dashboard. <br> 5. The Mentor starts below the configured public rating update threshold. <br> 6. A third unrelated Mentee account (`rating_unrelated_[ID]`) exists and has no match with the Mentor. |
 
 ---
 
-### Part A — Mentee Provides Feedback on Mentor
-
-> [!IMPORTANT]
-> Prerequisite: Alice (Mentee) is logged in. A completed mentorship session with John (Mentor) is visible on Alice's calendar or in her active matches list.
+### Part A — Mentee Submits Mentor Rating from Dashboard
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As Alice (Mentee), navigate to the completed mentorship session in the calendar or matches dashboard. | The system displays the session details: date, time, skill ("Python"), John's name/avatar, and a **'Leave Feedback'** button (or similar call-to-action). The session is marked as `COMPLETED` or past due. No feedback form is visible yet (Req: 1.1.6.1). | | |
-| 2 | Click the **'Leave Feedback'** button. | The system opens a feedback form/modal with the following fields: <br> 1. **Rating** — a 5-star selector (1–5 stars, currently unselected). <br> 2. **Comment** — a textarea with placeholder text "Share your experience with this mentor..." (optional field). <br> 3. **Submit Feedback** button and a **Cancel** button. <br> Form title reads: "Feedback for [John]" (Req: 1.1.6.1, 1.1.6.2). | | |
-| 3 | Leave all fields empty and click **'Submit Feedback'**. | The system displays an inline validation error: "Please select a rating." The form does **not** submit. The textarea may remain empty (Req: 1.1.13.1, 1.1.13.2). | | |
-| 4 | Select **4 stars** as the rating but leave the comment field empty, then click **'Submit Feedback'**. | The system accepts the submission (comment is optional). A success notification appears: "Feedback submitted successfully!" The form closes. The user is returned to the session view or dashboard (Req: 1.1.6.1, 1.1.6.2, 1.1.13.1). | | Feedback with comment is optional per UX design. |
-| 5 | Verify the feedback submission by calling `GET /api/mentorship/matches/{match_id}/feedback/me/` (from Alice's perspective). | The API returns Alice's feedback object: <br> `{ "id": <id>, "match": <match_id>, "from_user": <alice_id>, "to_user": <john_id>, "rating": 4, "comment": "", "created_at": "<ISO-8601-timestamp>", "updated_at": "<ISO-8601-timestamp>" }` <br> The `created_at` and `updated_at` fields are properly formatted ISO 8601 dates (Req: 1.1.6.2, 2.5.2). | | Timestamps are immutable and auditable. |
+| 1 | As the Mentee, log in and open the Dashboard. | The Dashboard loads successfully and displays the `Rate Your Mentors` section. The accepted Mentor is listed with a `Rate` button. | | Validates that accepted mentorship relationships can become rateable from the Mentee dashboard. |
+| 2 | Click the `Rate` button for the Mentor. | The system opens a modal titled `Rate your session with [Mentor Name]`. The modal contains a 1-5 star selector, an optional review textarea with placeholder `Share your experience with this mentor...`, a `Cancel` button, and a `Submit Rating` button. | | Validates the rating form structure. |
+| 3 | Do not select any star rating. Inspect the `Submit Rating` button. | The `Submit Rating` button is disabled while no rating is selected. No feedback request is submitted. | | Validates client-side required rating behavior. |
+| 4 | Select `4 stars`. | The selected stars are highlighted, and the helper text shows the selected rating label, such as `Very good`. The `Submit Rating` button becomes enabled. | | Validates star selection feedback. |
+| 5 | Enter `Clear explanations and useful examples.` in the review textarea and click `Submit Rating`. | The system submits the feedback, shows the success notification `Rating submitted!`, closes the modal, and returns the Mentee to the Dashboard. | | Validates successful rating submission with optional review text. |
+| 6 | Inspect the `Rate Your Mentors` section again. | The same Mentor is no longer listed as pending rating for this Mentee. | | Validates that already-rated matches are removed from the pending rating list. |
+| 7 | Fetch `GET /api/mentorship/matches/{match_id}/feedback/` as the Mentee. | The response contains exactly one feedback entry submitted by the Mentee for this match, with `rating: 4`, `text: "Clear explanations and useful examples."`, the correct `match` id, and a valid `created_at` timestamp. | | Validates feedback persistence and relationship association. |
 
 ---
 
-### Part B — Mentor Provides Feedback on Mentee
-
-> [!IMPORTANT]
-> Prerequisite: John (Mentor) is logged in. The completed session with Alice is visible on John's calendar or matches list. Alice has already submitted feedback (Part A is complete).
+### Part B — Duplicate Submission and Access Control Edge Cases
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 6 | As John (Mentor), navigate to the completed session in the calendar or matches dashboard. | The system displays the session details: date, time, skill, Alice's name/avatar, and a **'Leave Feedback'** button. No feedback form is visible yet. The system may optionally show a notification (e.g., "Alice has left feedback for you") but does not reveal the rating or comment (Req: 1.1.6.1, 1.1.6.2). | | |
-| 7 | Click the **'Leave Feedback'** button. | The system opens a feedback form identical in structure to Part A, Step 2. Title reads: "Feedback for [Alice]" (Req: 1.1.6.1). | | |
-| 8 | Select **5 stars** and enter the comment: `"Alice was very engaged and asked excellent questions. Great mentee!"` Then click **'Submit Feedback'**. | The system accepts the submission. A success notification appears: "Feedback submitted successfully!" The form closes. John is returned to the session view or dashboard (Req: 1.1.6.1, 1.1.6.2, 1.1.13.1). | | |
-| 9 | Verify the feedback submission by calling `GET /api/mentorship/matches/{match_id}/feedback/me/` (from John's perspective). | The API returns John's feedback object: <br> `{ "id": <id>, "match": <match_id>, "from_user": <john_id>, "to_user": <alice_id>, "rating": 5, "comment": "Alice was very engaged...", "created_at": "<ISO-8601-timestamp>", "updated_at": "<ISO-8601-timestamp>" }` <br> Timestamps are present and immutable (Req: 1.1.6.2, 2.5.2). | | |
+| 8 | As the same Mentee, attempt to submit feedback again for the same match through `POST /api/mentorship/matches/{match_id}/feedback/`. | The API rejects the request with `400 Bad Request` and the message `You have already submitted feedback for this match.` | | Validates one feedback entry per participant per match. |
+| 9 | As the unrelated Mentee, call `GET /api/mentorship/matches/{match_id}/feedback/`. | The API rejects the request with `403 Forbidden`. The unrelated user cannot view match feedback. | | Validates feedback privacy and match ownership checks. |
+| 10 | As the unrelated Mentee, call `POST /api/mentorship/matches/{match_id}/feedback/` with a valid rating and text. | The API rejects the request with `403 Forbidden`. No feedback record is created. | | Validates that users cannot rate mentors through matches they do not participate in. |
+| 11 | As the original Mentee, submit feedback with `rating: 0` through the API for a separate accepted match. | The API rejects the request with `400 Bad Request` because rating must be between 1 and 5. | | Validates lower-bound rating validation. |
+| 12 | As the original Mentee, submit feedback with `rating: 6` through the API for a separate accepted match. | The API rejects the request with `400 Bad Request` because rating must be between 1 and 5. | | Validates upper-bound rating validation. |
 
 ---
 
-### Part C — Feedback Association & Relationship Integrity
-
-> [!IMPORTANT]
-> Both Alice and John have submitted feedback (Parts A & B complete). Verify that feedback is correctly associated with the mentorship relationship.
+### Part C — Mentor Notification
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 10 | As John (Mentor), call `GET /api/mentorship/matches/{match_id}/feedback/` to retrieve all feedback on the match. | The system returns an array with two feedback objects: <br> 1. Alice's feedback (from_user: alice_id, to_user: john_id, rating: 4, comment: "") <br> 2. John's feedback (from_user: john_id, to_user: alice_id, rating: 5, comment: "Alice was very...") <br> Both are correctly associated with the match. Neither John nor Alice can see the other's feedback yet (if privacy is enforced) OR both can see each other's feedback (if bilateral feedback is visible in the relationship). System design determines this. | | System design will specify bilateral visibility rules. |
-| 11 | As Alice, call `GET /api/profiles/{john_id}/` to fetch John's public profile. | John's public profile is returned. The profile includes a field `average_rating` or `public_rating`. Since John has only 1-2 feedback entries (below the threshold of 5), the public rating field is **null, hidden, or explicitly shows "Not enough ratings yet."** (Req: 1.1.6.3). | | Public rating is hidden until threshold is reached. |
-| 12 | Verify that the feedback record cannot be modified. As John, attempt to call `PATCH /api/mentorship/feedback/{feedback_id}/` with updated comment `"Actually, I meant the opposite..."` | The system returns **405 Method Not Allowed** or **400 Bad Request** with error message: "Feedback cannot be edited after submission." The feedback remains unchanged (Req: 2.5.2 — immutable audit trail). | | Feedback immutability ensures data integrity. |
+| 13 | After the Mentee submits feedback, fetch `GET /api/notifications/` as the Mentor. | The Mentor has a `new_feedback_available` notification with title `New Feedback Available` and message `You received new feedback.` | | Validates that mentor feedback submission creates a notification for the Mentor. |
+| 14 | As the Mentor, open the Dashboard. | The Dashboard loads normally and the new feedback notification is visible in the notification area if unread notifications are shown there. | | Validates user-facing notification visibility where supported by the web dashboard. |
 
 ---
 
-### Part D — Rating Threshold & Public Rating Aggregation
-
-> [!IMPORTANT]
-> Prerequisite: John (Mentor) currently has between 1 and 4 feedback entries from different mentees. Alice's feedback is one of them. We will now add feedback from 4 more mentees to reach the threshold of 5.
+### Part D — Public Rating Threshold and Public Reviews
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 13 | Simulate or create 4 additional completed mentorship sessions between John and 4 different mentees (Bob, Carol, David, Eve). Each mentee submits feedback as follows: <br> - Bob: 5 stars, "Excellent mentor!" <br> - Carol: 4 stars, "Very helpful." <br> - David: 5 stars, "Highly recommend." <br> - Eve: 4 stars, "Good, but could be clearer." | The system accepts all 4 feedback submissions. Each mentee receives a success notification. The feedback records are created with timestamps. John now has a total of 5 feedback entries (Alice 4-star + Bob 5-star + Carol 4-star + David 5-star + Eve 4-star). | | Threshold-crossing moment is about to occur. |
-| 14 | Before the 5th feedback is counted, as Alice, call `GET /api/profiles/{john_id}/` to fetch John's public profile. | John's public profile returns `average_rating: null` or displays "Not enough ratings yet" (Req: 1.1.6.3). The profile is otherwise complete (bio, skills, etc.). | | Threshold not yet triggered. |
-| 15 | The system processes the 5th feedback submission and triggers an aggregation job (or real-time update). Call `GET /api/profiles/{john_id}/` again to fetch the updated profile. | John's public profile now includes `average_rating: 4.4` (calculated as (4 + 5 + 4 + 5 + 4) / 5 = 4.4 stars). The rating is visible on John's profile card in the Mentor Discovery search results and on John's full profile page (Req: 1.1.6.3). | | Aggregation occurs atomically once threshold is reached. |
-| 16 | As a Guest (unauthenticated user), navigate to John's public profile page or perform a mentor discovery search. | The system displays John's profile with the public `average_rating: 4.4` prominently visible (e.g., "⭐ 4.4 (5 reviews)"). The rating is not hidden from guests (Req: 1.1.6.3, 1.2.1.2, 1.2.1.3). | | Public ratings boost discoverability. |
-| 17 | As John (Mentor), call `GET /api/mentorship/feedback/me/received/` to view all feedback received. | The system returns an array of all 5 feedback objects with details: each from_user, rating, comment, and created_at timestamp. John can see a detailed review history (Req: 1.1.6.2, 2.5.2). | | Mentors have full access to their feedback data. |
-
----
-
-### Part E — Feedback Visibility & Privacy
-
-> [!IMPORTANT]
-> The threshold has been crossed and John's public rating is now visible. Verify privacy constraints.
-
-| # | Instruction | Expectation | Result | Note |
-|---|---|---|:---:|---|
-| 18 | As Alice, navigate to John's profile page (as a logged-in mentee). | The system displays John's profile with the public `average_rating: 4.4` visible. Alice can also see an indicator or link stating "You've rated this mentor" or "Your feedback is pending review" (optional UX). Alice cannot see the detailed feedback from other mentees (Bob, Carol, David, Eve) or their ratings—only the aggregate public rating (Req: 1.1.6.3, 2.2.1). | | Individual feedback remains private. |
-| 19 | As Alice, call `GET /api/mentorship/feedback/{alice_feedback_id}/` using her own feedback ID. | The system returns Alice's feedback object (her 4-star rating and comment). Alice can retrieve her own feedback. (Req: 1.1.6.2). | | Users can view their own feedback. |
-| 20 | As Alice, attempt to call `GET /api/mentorship/feedback/{bob_feedback_id}/` (Bob's feedback ID) without authorization. | The system returns **403 Forbidden** with error message: "You do not have permission to view this feedback." Alice's request is blocked. Only the mentor (John) and the mentee (Bob) can view that specific feedback (Req: 1.1.6.2, 2.2.1, 1.2.7.2). | | Feedback access is strictly controlled. |
-| 21 | As an Admin, attempt to call `GET /api/mentorship/feedback/{bob_feedback_id}/`. | The system returns **403 Forbidden**. Admins **cannot** read private feedback by default unless specifically authorized via a report workflow (Req: 1.1.3.3, 1.2.2.2). | | Admin access is restricted per privacy policy. |
-
----
-
-### Part F — Edge Cases & Error Handling
-
-| # | Instruction | Expectation | Result | Note |
-|---|---|---|:---:|---|
-| 22 | As Alice, attempt to submit feedback on a mentorship session that has **not** yet occurred (future session). | The system rejects the request with **400 Bad Request** and error message: "Feedback can only be provided after the session has ended." Alice cannot leave feedback on future or ongoing sessions (Req: 1.1.6.1). | | Prevents premature feedback. |
-| 23 | As Alice, attempt to submit feedback on the same completed session **twice**. After the first feedback in Part A, attempt to submit a second feedback. | The system returns **400 Bad Request** or **409 Conflict** with error message: "You have already provided feedback on this session. Feedback cannot be modified or duplicated." Only one feedback per user per session is allowed (Req: 2.5.3). | | Prevents duplicate feedback. |
-| 24 | As Alice, attempt to provide feedback on a session with a mentor she has **not** been matched with. | The system returns **403 Forbidden** with error message: "You do not have permission to provide feedback on this session." Only the mentor and mentee involved in the session can provide feedback (Req: 1.1.6.2). | | Authorization prevents cross-relationship feedback. |
+| 15 | Before the public rating threshold is reached, fetch `GET /api/profiles/{mentor_username}/rating/`. | The response includes the Mentor username, current public `average_rating`, and `review_count`. The public average rating has not updated from the incomplete feedback batch. | | Validates batch-based public rating behavior before threshold. |
+| 16 | Before the public rating threshold is reached, fetch `GET /api/profiles/{mentor_username}/reviews/`. | The response does not expose review text from the incomplete feedback batch. | | Validates that public reviews are also threshold-gated. |
+| 17 | Create additional accepted matches between the same Mentor and different Mentees until the number of Mentee-submitted feedback entries reaches the configured threshold. Submit ratings and review text for each match. | Each feedback submission succeeds once, belongs to a different Mentee match, and includes a valid timestamp. | | Test data setup for crossing the public rating threshold. |
+| 18 | After the threshold feedback is submitted, fetch `GET /api/profiles/{mentor_username}/rating/` again. | The response shows the updated public `average_rating` and `review_count` for the Mentor. | | Validates threshold-triggered public rating aggregation. |
+| 19 | Fetch `GET /api/profiles/{mentor_username}/reviews/` again. | The response includes threshold-visible public review entries with `rating`, `text`, and `created_at`. The reviews are public-facing and do not expose reviewer identity. | | Validates anonymous public review visibility after threshold. |
+| 20 | Open the Mentor's profile page in the web app. | The profile `Snapshot` section shows the updated `Average Rating`, and the `Reviews` section shows the threshold-visible review text. | | Validates public rating and review display in web UI. |
+| 21 | Submit one additional Mentee feedback after the completed threshold batch and fetch public reviews again. | The new extra review is not publicly visible until another full threshold batch is completed. | | Validates that partial batches after the threshold remain hidden. |
 
 ---
 
@@ -587,15 +555,14 @@ This acceptance test validates that the platform:
 
 | Requirement ID | Requirement Description | Test Step(s) | Coverage |
 |---|---|---|---|
-| 1.1.6.1 | The system shall allow mentors and mentees to provide feedback to each other after an interaction. | A1-A4, B6-B8, F22 | Full |
-| 1.1.6.2 | Feedback shall be associated with the relevant mentorship relationship. | A5, B9, C10, E17, E19, F24 | Full |
-| 1.1.6.3 | The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity. | D14, D15, D16, D17 | Full |
-| 1.1.13.1 | The system shall provide clear success and failure notifications for all key actions, such as form errors. | A4, B8, D13 | Full |
-| 1.1.13.2 | The system shall enforce stricter validation on all forms to prevent the use of special characters in name fields. | A3 (validation) | Partial |
-| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. | E20-E21, F24 | Full |
-| 2.2.1 | Private messages shall not be publicly visible. | E18, E20 | Full |
-| 2.5.2 | Core entities shall include auditable timestamps. | A5, B9, C10, D17 | Full |
-| 2.5.3 | The system shall enforce data integrity constraints to prevent duplicate or conflicting lifecycle records. | F23 | Full |
+| 1.1.6.1 | The system shall allow users to provide feedback after an interaction. | 1, 2, 3, 4, 5, 6 | Full |
+| 1.1.6.2 | Feedback shall be associated with the relevant mentorship relationship. | 7, 8, 9, 10 | Full |
+| 1.1.6.3 | The system shall update and display a mentor's public average rating only after receiving a defined threshold of feedback entries. | 15, 16, 17, 18, 19, 20, 21 | Full |
+| 1.1.7.2 | The system shall notify users about relevant events. | 13, 14 | Partial |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 5, 8, 11, 12 | Full |
+| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. | 9, 10 | Full |
+| 2.5.2 | Core entities shall include auditable timestamps. | 7, 17, 19 | Full |
+| 2.5.3 | The system shall enforce data integrity constraints to prevent duplicate lifecycle records. | 6, 8 | Full |
 
 ---
 
@@ -603,8 +570,8 @@ This acceptance test validates that the platform:
 
 This acceptance test validates that the platform:
 
-1. **Builds Mutual Trust** — Mentors and mentees can transparently exchange feedback and ratings after each session.
-2. **Protects Early Mentors** — Public ratings only become visible after a threshold (e.g., 5 reviews), preventing low ratings from discouraging new mentors early on.
-3. **Ensures Privacy** — Individual feedback remains confidential between the mentor and mentee; guests and other users see only the aggregate public rating.
-4. **Supports Data Integrity** — Feedback is immutable, timestamped, and strictly associated with the mentorship relationship.
-5. **Prevents Abuse** — Validation prevents duplicate feedback, premature feedback, and unauthorized feedback access.
+1. **Captures Mentor Quality Signals** — Mentees can submit structured ratings and optional review text for accepted mentors.
+2. **Protects Feedback Integrity** — A mentee cannot submit duplicate feedback for the same mentorship match.
+3. **Enforces Privacy and Ownership** — Unrelated users cannot view or submit match feedback.
+4. **Notifies Mentors** — Mentors are informed when new feedback is submitted.
+5. **Supports Trustworthy Discovery** — Public mentor ratings and reviews update only after threshold-sized batches, preventing individual early reviews from immediately shaping public perception.

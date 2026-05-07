@@ -1,5 +1,5 @@
 ## Final Demo Plan
-[Link to wiki page titled 'Final Demo Plan']
+[Final Demo Plan](https://github.com/bounswe/bounswe2026group5/wiki/Final-Demo-Plan)
 
 ## Individual Contributions
 

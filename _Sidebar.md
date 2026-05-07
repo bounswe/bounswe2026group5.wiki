@@ -30,6 +30,9 @@
   <li><a href="Milestone-2-Deliverables">Milestone 2 Deliverables</a></li>
   <li><a href="Milestone-2-Review">Milestone 2 Review</a></li>
 
+---
+
+  <li><a href="Final-Demo-Plan">Final Demo Plan</a></li>
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

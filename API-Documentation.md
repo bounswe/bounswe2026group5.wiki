@@ -8465,7 +8465,6 @@ Public listing of visible mentor profiles with optional search and filters. Supp
       "username": "string",
       "full_name": "string",
       "bio": "string",
-      "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
       "location": {
@@ -8662,7 +8661,7 @@ Get profile by username. Returns a mentee or mentor profile shape based on the u
   "full_name": "string",
   "title": "string",
   "bio": "string",
-  "hidden": true,
+  "show_initials_only": true,
   "picture_url": "http://example.com",
   "skills": [
     "string"
@@ -9303,7 +9302,8 @@ Return profile posts for a username. Includes PrP posts authored by the profile,
         "username": "string",
         "display_name": "string",
         "picture_url": "http://example.com",
-        "title": "string"
+        "title": "string",
+        "show_initials_only": true
       }
     }
   ]
@@ -9838,7 +9838,6 @@ Get authenticated user's own profile using canonical `/api/profiles/me/`.
     "latitude": 0.1,
     "longitude": 0.1
   },
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -9897,7 +9896,6 @@ const inputBody = '{
     "longitude": 0.1
   },
   "share_precise_location": true,
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -10049,7 +10047,6 @@ Partially update authenticated user's profile using `/api/profiles/me/`.
     "longitude": 0.1
   },
   "share_precise_location": true,
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -10067,7 +10064,6 @@ location:
   latitude: 0.1
   longitude: 0.1
 share_precise_location: true
-is_visible: true
 show_initials_only: true
 skills:
   - string
@@ -10096,7 +10092,6 @@ skills:
     "latitude": 0.1,
     "longitude": 0.1
   },
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -11899,7 +11894,8 @@ timestamp: 2019-08-24T14:15:22Z
     "username": "string",
     "display_name": "string",
     "picture_url": "http://example.com",
-    "title": "string"
+    "title": "string",
+    "show_initials_only": true
   }
 }
 ```
@@ -12135,7 +12131,8 @@ media_url: http://example.com
     "username": "string",
     "display_name": "string",
     "picture_url": "http://example.com",
-    "title": "string"
+    "title": "string",
+    "show_initials_only": true
   }
 }
 ```
@@ -12689,7 +12686,6 @@ username: string
     "latitude": 0.1,
     "longitude": 0.1
   },
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -12879,7 +12875,6 @@ Return the most popular visible mentor profiles, sorted by average rating descen
       "username": "string",
       "full_name": "string",
       "bio": "string",
-      "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
       "location": {
@@ -13075,7 +13070,6 @@ Return the most recently created visible mentor profiles, sorted by creation dat
       "username": "string",
       "full_name": "string",
       "bio": "string",
-      "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
       "location": {
@@ -14998,7 +14992,6 @@ List the profiles that have joined a given community tag, ordered by most recent
       "username": "string",
       "full_name": "string",
       "bio": "string",
-      "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
       "location": {
@@ -15225,7 +15218,8 @@ List community posts for a tag, ordered newest-first. Authenticated users can vi
         "username": "string",
         "display_name": "string",
         "picture_url": "http://example.com",
-        "title": "string"
+        "title": "string",
+        "show_initials_only": true
       },
       "tagged_users": [
         {
@@ -15476,7 +15470,8 @@ tagged_users:
     "username": "string",
     "display_name": "string",
     "picture_url": "http://example.com",
-    "title": "string"
+    "title": "string",
+    "show_initials_only": true
   },
   "tagged_users": [
     {
@@ -15728,7 +15723,8 @@ tagged_users:
     "username": "string",
     "display_name": "string",
     "picture_url": "http://example.com",
-    "title": "string"
+    "title": "string",
+    "show_initials_only": true
   },
   "tagged_users": [
     {
@@ -16673,7 +16669,8 @@ Write serializer for creating a community post (CoP).
     "username": "string",
     "display_name": "string",
     "picture_url": "http://example.com",
-    "title": "string"
+    "title": "string",
+    "show_initials_only": true
   },
   "tagged_users": [
     {
@@ -16738,7 +16735,8 @@ Read serializer for community feed items (CoP).
         "username": "string",
         "display_name": "string",
         "picture_url": "http://example.com",
-        "title": "string"
+        "title": "string",
+        "show_initials_only": true
       },
       "tagged_users": [
         {
@@ -17562,7 +17560,7 @@ Read serializer for canonical mentorship meeting sessions.
   "full_name": "string",
   "title": "string",
   "bio": "string",
-  "hidden": true,
+  "show_initials_only": true,
   "picture_url": "http://example.com",
   "skills": [
     "string"
@@ -17581,11 +17579,11 @@ Read serializer for mentor profile data.
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
 |username|string|true|read-only|none|
-|full_name|string|true|read-only|none|
+|full_name|string|true|read-only|Return display name or initials based on 'show_initials_only' setting.|
 |title|string|true|read-only|none|
 |bio|string|true|read-only|none|
-|hidden|boolean|true|read-only|none|
-|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
+|show_initials_only|boolean|true|read-only|none|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback, respecting privacy.|
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
@@ -18029,7 +18027,6 @@ Write serializer for partially updating a profile post.
     "longitude": 0.1
   },
   "share_precise_location": true,
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -18053,7 +18050,6 @@ Partial update serializer for authenticated user's profile.
 |» latitude|number(float)|false|none|none|
 |» longitude|number(float)|false|none|none|
 |share_precise_location|boolean|false|none|none|
-|is_visible|boolean|false|none|none|
 |show_initials_only|boolean|false|none|none|
 |skills|[string]|false|none|none|
 
@@ -18204,7 +18200,8 @@ Write serializer for creating a profile post (PrP).
     "username": "string",
     "display_name": "string",
     "picture_url": "http://example.com",
-    "title": "string"
+    "title": "string",
+    "show_initials_only": true
   }
 }
 
@@ -18260,7 +18257,8 @@ to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
   "username": "string",
   "display_name": "string",
   "picture_url": "http://example.com",
-  "title": "string"
+  "title": "string",
+  "show_initials_only": true
 }
 
 ```
@@ -18273,9 +18271,10 @@ Compact profile representation for profile post responses.
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
 |username|string|true|read-only|none|
-|display_name|string|true|read-only|none|
-|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
+|display_name|string|true|read-only|Return display name or initials based on 'show_initials_only' setting.|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback, respecting privacy.|
 |title|string|true|read-only|none|
+|show_initials_only|boolean|true|read-only|none|
 
 <h2 id="tocS_ProfilePostFeed">ProfilePostFeed</h2>
 <!-- backwards compatibility -->
@@ -18317,7 +18316,8 @@ Compact profile representation for profile post responses.
         "username": "string",
         "display_name": "string",
         "picture_url": "http://example.com",
-        "title": "string"
+        "title": "string",
+        "show_initials_only": true
       }
     }
   ]
@@ -18355,7 +18355,6 @@ Paginated response wrapper for profile posts feed.
     "latitude": 0.1,
     "longitude": 0.1
   },
-  "is_visible": true,
   "show_initials_only": true,
   "skills": [
     "string"
@@ -18376,12 +18375,11 @@ Fallback read serializer for profile data (when app_usage_mode is not set).
 |username|string|true|read-only|none|
 |display_name|string|true|read-only|none|
 |bio|string|true|read-only|none|
-|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback, respecting privacy.|
 |title|string|true|read-only|none|
 |location|object¦null|true|read-only|none|
 |» latitude|number(float)|false|none|none|
 |» longitude|number(float)|false|none|none|
-|is_visible|boolean|true|read-only|none|
 |show_initials_only|boolean|true|read-only|none|
 |skills|[string]|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
@@ -18435,7 +18433,6 @@ Compact profile representation for embedding in request/match responses.
       "username": "string",
       "full_name": "string",
       "bio": "string",
-      "hidden": true,
       "picture_url": "http://example.com",
       "title": "string",
       "location": {
@@ -18464,7 +18461,7 @@ Paginated response wrapper for public mentor discovery.
 |count|integer|true|none|none|
 |page|integer|true|none|none|
 |pageSize|integer|true|none|none|
-|results|[[PublicMentorProfileSearchResult](#schemapublicmentorprofilesearchresult)]|true|none|[Public search result serializer for mentor discovery.<br><br>Notes:<br>- Enforces `show_initials_only` by replacing `full_name` with initials.<br>- Includes `hidden` (inverse of `is_visible`) for compatibility with the<br>  existing profile detail endpoints.]|
+|results|[[PublicMentorProfileSearchResult](#schemapublicmentorprofilesearchresult)]|true|none|[Public search result serializer for mentor discovery.<br><br>Notes:<br>- Enforces `show_initials_only` by replacing `full_name` with initials.]|
 
 <h2 id="tocS_PublicMentorProfileSearchResult">PublicMentorProfileSearchResult</h2>
 <!-- backwards compatibility -->
@@ -18479,7 +18476,6 @@ Paginated response wrapper for public mentor discovery.
   "username": "string",
   "full_name": "string",
   "bio": "string",
-  "hidden": true,
   "picture_url": "http://example.com",
   "title": "string",
   "location": {
@@ -18501,8 +18497,6 @@ Public search result serializer for mentor discovery.
 
 Notes:
 - Enforces `show_initials_only` by replacing `full_name` with initials.
-- Includes `hidden` (inverse of `is_visible`) for compatibility with the
-  existing profile detail endpoints.
 
 ### Properties
 
@@ -18512,8 +18506,7 @@ Notes:
 |username|string|true|read-only|none|
 |full_name|string|true|read-only|Return display name or initials based on 'show_initials_only' setting.|
 |bio|string|true|read-only|none|
-|hidden|boolean|true|read-only|none|
-|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback.|
+|picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback, respecting privacy.|
 |title|string|true|read-only|none|
 |location|object¦null|true|read-only|none|
 |» latitude|number(float)|false|none|none|

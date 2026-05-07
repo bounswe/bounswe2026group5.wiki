@@ -57,6 +57,7 @@ Neighborship App API Documentation
 - [Notifications](#neighborship-app-api-notifications)
   - [GET /api/notifications/](#opIdnotifications_list)
   - [PUT /api/notifications/{notification_id}/read/](#opIdnotifications_read_update)
+  - [POST /api/notifications/fcm-token/](#opIdnotifications_fcm_token_create)
 - [Profiles](#neighborship-app-api-profiles)
   - [GET /api/profiles/](#opIdprofiles_public_mentor_search)
   - [GET /api/profiles/{username}/](#opIdprofiles_retrieve)
@@ -7512,7 +7513,11 @@ Content-Type: application/json
 
 ```javascript
 const inputBody = '{
-  "reason": "string"
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -7639,18 +7644,26 @@ func main() {
 ```
 
 
-Report a problematic message for admin review.
+Report a problematic message for admin review via the global Report system.
 
 > Body parameter
 
 ```json
 {
-  "reason": "string"
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
 }
 ```
 
 ```yaml
-reason: string
+reported_user_id: f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce
+reported_username: string
+reason: SPAM
+description: ""
+related_message_id: 41c0c21c-e79c-4881-b9dd-0d57318658fa
 
 ```
 
@@ -7659,7 +7672,7 @@ reason: string
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |message_id|path|string(uuid)|true|none|
-|body|body|[MessageReport](#schemamessagereport)|true|none|
+|body|body|[ReportCreate](#schemareportcreate)|true|none|
 
 <h3 id="messages_messages_report_create-responses">Responses</h3>
 
@@ -7668,7 +7681,7 @@ reason: string
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Report created.|None|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Admin access required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Access denied.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Message not found.|None|
 
 <aside class="warning">
@@ -8080,6 +8093,192 @@ Mark the specified notification as read. Only the owner can mark it.
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Not the owner of the notification.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Notification not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/notifications/fcm-token/
+
+<a id="opIdnotifications_fcm_token_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/notifications/fcm-token/ \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/notifications/fcm-token/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "token": "string",
+  "device_type": "web"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/notifications/fcm-token/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/notifications/fcm-token/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/notifications/fcm-token/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/notifications/fcm-token/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/notifications/fcm-token/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/notifications/fcm-token/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Register or update an FCM token for the current user.
+
+> Body parameter
+
+```json
+{
+  "token": "string",
+  "device_type": "web"
+}
+```
+
+```yaml
+token: string
+device_type: web
+
+```
+
+<h3 id="notifications_fcm_token_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[FCMToken](#schemafcmtoken)|true|none|
+
+<h3 id="notifications_fcm_token_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Token registered successfully.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16783,6 +16982,36 @@ Serializer for private conversations tied to a mentorship match.
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
 
+<h2 id="tocS_DeviceTypeEnum">DeviceTypeEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemadevicetypeenum"></a>
+<a id="schema_DeviceTypeEnum"></a>
+<a id="tocSdevicetypeenum"></a>
+<a id="tocsdevicetypeenum"></a>
+
+```json
+"web"
+
+```
+
+* `web` - Web
+* `android` - Android
+* `ios` - iOS
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `web` - Web<br>* `android` - Android<br>* `ios` - iOS|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|web|
+|*anonymous*|android|
+|*anonymous*|ios|
+
 <h2 id="tocS_EventTypeEnum">EventTypeEnum</h2>
 <!-- backwards compatibility -->
 <a id="schemaeventtypeenum"></a>
@@ -16812,6 +17041,30 @@ Serializer for private conversations tied to a mentorship match.
 |*anonymous*|achievement|
 |*anonymous*|social|
 |*anonymous*|progress|
+
+<h2 id="tocS_FCMToken">FCMToken</h2>
+<!-- backwards compatibility -->
+<a id="schemafcmtoken"></a>
+<a id="schema_FCMToken"></a>
+<a id="tocSfcmtoken"></a>
+<a id="tocsfcmtoken"></a>
+
+```json
+{
+  "token": "string",
+  "device_type": "web"
+}
+
+```
+
+Serializer for FCMToken model.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|token|string|true|none|none|
+|device_type|[DeviceTypeEnum](#schemadevicetypeenum)|false|none|* `web` - Web<br>* `android` - Android<br>* `ios` - iOS|
 
 <h2 id="tocS_Feedback">Feedback</h2>
 <!-- backwards compatibility -->
@@ -17485,28 +17738,6 @@ Serializer for messages inside a private conversation.
 |attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
 |created_at|string(date-time)|true|read-only|none|
 
-<h2 id="tocS_MessageReport">MessageReport</h2>
-<!-- backwards compatibility -->
-<a id="schemamessagereport"></a>
-<a id="schema_MessageReport"></a>
-<a id="tocSmessagereport"></a>
-<a id="tocsmessagereport"></a>
-
-```json
-{
-  "reason": "string"
-}
-
-```
-
-Serializer for reporting problematic messages.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|reason|string|true|none|none|
-
 <h2 id="tocS_Notification">Notification</h2>
 <!-- backwards compatibility -->
 <a id="schemanotification"></a>
@@ -17554,6 +17785,22 @@ Serializer for Notification model.
 |extra_metadata|any|false|none|none|
 |is_read|boolean|false|none|none|
 |created_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_NullEnum">NullEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemanullenum"></a>
+<a id="schema_NullEnum"></a>
+<a id="tocSnullenum"></a>
+<a id="tocsnullenum"></a>
+
+```json
+null
+
+```
+
+### Properties
+
+*None*
 
 <h2 id="tocS_OAuthLogin">OAuthLogin</h2>
 <!-- backwards compatibility -->
@@ -17887,6 +18134,12 @@ xor
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[BlankEnum](#schemablankenum)|false|none|none|
+
+xor
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[NullEnum](#schemanullenum)|false|none|none|
 
 <h2 id="tocS_PrPCreate">PrPCreate</h2>
 <!-- backwards compatibility -->
@@ -18766,7 +19019,24 @@ Response wrapper for taggable users in a community.
 |picture_url|string|true|read-only|none|
 |role|[RoleEnum](#schemaroleenum)|true|read-only|* `GUEST` - Guest<br>* `USER` - User<br>* `ADMIN` - Admin|
 |auth_provider|[AuthProviderEnum](#schemaauthproviderenum)|true|read-only|* `LOCAL` - Local<br>* `GOOGLE` - Google|
-|app_usage_mode|[AppUsageModeEnum](#schemaappusagemodeenum)|true|read-only|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor<br>* `ADMIN` - Admin|
+|app_usage_mode|any|true|read-only|none|
+
+oneOf
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[AppUsageModeEnum](#schemaappusagemodeenum)|false|none|* `MENTEE` - Mentee<br>* `MENTOR` - Mentor<br>* `ADMIN` - Admin|
+
+xor
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[NullEnum](#schemanullenum)|false|none|none|
+
+continued
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 |is_active|boolean|true|read-only|none|
 |is_email_verified|boolean|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|

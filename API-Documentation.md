@@ -8851,7 +8851,6 @@ List upcoming availability slots for a mentor by username.
     "startTime": "14:15:22Z",
     "endTime": "14:15:22Z",
     "status": "AVAILABLE",
-    "is_booked": true,
     "bookedBy": "string",
     "bookedAt": "2019-08-24T14:15:22Z",
     "sessionId": "string",
@@ -8882,7 +8881,6 @@ Status Code **200**
 |» startTime|string(time)|true|read-only|Return slot start time in project timezone.|
 |» endTime|string(time)|true|read-only|Return slot end time in project timezone.|
 |» status|[AvailabilitySlotStatusEnum](#schemaavailabilityslotstatusenum)|true|read-only|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
-|» is_booked|boolean|true|read-only|none|
 |» bookedBy|string|true|read-only|Return booking owner's profile username when available.|
 |» bookedAt|string(date-time)|true|read-only|none|
 |» sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
@@ -9070,7 +9068,6 @@ Book a mentor availability slot.
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
   "status": "AVAILABLE",
-  "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
   "sessionId": "string",
@@ -10278,7 +10275,6 @@ List upcoming availability slots owned by authenticated mentor via canonical `/a
     "startTime": "14:15:22Z",
     "endTime": "14:15:22Z",
     "status": "AVAILABLE",
-    "is_booked": true,
     "bookedBy": "string",
     "bookedAt": "2019-08-24T14:15:22Z",
     "sessionId": "string",
@@ -10309,7 +10305,6 @@ Status Code **200**
 |» startTime|string(time)|true|read-only|Return slot start time in project timezone.|
 |» endTime|string(time)|true|read-only|Return slot end time in project timezone.|
 |» status|[AvailabilitySlotStatusEnum](#schemaavailabilityslotstatusenum)|true|read-only|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
-|» is_booked|boolean|true|read-only|none|
 |» bookedBy|string|true|read-only|Return booking owner's profile username when available.|
 |» bookedAt|string(date-time)|true|read-only|none|
 |» sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|
@@ -10524,7 +10519,6 @@ endTime: 14:15:22Z
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
   "status": "AVAILABLE",
-  "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
   "sessionId": "string",
@@ -10715,7 +10709,6 @@ Retrieve one availability slot owned by authenticated mentor.
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
   "status": "AVAILABLE",
-  "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
   "sessionId": "string",
@@ -10934,7 +10927,6 @@ endTime: 14:15:22Z
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
   "status": "AVAILABLE",
-  "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
   "sessionId": "string",
@@ -11154,7 +11146,6 @@ endTime: 14:15:22Z
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
   "status": "AVAILABLE",
-  "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
   "sessionId": "string",
@@ -16457,7 +16448,6 @@ Serializer for admin user update (ban/unban).
   "startTime": "14:15:22Z",
   "endTime": "14:15:22Z",
   "status": "AVAILABLE",
-  "is_booked": true,
   "bookedBy": "string",
   "bookedAt": "2019-08-24T14:15:22Z",
   "sessionId": "string",
@@ -16478,7 +16468,6 @@ Read serializer for mentor availability slots.
 |startTime|string(time)|true|read-only|Return slot start time in project timezone.|
 |endTime|string(time)|true|read-only|Return slot end time in project timezone.|
 |status|[AvailabilitySlotStatusEnum](#schemaavailabilityslotstatusenum)|true|read-only|* `AVAILABLE` - Available<br>* `PENDING` - Pending<br>* `BOOKED` - Booked|
-|is_booked|boolean|true|read-only|none|
 |bookedBy|string|true|read-only|Return booking owner's profile username when available.|
 |bookedAt|string(date-time)|true|read-only|none|
 |sessionId|string|true|read-only|Return the ID of an active MeetingSession associated with this slot.|

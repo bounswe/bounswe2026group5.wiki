@@ -13,8 +13,8 @@
 - Discussed about current situation of the project and decide on some feature modifications.
 
 ### Ebubekir Sıddık Erden
-- Discussed about some feat- Discussed about current situation of the project and decide on some feature modifications.
-ures.
+- Discussed about some features
+- Discussed about current situation of the project and decide on some feature modifications.
 - Filled Final Demo Plan page.
 
 ### Turgut Gürel

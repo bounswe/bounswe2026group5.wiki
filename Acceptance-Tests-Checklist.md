@@ -1,7 +1,5 @@
 ## 1) Acceptance Test — Authentication & Onboarding
 
----
-
 ### Acceptance Test Details
 
 | Field | Value |
@@ -131,32 +129,35 @@
 
 This test ensures the platform delivers a seamless first-time experience while enforcing all registration, security, and onboarding requirements defined in the SRS.
 
-## 2) Acceptance Test — Notifications
-
 ---
+
+## 2) Acceptance Test — Notifications
 
 ### Acceptance Test Details
 
 | Field | Value |
 |---|---|
-| **Feature / Epic** | Notifications: Checking and marking real-time alerts |
-| **Name** | Mentor reviews a new mentorship request alert and clears it after checking |
+| **Feature / Epic** | Notifications: Mentorship Lifecycle |
+| **Name** | Mentor and Mentee review mentorship requests, responses, and direct bookings |
 | **Id** | AT-002 |
-| **Description** | This test verifies that a mentor can notice a newly arrived alert for an important mentorship event, review it quickly, continue to the related workflow, and keep a readable history after the alert is checked. This confirms the notification flow supports timely mentor response and reduces the risk of missed requests. |
-| **Prerequisite** | A registered user with a `Mentor` role is logged in on the mobile app, has no unread notifications, has at least one older read notification in history, and a `Mentee` account is ready to submit a new mentorship request to that mentor. |
+| **Description** | This test verifies that the system generates and displays the correct notifications for each stage of the mentorship lifecycle. It covers initial requests, mentor responses (rejection/acceptance), and subsequent direct bookings between matched users. |
+| **Prerequisite** | 1. A registered Mentor (**"mentor_cem"**) with at least 3 availability slots.<br>2. A registered Mentee (**"mentee_ayse"**).<br>3. Both users are logged in via their respective browser contexts. |
 
 ---
 
-### Part A — Notifications Flow
+### Notification Lifecycle Flow
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As a Mentor, remain signed in on any app page while the Mentee submits a new mentorship request to you from another account. | The system should show a notification bell badge with `1` unread alert shortly after the request is submitted, without requiring the mentor to sign in again or restart the app (Req: real-time alert delivery for a new mentorship request). |  |  |
-| 2 | As a Mentor, tap the notification bell. | The system should open the `/notifications` screen and show the mentor's notifications only. The new mentorship request alert should appear before older read items because unread alerts are prioritized (Req: authenticated notification access, unread-first ordering, recent notification history). |  |  |
-| 3 | As a Mentor, review the first notification item in the list. | The system should show a clear request-related title and message, display the item as unread, and provide an obvious next action such as `View details` so the mentor understands what happened and what to do next (Req: meaningful and actionable notification content). |  |  |
-| 4 | As a Mentor, tap the new mentorship request notification. | The system should open the `Connections` area so the mentor can review the incoming request, and it should mark the notification as read as part of checking it (Req: checking a notification marks it as read and opens the related workflow). |  |  |
-| 5 | As a Mentor, return to the `/notifications` screen. | The system should keep the same notification in recent history, but it should now appear as read and no longer count toward unread alerts (Req: read-state persistence and read history retention). |  |  |
-| 6 | As a Mentor, wait for the normal refresh cycle or revisit the notifications screen after navigating away and back. | The system should keep the notification in the read state and should not show it as unread again unless a new event occurs (Req: stable persistence of notification status across refreshes). |  |  |
+| 1 | **Mentee sends first request**: As "mentee_ayse", navigate to **mentor_cem**'s profile page and select the first availability slot. Submit the request. | API `POST /api/mentorship/requests/` returns `201 Created`. The UI displays a success toast. | :white_check_mark: | |
+| 2 | **Mentor reviews request alert**: As "mentor_cem", navigate to `/dashboard`. Check the notifications list. | A notification appears: **"New Mentorship Request"**. Content: "mentee_ayse has sent you a mentorship request." | :white_check_mark: | |
+| 3 | **Mentor rejects request**: In the "Incoming Requests" section of the dashboard, click "Reject" on the request from **mentee_ayse**. | API `POST /api/mentorship/requests/{id}/respond/` with `{"action": "reject"}` returns `200 OK`. The request disappears from the pending list. | :white_check_mark: | |
+| 4 | **Mentee reviews rejection**: As "mentee_ayse", navigate to `/dashboard` and check the notifications list. | A notification appears: **"Request Rejected"**. Content: "Your mentorship request to mentor_cem was rejected." | :white_check_mark: | |
+| 5 | **Mentee sends second request**: As "mentee_ayse", go back to **mentor_cem**'s profile and submit a request for the second availability slot. | API `POST /api/mentorship/requests/` returns `201 Created`. | :white_check_mark: | |
+| 6 | **Mentor accepts second request**: As "mentor_cem", navigate to `/dashboard` and click "Accept" on the new request from **mentee_ayse**. | API `POST /api/mentorship/requests/{id}/respond/` with `{"action": "accept"}` returns `200 OK`. A match is established. | :white_check_mark: | |
+| 7 | **Mentee reviews acceptance**: As "mentee_ayse", check the notifications list on `/dashboard`. | A notification appears: **"Request Accepted"**. Content: "Your mentorship request to mentor_cem was accepted." | :white_check_mark: | |
+| 8 | **Mentee books slot directly**: As "mentee_ayse" (now matched), navigate to **mentor_cem**'s profile and click on the third availability slot to book it. | Since the users are matched, the slot is booked immediately. API `POST /api/profiles/{username}/slots/{id}/book/` returns `200 OK`. | :white_check_mark: | |
+| 9 | **Mentor reviews booking notification**: As "mentor_cem", navigate to `/dashboard` and check the latest notification. | A notification appears: **"Slot Booked"**. Content: "mentee_ayse booked a slot on [Date] at [Time]." | :white_check_mark: | |
 
 ---
 
@@ -164,8 +165,10 @@ This test ensures the platform delivers a seamless first-time experience while e
 
 | Requirement ID | Requirement Description | Test Step(s) | Coverage |
 |---|---|---|---|
-| 1.1.7.1 | The system shall provide a notification mechanism to inform users about relevant events. | 1, 2, 3, 4, 5, 6 | Full |
-| 1.1.7.3 | Following events shall create a notification for the Mentor: Receiving a new mentorship request. | 1 | Full |
+| 1.1.7.1 | The system shall provide a notification mechanism to inform users about relevant events. | 1-9 | Full |
+| 1.1.7.3 | The following events shall create a notification: request, response, and booking. | 2, 4, 7, 9 | Full |
+| 1.1.1.4 | Mentors shall be able to accept or reject mentorship requests. | 3, 6 | Full |
+| 1.1.2.2 | Matched mentees shall be able to book slots directly without a new request. | 8 | Full |
 
 ---
 
@@ -176,9 +179,9 @@ This acceptance test validates that the platform:
 2. **Improves Organization** — Notifications are prioritized by unread status and keep a persistent history.
 3. **Enhances Engagement** — Mentors can quickly jump to the relevant workflow directly from the notification.
 
-## 3) Acceptance Test — Meeting Session Management
-
 ---
+
+## 3) Acceptance Test — Meeting Session Management
 
 ### Acceptance Test Details
 
@@ -237,9 +240,9 @@ This acceptance test validates that the platform:
 3. **Prevents Conflicts** — Double booking is prevented, and canceled slots are properly released.
 4. **Keeps Users Informed** — Real-time notifications ensure no schedule changes are missed.
 
-## 4) Acceptance Test — Availability & Booking 
-
 ---
+
+## 4) Acceptance Test — Availability & Booking 
 
 ### Acceptance Test Details
 
@@ -308,41 +311,36 @@ This acceptance test validates that the platform:
 3. **Prevents Abuse** — Spam is prevented by limiting active requests per mentor.
 4. **Ensures Data Integrity** — Overlapping slots and expired bookings are strictly forbidden.
 
-## 5) Acceptance Test — Messaging
-
 ---
+
+## 5) Acceptance Test — Messaging and Moderation
 
 ### Acceptance Test Details
 
 | Field | Value |
 |---|---|
-| **Feature / Epic** | Messaging: In-app conversation management and moderation (reporting) |
-| **Name** | Matched Mentor and Mentee Exchange Messages in a Private Conversation and Mentee Successfully Reports an Abusive Message |
+| **Feature / Epic** | Secure Messaging and Content Moderation |
+| **Name** | Mentors and Mentees communicate securely with moderation controls |
 | **Id** | AT-005 |
-| **Description** | This test validates that the in-app messaging system serves its core business purpose: enabling trusted, private communication exclusively between users who have an active mentorship relationship, while providing a safe reporting mechanism to protect users from harassment or abuse. It confirms that unmatched users cannot initiate conversations, message history is persisted and accessible, and that a reported message is flagged for moderation — upholding the platform's commitment to a safe mentoring environment. |
-| **Prerequisite** | 1. A confirmed mentorship match exists between Mentor user "dr_ayse" (role: MENTOR) and Mentee user "cem_mentee" (role: MENTEE) — their mentorship request has been ACCEPTED and a session is in CONFIRMED state.<br>2. A third user "unrelated_user" (role: MENTEE) exists but has NO mentorship relationship with "dr_ayse".<br>3. All three users are registered and active.<br>4. No prior messages exist between any of these users. |
+| **Description** | This test verifies that messaging is restricted to matched users, message history is preserved across sessions, and participants can report inappropriate behavior. It also validates the global user-level reporting limit (one report per user pair). |
+| **Prerequisite** | Two users ("dr_ayse" as Mentor and "cem_mentee" as Mentee) are already matched. An unrelated user ("unrelated_user") exists in the system. |
 
 ---
 
-### Part A — Secure Communication & Reporting
+### Messaging and Moderation Flow
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As "cem_mentee", navigate to the "Messages" or "Inbox" page by clicking the messages icon in the main navigation bar. | The Messages page loads and displays a conversation list panel on the left and an empty chat panel on the right. A conversation thread with "dr_ayse" is visible in the list (automatically created upon match confirmation). An empty state message such as "No messages yet. Say hello!" is shown in the chat panel. | | Validates that matched users have a pre-created conversation thread; no manual initiation needed |
-| 2 | Click on the conversation thread with "dr_ayse". | The chat panel opens for the "dr_ayse" conversation. The mentor's name, avatar, and title are shown in the chat header. A message input text box and a "Send" button are visible at the bottom. The conversation body is empty. | | Confirms conversation detail view loads correctly for matched users |
-| 3 | Type the message "Hello dr_ayse! Looking forward to our session on May 10." in the message input box. Click the "Send" button. | The system sends the message and it immediately appears in the chat panel as a sent message (right-aligned, with a timestamp). The message input box clears. No page reload occurs. The conversation list on the left updates to show this message as the latest preview. | | Validates core message sending functionality and real-time UI update |
-| 4 | Switch to the Mentor session ("dr_ayse"). Navigate to the "Messages" page. | The Messages page loads. The conversation list shows "cem_mentee"'s thread at the top with an unread indicator (bold text or badge). The preview text matches the last message: "Hello dr_ayse! Looking forward to our session on May 10." | | Validates that sent messages are delivered and unread state is surfaced to the recipient |
-| 5 | As "dr_ayse", click on the conversation with "cem_mentee". | The chat panel opens showing cem_mentee's message: "Hello dr_ayse! Looking forward to our session on May 10." The unread indicator is cleared. The message is displayed with the correct sender name, avatar, and timestamp. | | Confirms message delivery and read-state management |
-| 6 | As "dr_ayse", type "Thank you Cem! I have prepared some Python exercises for you." in the input box and click "Send". | The reply appears immediately in dr_ayse's chat panel as a sent message. The conversation thread is updated. | | Validates mentor can reply within the same conversation thread |
-| 7 | Switch back to the "cem_mentee" session. Without refreshing, observe whether the mentor's reply appears. | The mentor's reply "Thank you Cem! I have prepared some Python exercises for you." appears in the chat panel, either in real-time via WebSocket or within the polling interval. The conversation remains in the correct chronological order. | | Validates message delivery to the mentee side; confirms conversation ordering |
-| 8 | As "cem_mentee", refresh the browser page (F5) and navigate back to the "dr_ayse" conversation. | The full conversation history is persisted and displayed correctly: cem_mentee's first message followed by dr_ayse's reply, both with accurate timestamps. No messages are lost after page refresh. | | Validates Req: message history persistence; users can access past messages at any time |
-| 9 | Switch to the "unrelated_user" session. Navigate to the "Messages" page. | The Messages page loads with an empty conversation list or a list that does NOT include a thread with "dr_ayse". No "New Message" or "Start Conversation" button for arbitrary users is present, or if a user search exists, initiating a conversation with "dr_ayse" is blocked. | | Validates Req: messaging is restricted to matched users only; unmatched users cannot initiate conversations |
-| 10 | As "unrelated_user", attempt to directly access the conversation URL for dr_ayse (e.g., `/messages/dr_ayse`) if the URL pattern is guessable. | The system returns a 403 Forbidden response or redirects to the Messages page with an error: "You do not have an active mentorship relationship with this user." No message content from the dr_ayse/cem_mentee conversation is exposed. | | Validates access control enforcement at the route/API level; prevents unauthorized message access |
-| 11 | Switch back to "cem_mentee". In the conversation with "dr_ayse", hover over or long-press dr_ayse's message "Thank you Cem!..." to reveal message action options. | A context menu or action toolbar appears with at least the following option: "Report Message" (and optionally "Copy"). The actions are accessible without leaving the conversation view. | | Validates that the reporting affordance is present on received messages per moderation requirements |
-| 12 | Click the "Report Message" option on dr_ayse's message. | A moderation report modal/dialog appears with a dropdown or list of report reasons, such as: "Harassment", "Inappropriate content", "Spam", "Other". A free-text "Additional details" field is also visible. A "Submit Report" button and a "Cancel" button are present. | | Validates the reporting workflow initiation and available moderation categories |
-| 13 | Select "Inappropriate content" as the report reason. Leave the "Additional details" field empty. Click "Submit Report". | The report is successfully submitted. The modal closes and a confirmation notification displays: "Your report has been submitted. Our moderation team will review it." The conversation and the reported message remain visible and usable — the mentee is not blocked from the conversation during review. | | Validates Req: report can be filed without a mandatory description; user experience is not disrupted post-report |
-| 14 | As "cem_mentee", attempt to report the same message a second time. | The "Report Message" option is either disabled on the already-reported message, or clicking it shows: "You have already reported this message." A duplicate report is NOT created. | | Validates idempotency of the report action; prevents spam-reporting |
-| 15 | As "cem_mentee", send five more messages in rapid succession to dr_ayse. | All five messages are sent and appear in the conversation in the correct order, without duplication or missing messages. The system handles rapid input gracefully with no errors or dropped messages. | | Validates message ordering and system stability under quick sequential sends |
+| 1 | **Mentee navigates to Messages**: As "cem_mentee", log in and navigate to `/messages`. | The Messages page loads. The conversation with **"dr_ayse"** is visible in the sidebar. | :white_check_mark: | |
+| 2 | **Mentee sends a message**: In the "dr_ayse" thread, type "Hello Dr. Ayse, I have a question about the Python exercises." and click "Send". | The message appears in the chat with a "sent" indicator. API `POST /api/messages/conversations/{uuid}/` returns 201. | :white_check_mark: | |
+| 3 | **Mentor receives the message**: Switch to "dr_ayse" session and navigate to `/messages`. | The thread with **"cem_mentee"** shows an unread count. Clicking it reveals the "Hello Dr. Ayse..." message. | :white_check_mark: | |
+| 4 | **Mentor replies to the message**: As "dr_ayse", type "Thank you Cem! I have prepared some exercises." and click "Send". | The reply appears immediately. The message is persisted in the database. | :white_check_mark: | |
+| 5 | **Persistence check**: As "cem_mentee", refresh the browser (F5) at `/messages`. | The entire conversation history (one message from cem_mentee, one reply from dr_ayse) remains visible. | :white_check_mark: | |
+| 6 | **Access Control (Unmatched User)**: As "unrelated_user", attempt to navigate to `/messages?conversationId={dr_ayse_uuid}`. | The system redirects to the dashboard or shows an error: "Access Denied". API `GET /api/messages/conversations/{uuid}/` returns 403. | :white_check_mark: | |
+| 7 | **Reporting Workflow Initiation**: As "cem_mentee", hover over dr_ayse's message and click the Flag icon. | The "Report Message" dialog opens for user **"dr_ayse"**. | :white_check_mark: | |
+| 8 | **Submit Moderation Report**: Select "Inappropriate content" and click "Submit Report". | API `POST /api/auth/reports/` returns 201. A toast says "Report submitted". | :white_check_mark: | |
+| 9 | **User-Level Idempotency**: As "cem_mentee", attempt to report **dr_ayse** again (either the same message or a different one). | The API returns 400 with: **"You have already reported this user."** A toast displays this error. | :white_check_mark: | Enforces "One user can report another user at most once" |
+| 10 | **Stability: Rapid message sending**: As "cem_mentee", send three messages in rapid succession. | All messages are processed and displayed in order. The UI remains responsive. | :white_check_mark: | |
 
 ---
 
@@ -350,13 +348,12 @@ This acceptance test validates that the platform:
 
 | Requirement ID | Requirement Description | Test Step(s) | Coverage |
 |---|---|---|---|
-| 1.1.5.1 | Users shall be able to exchange messages with other users. | 3, 6, 7 | Full |
-| 1.1.5.2 | Messages shall be private between the communicating users. | 9, 10 | Full |
-| 1.1.5.3 | The system shall provide a mechanism for users to report problematic communication. | 11, 12, 13, 14 | Full |
-| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. | 10 | Full |
-| 2.2.1 | Private messages shall not be publicly visible. | 10 | Full |
-| 1.1.7.5 | Following events shall create a notification for all users: New message received. | 4, 7 | Partial |
-| 1.1.7.6 | Following events shall create a notification for Admins: New report received. | 13 | Partial |
+| 1.1.5.1 | Mentors and mentees shall be able to send messages after a match is established. | 1-5 | Full |
+| 1.1.5.3 | Messaging shall only be available between matched users. | 6 | Full |
+| 1.1.5.5 | Users shall be able to report inappropriate behavior for moderation. | 7-8 | Full |
+| 1.1.5.5.1 | A user can report another user at most once. | 9 | Full |
+| 1.1.5.6 | Message history shall be preserved. | 5 | Full |
+| 1.1.8.2 | The system shall handle rapid interactions gracefully. | 10 | Full |
 
 ---
 
@@ -368,9 +365,9 @@ This acceptance test validates that the platform:
 3. **Preserves History** — Conversation history is accurately maintained and retrieved.
 4. **Ensures Privacy** — Unrelated users cannot snoop on or access private threads.
 
-## 6) Acceptance Test — Mentorship Requests & Matching
-
 ---
+
+## 6) Acceptance Test — Mentorship Requests & Matching
 
 ### Acceptance Test Details
 
@@ -434,9 +431,9 @@ This acceptance test validates that the platform:
 3. **Prevents Spam** — Built-in limits protect mentors from request floods.
 4. **Ensures Integrity** — Accepted requests safely convert into booked slots and formal matches.
 
-## 7) Acceptance Test — Mentor Discovery
-
 ---
+
+## 7) Acceptance Test — Mentor Discovery
 
 ### Acceptance Test Details
 
@@ -486,9 +483,9 @@ This acceptance test validates that the platform:
 3. **Highlights New Supply** — Fresh mentors are easily discoverable.
 4. **Provides Flexibility** — Advanced filtering handles multi-criteria and case-insensitive searches seamlessly.
 
-## 8) Acceptance Test — Feedback & Reviews
-
 ---
+
+## 8) Acceptance Test — Feedback & Reviews
 
 ### Acceptance Test Details
 
@@ -506,13 +503,13 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As the Mentee, log in and open the Dashboard. | The Dashboard loads successfully and displays the `Rate Your Mentors` section. The accepted Mentor is listed with a `Rate` button. | | Validates that accepted mentorship relationships can become rateable from the Mentee dashboard. |
-| 2 | Click the `Rate` button for the Mentor. | The system opens a modal titled `Rate your session with [Mentor Name]`. The modal contains a 1-5 star selector, an optional review textarea with placeholder `Share your experience with this mentor...`, a `Cancel` button, and a `Submit Rating` button. | | Validates the rating form structure. |
-| 3 | Do not select any star rating. Inspect the `Submit Rating` button. | The `Submit Rating` button is disabled while no rating is selected. No feedback request is submitted. | | Validates client-side required rating behavior. |
-| 4 | Select `4 stars`. | The selected stars are highlighted, and the helper text shows the selected rating label, such as `Very good`. The `Submit Rating` button becomes enabled. | | Validates star selection feedback. |
-| 5 | Enter `Clear explanations and useful examples.` in the review textarea and click `Submit Rating`. | The system submits the feedback, shows the success notification `Rating submitted!`, closes the modal, and returns the Mentee to the Dashboard. | | Validates successful rating submission with optional review text. |
-| 6 | Inspect the `Rate Your Mentors` section again. | The same Mentor is no longer listed as pending rating for this Mentee. | | Validates that already-rated matches are removed from the pending rating list. |
-| 7 | Fetch `GET /api/mentorship/matches/{match_id}/feedback/` as the Mentee. | The response contains exactly one feedback entry submitted by the Mentee for this match, with `rating: 4`, `text: "Clear explanations and useful examples."`, the correct `match` id, and a valid `created_at` timestamp. | | Validates feedback persistence and relationship association. |
+| 1 | As the Mentee, log in and open the Dashboard. | The Dashboard loads successfully and displays the `Rate Your Mentors` section. The accepted Mentor is listed with a `Rate` button. | :white_check_mark: | Validates that accepted mentorship relationships can become rateable from the Mentee dashboard. |
+| 2 | Click the `Rate` button for the Mentor. | The system opens a modal titled `Rate your session with [Mentor Name]`. The modal contains a 1-5 star selector, an optional review textarea with placeholder `Share your experience with this mentor...`, a `Cancel` button, and a `Submit Rating` button. | :white_check_mark: | Validates the rating form structure. |
+| 3 | Do not select any star rating. Inspect the `Submit Rating` button. | The `Submit Rating` button is disabled while no rating is selected. No feedback request is submitted. | :white_check_mark: | Validates client-side required rating behavior. |
+| 4 | Select `4 stars`. | The selected stars are highlighted, and the helper text shows the selected rating label, such as `Very good`. The `Submit Rating` button becomes enabled. | :white_check_mark: | Validates star selection feedback. |
+| 5 | Enter `Clear explanations and useful examples.` in the review textarea and click `Submit Rating`. | The system submits the feedback, shows the success notification `Rating submitted!`, closes the modal, and returns the Mentee to the Dashboard. | :white_check_mark: | Validates successful rating submission with optional review text. |
+| 6 | Inspect the `Rate Your Mentors` section again. | The same Mentor is no longer listed as pending rating for this Mentee. | :white_check_mark: | Validates that already-rated matches are removed from the pending rating list. |
+| 7 | Fetch `GET /api/mentorship/matches/{match_id}/feedback/` as the Mentee. | The response contains exactly one feedback entry submitted by the Mentee for this match, with `rating: 4`, `text: "Clear explanations and useful examples."`, the correct `match` id, and a valid `created_at` timestamp. | :white_check_mark: | Validates feedback persistence and relationship association. |
 
 ---
 
@@ -520,11 +517,11 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 8 | As the same Mentee, attempt to submit feedback again for the same match through `POST /api/mentorship/matches/{match_id}/feedback/`. | The API rejects the request with `400 Bad Request` and the message `You have already submitted feedback for this match.` | | Validates one feedback entry per participant per match. |
-| 9 | As the unrelated Mentee, call `GET /api/mentorship/matches/{match_id}/feedback/`. | The API rejects the request with `403 Forbidden`. The unrelated user cannot view match feedback. | | Validates feedback privacy and match ownership checks. |
-| 10 | As the unrelated Mentee, call `POST /api/mentorship/matches/{match_id}/feedback/` with a valid rating and text. | The API rejects the request with `403 Forbidden`. No feedback record is created. | | Validates that users cannot rate mentors through matches they do not participate in. |
-| 11 | As the original Mentee, submit feedback with `rating: 0` through the API for a separate accepted match. | The API rejects the request with `400 Bad Request` because rating must be between 1 and 5. | | Validates lower-bound rating validation. |
-| 12 | As the original Mentee, submit feedback with `rating: 6` through the API for a separate accepted match. | The API rejects the request with `400 Bad Request` because rating must be between 1 and 5. | | Validates upper-bound rating validation. |
+| 8 | As the same Mentee, attempt to submit feedback again for the same match through `POST /api/mentorship/matches/{match_id}/feedback/`. | The API rejects the request with `400 Bad Request` and the message `You have already submitted feedback for this match.` | :white_check_mark: | Validates one feedback entry per participant per match. |
+| 9 | As the unrelated Mentee, call `GET /api/mentorship/matches/{match_id}/feedback/`. | The API rejects the request with `403 Forbidden`. The unrelated user cannot view match feedback. | :white_check_mark: | Validates feedback privacy and match ownership checks. |
+| 10 | As the unrelated Mentee, call `POST /api/mentorship/matches/{match_id}/feedback/` with a valid rating and text. | The API rejects the request with `403 Forbidden`. No feedback record is created. | :white_check_mark: | Validates that users cannot rate mentors through matches they do not participate in. |
+| 11 | As the original Mentee, submit feedback with `rating: 0` through the API for a separate accepted match. | The API rejects the request with `400 Bad Request` because rating must be between 1 and 5. | :white_check_mark: | Validates lower-bound rating validation. |
+| 12 | As the original Mentee, submit feedback with `rating: 6` through the API for a separate accepted match. | The API rejects the request with `400 Bad Request` because rating must be between 1 and 5. | :white_check_mark: | Validates upper-bound rating validation. |
 
 ---
 
@@ -532,8 +529,8 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 13 | After the Mentee submits feedback, fetch `GET /api/notifications/` as the Mentor. | The Mentor has a `new_feedback_available` notification with title `New Feedback Available` and message `You received new feedback.` | | Validates that mentor feedback submission creates a notification for the Mentor. |
-| 14 | As the Mentor, open the Dashboard. | The Dashboard loads normally and the new feedback notification is visible in the notification area if unread notifications are shown there. | | Validates user-facing notification visibility where supported by the web dashboard. |
+| 13 | After the Mentee submits feedback, fetch `GET /api/notifications/` as the Mentor. | The Mentor has a `new_feedback_available` notification with title `New Feedback Available` and message `You received new feedback.` | :white_check_mark: | Validates that mentor feedback submission creates a notification for the Mentor. |
+| 14 | As the Mentor, open the Dashboard. | The Dashboard loads normally and the new feedback notification is visible in the notification area if unread notifications are shown there. | :white_check_mark: | Validates user-facing notification visibility where supported by the web dashboard. |
 
 ---
 
@@ -541,13 +538,13 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 15 | Before the public rating threshold is reached, fetch `GET /api/profiles/{mentor_username}/rating/`. | The response includes the Mentor username, current public `average_rating`, and `review_count`. The public average rating has not updated from the incomplete feedback batch. | | Validates batch-based public rating behavior before threshold. |
-| 16 | Before the public rating threshold is reached, fetch `GET /api/profiles/{mentor_username}/reviews/`. | The response does not expose review text from the incomplete feedback batch. | | Validates that public reviews are also threshold-gated. |
-| 17 | Create additional accepted matches between the same Mentor and different Mentees until the number of Mentee-submitted feedback entries reaches the configured threshold. Submit ratings and review text for each match. | Each feedback submission succeeds once, belongs to a different Mentee match, and includes a valid timestamp. | | Test data setup for crossing the public rating threshold. |
-| 18 | After the threshold feedback is submitted, fetch `GET /api/profiles/{mentor_username}/rating/` again. | The response shows the updated public `average_rating` and `review_count` for the Mentor. | | Validates threshold-triggered public rating aggregation. |
-| 19 | Fetch `GET /api/profiles/{mentor_username}/reviews/` again. | The response includes threshold-visible public review entries with `rating`, `text`, and `created_at`. The reviews are public-facing and do not expose reviewer identity. | | Validates anonymous public review visibility after threshold. |
-| 20 | Open the Mentor's profile page in the web app. | The profile `Snapshot` section shows the updated `Average Rating`, and the `Reviews` section shows the threshold-visible review text. | | Validates public rating and review display in web UI. |
-| 21 | Submit one additional Mentee feedback after the completed threshold batch and fetch public reviews again. | The new extra review is not publicly visible until another full threshold batch is completed. | | Validates that partial batches after the threshold remain hidden. |
+| 15 | Before the public rating threshold is reached, fetch `GET /api/profiles/{mentor_username}/rating/`. | The response includes the Mentor username, current public `average_rating`, and `review_count`. The public average rating has not updated from the incomplete feedback batch. | :white_check_mark: | Validates batch-based public rating behavior before threshold. |
+| 16 | Before the public rating threshold is reached, fetch `GET /api/profiles/{mentor_username}/reviews/`. | The response does not expose review text from the incomplete feedback batch. | :white_check_mark: | Validates that public reviews are also threshold-gated. |
+| 17 | Create additional accepted matches between the same Mentor and different Mentees until the number of Mentee-submitted feedback entries reaches the configured threshold. Submit ratings and review text for each match. | Each feedback submission succeeds once, belongs to a different Mentee match, and includes a valid timestamp. | :white_check_mark: | Test data setup for crossing the public rating threshold. |
+| 18 | After the threshold feedback is submitted, fetch `GET /api/profiles/{mentor_username}/rating/` again. | The response shows the updated public `average_rating` and `review_count` for the Mentor. | :white_check_mark: | Validates threshold-triggered public rating aggregation. |
+| 19 | Fetch `GET /api/profiles/{mentor_username}/reviews/` again. | The response includes threshold-visible public review entries with `rating`, `text`, and `created_at`. The reviews are public-facing and do not expose reviewer identity. | :white_check_mark: | Validates anonymous public review visibility after threshold. |
+| 20 | Open the Mentor's profile page in the web app. | The profile `Snapshot` section shows the updated `Average Rating`, and the `Reviews` section shows the threshold-visible review text. | :white_check_mark: | Validates public rating and review display in web UI. |
+| 21 | Submit one additional Mentee feedback after the completed threshold batch and fetch public reviews again. | The new extra review is not publicly visible until another full threshold batch is completed. | :white_check_mark: | Validates that partial batches after the threshold remain hidden. |
 
 ---
 

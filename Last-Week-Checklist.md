@@ -36,15 +36,15 @@ To streamline the final release, we have made the following executive decisions 
 
 ### Feature Implementations
 - [ ] **Media Uploads (Web UI):** Connect frontend to the existing Google Cloud Storage endpoints for profile pictures, mentor intro videos/audio, and community posts.
-- [ ] **1.1.6.1 Mutual Feedback / Rating:** Clarify backend endpoint and implement Mentee-to-Mentor rating if required.
+- [x] **1.1.6.1 Mutual Feedback / Rating:** Clarify backend endpoint and implement Mentee-to-Mentor rating if required.
 - [x] **Admin Interface:** Merge pending PRs for backend and web (Mobile will only use reporting).
-- [ ] **Overload Warnings:** Merge pending PR for the soft UI warning on mobile.
-- [ ] **Push Notifications:** Implement push notification feature.
-- [ ] **Reset Password:** Review and finalize the password reset flow.
+- [x] **Overload Warnings:** Merge pending PR for the soft UI warning on mobile.
+- [x] **Push Notifications:** Implement push notification feature.
+- [x] **Reset Password:** Review and finalize the password reset flow.
 
 ### 🧪 Testing, Quality & Documentation
-- [ ] **Review & Merge Open PRs:** Clear the backlog of pull requests by the end of the day.
-- [ ] **Playwright E2E Tests (Pending 3):** Claim ownership of remaining Wiki test issues by 9 PM.
+- [x] **Review & Merge Open PRs:** Clear the backlog of pull requests by the end of the day.
+- [x] **Playwright E2E Tests (Pending 3):** Claim ownership of remaining Wiki test issues by 9 PM.
 - [ ] **Playwright E2E Tests (New):** Design and implement tests for Community, Journey, and remaining features.
 - [ ] **Accessibility Reports:** Run Axe DevTools or WAVE Evaluation Tool on all pages and document the reports.
 - [ ] **Utilized Standards:** Review the 5-6 standards identified in the lab and map them to our final implementation for the report.

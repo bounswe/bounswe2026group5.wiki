@@ -41,6 +41,7 @@ To streamline the final release, we have made the following executive decisions 
 - [x] **Overload Warnings:** Merge pending PR for the soft UI warning on mobile.
 - [x] **Push Notifications:** Implement push notification feature.
 - [x] **Reset Password:** Review and finalize the password reset flow.
+- [ ] **Mentor Introduction**: Add options for mentor introduction (linkedin connection, text, audio and video).
 
 ### 🧪 Testing, Quality & Documentation
 - [x] **Review & Merge Open PRs:** Clear the backlog of pull requests by the end of the day.

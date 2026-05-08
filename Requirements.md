@@ -6,7 +6,7 @@
 - **Mentee**: A registered user who requests mentorship in one or more skills/topics.
 - **Skill/Topic**: A category used to describe mentorship areas (e.g., coding, archery, interview prep). Skills are not verified by the system.
 - **Match**: A connection between a mentor and mentee established through the platform.
-- **Feedback**: A mutual evaluation provided by mentor and mentee after a mentorship interaction.
+- **Feedback**: An evaluation provided by ~~mentor and~~ mentee after a mentorship interaction.
 - **Report**: A user-submitted complaint about inappropriate or problematic communication or behavior.
 - **Guest**: A non-logged-in user who can browse/search mentors but cannot communicate.
 - **User**: A registered, authenticated account that can use mentorship and messaging features.
@@ -91,7 +91,7 @@
 
 #### 1.1.6 Feedback
 
-- 1.1.6.1 The system shall allow mentors and mentees to provide feedback to each other after an interaction.
+- 1.1.6.1 The system shall allow ~~mentors and~~ mentees to provide feedback to ~~each other~~ mentors after an interaction.
 - 1.1.6.2 Feedback shall be associated with the relevant mentorship relationship.
 - 1.1.6.3 The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity.
 - 1.1.6.4 Feedback shall be anonymized.

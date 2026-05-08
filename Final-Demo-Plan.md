@@ -1,14 +1,173 @@
-Order | Device | User | Feature | State Change
--- | -- | -- | -- | --
-1 | Web | Mentor | Journey / Time Tunnel | Create new timeline event
-2 | Mobile | Mentee | Journey / Time Tunnel | Refresh and see new event + system events
-3 | Web | Mentor | Community page | Create/share a post
-4 | Mobile | Mentee | Community page | See the post in community feed
-5 | Web | Mentor | Workshop | Create workshop with attachment
-6 | Mobile | Mentee | Workshop | Join workshop
-7 | Mobile | Mentee | Schedule | See joined workshop/session appear
-8 | Web/Mobile | Both | Messaging | Send message with attachment, other side opens it
-9 | Mobile | Mentee | Feedback/rating | Submit feedback after session/workshop
-10 | Mobile/Web | Optional | Reporting | Report a post/message/user
+# Final Demo Plan
 
-<p>This flow is strong because almost every step creates a visible change on the other device.</p><hr><h1>8-Minute Script</h1><h2>0:00 - 0:30 — Opening</h2><p><strong>Device:</strong> Web<br><strong>User:</strong> Mentor</p><p>“Today we will focus on the advanced interaction parts of Milestones 2 and 3. Instead of spending time on request creation, we start from a realistic state: the mentor and mentee already have an existing relationship, previous activity, and community data.”</p><p>“Milestone 2 focuses on interaction, feedback, communication, notifications, and scheduling. Milestone 3 expands the platform with community, workshops, advanced sharing, and the Time Tunnel journey experience.”</p><hr><h2>0:30 - 1:30 — Web Mentor: Journey View / Time Tunnel</h2><p><strong>Action:</strong> Open a mentorship journey page with pre-existing data.</p><p>“Here we show the Journey View, also called the Time Tunnel. It contains the history of a mentorship relationship.”</p><p><strong>Show existing entries:</strong></p><ul><li><p>match created</p></li><li><p>session scheduled</p></li><li><p>session completed</p></li><li><p>feedback submitted</p></li><li><p>previous manual milestone</p></li></ul><p>“The important part is that the timeline is not only manually written. System events also appear automatically, so the mentorship has a real chronological history.”</p><p>The journey log is designed as a chronological feed for a single match, including events like session scheduling, completion, cancellation, and feedback submission.</p><p><strong>Action:</strong> Mentor creates a new timeline event:<br>“Finished React Basics with the mentee.”</p><p>“Now the mentor adds a manual milestone. This captures the human side of mentorship, not only technical session data.”</p><p>Manual journey milestones are designed for achievements, social moments, and progress entries inside a mentorship match.</p><hr><h2>1:30 - 2:00 — Mobile Mentee: Journey Update</h2><p><strong>Device:</strong> Mobile<br><strong>User:</strong> Mentee<br><strong>Action:</strong> Open the same mentorship journey and refresh.</p><p>“Now we switch to the mentee’s mobile view. The new milestone appears here as part of the same shared relationship history.”</p><p>“This proves that the journey is not a static page. It is a shared mentorship timeline visible to both participants.”</p><hr><h2>2:00 - 2:50 — Web Mentor: Community Page and Post Sharing</h2><p><strong>Device:</strong> Web<br><strong>User:</strong> Mentor<br><strong>Action:</strong> Open a community page, for example React, Career, AI, or Algorithms.</p><p>“Next, we move from one-to-one mentorship to the community layer. Community pages give users a shared space around topics.”</p><p><strong>Action:</strong> Create a community post.<br>Example post:<br>“Sharing useful React hooks notes from today’s mentorship session.”</p><p>“Here the mentor shares a post into the community. This supports broader learning beyond a private match.”</p><p>The web community interface includes community pages, joining/leaving, and feed UI.</p><hr><h2>2:50 - 3:20 — Mobile Mentee: Community Feed Update</h2><p><strong>Device:</strong> Mobile<br><strong>User:</strong> Mentee<br><strong>Action:</strong> Open the same community page/feed.</p><p>“On mobile, the mentee can see the newly shared post in the community feed.”</p><p>“This demonstrates that community content is not isolated to one device. Users can create on web and consume or interact from mobile.”</p><hr><h2>3:20 - 4:30 — Web Mentor: Workshop Creation with Attachment</h2><p><strong>Device:</strong> Web<br><strong>User:</strong> Mentor<br><strong>Action:</strong> Open community page → create workshop.</p><p>“Now we create a workshop inside the community. Workshops expand the platform beyond one-to-one mentorship and allow mentors to teach multiple mentees at once.”</p><p><strong>Workshop example:</strong></p><ul><li><p>Title: “React Hooks Workshop”</p></li><li><p>Description: “A beginner-friendly session about useState, useEffect, and custom hooks.”</p></li><li><p>Time: choose a near future time</p></li><li><p>Capacity: min 2, max 10</p></li><li><p>Attachment: upload a PDF or image, such as “React hooks cheatsheet”</p></li></ul><p>“Here the mentor also attaches a file. This is important because technical mentorship often requires sharing notes, PDFs, images, or other learning material.”</p><p>Workshops are intended for group mentorship sessions with mentor creation, public listing, joining, and participant thresholds. File upload support is also planned for messaging, manually created timeline events, profile posting, and community posting.</p><hr><h2>4:30 - 5:15 — Mobile Mentee: Join Workshop and See in Schedule</h2><p><strong>Device:</strong> Mobile<br><strong>User:</strong> Mentee<br><strong>Action:</strong> Open community workshop list.</p><p>“Now the mentee opens the community page on mobile and sees the newly created workshop.”</p><p><strong>Action:</strong> Tap workshop → open details → open attachment → join workshop.</p><p>“The mentee can inspect the workshop, load the attachment, and join it.”</p><p><strong>Action:</strong> Briefly open schedule/session list.</p><p>“After joining, the workshop appears in the mentee’s schedule. We do not need to fully demo the schedule page; we only show it as confirmation that joining the workshop changes the user’s upcoming activities.”</p><p>This is a good state change:<br><strong>Workshop not joined → Join clicked → Joined state → Appears in schedule.</strong></p><hr><h2>5:15 - 6:10 — Messaging with Attachments</h2><p><strong>Device:</strong> Web first, then Mobile<br><strong>Users:</strong> Mentor → Mentee</p><p><strong>Action on web:</strong> Mentor opens chat with mentee.</p><p>“Next, we show messaging. Messaging supports direct coordination between mentor and mentee.”</p><p><strong>Action:</strong> Mentor sends a message with an attachment.<br>Example:<br>“I uploaded the workshop notes here too. Please check them before the session.”</p><p><strong>Action on mobile:</strong> Mentee opens the conversation and loads the attachment.</p><p>“On mobile, the mentee receives the message and can open the attachment.”</p><p>The messaging attachment issue specifically includes Markdown rendering, file selection, upload progress, image thumbnails, downloadable PDFs, and support for text-only, attachment-only, or text-plus-attachment messages.</p><p>If live upload is risky, use a pre-existing attachment and say:<br>“For stability, we are showing a previously uploaded attachment, but the important part is that the message renders the file correctly on the receiving side.”</p><hr><h2>6:10 - 6:55 — Mobile Mentee: Feedback and Rating</h2><p><strong>Device:</strong> Mobile<br><strong>User:</strong> Mentee<br><strong>Action:</strong> Open completed session/match/workshop feedback screen.</p><p>“After an interaction, the mentee can submit feedback and a rating.”</p><p><strong>Action:</strong> Submit rating.<br>Example:</p><ul><li><p>Rating: 5</p></li><li><p>Comment: “The workshop was clear and helpful.”</p></li></ul><p>“This closes the interaction loop. Users do not only meet and message; they can also evaluate the quality of the mentorship experience.”</p><p><strong>Optional state change:</strong> Switch to web mentor profile and show feedback/rating updated, or show a success toast on mobile.</p><hr><h2>6:55 - 7:30 — Optional Reporting</h2><p><strong>Device:</strong> Mobile or Web<br><strong>User:</strong> Mentee<br><strong>Action:</strong> Open report button on a post, message, or profile.</p><p>“If time allows, we also show reporting. Reporting is important for moderation and safety, especially when the platform includes community posts and messaging.”</p><p><strong>Action:</strong> Open report modal, choose reason, submit or cancel before final submit.</p><p>Use this only if stable. Reporting is optional, so do not risk the demo if it is buggy.</p><hr><h2>7:30 - 8:00 — Closing</h2><p><strong>Device:</strong> Web or split screen</p><p>“To summarize, this demo showed the platform after the initial matching stage. On web, the mentor created journey milestones, community posts, and workshops. On mobile, the mentee saw those updates, joined a workshop, loaded attachments, messaged the mentor, and submitted feedback.”</p><p>“The main story is: Milestone 2 completes interaction through messaging, feedback, and notifications. Milestone 3 expands the product through communities, workshops, sharing, and the Time Tunnel.”</p><hr></body></html>
+**Live URL:** https://neighborship.app
+
+**Demo Length:** 8 minutes
+
+**Devices:** Web (laptop) + Mobile (phone)
+
+**Start State:** Both presenters are already authenticated. Web is on the mentor dashboard, mobile is on the mentee home screen.
+
+---
+
+## 1. Demo Structure and User Scenarios
+
+**Single Linear Scenario: Mentorship -> Community -> Feedback**
+
+- Start from a real, ongoing mentorship match with a pre-seeded Journey timeline.
+- Add a new Journey milestone on web and confirm it appears on mobile.
+- Verify the upcoming session in the schedule (no cancel/reschedule).
+- Send a message with an attachment from mobile; open it on web.
+- Move into Community: show a seeded community, seeded posts, then publish a new post.
+- Close the loop with feedback submission.
+- Show planned Group Workshops using mock data (placeholder).
+- Optional: Admin moderation if time allows.
+
+---
+
+## 2. Script (8-Minute Narrative)
+
+### 0:00 - 0:40 — Opening (Barkın, Narrator)
+
+- **Devices:** Web (Mentor) + Mobile (Mentee)
+- **Dialogue (Barkın):**
+  "Welcome to our final demo of the Campus Neighborhood Mentorship Network. We are live at https://neighborship.app. Today we will show the post-MVP experience: shared journeys, community posts, messaging with attachments, schedule visibility, feedback, and moderation. All data you see is synthetic and seeded to keep the demo realistic and fast."
+
+### 0:40 - 1:45 — Web Mentor: Journey / Time Tunnel (Göksel)
+
+- **User:** Göksel presents Mentor **Can Ozkan**.
+- **Action:** Open Connections -> open the match Journey.
+- **Action:** Add a new manual milestone.
+  - **Milestone text:** "Reviewed React Native architecture and set next study goals."
+- **Dialogue (Göksel):**
+  "I add a new milestone to the shared timeline. It is immediately visible to the mentee."
+
+### 1:45 - 2:20 — Mobile Mentee: Journey Update (Turgut)
+
+- **User:** Turgut presents Mentee **Mert Aydin**.
+- **Action:** Open Connections -> Journey -> refresh.
+- **Dialogue (Turgut):**
+  "I can see the mentor’s new milestone instantly. This timeline is shared and live."
+
+### 2:20 - 2:50 — Mobile Mentee: Schedule Check (Turgut)
+
+- **Action:** Open Schedule.
+- **Show (seeded upcoming session):**
+  - May 14, 2026, 18:30–19:30 with Can Ozkan (Upcoming)
+- **Dialogue (Turgut):**
+  "Our next session is already visible in the schedule. We are not changing it today; this is a quick confirmation of the current plan."
+
+### 2:50 - 3:40 — Mobile Mentee: Messaging + Attachment (Turgut)
+
+- **Action:** Open Messages -> conversation already contains seeded mock history.
+  - Seeded message 1: "Thanks for last session. I applied the checklist."
+  - Seeded message 2: "Great. Next time we will review hooks patterns."
+- **Action:** Send a new message with attachment.
+  - **Message:** "I uploaded the React Hooks Cheatsheet for tomorrow’s session. Please skim the useEffect section."
+  - **Attachment:** React Hooks Cheatsheet.pdf
+- **Dialogue (Turgut):**
+  "Instead of email, I can share materials directly in the chat."
+
+### 3:40 - 4:20 — Web Mentor: Messaging Inbox (Göksel)
+
+- **Action:** Open Messages -> unread badge -> open conversation.
+- **Show:** New message and attachment from Mert Aydin.
+- **Action:** Open the PDF from the message.
+- **Dialogue (Göksel):**
+  "The attachment renders correctly on web, so mentors can review materials immediately."
+
+### 4:20 - 5:10 — Web Mentor: Community (Göksel)
+
+- **Action:** Open Communities list.
+- **Show (seeded mock community):**
+  - **React Builders** — 128 members
+  - Description: "Sharing learning resources and mentorship highlights."
+- **Action:** Open the community details and show member list.
+- **Dialogue (Göksel):**
+  "Communities expand mentorship beyond one-to-one. This community is seeded with realistic members so we can demonstrate the scale."
+
+### 5:10 - 6:00 — Mobile Mentee: Community Feed + New Post (Turgut)
+
+- **Action:** Open Community -> React Builders -> feed.
+- **Show (seeded posts):**
+  - "Weekly challenge: build a custom hook for API fetching."
+  - "Sharing a quick diagram for state isolation."
+- **Action:** Create a new post.
+  - **Post text:** "Session notes: useEffect dependency arrays, custom hooks patterns, and state isolation tips."
+- **Dialogue (Turgut):**
+  "Now I share what I learned with the broader community. The post appears immediately in the feed."
+
+### 6:00 - 6:40 — Mobile Mentee: Feedback (Turgut)
+
+- **Action:** Open Connections -> submit feedback for Can Ozkan.
+  - **Rating:** 5
+  - **Comment:** "Clear explanations and actionable guidance."
+- **Dialogue (Turgut):**
+  "Feedback closes the mentorship loop. The mentor profile already has a mock rating of 4.8 from 22 reviews, and new feedback contributes after the rating threshold."
+
+### 6:40 - 7:10 — Planned Group Workshops (Barkın)
+
+- **Action:** Show mock workshop card/slide (not implemented yet).
+- **Mock data:**
+  - **Workshop:** React Hooks Workshop
+  - **Community:** React Builders
+  - **Date/Time:** May 20, 2026, 19:00–20:30
+  - **Capacity:** 12 seats
+  - **Materials:** hooks-cheatsheet.pdf
+- **Dialogue (Barkın):**
+  "This is our next milestone. Group Workshops will let one mentor teach multiple mentees inside communities. Today we show this as mock data so the flow is clear."
+
+### 7:10 - 7:35 — Optional: Reporting + Admin Moderation (Barkın)
+
+- **Action:** Report a message or user from the conversation, then open Admin Moderation on web.
+- **Show:** Report list with the new report, mark it as In Review or Resolved.
+- **Admin credentials:** {{ADMIN_EMAIL}} / {{ADMIN_PASSWORD}}
+- **Dialogue (Barkın):**
+  "If time allows, we show moderation to keep the platform safe."
+
+### 7:35 - 8:00 — Closing (Barkın)
+
+- **Dialogue (Barkın):**
+  "We demonstrated a realistic post-MVP loop: journeys, community posts, messaging with attachments, schedule visibility, and feedback. These features move the product from matching into long-term learning and community growth."
+
+---
+
+## 3. Demo-Data Strategy (Synthetic, Realistic)
+
+Our demo uses seeded synthetic data designed to look realistic while protecting privacy.
+
+**What is mocked for this demo:**
+
+- Journey history (request accepted, session scheduled/completed)
+- Mentor ratings and review counts
+- Community membership counts and posts
+- Message history and attachments
+- Workshop listings (planned feature)
+
+**Why this works:**
+
+- Scenario-based generation ensures flows feel authentic.
+- Relational consistency keeps matches, sessions, posts, and messages connected.
+- Domain-constrained randomization makes skills, bios, and titles realistic.
+- Seeded generation makes the demo repeatable.
+
+---
+
+## 4. Role Assignments
+
+- **Göksel Deniz Celik:** Web Presenter / Mentor
+- **Turgut Gurel:** Mobile Presenter / Mentee
+- **Barkın Akkol:** Narrator
+- **Mehmet Emin Algul:** Timekeeper
+- **Mehmet Ali Ozdemir / Enes Ozturk:** Note Taker
+- **Inan Kazanci:** Technical Support (web mirroring, backup video)
+- **Ebubekir Siddik Erden:** Technical Support (mobile mirroring, backup video)
+
+---
+
+## 5. Backup Plan (Failure Cases)
+
+- **Mobile mirroring fails:** play a pre-recorded mobile flow video while narrating.
+- **API latency:** refresh manually; narrator fills the gap with story context.
+- **Attachment upload fails:** use a pre-seeded attachment already in the thread.
+- **Admin moderation unstable:** skip the optional segment and proceed to closing.

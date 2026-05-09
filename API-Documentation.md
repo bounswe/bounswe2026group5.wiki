@@ -88,6 +88,7 @@ Neighborship App API Documentation
   - [GET /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_get)
   - [PATCH /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_patch)
   - [DELETE /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_delete)
+  - [GET /api/profiles/me/workshops/attendance/{workshop_id}/participants/](#opIdprofile_me_workshop_attendance_participants_list)
   - [GET /api/profiles/popular/](#opIdprofiles_popular_retrieve)
   - [GET /api/profiles/recently-added/](#opIdprofiles_recently_added_retrieve)
   - [GET /api/profiles/skills/](#opIdprofiles_skills_list)
@@ -13706,7 +13707,13 @@ Accept: application/json
 
 ```javascript
 const inputBody = '{
-  "show_on_profile": false
+  "show_on_profile": true,
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1,
+  "status": "SCHEDULED"
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -13838,18 +13845,30 @@ func main() {
 ```
 
 
-Update current user's show_on_profile for a workshop attendance.
+Update attendance visibility and (author-only) workshop fields.
 
 > Body parameter
 
 ```json
 {
-  "show_on_profile": false
+  "show_on_profile": true,
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1,
+  "status": "SCHEDULED"
 }
 ```
 
 ```yaml
-show_on_profile: false
+show_on_profile: true
+title: string
+description: string
+scheduled_at: 2019-08-24T14:15:22Z
+end_at: 2019-08-24T14:15:22Z
+max_participants: 1
+status: SCHEDULED
 
 ```
 
@@ -13858,7 +13877,7 @@ show_on_profile: false
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |workshop_id|path|string(uuid)|true|none|
-|body|body|[PatchedWorkshopParticipantCreate](#schemapatchedworkshopparticipantcreate)|false|none|
+|body|body|[PatchedWorkshopAttendanceUpdate](#schemapatchedworkshopattendanceupdate)|false|none|
 
 > Example responses
 
@@ -13893,6 +13912,8 @@ show_on_profile: false
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopAttendanceItem](#schemaworkshopattendanceitem)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only author can modify workshop fields.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Attendance not found.|None|
 
 <aside class="warning">
@@ -14040,7 +14061,7 @@ func main() {
 ```
 
 
-Remove current user's workshop attendance if workshop has not ended.
+Cancel workshop if author, otherwise leave attendance before workshop end.
 
 <h3 id="profile_me_workshop_attendance_detail_delete-parameters">Parameters</h3>
 
@@ -14055,6 +14076,203 @@ Remove current user's workshop attendance if workshop has not ended.
 |204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Attendance removed successfully.|None|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Cannot remove attendance after workshop end time.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Attendance not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/me/workshops/attendance/{workshop_id}/participants/
+
+<a id="opIdprofile_me_workshop_attendance_participants_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/me/workshops/attendance/{workshop_id}/participants/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/me/workshops/attendance/{workshop_id}/participants/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/workshops/attendance/{workshop_id}/participants/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/me/workshops/attendance/{workshop_id}/participants/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/me/workshops/attendance/{workshop_id}/participants/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/me/workshops/attendance/{workshop_id}/participants/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/workshops/attendance/{workshop_id}/participants/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/me/workshops/attendance/{workshop_id}/participants/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Return participants for workshop if requester has attendance record.
+
+<h3 id="profile_me_workshop_attendance_participants_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+|workshop_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ]
+}
+```
+
+<h3 id="profile_me_workshop_attendance_participants_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopParticipantFeed](#schemaworkshopparticipantfeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Attendance or workshop not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21565,6 +21783,40 @@ xor
 |---|---|---|---|---|
 |» *anonymous*|[NullEnum](#schemanullenum)|false|none|none|
 
+<h2 id="tocS_PatchedWorkshopAttendanceUpdate">PatchedWorkshopAttendanceUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedworkshopattendanceupdate"></a>
+<a id="schema_PatchedWorkshopAttendanceUpdate"></a>
+<a id="tocSpatchedworkshopattendanceupdate"></a>
+<a id="tocspatchedworkshopattendanceupdate"></a>
+
+```json
+{
+  "show_on_profile": true,
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1,
+  "status": "SCHEDULED"
+}
+
+```
+
+Write serializer for profile-scoped attendance updates.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|show_on_profile|boolean|false|none|none|
+|title|string|false|none|none|
+|description|string|false|none|none|
+|scheduled_at|string(date-time)|false|none|none|
+|end_at|string(date-time)|false|none|none|
+|max_participants|integer|false|none|none|
+|status|[Status998Enum](#schemastatus998enum)|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+
 <h2 id="tocS_PatchedWorkshopParticipantCreate">PatchedWorkshopParticipantCreate</h2>
 <!-- backwards compatibility -->
 <a id="schemapatchedworkshopparticipantcreate"></a>
@@ -21617,7 +21869,7 @@ Write serializer for updating a workshop.
 |scheduled_at|string(date-time)|false|none|none|
 |end_at|string(date-time)|false|none|none|
 |max_participants|integer|false|none|none|
-|status|[WorkshopUpdateStatusEnum](#schemaworkshopupdatestatusenum)|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+|status|[Status998Enum](#schemastatus998enum)|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
 
 <h2 id="tocS_PrPCreate">PrPCreate</h2>
 <!-- backwards compatibility -->
@@ -22386,6 +22638,36 @@ Read serializer for skills.
 |*anonymous*|COMPLETED|
 |*anonymous*|CANCELLED|
 
+<h2 id="tocS_Status998Enum">Status998Enum</h2>
+<!-- backwards compatibility -->
+<a id="schemastatus998enum"></a>
+<a id="schema_Status998Enum"></a>
+<a id="tocSstatus998enum"></a>
+<a id="tocsstatus998enum"></a>
+
+```json
+"SCHEDULED"
+
+```
+
+* `SCHEDULED` - SCHEDULED
+* `COMPLETED` - COMPLETED
+* `CANCELLED` - CANCELLED
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|SCHEDULED|
+|*anonymous*|COMPLETED|
+|*anonymous*|CANCELLED|
+
 <h2 id="tocS_TaggableUser">TaggableUser</h2>
 <!-- backwards compatibility -->
 <a id="schemataggableuser"></a>
@@ -22957,34 +23239,4 @@ Read serializer for paginated workshop participant list envelope.
 |offset|integer|true|read-only|none|
 |limit|integer|true|read-only|none|
 |results|[[WorkshopParticipant](#schemaworkshopparticipant)]|true|read-only|[Read serializer for workshop participants.]|
-
-<h2 id="tocS_WorkshopUpdateStatusEnum">WorkshopUpdateStatusEnum</h2>
-<!-- backwards compatibility -->
-<a id="schemaworkshopupdatestatusenum"></a>
-<a id="schema_WorkshopUpdateStatusEnum"></a>
-<a id="tocSworkshopupdatestatusenum"></a>
-<a id="tocsworkshopupdatestatusenum"></a>
-
-```json
-"SCHEDULED"
-
-```
-
-* `SCHEDULED` - SCHEDULED
-* `COMPLETED` - COMPLETED
-* `CANCELLED` - CANCELLED
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|string|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|*anonymous*|SCHEDULED|
-|*anonymous*|COMPLETED|
-|*anonymous*|CANCELLED|
 

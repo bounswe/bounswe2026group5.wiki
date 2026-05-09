@@ -50,14 +50,16 @@ Neighborship App API Documentation
   - [POST /api/mentorship/sessions/{session_id}/cancel/](#opIdmentorship_sessions_cancel_create)
   - [POST /api/mentorship/sessions/{session_id}/reschedule/](#opIdmentorship_sessions_reschedule_create)
 - [Messages](#neighborship-app-api-messages)
+  - [POST /api/messages/{message_id}/report/](#opIdmessages_report_create)
   - [GET /api/messages/conversations/](#opIdmessages_conversations_list)
   - [GET /api/messages/conversations/{conversation_id}/](#opIdmessages_conversation_messages_list)
   - [POST /api/messages/conversations/{conversation_id}/](#opIdmessages_conversations_create)
-  - [POST /api/messages/messages/{message_id}/report/](#opIdmessages_messages_report_create)
+  - [POST /api/messages/conversations/{conversation_id}/mark-read/](#opIdmessages_mark_read)
 - [Notifications](#neighborship-app-api-notifications)
   - [GET /api/notifications/](#opIdnotifications_list)
   - [PUT /api/notifications/{notification_id}/read/](#opIdnotifications_read_update)
   - [POST /api/notifications/fcm-token/](#opIdnotifications_fcm_token_create)
+  - [POST /api/notifications/mark-all-read/](#opIdnotifications_mark_all_read_create)
 - [Profiles](#neighborship-app-api-profiles)
   - [GET /api/profiles/](#opIdprofiles_public_mentor_search)
   - [GET /api/profiles/{username}/](#opIdprofiles_retrieve)
@@ -4414,7 +4416,7 @@ Return the journey timeline for a single match. The feed combines two categories
       "actor_role": "string",
       "payload": null,
       "content": "",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "show_on_profile": false,
       "author": {
         "property1": null,
@@ -4623,7 +4625,7 @@ List manually-created timeline events (milestones) for a match. Both the mentor 
       "source_id": "string",
       "event_type": "string",
       "content": "string",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
@@ -4680,7 +4682,7 @@ Accept: application/json
 const inputBody = '{
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "show_on_profile": false
 }';
@@ -4822,7 +4824,7 @@ Log a manually-created timeline event (milestone) on a match. The author is alwa
 {
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "show_on_profile": false
 }
@@ -4831,7 +4833,7 @@ Log a manually-created timeline event (milestone) on a match. The author is alwa
 ```yaml
 event_type: achievement
 content: string
-media_url: http://example.com
+media_url: string
 timestamp: 2019-08-24T14:15:22Z
 show_on_profile: false
 
@@ -4854,7 +4856,7 @@ show_on_profile: false
   "source_id": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -4908,7 +4910,7 @@ Accept: application/json
 ```javascript
 const inputBody = '{
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": true
 }';
 const headers = {
@@ -5048,14 +5050,14 @@ Partially update a manually-created timeline event. Only 'content', 'media_url',
 ```json
 {
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": true
 }
 ```
 
 ```yaml
 content: string
-media_url: http://example.com
+media_url: string
 show_on_profile: true
 
 ```
@@ -5078,7 +5080,7 @@ show_on_profile: true
   "source_id": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -6850,6 +6852,205 @@ bearerAuth
 
 <h1 id="neighborship-app-api-messages">Messages</h1>
 
+## POST /api/messages/{message_id}/report/
+
+<a id="opIdmessages_report_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/messages/{message_id}/report/ \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/messages/{message_id}/report/ HTTP/1.1
+
+Content-Type: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/messages/{message_id}/report/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/messages/{message_id}/report/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/messages/{message_id}/report/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/messages/{message_id}/report/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/messages/{message_id}/report/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/messages/{message_id}/report/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Report a problematic message for admin review via the global Report system.
+
+> Body parameter
+
+```json
+{
+  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
+  "reported_username": "string",
+  "reason": "SPAM",
+  "description": "",
+  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
+}
+```
+
+```yaml
+reported_user_id: f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce
+reported_username: string
+reason: SPAM
+description: ""
+related_message_id: 41c0c21c-e79c-4881-b9dd-0d57318658fa
+
+```
+
+<h3 id="messages_report_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|message_id|path|string(uuid)|true|none|
+|body|body|[ReportCreate](#schemareportcreate)|true|none|
+
+<h3 id="messages_report_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Report created.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Access denied.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Message not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## GET /api/messages/conversations/
 
 <a id="opIdmessages_conversations_list"></a>
@@ -7023,6 +7224,7 @@ List all private conversations where the authenticated user is a participant.
       "picture_url": "string",
       "title": "string"
     },
+    "unread_count": 0,
     "created_at": "2019-08-24T14:15:22Z",
     "updated_at": "2019-08-24T14:15:22Z"
   }
@@ -7057,6 +7259,7 @@ Status Code **200**
 |»» display_name|string|true|read-only|none|
 |»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
+|» unread_count|integer|true|read-only|Return the number of unread messages for the current user in this conversation.|
 |» created_at|string(date-time)|true|read-only|none|
 |» updated_at|string(date-time)|true|read-only|none|
 
@@ -7239,6 +7442,12 @@ List messages in a private conversation.Supports pagination via `page` and `page
     },
     "body": "string",
     "attachment_url": "string",
+    "original_filename": "string",
+    "read_receipts": {
+      "property1": null,
+      "property2": null
+    },
+    "status_for_me": "string",
     "created_at": "2019-08-24T14:15:22Z"
   }
 ]
@@ -7270,6 +7479,10 @@ Status Code **200**
 |»» title|string|true|read-only|none|
 |» body|string|false|none|none|
 |» attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
+|» original_filename|string¦null|true|read-only|none|
+|» read_receipts|object|true|read-only|Return read receipt statuses for all users.|
+|»» **additionalProperties**|any|false|none|none|
+|» status_for_me|string|true|read-only|Return the status of this message for the current user.|
 |» created_at|string(date-time)|true|read-only|none|
 
 <aside class="warning">
@@ -7471,6 +7684,12 @@ attachment: string
   },
   "body": "string",
   "attachment_url": "string",
+  "original_filename": "string",
+  "read_receipts": {
+    "property1": null,
+    "property2": null
+  },
+  "status_for_me": "string",
   "created_at": "2019-08-24T14:15:22Z"
 }
 ```
@@ -7490,44 +7709,34 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## POST /api/messages/messages/{message_id}/report/
+## POST /api/messages/conversations/{conversation_id}/mark-read/
 
-<a id="opIdmessages_messages_report_create"></a>
+<a id="opIdmessages_mark_read"></a>
 
 > Code samples
 
 ```shell
 # You can also use wget
-curl -X POST /api/messages/messages/{message_id}/report/ \
-  -H 'Content-Type: application/json' \
+curl -X POST /api/messages/conversations/{conversation_id}/mark-read/ \
   -H 'Authorization: Bearer {access-token}'
 
 ```
 
 ```http
-POST /api/messages/messages/{message_id}/report/ HTTP/1.1
-
-Content-Type: application/json
+POST /api/messages/conversations/{conversation_id}/mark-read/ HTTP/1.1
 
 ```
 
 ```javascript
-const inputBody = '{
-  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
-  "reported_username": "string",
-  "reason": "SPAM",
-  "description": "",
-  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
-}';
+
 const headers = {
-  'Content-Type':'application/json',
   'Authorization':'Bearer {access-token}'
 };
 
-fetch('/api/messages/messages/{message_id}/report/',
+fetch('/api/messages/conversations/{conversation_id}/mark-read/',
 {
   method: 'POST',
-  body: inputBody,
+
   headers: headers
 })
 .then(function(res) {
@@ -7543,11 +7752,10 @@ require 'rest-client'
 require 'json'
 
 headers = {
-  'Content-Type' => 'application/json',
   'Authorization' => 'Bearer {access-token}'
 }
 
-result = RestClient.post '/api/messages/messages/{message_id}/report/',
+result = RestClient.post '/api/messages/conversations/{conversation_id}/mark-read/',
   params: {
   }, headers: headers
 
@@ -7558,11 +7766,10 @@ p JSON.parse(result)
 ```python
 import requests
 headers = {
-  'Content-Type': 'application/json',
   'Authorization': 'Bearer {access-token}'
 }
 
-r = requests.post('/api/messages/messages/{message_id}/report/', headers = headers)
+r = requests.post('/api/messages/conversations/{conversation_id}/mark-read/', headers = headers)
 
 print(r.json())
 
@@ -7574,7 +7781,6 @@ print(r.json())
 require 'vendor/autoload.php';
 
 $headers = array(
-    'Content-Type' => 'application/json',
     'Authorization' => 'Bearer {access-token}',
 );
 
@@ -7584,7 +7790,7 @@ $client = new \GuzzleHttp\Client();
 $request_body = array();
 
 try {
-    $response = $client->request('POST','/api/messages/messages/{message_id}/report/', array(
+    $response = $client->request('POST','/api/messages/conversations/{conversation_id}/mark-read/', array(
         'headers' => $headers,
         'json' => $request_body,
        )
@@ -7601,7 +7807,7 @@ try {
 ```
 
 ```java
-URL obj = new URL("/api/messages/messages/{message_id}/report/");
+URL obj = new URL("/api/messages/conversations/{conversation_id}/mark-read/");
 HttpURLConnection con = (HttpURLConnection) obj.openConnection();
 con.setRequestMethod("POST");
 int responseCode = con.getResponseCode();
@@ -7628,12 +7834,11 @@ import (
 func main() {
 
     headers := map[string][]string{
-        "Content-Type": []string{"application/json"},
         "Authorization": []string{"Bearer {access-token}"},
     }
 
     data := bytes.NewBuffer([]byte{jsonReq})
-    req, err := http.NewRequest("POST", "/api/messages/messages/{message_id}/report/", data)
+    req, err := http.NewRequest("POST", "/api/messages/conversations/{conversation_id}/mark-read/", data)
     req.Header = headers
 
     client := &http.Client{}
@@ -7644,45 +7849,22 @@ func main() {
 ```
 
 
-Report a problematic message for admin review via the global Report system.
+Mark all messages in a private conversation as read by the authenticated user.
 
-> Body parameter
-
-```json
-{
-  "reported_user_id": "f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce",
-  "reported_username": "string",
-  "reason": "SPAM",
-  "description": "",
-  "related_message_id": "41c0c21c-e79c-4881-b9dd-0d57318658fa"
-}
-```
-
-```yaml
-reported_user_id: f916fbd7-b6fb-4fd7-9d37-bd9182c4dbce
-reported_username: string
-reason: SPAM
-description: ""
-related_message_id: 41c0c21c-e79c-4881-b9dd-0d57318658fa
-
-```
-
-<h3 id="messages_messages_report_create-parameters">Parameters</h3>
+<h3 id="messages_mark_read-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|message_id|path|string(uuid)|true|none|
-|body|body|[ReportCreate](#schemareportcreate)|true|none|
+|conversation_id|path|string(uuid)|true|none|
 
-<h3 id="messages_messages_report_create-responses">Responses</h3>
+<h3 id="messages_mark_read-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Report created.|None|
-|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|All messages marked as read.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Access denied.|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Message not found.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Conversation not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8278,6 +8460,160 @@ device_type: web
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Token registered successfully.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/notifications/mark-all-read/
+
+<a id="opIdnotifications_mark_all_read_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/notifications/mark-all-read/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/notifications/mark-all-read/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/notifications/mark-all-read/',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/notifications/mark-all-read/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/notifications/mark-all-read/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/notifications/mark-all-read/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/notifications/mark-all-read/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/notifications/mark-all-read/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Mark all unread notifications for the authenticated user as read.
+
+<h3 id="notifications_mark_all_read_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|All notifications marked as read.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 
 <aside class="warning">
@@ -9278,7 +9614,7 @@ Return profile posts for a username. Includes PrP posts authored by the profile,
       "category": "string",
       "event_type": "string",
       "content": "string",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
@@ -11693,7 +12029,7 @@ Accept: application/json
 const inputBody = '{
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z"
 }';
 const headers = {
@@ -11834,7 +12170,7 @@ Create a profile post (PrP) for the authenticated user. `timestamp` is optional;
 {
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z"
 }
 ```
@@ -11842,7 +12178,7 @@ Create a profile post (PrP) for the authenticated user. `timestamp` is optional;
 ```yaml
 event_type: achievement
 content: string
-media_url: http://example.com
+media_url: string
 timestamp: 2019-08-24T14:15:22Z
 
 ```
@@ -11864,7 +12200,7 @@ timestamp: 2019-08-24T14:15:22Z
   "category": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -11932,7 +12268,7 @@ Accept: application/json
 const inputBody = '{
   "content": "string",
   "event_type": "achievement",
-  "media_url": "http://example.com"
+  "media_url": "string"
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -12072,14 +12408,14 @@ Partially update an owned profile post. Only `content`, `event_type`, and `media
 {
   "content": "string",
   "event_type": "achievement",
-  "media_url": "http://example.com"
+  "media_url": "string"
 }
 ```
 
 ```yaml
 content: string
 event_type: achievement
-media_url: http://example.com
+media_url: string
 
 ```
 
@@ -12101,7 +12437,7 @@ media_url: http://example.com
   "category": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -15197,7 +15533,7 @@ List community posts for a tag, ordered newest-first. Authenticated users can vi
       "category": "string",
       "event_type": "string",
       "content": "string",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
@@ -15264,7 +15600,7 @@ Accept: application/json
 const inputBody = '{
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": false,
   "timestamp": "2019-08-24T14:15:22Z",
   "tagged_users": [
@@ -15411,7 +15747,7 @@ Create a community post (CoP) in a tag. Requester must be a member. `show_on_pro
 {
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": false,
   "timestamp": "2019-08-24T14:15:22Z",
   "tagged_users": [
@@ -15423,7 +15759,7 @@ Create a community post (CoP) in a tag. Requester must be a member. `show_on_pro
 ```yaml
 event_type: achievement
 content: string
-media_url: http://example.com
+media_url: string
 show_on_profile: false
 timestamp: 2019-08-24T14:15:22Z
 tagged_users:
@@ -15449,7 +15785,7 @@ tagged_users:
   "category": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -15515,7 +15851,7 @@ Accept: application/json
 const inputBody = '{
   "content": "string",
   "event_type": "achievement",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": true,
   "tagged_users": [
     "string"
@@ -15665,7 +16001,7 @@ Partially update a community post. Only the original author can edit. Editable f
 {
   "content": "string",
   "event_type": "achievement",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": true,
   "tagged_users": [
     "string"
@@ -15676,7 +16012,7 @@ Partially update a community post. Only the original author can edit. Editable f
 ```yaml
 content: string
 event_type: achievement
-media_url: http://example.com
+media_url: string
 show_on_profile: true
 tagged_users:
   - string
@@ -15702,7 +16038,7 @@ tagged_users:
   "category": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -16609,7 +16945,7 @@ Refresh serializer that blocks token refresh for banned users.
 {
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": false,
   "timestamp": "2019-08-24T14:15:22Z",
   "tagged_users": [
@@ -16627,7 +16963,7 @@ Write serializer for creating a community post (CoP).
 |---|---|---|---|---|
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
 |content|string|true|none|none|
-|media_url|string(uri)¦null|false|none|none|
+|media_url|string¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 |timestamp|string(date-time)¦null|false|none|none|
 |tagged_users|[string]|false|none|none|
@@ -16646,7 +16982,7 @@ Write serializer for creating a community post (CoP).
   "category": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -16682,7 +17018,7 @@ Read serializer for community feed items (CoP).
 |category|string|true|read-only|none|
 |event_type|string|true|read-only|none|
 |content|string|true|read-only|none|
-|media_url|string(uri)¦null|true|read-only|none|
+|media_url|string¦null|true|read-only|none|
 |timestamp|string(date-time)|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
 |last_edited|string(date-time)¦null|true|read-only|none|
@@ -16712,7 +17048,7 @@ Read serializer for community feed items (CoP).
       "category": "string",
       "event_type": "string",
       "content": "string",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
@@ -16950,6 +17286,7 @@ Response serializer for join/leave operations.
     "picture_url": "string",
     "title": "string"
   },
+  "unread_count": 0,
   "created_at": "2019-08-24T14:15:22Z",
   "updated_at": "2019-08-24T14:15:22Z"
 }
@@ -16966,6 +17303,7 @@ Serializer for private conversations tied to a mentorship match.
 |match_id|string(uuid)|true|read-only|none|
 |mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|unread_count|integer|true|read-only|Return the number of unread messages for the current user in this conversation.|
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
 
@@ -17153,7 +17491,7 @@ Write serializer for submitting feedback on a match.
   "actor_role": "string",
   "payload": null,
   "content": "",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": false,
   "author": {
     "property1": null,
@@ -17179,7 +17517,7 @@ Read serializer for a single match journey event item.
 |actor_role|string|true|read-only|none|
 |payload|any|true|read-only|none|
 |content|string|true|read-only|none|
-|media_url|string(uri)¦null|true|read-only|none|
+|media_url|string¦null|true|read-only|none|
 |show_on_profile|boolean|true|read-only|none|
 |author|object¦null|true|read-only|Return compact profile summary for the event author, or None for AGTE events.|
 |» **additionalProperties**|any|false|none|none|
@@ -17209,7 +17547,7 @@ Read serializer for a single match journey event item.
       "actor_role": "string",
       "payload": null,
       "content": "",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "show_on_profile": false,
       "author": {
         "property1": null,
@@ -17287,7 +17625,7 @@ Read serializer for the paginated match journey feed envelope.
 {
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "show_on_profile": false
 }
@@ -17302,7 +17640,7 @@ Write serializer for creating a manually-created timeline event.
 |---|---|---|---|---|
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
 |content|string|true|none|none|
-|media_url|string(uri)¦null|false|none|none|
+|media_url|string¦null|false|none|none|
 |timestamp|string(date-time)¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 
@@ -17319,7 +17657,7 @@ Write serializer for creating a manually-created timeline event.
   "source_id": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -17343,7 +17681,7 @@ Read serializer for a single MCTE event item.
 |source_id|string|true|read-only|none|
 |event_type|string|true|read-only|none|
 |content|string|true|read-only|none|
-|media_url|string(uri)¦null|true|read-only|none|
+|media_url|string¦null|true|read-only|none|
 |timestamp|string(date-time)|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
 |last_edited|string(date-time)¦null|true|read-only|none|
@@ -17370,7 +17708,7 @@ Read serializer for a single MCTE event item.
       "source_id": "string",
       "event_type": "string",
       "content": "string",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",
@@ -17707,6 +18045,12 @@ Write serializer for creating a new mentorship request.
   },
   "body": "string",
   "attachment_url": "string",
+  "original_filename": "string",
+  "read_receipts": {
+    "property1": null,
+    "property2": null
+  },
+  "status_for_me": "string",
   "created_at": "2019-08-24T14:15:22Z"
 }
 
@@ -17723,6 +18067,10 @@ Serializer for messages inside a private conversation.
 |sender|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |body|string|false|none|none|
 |attachment_url|string¦null|true|read-only|Return the public URL for an attached file, if present.|
+|original_filename|string¦null|true|read-only|none|
+|read_receipts|object|true|read-only|Return read receipt statuses for all users.|
+|» **additionalProperties**|any|false|none|none|
+|status_for_me|string|true|read-only|Return the status of this message for the current user.|
 |created_at|string(date-time)|true|read-only|none|
 
 <h2 id="tocS_Notification">Notification</h2>
@@ -17899,7 +18247,7 @@ Create/update serializer for mentor availability slots.
 {
   "content": "string",
   "event_type": "achievement",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": true,
   "tagged_users": [
     "string"
@@ -17916,7 +18264,7 @@ Write serializer for partially updating a community post.
 |---|---|---|---|---|
 |content|string|false|none|none|
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|false|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
-|media_url|string(uri)¦null|false|none|none|
+|media_url|string¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 |tagged_users|[string]|false|none|none|
 
@@ -17955,7 +18303,7 @@ Only `description` is writable. Any other fields in the payload
 ```json
 {
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "show_on_profile": true
 }
 
@@ -17968,7 +18316,7 @@ Write serializer for partially updating a manually-created timeline event.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |content|string|false|none|none|
-|media_url|string(uri)¦null|false|none|none|
+|media_url|string¦null|false|none|none|
 |show_on_profile|boolean|false|none|none|
 
 <h2 id="tocS_PatchedPrPUpdate">PatchedPrPUpdate</h2>
@@ -17982,7 +18330,7 @@ Write serializer for partially updating a manually-created timeline event.
 {
   "content": "string",
   "event_type": "achievement",
-  "media_url": "http://example.com"
+  "media_url": "string"
 }
 
 ```
@@ -17995,7 +18343,7 @@ Write serializer for partially updating a profile post.
 |---|---|---|---|---|
 |content|string|false|none|none|
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|false|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
-|media_url|string(uri)¦null|false|none|none|
+|media_url|string¦null|false|none|none|
 
 <h2 id="tocS_PatchedProfileUpdate">PatchedProfileUpdate</h2>
 <!-- backwards compatibility -->
@@ -18137,7 +18485,7 @@ xor
 {
   "event_type": "achievement",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z"
 }
 
@@ -18151,7 +18499,7 @@ Write serializer for creating a profile post (PrP).
 |---|---|---|---|---|
 |event_type|[EventTypeEnum](#schemaeventtypeenum)|true|none|* `achievement` - achievement<br>* `social` - social<br>* `progress` - progress|
 |content|string|true|none|none|
-|media_url|string(uri)¦null|false|none|none|
+|media_url|string¦null|false|none|none|
 |timestamp|string(date-time)¦null|false|none|none|
 
 <h2 id="tocS_ProfilePost">ProfilePost</h2>
@@ -18168,7 +18516,7 @@ Write serializer for creating a profile post (PrP).
   "category": "string",
   "event_type": "string",
   "content": "string",
-  "media_url": "http://example.com",
+  "media_url": "string",
   "timestamp": "2019-08-24T14:15:22Z",
   "created_at": "2019-08-24T14:15:22Z",
   "last_edited": "2019-08-24T14:15:22Z",
@@ -18218,7 +18566,7 @@ to the community feed at ``/api/profiles/tags/{community_id}/posts/``.
 |category|string|true|read-only|none|
 |event_type|string|true|read-only|none|
 |content|string|true|read-only|none|
-|media_url|string(uri)¦null|true|read-only|none|
+|media_url|string¦null|true|read-only|none|
 |timestamp|string(date-time)|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
 |last_edited|string(date-time)¦null|true|read-only|none|
@@ -18284,7 +18632,7 @@ Compact profile representation for profile post responses.
       "category": "string",
       "event_type": "string",
       "content": "string",
-      "media_url": "http://example.com",
+      "media_url": "string",
       "timestamp": "2019-08-24T14:15:22Z",
       "created_at": "2019-08-24T14:15:22Z",
       "last_edited": "2019-08-24T14:15:22Z",

@@ -60,11 +60,11 @@
  
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Finalize and upload meeting notes to the wiki | Enes Öztürk | Tonight | Pending |
-| Continue Timeline and Tracking development | Barkın Akkol | ASAP | Pending |
-| Consult professor regarding the Map requirement | Mehmet Ali Özdemir | Next Lab | Pending |
-| Design and assign individual test cases for the lab | All Members | April 30 | Pending |
-| Update task statuses on the board | All Members | Ongoing | Pending |
+| Finalize and upload meeting notes to the wiki | Enes Öztürk | Tonight | Done |
+| Continue Timeline and Tracking development | Barkın Akkol | ASAP | Done |
+| Consult professor regarding the Map requirement | Mehmet Ali Özdemir | Next Lab | Done |
+| Design and assign individual test cases for the lab | All Members | April 30 | Done |
+| Update task statuses on the board | All Members | Ongoing | Done |
  
 ---
  

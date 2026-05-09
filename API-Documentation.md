@@ -68,6 +68,7 @@ Neighborship App API Documentation
   - [GET /api/profiles/{username}/posts/](#opIdprofiles_posts_retrieve)
   - [GET /api/profiles/{username}/rating/](#opIdprofiles_rating_retrieve)
   - [GET /api/profiles/{username}/reviews/](#opIdprofiles_public_reviews)
+  - [GET /api/profiles/{username}/workshops/attendance/](#opIdprofile_user_workshop_attendance_list)
   - [GET /api/profiles/me/](#opIdprofiles_me_retrieve)
   - [PATCH /api/profiles/me/](#opIdprofiles_me_partial_update)
   - [GET /api/profiles/me/availability-slots/](#opIdprofiles_me_availability_slots_list)
@@ -83,6 +84,10 @@ Neighborship App API Documentation
   - [DELETE /api/profiles/me/posts/{event_id}/](#opIdprofiles_me_posts_destroy)
   - [POST /api/profiles/me/uploads/](#opIdprofiles_me_uploads_create)
   - [PATCH /api/profiles/me/username/](#opIdprofiles_me_username_partial_update)
+  - [GET /api/profiles/me/workshops/attendance/](#opIdprofile_me_workshop_attendance_list)
+  - [GET /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_get)
+  - [PATCH /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_patch)
+  - [DELETE /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_delete)
   - [GET /api/profiles/popular/](#opIdprofiles_popular_retrieve)
   - [GET /api/profiles/recently-added/](#opIdprofiles_recently_added_retrieve)
   - [GET /api/profiles/skills/](#opIdprofiles_skills_list)
@@ -101,6 +106,16 @@ Neighborship App API Documentation
   - [PATCH /api/profiles/tags/{tag_id}/posts/{event_id}/](#opIdcommunity_tag_posts_update)
   - [DELETE /api/profiles/tags/{tag_id}/posts/{event_id}/](#opIdcommunity_tag_posts_delete)
   - [GET /api/profiles/tags/{tag_id}/taggable-users/](#opIdcommunity_tag_taggable_users_list)
+  - [GET /api/profiles/tags/{tag_id}/workshops/](#opIdcommunity_tag_workshops_list)
+  - [POST /api/profiles/tags/{tag_id}/workshops/](#opIdcommunity_tag_workshops_create)
+  - [GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/](#opIdcommunity_tag_workshop_detail_retrieve)
+  - [PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/](#opIdcommunity_tag_workshop_detail_update)
+  - [DELETE /api/profiles/tags/{tag_id}/workshops/{workshop_id}/](#opIdcommunity_tag_workshop_detail_delete)
+  - [POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/](#opIdcommunity_tag_workshop_join)
+  - [POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/](#opIdcommunity_tag_workshop_leave)
+  - [GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/](#opIdcommunity_tag_workshop_participants_list)
+  - [GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/](#opIdcommunity_tag_workshop_my_participation_get)
+  - [PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/](#opIdcommunity_tag_workshop_my_participation_patch)
   - [GET /api/profiles/tags/popular/](#opIdcommunity_tags_popular)
 
 
@@ -10005,6 +10020,223 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, None
 </aside>
 
+## GET /api/profiles/{username}/workshops/attendance/
+
+<a id="opIdprofile_user_workshop_attendance_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/{username}/workshops/attendance/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/{username}/workshops/attendance/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/{username}/workshops/attendance/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/{username}/workshops/attendance/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/{username}/workshops/attendance/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/{username}/workshops/attendance/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/{username}/workshops/attendance/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/{username}/workshops/attendance/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List a profile user's workshop attendance. Only records where show_on_profile=true are visible to other users.
+
+<h3 id="profile_user_workshop_attendance_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+|status|query|string|false|Filter workshop attendance by attendance status.|
+|username|path|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|all|
+|status|attended|
+|status|attending|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "attending_count": 0,
+  "attended_count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "workshop_id": "6ad19c29-4a41-427e-9b62-6b5397b85788",
+      "workshop_title": "string",
+      "workshop_description": "string",
+      "workshop_status": "string",
+      "workshop_scheduled_at": "2019-08-24T14:15:22Z",
+      "workshop_end_at": "2019-08-24T14:15:22Z",
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "attendance_status": "string"
+    }
+  ]
+}
+```
+
+<h3 id="profile_user_workshop_attendance_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopAttendanceFeed](#schemaworkshopattendancefeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## GET /api/profiles/me/
 
 <a id="opIdprofiles_me_retrieve"></a>
@@ -13031,6 +13263,798 @@ username: string
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/me/workshops/attendance/
+
+<a id="opIdprofile_me_workshop_attendance_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/me/workshops/attendance/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/me/workshops/attendance/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/workshops/attendance/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/me/workshops/attendance/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/me/workshops/attendance/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/me/workshops/attendance/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/workshops/attendance/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/me/workshops/attendance/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List authenticated user's workshop attendance from profile page context. Returns both attending and attended counts and paginated results.
+
+<h3 id="profile_me_workshop_attendance_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+|status|query|string|false|Filter workshop attendance by attendance status.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|all|
+|status|attended|
+|status|attending|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "attending_count": 0,
+  "attended_count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "workshop_id": "6ad19c29-4a41-427e-9b62-6b5397b85788",
+      "workshop_title": "string",
+      "workshop_description": "string",
+      "workshop_status": "string",
+      "workshop_scheduled_at": "2019-08-24T14:15:22Z",
+      "workshop_end_at": "2019-08-24T14:15:22Z",
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "attendance_status": "string"
+    }
+  ]
+}
+```
+
+<h3 id="profile_me_workshop_attendance_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopAttendanceFeed](#schemaworkshopattendancefeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/me/workshops/attendance/{workshop_id}/
+
+<a id="opIdprofile_me_workshop_attendance_detail_get"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/me/workshops/attendance/{workshop_id}/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/me/workshops/attendance/{workshop_id}/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/workshops/attendance/{workshop_id}/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/me/workshops/attendance/{workshop_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/me/workshops/attendance/{workshop_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/me/workshops/attendance/{workshop_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/workshops/attendance/{workshop_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/me/workshops/attendance/{workshop_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Return current user's attendance row for a workshop.
+
+<h3 id="profile_me_workshop_attendance_detail_get-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workshop_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "workshop_id": "6ad19c29-4a41-427e-9b62-6b5397b85788",
+  "workshop_title": "string",
+  "workshop_description": "string",
+  "workshop_status": "string",
+  "workshop_scheduled_at": "2019-08-24T14:15:22Z",
+  "workshop_end_at": "2019-08-24T14:15:22Z",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "attendance_status": "string"
+}
+```
+
+<h3 id="profile_me_workshop_attendance_detail_get-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopAttendanceItem](#schemaworkshopattendanceitem)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Attendance not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/profiles/me/workshops/attendance/{workshop_id}/
+
+<a id="opIdprofile_me_workshop_attendance_detail_patch"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/me/workshops/attendance/{workshop_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/me/workshops/attendance/{workshop_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "show_on_profile": false
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/workshops/attendance/{workshop_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/me/workshops/attendance/{workshop_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/me/workshops/attendance/{workshop_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/me/workshops/attendance/{workshop_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/workshops/attendance/{workshop_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/me/workshops/attendance/{workshop_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Update current user's show_on_profile for a workshop attendance.
+
+> Body parameter
+
+```json
+{
+  "show_on_profile": false
+}
+```
+
+```yaml
+show_on_profile: false
+
+```
+
+<h3 id="profile_me_workshop_attendance_detail_patch-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workshop_id|path|string(uuid)|true|none|
+|body|body|[PatchedWorkshopParticipantCreate](#schemapatchedworkshopparticipantcreate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "workshop_id": "6ad19c29-4a41-427e-9b62-6b5397b85788",
+  "workshop_title": "string",
+  "workshop_description": "string",
+  "workshop_status": "string",
+  "workshop_scheduled_at": "2019-08-24T14:15:22Z",
+  "workshop_end_at": "2019-08-24T14:15:22Z",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "attendance_status": "string"
+}
+```
+
+<h3 id="profile_me_workshop_attendance_detail_patch-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopAttendanceItem](#schemaworkshopattendanceitem)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Attendance not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/me/workshops/attendance/{workshop_id}/
+
+<a id="opIdprofile_me_workshop_attendance_detail_delete"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/me/workshops/attendance/{workshop_id}/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/me/workshops/attendance/{workshop_id}/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/workshops/attendance/{workshop_id}/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/me/workshops/attendance/{workshop_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/me/workshops/attendance/{workshop_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/me/workshops/attendance/{workshop_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/workshops/attendance/{workshop_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/me/workshops/attendance/{workshop_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Remove current user's workshop attendance if workshop has not ended.
+
+<h3 id="profile_me_workshop_attendance_detail_delete-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workshop_id|path|string(uuid)|true|none|
+
+<h3 id="profile_me_workshop_attendance_detail_delete-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Attendance removed successfully.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Cannot remove attendance after workshop end time.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Attendance not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16424,6 +17448,2073 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## GET /api/profiles/tags/{tag_id}/workshops/
+
+<a id="opIdcommunity_tag_workshops_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/workshops/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/workshops/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/workshops/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/workshops/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/workshops/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/workshops/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List workshops for a community tag, ordered by scheduled_at (newest first). Supports filtering by status. Pagination via `offset` and `limit`.
+
+<h3 id="community_tag_workshops_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|limit|query|integer|false|Maximum number of items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of the first item to include. Default: 0.|
+|status|query|string|false|Filter by workshop status.|
+|tag_id|path|string(uuid)|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|CANCELLED|
+|status|COMPLETED|
+|status|SCHEDULED|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "title": "string",
+      "description": "string",
+      "scheduled_at": "2019-08-24T14:15:22Z",
+      "end_at": "2019-08-24T14:15:22Z",
+      "max_participants": 0,
+      "participant_count": 0,
+      "is_full": true,
+      "status": "SCHEDULED",
+      "current_user_enrolled": true,
+      "created_at": "2019-08-24T14:15:22Z",
+      "updated_at": "2019-08-24T14:15:22Z"
+    }
+  ]
+}
+```
+
+<h3 id="community_tag_workshops_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopFeed](#schemaworkshopfeed)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Invalid query parameters.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/tags/{tag_id}/workshops/
+
+<a id="opIdcommunity_tag_workshops_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/tags/{tag_id}/workshops/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/tags/{tag_id}/workshops/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "title": "string",
+  "description": "",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/tags/{tag_id}/workshops/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/tags/{tag_id}/workshops/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/tags/{tag_id}/workshops/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/tags/{tag_id}/workshops/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Create a new workshop for a community. Only mentors who are community members can create workshops. Workshop must not conflict with author's booked availability slots.
+
+> Body parameter
+
+```json
+{
+  "title": "string",
+  "description": "",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1
+}
+```
+
+```yaml
+title: string
+description: ""
+scheduled_at: 2019-08-24T14:15:22Z
+end_at: 2019-08-24T14:15:22Z
+max_participants: 1
+
+```
+
+<h3 id="community_tag_workshops_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|body|body|[WorkshopCreate](#schemaworkshopcreate)|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 0,
+  "participant_count": 0,
+  "is_full": true,
+  "participants": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ],
+  "status": "SCHEDULED",
+  "current_user_enrolled": true,
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="community_tag_workshops_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[WorkshopDetail](#schemaworkshopdetail)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error. Possible causes: (1) not a community member; (2) not a mentor; (3) invalid scheduled time (must be ≥1 hour in future); (4) workshop conflicts with booked availability slots; (5) max_participants < 1|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/
+
+<a id="opIdcommunity_tag_workshop_detail_retrieve"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Retrieve details of a specific workshop.
+
+<h3 id="community_tag_workshop_detail_retrieve-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 0,
+  "participant_count": 0,
+  "is_full": true,
+  "participants": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ],
+  "status": "SCHEDULED",
+  "current_user_enrolled": true,
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="community_tag_workshop_detail_retrieve-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopDetail](#schemaworkshopdetail)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Workshop or community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/
+
+<a id="opIdcommunity_tag_workshop_detail_update"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1,
+  "status": "SCHEDULED"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Update workshop details (author only).
+
+> Body parameter
+
+```json
+{
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1,
+  "status": "SCHEDULED"
+}
+```
+
+```yaml
+title: string
+description: string
+scheduled_at: 2019-08-24T14:15:22Z
+end_at: 2019-08-24T14:15:22Z
+max_participants: 1
+status: SCHEDULED
+
+```
+
+<h3 id="community_tag_workshop_detail_update-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+|body|body|[PatchedWorkshopUpdate](#schemapatchedworkshopupdate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 0,
+  "participant_count": 0,
+  "is_full": true,
+  "participants": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ],
+  "status": "SCHEDULED",
+  "current_user_enrolled": true,
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+```
+
+<h3 id="community_tag_workshop_detail_update-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopDetail](#schemaworkshopdetail)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error or scheduling conflict.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only workshop author can update.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Workshop or community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/tags/{tag_id}/workshops/{workshop_id}/
+
+<a id="opIdcommunity_tag_workshop_detail_delete"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/tags/{tag_id}/workshops/{workshop_id}/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/tags/{tag_id}/workshops/{workshop_id}/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Cancel a workshop (soft-delete, status → CANCELLED). Author only.
+
+<h3 id="community_tag_workshop_detail_delete-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+
+<h3 id="community_tag_workshop_detail_delete-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Workshop cancelled successfully.|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Only workshop author can cancel.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Workshop or community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/
+
+<a id="opIdcommunity_tag_workshop_join"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "show_on_profile": false
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/join/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Join a workshop as a participant. User must be a community member. Workshop must have available slots and not be in the past.
+
+> Body parameter
+
+```json
+{
+  "show_on_profile": false
+}
+```
+
+```yaml
+show_on_profile: false
+
+```
+
+<h3 id="community_tag_workshop_join-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+|body|body|[WorkshopParticipantCreate](#schemaworkshopparticipantcreate)|false|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "participant": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true
+}
+```
+
+<h3 id="community_tag_workshop_join-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|none|[WorkshopParticipant](#schemaworkshopparticipant)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error. Possible causes: (1) not a community member; (2) already enrolled; (3) workshop is full; (4) workshop is in the past|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Workshop or community tag not found.|None|
+|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|Workshop has reached maximum capacity.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/
+
+<a id="opIdcommunity_tag_workshop_leave"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/',
+{
+  method: 'POST',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/leave/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Leave/withdraw from a workshop. Only allowed if workshop hasn't ended yet. Removes the participant record.
+
+<h3 id="community_tag_workshop_leave-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+
+<h3 id="community_tag_workshop_leave-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Successfully left workshop.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error. Possible causes: (1) not enrolled in workshop; (2) cannot withdraw after workshop end time|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Workshop authors cannot leave participation.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Workshop or community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/
+
+<a id="opIdcommunity_tag_workshop_participants_list"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+List all participants in a workshop, ordered by join time.
+
+<h3 id="community_tag_workshop_participants_list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|limit|query|integer|false|Maximum items to return. Default: 50. Maximum: 200.|
+|offset|query|integer|false|Zero-based index of first item. Default: 0.|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ]
+}
+```
+
+<h3 id="community_tag_workshop_participants_list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopParticipantFeed](#schemaworkshopparticipantfeed)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Workshop or community tag not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/
+
+<a id="opIdcommunity_tag_workshop_my_participation_get"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/ \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+GET /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/ HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.get '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.get('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Return current user's workshop participation record.
+
+<h3 id="community_tag_workshop_my_participation_get-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "participant": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true
+}
+```
+
+<h3 id="community_tag_workshop_my_participation_get-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopParticipant](#schemaworkshopparticipant)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Participation not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/
+
+<a id="opIdcommunity_tag_workshop_my_participation_patch"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/ \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+PATCH /api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/ HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '{
+  "show_on_profile": false
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/',
+{
+  method: 'PATCH',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.patch '/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.patch('/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PATCH','/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PATCH");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PATCH", "/api/profiles/tags/{tag_id}/workshops/{workshop_id}/participants/me/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Update current user's workshop participation preferences.
+
+> Body parameter
+
+```json
+{
+  "show_on_profile": false
+}
+```
+
+```yaml
+show_on_profile: false
+
+```
+
+<h3 id="community_tag_workshop_my_participation_patch-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string(uuid)|true|none|
+|workshop_id|path|string(uuid)|true|none|
+|body|body|[PatchedWorkshopParticipantCreate](#schemapatchedworkshopparticipantcreate)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "participant": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true
+}
+```
+
+<h3 id="community_tag_workshop_my_participation_patch-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|[WorkshopParticipant](#schemaworkshopparticipant)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Participation not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## GET /api/profiles/tags/popular/
 
 <a id="opIdcommunity_tags_popular"></a>
@@ -18474,6 +21565,60 @@ xor
 |---|---|---|---|---|
 |» *anonymous*|[NullEnum](#schemanullenum)|false|none|none|
 
+<h2 id="tocS_PatchedWorkshopParticipantCreate">PatchedWorkshopParticipantCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedworkshopparticipantcreate"></a>
+<a id="schema_PatchedWorkshopParticipantCreate"></a>
+<a id="tocSpatchedworkshopparticipantcreate"></a>
+<a id="tocspatchedworkshopparticipantcreate"></a>
+
+```json
+{
+  "show_on_profile": false
+}
+
+```
+
+Write serializer for updating participant visibility preferences.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|show_on_profile|boolean|false|none|none|
+
+<h2 id="tocS_PatchedWorkshopUpdate">PatchedWorkshopUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchedworkshopupdate"></a>
+<a id="schema_PatchedWorkshopUpdate"></a>
+<a id="tocSpatchedworkshopupdate"></a>
+<a id="tocspatchedworkshopupdate"></a>
+
+```json
+{
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1,
+  "status": "SCHEDULED"
+}
+
+```
+
+Write serializer for updating a workshop.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|title|string|false|none|none|
+|description|string|false|none|none|
+|scheduled_at|string(date-time)|false|none|none|
+|end_at|string(date-time)|false|none|none|
+|max_participants|integer|false|none|none|
+|status|[WorkshopUpdateStatusEnum](#schemaworkshopupdatestatusenum)|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+
 <h2 id="tocS_PrPCreate">PrPCreate</h2>
 <!-- backwards compatibility -->
 <a id="schemaprpcreate"></a>
@@ -19211,6 +22356,36 @@ Read serializer for skills.
 |id|integer|true|read-only|none|
 |name|string|true|read-only|none|
 
+<h2 id="tocS_Status422Enum">Status422Enum</h2>
+<!-- backwards compatibility -->
+<a id="schemastatus422enum"></a>
+<a id="schema_Status422Enum"></a>
+<a id="tocSstatus422enum"></a>
+<a id="tocsstatus422enum"></a>
+
+```json
+"SCHEDULED"
+
+```
+
+* `SCHEDULED` - Scheduled
+* `COMPLETED` - Completed
+* `CANCELLED` - Cancelled
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|SCHEDULED|
+|*anonymous*|COMPLETED|
+|*anonymous*|CANCELLED|
+
 <h2 id="tocS_TaggableUser">TaggableUser</h2>
 <!-- backwards compatibility -->
 <a id="schemataggableuser"></a>
@@ -19370,4 +22545,446 @@ continued
 |is_active|boolean|true|read-only|none|
 |is_email_verified|boolean|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_WorkshopAttendanceFeed">WorkshopAttendanceFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopattendancefeed"></a>
+<a id="schema_WorkshopAttendanceFeed"></a>
+<a id="tocSworkshopattendancefeed"></a>
+<a id="tocsworkshopattendancefeed"></a>
+
+```json
+{
+  "count": 0,
+  "attending_count": 0,
+  "attended_count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "workshop_id": "6ad19c29-4a41-427e-9b62-6b5397b85788",
+      "workshop_title": "string",
+      "workshop_description": "string",
+      "workshop_status": "string",
+      "workshop_scheduled_at": "2019-08-24T14:15:22Z",
+      "workshop_end_at": "2019-08-24T14:15:22Z",
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true,
+      "attendance_status": "string"
+    }
+  ]
+}
+
+```
+
+Paginated envelope for profile workshop attendance responses.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|attending_count|integer|true|read-only|none|
+|attended_count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[WorkshopAttendanceItem](#schemaworkshopattendanceitem)]|true|read-only|[Profile-facing serializer for one workshop attendance item.]|
+
+<h2 id="tocS_WorkshopAttendanceItem">WorkshopAttendanceItem</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopattendanceitem"></a>
+<a id="schema_WorkshopAttendanceItem"></a>
+<a id="tocSworkshopattendanceitem"></a>
+<a id="tocsworkshopattendanceitem"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "workshop_id": "6ad19c29-4a41-427e-9b62-6b5397b85788",
+  "workshop_title": "string",
+  "workshop_description": "string",
+  "workshop_status": "string",
+  "workshop_scheduled_at": "2019-08-24T14:15:22Z",
+  "workshop_end_at": "2019-08-24T14:15:22Z",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true,
+  "attendance_status": "string"
+}
+
+```
+
+Profile-facing serializer for one workshop attendance item.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|workshop_id|string(uuid)|true|read-only|none|
+|workshop_title|string|true|read-only|none|
+|workshop_description|string|true|read-only|none|
+|workshop_status|string|true|read-only|none|
+|workshop_scheduled_at|string(date-time)|true|read-only|none|
+|workshop_end_at|string(date-time)|true|read-only|none|
+|community_id|string(uuid)|true|read-only|none|
+|community_name|string|true|read-only|none|
+|author|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|joined_at|string(date-time)|true|read-only|none|
+|show_on_profile|boolean|true|read-only|none|
+|attendance_status|string|true|read-only|Return attending when workshop is upcoming/ongoing, otherwise attended.|
+
+<h2 id="tocS_WorkshopCreate">WorkshopCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopcreate"></a>
+<a id="schema_WorkshopCreate"></a>
+<a id="tocSworkshopcreate"></a>
+<a id="tocsworkshopcreate"></a>
+
+```json
+{
+  "title": "string",
+  "description": "",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 1
+}
+
+```
+
+Write serializer for creating a new workshop.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|title|string|true|none|none|
+|description|string|false|none|none|
+|scheduled_at|string(date-time)|true|none|none|
+|end_at|string(date-time)|true|none|none|
+|max_participants|integer|true|none|none|
+
+<h2 id="tocS_WorkshopDetail">WorkshopDetail</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopdetail"></a>
+<a id="schema_WorkshopDetail"></a>
+<a id="tocSworkshopdetail"></a>
+<a id="tocsworkshopdetail"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 0,
+  "participant_count": 0,
+  "is_full": true,
+  "participants": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ],
+  "status": "SCHEDULED",
+  "current_user_enrolled": true,
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+Detail view serializer for workshop with full nested objects.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|community_id|string(uuid)|true|read-only|none|
+|community_name|string|true|read-only|none|
+|author|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|title|string|true|read-only|none|
+|description|string|true|read-only|none|
+|scheduled_at|string(date-time)|true|read-only|none|
+|end_at|string(date-time)|true|read-only|none|
+|max_participants|integer|true|read-only|none|
+|participant_count|integer|true|read-only|Return current number of enrolled participants.|
+|is_full|boolean|true|read-only|Return whether workshop has reached max capacity.|
+|participants|[[WorkshopParticipant](#schemaworkshopparticipant)]|true|read-only|[Read serializer for workshop participants.]|
+|status|[Status422Enum](#schemastatus422enum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
+|current_user_enrolled|boolean|true|read-only|Return whether authenticated user is enrolled.|
+|created_at|string(date-time)|true|read-only|none|
+|updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_WorkshopFeed">WorkshopFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopfeed"></a>
+<a id="schema_WorkshopFeed"></a>
+<a id="tocSworkshopfeed"></a>
+<a id="tocsworkshopfeed"></a>
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+      "community_name": "string",
+      "author": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "title": "string",
+      "description": "string",
+      "scheduled_at": "2019-08-24T14:15:22Z",
+      "end_at": "2019-08-24T14:15:22Z",
+      "max_participants": 0,
+      "participant_count": 0,
+      "is_full": true,
+      "status": "SCHEDULED",
+      "current_user_enrolled": true,
+      "created_at": "2019-08-24T14:15:22Z",
+      "updated_at": "2019-08-24T14:15:22Z"
+    }
+  ]
+}
+
+```
+
+Read serializer for paginated workshop list envelope.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[WorkshopList](#schemaworkshoplist)]|true|read-only|[List view serializer for workshops in community feed.]|
+
+<h2 id="tocS_WorkshopList">WorkshopList</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshoplist"></a>
+<a id="schema_WorkshopList"></a>
+<a id="tocSworkshoplist"></a>
+<a id="tocsworkshoplist"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "community_id": "1a72b3af-ade2-4625-b11e-680862805548",
+  "community_name": "string",
+  "author": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "title": "string",
+  "description": "string",
+  "scheduled_at": "2019-08-24T14:15:22Z",
+  "end_at": "2019-08-24T14:15:22Z",
+  "max_participants": 0,
+  "participant_count": 0,
+  "is_full": true,
+  "status": "SCHEDULED",
+  "current_user_enrolled": true,
+  "created_at": "2019-08-24T14:15:22Z",
+  "updated_at": "2019-08-24T14:15:22Z"
+}
+
+```
+
+List view serializer for workshops in community feed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|community_id|string(uuid)|true|read-only|none|
+|community_name|string|true|read-only|none|
+|author|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|title|string|true|read-only|none|
+|description|string|true|read-only|none|
+|scheduled_at|string(date-time)|true|read-only|none|
+|end_at|string(date-time)|true|read-only|none|
+|max_participants|integer|true|read-only|none|
+|participant_count|integer|true|read-only|Return current number of enrolled participants.|
+|is_full|boolean|true|read-only|Return whether workshop has reached max capacity.|
+|status|[Status422Enum](#schemastatus422enum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
+|current_user_enrolled|boolean|true|read-only|Return whether authenticated user is enrolled.|
+|created_at|string(date-time)|true|read-only|none|
+|updated_at|string(date-time)|true|read-only|none|
+
+<h2 id="tocS_WorkshopParticipant">WorkshopParticipant</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopparticipant"></a>
+<a id="schema_WorkshopParticipant"></a>
+<a id="tocSworkshopparticipant"></a>
+<a id="tocsworkshopparticipant"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "participant": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "username": "string",
+    "display_name": "string",
+    "picture_url": "string",
+    "title": "string"
+  },
+  "joined_at": "2019-08-24T14:15:22Z",
+  "show_on_profile": true
+}
+
+```
+
+Read serializer for workshop participants.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|read-only|none|
+|participant|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
+|joined_at|string(date-time)|true|read-only|none|
+|show_on_profile|boolean|true|read-only|none|
+
+<h2 id="tocS_WorkshopParticipantCreate">WorkshopParticipantCreate</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopparticipantcreate"></a>
+<a id="schema_WorkshopParticipantCreate"></a>
+<a id="tocSworkshopparticipantcreate"></a>
+<a id="tocsworkshopparticipantcreate"></a>
+
+```json
+{
+  "show_on_profile": false
+}
+
+```
+
+Write serializer for updating participant visibility preferences.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|show_on_profile|boolean|false|none|none|
+
+<h2 id="tocS_WorkshopParticipantFeed">WorkshopParticipantFeed</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopparticipantfeed"></a>
+<a id="schema_WorkshopParticipantFeed"></a>
+<a id="tocSworkshopparticipantfeed"></a>
+<a id="tocsworkshopparticipantfeed"></a>
+
+```json
+{
+  "count": 0,
+  "offset": 0,
+  "limit": 0,
+  "results": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "participant": {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "username": "string",
+        "display_name": "string",
+        "picture_url": "string",
+        "title": "string"
+      },
+      "joined_at": "2019-08-24T14:15:22Z",
+      "show_on_profile": true
+    }
+  ]
+}
+
+```
+
+Read serializer for paginated workshop participant list envelope.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|read-only|none|
+|offset|integer|true|read-only|none|
+|limit|integer|true|read-only|none|
+|results|[[WorkshopParticipant](#schemaworkshopparticipant)]|true|read-only|[Read serializer for workshop participants.]|
+
+<h2 id="tocS_WorkshopUpdateStatusEnum">WorkshopUpdateStatusEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopupdatestatusenum"></a>
+<a id="schema_WorkshopUpdateStatusEnum"></a>
+<a id="tocSworkshopupdatestatusenum"></a>
+<a id="tocsworkshopupdatestatusenum"></a>
+
+```json
+"SCHEDULED"
+
+```
+
+* `SCHEDULED` - SCHEDULED
+* `COMPLETED` - COMPLETED
+* `CANCELLED` - CANCELLED
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|SCHEDULED|
+|*anonymous*|COMPLETED|
+|*anonymous*|CANCELLED|
 

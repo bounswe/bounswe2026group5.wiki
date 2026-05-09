@@ -46,10 +46,10 @@
 
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Implement UI notifications for success and failure states | Frontend Team | TBA | Pending |
-| Develop the manual username update feature | Backend Team | TBA | Pending |
-| Refine the "Time Tunnel" UI for tracking progress and events | UI/UX Team | TBA | Pending |
-| Finalize the manual search and skill-based filter system | Backend Team | TBA | Pending |
+| Implement UI notifications for success and failure states | Frontend Team | TBA | Done |
+| Develop the manual username update feature | Backend Team | TBA | Done |
+| Refine the "Time Tunnel" UI for tracking progress and events | UI/UX Team | TBA | Done |
+| Finalize the manual search and skill-based filter system | Backend Team | TBA | Done |
 
 ---
 

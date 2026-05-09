@@ -79,16 +79,16 @@
 ## ✅ Action Items
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
-| Test the notification system across devices | All team members | In 2–3 days | Pending |
-| Implement messaging service | Mehmet | In 2–3 days | In Progress |
-| Fix messaging UI border/visibility issues | Mehmet | In 2–3 days | Pending |
+| Test the notification system across devices | All team members | In 2–3 days | Done |
+| Implement messaging service | Mehmet | In 2–3 days | Done |
+| Fix messaging UI border/visibility issues | Mehmet | In 2–3 days | Done |
 | Write tests for community & journey modules | TBD | In 2–3 days | Pending |
-| Fix pre-login screen elements (icon, visibility) | TBD | By May 9 | Pending |
-| Add navigation link to Discovery page | TBD | By May 9 | Pending |
-| Close/reassign tasks previously assigned to Ebubekir | Team | By May 9 | Pending |
-| Update or close outdated issues | Team | By May 9 | Pending |
-| Open and save specific page (Enes's task) | Enes | By May 9 | Pending |
-| Timeline/portal layout & brand assets cleanup | İnan | By Friday morning | In Progress |
+| Fix pre-login screen elements (icon, visibility) | TBD | By May 9 | Done |
+| Add navigation link to Discovery page | TBD | By May 9 | Done |
+| Close/reassign tasks previously assigned to Ebubekir | Team | By May 9 | Done |
+| Update or close outdated issues | Team | By May 9 | Done |
+| Open and save specific page (Enes's task) | Enes | By May 9 | Done |
+| Timeline/portal layout & brand assets cleanup | İnan | By Friday morning | Done |
 | System-level tests, reporting & documentation | All | By May 12 | Pending |
  
 ---

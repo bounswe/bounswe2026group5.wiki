@@ -70,9 +70,9 @@
 
 | Task | Responsible | Due Date | Status |
 | -- | -- | -- | -- |
-| Close all remaining open issues for Milestone 2 | Entire Team | April 22, 2026 | Pending |
-| Investigate CI/CD triggering on the dev branch | Turgut / Mehmet Ali | ASAP | Pending |
-| Implement date-based manual filtering for past sessions on frontend | İnan | Next Sprint | Pending |
+| Close all remaining open issues for Milestone 2 | Entire Team | April 22, 2026 | Done |
+| Investigate CI/CD triggering on the dev branch | Turgut / Mehmet Ali | ASAP | Done |
+| Implement date-based manual filtering for past sessions on frontend | İnan | Next Sprint | Done |
 
 ---
 

@@ -572,3 +572,364 @@ This acceptance test validates that the platform:
 3. **Enforces Privacy and Ownership** — Unrelated users cannot view or submit match feedback.
 4. **Notifies Mentors** — Mentors are informed when new feedback is submitted.
 5. **Supports Trustworthy Discovery** — Public mentor ratings and reviews update only after threshold-sized batches, preventing individual early reviews from immediately shaping public perception.
+
+---
+
+## 9) Acceptance Test — Communities Discovery & Membership
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Communities Discovery & Membership |
+| **Name** | Users Discover Communities, Join or Leave Them, and Access Member-Only Feeds |
+| **Id** | AT-009 |
+| **Description** | This test verifies that users can discover communities from the web interface, search and open community pages, create new communities, join or leave existing ones, and access the member feed only after joining. It also confirms that guests can browse communities publicly while member-only activity remains protected, and that duplicate-membership and community-creation validation rules are enforced. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. At least two communities exist, including one that the test user has not joined yet. <br> 3. A registered authenticated user account is available. <br> 4. A guest browser session is available. <br> 5. At least one existing community name is known for duplicate-name validation. |
+
+---
+
+### Part A — Public Community Discovery
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 1 | As a Guest, open the application and navigate to `/communities`. | The system displays the Communities page with a visible search input and community cards that can be browsed without authentication. |  | |
+| 2 | Search for a known community using its full name. | The system filters the visible list and shows the matching community without requiring login. |  | |
+| 3 | Change the search term to a partial value with different letter casing. | The system continues to return matching communities, confirming that search is case-insensitive and supports partial matches. |  | |
+| 4 | Enter a search value that matches no community. | The system shows an appropriate empty state and does not break the page layout or functionality. |  | |
+| 5 | Open a community card from the results. | The system opens the community detail page and shows the community name, description, creator, and current member count. |  | |
+| 6 | Inspect the feed and action area as a Guest. | The system does not expose member-only posting actions or protected member interactions to the guest user. |  | |
+
+---
+
+### Part B — Community Creation Validation
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 7 | As an authenticated user, open `/communities` and start the `Create Community` flow. | The system opens the community creation dialog or modal. |  | |
+| 8 | Leave the name field empty and attempt to submit. | The system prevents submission and keeps the creation form open. |  | |
+| 9 | Enter a name shorter than the minimum valid length and submit. | The system rejects the input with a clear validation message. |  | |
+| 10 | Enter a numeric-only name and submit. | The system rejects the input with a clear validation message. |  | |
+| 11 | Enter a valid unique community name and an optional description, then submit. | The system creates the community successfully, shows a success notification, and makes the new community visible in the list. |  | |
+| 12 | Attempt to create another community using the same name. | The system rejects the duplicate creation attempt and shows a clear error message. |  | |
+
+---
+
+### Part C — Membership Lifecycle
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 13 | Open a community that the user has not joined yet. | The community detail page loads and presents a `Join` action. |  | |
+| 14 | Click `Join`. | The system adds the user as a member, updates membership state, increments the member count, and shows a success notification. |  | |
+| 15 | Refresh the page after joining. | The joined state persists after reload and the feed remains accessible. |  | |
+| 16 | Attempt to join the same community again. | The system does not create duplicate membership records and does not increment the member count again. |  | |
+| 17 | Inspect the feed area after joining. | The system now allows access to the member feed area instead of the non-member prompt. |  | |
+| 18 | Click `Leave` from the same community. | The system removes the user from the community, updates the member count, and shows a success notification. |  | |
+| 19 | Refresh the page after leaving. | The system persists the non-member state after reload. |  | |
+| 20 | Inspect the feed area again after leaving. | The system blocks access to the member feed and returns to the non-member state. |  | |
+| 21 | Attempt to leave again while already not a member. | The system prevents invalid repeated leave behavior and does not corrupt the displayed member count. |  | |
+
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.2.1.8 | The system shall treat "Groups" or "Campuses" as public tags to facilitate discovery. | 1-6 | Full |
+| 1.2.1.9 | The system shall support the creation of virtual communities. | 7-21 | Full |
+| 1.2.3.1 | The system shall include a forum feature. | 5, 17 | Partial |
+| 1.2.3.2 | The forum shall support reading content by guests and posting by users. | 1-6, 17, 20 | Partial |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 9, 10, 11, 12, 14, 18 | Full |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that the platform helps users discover relevant communities, manage membership cleanly, and preserves the distinction between public browsing and member participation.
+
+---
+
+## 10) Acceptance Test — Community Posts & Profile Cross-Posting
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Community Posts & Profile Cross-Posting |
+| **Name** | A Community Member Publishes, Edits, and Deletes Posts While Optional Profile Sharing Keeps Public Identity Consistent |
+| **Id** | AT-010 |
+| **Description** | This test verifies that a community member can create a post from a community page, tag other users, optionally attach media, edit or delete their own post, and optionally share that post to their profile feed. It also confirms that non-members cannot post, non-owners cannot edit or delete someone else’s post, and that key validation boundaries are enforced. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. A community exists with at least three members. <br> 3. The primary test user is a member of that community. <br> 4. Another member exists for tagging checks. <br> 5. A non-member authenticated user exists for access-control checks. <br> 6. A valid media file is available for optional upload testing. |
+
+---
+
+### Part A — Post Creation and Profile Sharing
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 1 | As a community member, open the target community detail page. | The system displays the community feed and a visible `New Post` action. |  | |
+| 2 | Click `New Post`. | The system opens the post creation dialog with fields for Type, Content, optional tagged users, optional media, and a profile-sharing option. |  | |
+| 3 | Attempt to submit the dialog with empty content. | The system prevents submission and keeps the dialog open. |  | |
+| 4 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content, keeps the form valid, and shows the current character count correctly. |  | |
+| 5 | Attempt to exceed the content limit. | The system blocks content beyond the maximum or prevents invalid submission. |  | |
+| 6 | Select a valid post type, tag another member, enable `Share to my profile`, and submit the post. | The system publishes the post successfully, shows a success notification, and renders the new post in the community feed. |  | |
+| 7 | Open the posting user’s public profile page. | The shared post appears in the profile posts section as a community-originated post. |  | |
+
+---
+
+### Part B — Tagging, Media, and Membership Edge Cases
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 8 | Open the create-post dialog again and inspect the tagging list. | The system only allows selecting users who are valid taggable members of the same community. |  | |
+| 9 | Attempt to tag more than the allowed number of users. | The system prevents selecting more than the allowed maximum number of tagged users. |  | |
+| 10 | Create a second post with optional media attached. | The system publishes the post successfully and renders the media link or attachment reference in the community feed. |  | |
+| 11 | As a non-member authenticated user, open the same community page. | The system does not expose the post creation action to the non-member. |  | |
+
+---
+
+### Part C — Edit, Delete, and Ownership Rules
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 12 | Return to the original author’s created post in the community feed. | The system shows edit and delete actions for the author’s own post. |  | |
+| 13 | Click `Edit`, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | |
+| 14 | Update the content with a valid edited value and save the post. | The system updates the post successfully, shows a success notification, and renders the updated content in the community feed. |  | |
+| 15 | Re-open the author’s public profile page. | The updated content is reflected there as well for the shared post. |  | |
+| 16 | As a different member, inspect the same post in the community feed. | The system does not show edit or delete controls for the non-owner. |  | |
+| 17 | Switch back to the author, start the delete flow, and cancel the confirmation dialog. | The system closes the dialog and leaves the post unchanged and visible. |  | |
+| 18 | Start the delete flow again and confirm deletion. | The system removes the post, shows a success notification, and removes it from the community feed. |  | |
+| 19 | Revisit both the community feed and the author’s profile page. | The deleted post no longer appears in either location. |  | |
+
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.2.3.2 | The forum shall support reading content by guests and posting by users. | 1-11 | Full |
+| 1.1.3.1 | Users shall have profile pages. | 7, 15, 19 | Full |
+| 1.1.3.5 | Users shall be able to edit their profile information. | 12-19 | Partial |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 3, 5, 6, 13, 14, 18 | Full |
+| 2.5.2 | Core entities shall include auditable timestamps. | 6, 14 | Partial |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that community participation is expressive, traceable, and consistent across community and profile surfaces without letting users modify others’ content.
+
+---
+
+## 11) Acceptance Test — Mentorship Journey / Time Tunnel
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Mentorship Journey / Time Tunnel |
+| **Name** | Matched Users View Their Shared Mentorship Journey and Maintain Manual Milestones Safely |
+| **Id** | AT-011 |
+| **Description** | This test verifies that matched users can open their shared journey page, review automatically surfaced mentorship history, add manual milestone entries, edit or remove their own manual entries, and optionally share selected milestones to their public profile. It also confirms that unrelated users cannot access the journey of a match they do not belong to and that ownership boundaries are respected. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. A mentor and mentee have an active match. <br> 3. At least one session-related history event exists for that match. <br> 4. A third unrelated authenticated user exists. <br> 5. At least one additional match exists with no manual journey entry yet for empty-state verification. |
+
+---
+
+### Part A — Viewing the Shared Journey
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 1 | As a matched user, open the Connections page and select the active match. | The system opens the journey page for that match. |  | |
+| 2 | Inspect the page header and timeline area. | The system displays a dedicated shared journey view with the relationship context and a visible timeline area. |  | |
+| 3 | Verify the existing auto-generated entries. | Session-related history items are visible in chronological order as system-generated journey events. |  | |
+| 4 | Refresh the page while remaining on the same route. | The journey reloads successfully without losing access, duplicating entries, or breaking the layout. |  | |
+
+---
+
+### Part B — Manual Milestones
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 5 | Click `Add Entry`. | The system opens the add-entry dialog with fields for Type, Content, optional media, and a profile-sharing option. |  | |
+| 6 | Attempt to submit the dialog with empty content. | The system blocks submission and keeps the dialog open. |  | |
+| 7 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content and shows the current character count correctly. |  | |
+| 8 | Submit a valid milestone entry with `Also share this on my profile` enabled. | The system adds the entry to the journey, shows a success notification, and renders the new entry in the timeline. |  | |
+| 9 | Open the author’s public profile page. | The shared journey entry appears in the profile posts section as a mentorship-originated post. |  | |
+| 10 | Return to the journey and edit the same manual entry with a valid new content value. | The system updates the entry successfully, shows a success notification, and renders the edited content in the timeline. |  | |
+| 11 | Re-open the edit flow, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | |
+| 12 | Start the delete flow for the same manual entry and cancel the confirmation dialog. | The system closes the dialog and leaves the entry unchanged and visible. |  | |
+| 13 | Start the delete flow again and confirm deletion. | The system removes the entry from the journey and shows a success notification. |  | |
+| 14 | Revisit the author’s public profile page. | The deleted shared journey entry no longer appears publicly. |  | |
+
+---
+
+### Part C — Authorization, Ownership, and Empty State
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 15 | As the other participant of the same match, inspect the manual entry controls for an entry authored by the first user. | The system displays the entry but only the creator has edit and delete controls for that manual milestone. |  | |
+| 16 | As the other participant, inspect an auto-generated system entry. | The system does not expose edit or delete controls for system-generated session history entries. |  | |
+| 17 | As an unrelated authenticated user, attempt to open the same journey route directly. | The system denies access or shows an error state instead of exposing the journey contents. |  | |
+| 18 | As one of the matched users, open a different match that has no journey items yet. | The system shows a clear empty state instead of a broken or blank timeline. |  | |
+
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.14.1 | The system shall provide a "Time Tunnel" interface for matches. | 1, 2, 18 | Full |
+| 1.1.14.2 | The Time Tunnel shall display session dates, milestones, and human-dimension encounters. | 3, 8 | Full |
+| 1.1.3.1 | Users shall have profile pages. | 9, 14 | Partial |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 6, 8, 10, 11, 13 | Full |
+| 1.2.7.2 | The system shall enforce authorization and ownership checks on protected endpoints. | 15, 16, 17 | Full |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that mentorship relationships are preserved as a meaningful, private, and optionally shareable history rather than only a sequence of bookings and messages.
+
+---
+
+## 12) Acceptance Test — Advanced Messaging, Attachments & Notification Handoff
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Advanced Messaging, Attachments & Notification Handoff |
+| **Name** | Matched Users Exchange Rich Messages, Follow Notification Links, and Keep Conversation State Accurate |
+| **Id** | AT-012 |
+| **Description** | This test verifies that matched users can send text messages, attachment-only messages, and combined text-plus-attachment messages in the web messaging interface. It also validates unread state updates, navigation from notifications into the correct thread, preservation of message privacy, and richer reporting edge cases. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. Two matched users already have a conversation available. <br> 3. A third unrelated authenticated user exists. <br> 4. A valid attachment file is available for upload testing. |
+
+---
+
+### Part A — Rich Message Sending
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 1 | As the sender, open `/messages` and select the existing conversation. | The system loads the selected conversation thread successfully. |  | |
+| 2 | Attempt to send an empty message with no attachment. | The system prevents submission and does not create a blank message. |  | |
+| 3 | Send a plain text message. | The message appears in the thread and is persisted successfully. |  | |
+| 4 | Send a text message with leading and trailing spaces. | The system sends the intended message content without creating a malformed or blank message. |  | |
+| 5 | Use the attachment action to select a valid file and send it without text. | The system accepts the message and displays the attachment in the thread history. |  | |
+| 6 | Send a message containing both text and an attachment. | The system accepts the combined message and renders both the text and attachment in the same thread item. |  | |
+| 7 | Refresh the page while remaining in the thread. | The previously sent message history remains visible after reload. |  | |
+
+---
+
+### Part B — Notifications and Read State
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 8 | As the receiver, inspect the conversation list before opening the thread. | The conversation list shows unread state for the newly received messages. |  | |
+| 9 | Open the notifications panel and choose the new-message notification. | The system navigates the receiver to the correct conversation thread. |  | |
+| 10 | Inspect the conversation after opening it from the notification. | The thread displays the newly received text and attachment messages correctly. |  | |
+| 11 | Re-check the conversation list and notifications after reading the thread. | The unread state updates accordingly after the conversation is opened and read. |  | |
+| 12 | Send multiple messages quickly from the sender. | The receiver sees the new messages appear in the correct order without breaking the thread state. |  | |
+
+---
+
+### Part C — Privacy and Moderation
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 13 | As an unrelated authenticated user, attempt to open the same conversation route directly. | The system does not expose the private thread contents to the unrelated user. |  | |
+| 14 | As the receiver, start the report flow on one of the sender’s messages and submit a valid report. | The system accepts the report successfully and shows a clear success notification. |  | |
+| 15 | Attempt to report the same user again from the same conversation. | The system rejects the duplicate report attempt and shows a clear error message. |  | |
+| 16 | Attempt to report the receiver’s own message. | The normal message-report flow does not allow self-reporting. |  | |
+| 17 | Refresh the conversation after the report submission. | The conversation remains accessible to the participants and the message history remains intact. |  | |
+
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.5.1 | Users shall be able to exchange messages with other users. | 1-12 | Full |
+| 1.1.5.2 | Messages shall be private between the communicating users. | 13 | Full |
+| 1.1.5.3 | The system shall provide a mechanism for users to report problematic communication. | 14, 15, 16 | Full |
+| 1.1.5.4 | The system shall allow users to share files within the messaging interface. | 5, 6 | Full |
+| 1.1.7.5 | Following events shall create a notification for all users: New message received. | 8, 9, 11 | Full |
+| 2.2.1 | Private messages shall not be publicly visible. | 13 | Full |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that the messaging experience supports real mentorship communication needs while keeping notification flow, privacy, and moderation behavior reliable.
+
+---
+
+## 13) Acceptance Test — Workshops Lifecycle in Communities
+
+### Acceptance Test Details
+
+| Field | Value |
+|---|---|
+| **Feature / Epic** | Workshops Lifecycle in Communities |
+| **Name** | A Community Host Creates, Updates, and Cancels a Workshop While Members Join and Leave Within Capacity Rules |
+| **Id** | AT-013 |
+| **Description** | This test verifies the workshop lifecycle for community-based group sessions. It confirms that a host can create a workshop with title, description, date, time, and capacity; community members can view details and join or leave; full-state rules are enforced; and the host can edit or cancel the workshop while participant state remains accurate. |
+| **Prerequisite** | 1. The system is running (web frontend + backend API + database). <br> 2. A community exists. <br> 3. A host user is a member of that community and is able to create workshops. <br> 4. At least three other community members exist for participation checks. <br> 5. No conflicting workshop exists for the chosen schedule. |
+
+---
+
+### Part A — Workshop Creation and Validation
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 1 | As the host, open the target community page and start the workshop creation flow. | The system opens a workshop creation form or editor with fields for title, description, schedule, and maximum participants. |  | |
+| 2 | Attempt to submit the workshop with required fields left empty. | The system blocks submission and keeps the editor open. |  | |
+| 3 | Enter a valid title but set the end time earlier than or equal to the start time, then submit. | The system rejects the invalid time range with a clear validation message. |  | |
+| 4 | Enter a non-positive or otherwise invalid capacity value and submit. | The system rejects the invalid capacity with a clear validation message. |  | |
+| 5 | Enter valid workshop details including title, description, scheduled date and time, end time, and capacity, then submit. | The system creates the workshop successfully and shows a success notification. |  | |
+| 6 | Return to the community page or workshop list. | The newly created workshop is visible with its title, schedule, host, participant count, and active status. |  | |
+
+---
+
+### Part B — Member Participation and Capacity
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 7 | As a community member, open the workshop detail page. | The system displays the workshop details and a join action if the user is eligible. |  | |
+| 8 | Click `Join`. | The system enrolls the member, updates the participant count, and shows a success notification. |  | |
+| 9 | Refresh the page after joining. | The joined state persists after reload and the participant count remains accurate. |  | |
+| 10 | As the same member, use the leave action. | The system removes the member, updates the participant count, and shows a success notification. |  | |
+| 11 | Fill the workshop to maximum capacity using eligible members. | The system shows the workshop as full once the participant threshold is reached. |  | |
+| 12 | As another eligible member, attempt to join the full workshop. | The system rejects the join attempt and prevents over-capacity enrollment. |  | |
+| 13 | As the host, inspect the workshop after it becomes full. | The workshop detail view accurately reflects the participant count and full-state status. |  | |
+
+---
+
+### Part C — Host Management and State Boundaries
+
+| # | Instruction | Expectation | Result | Note |
+|---|---|---|:---:|---|
+| 14 | As the host, inspect the workshop detail page. | The system shows host-only management actions such as edit and cancel. |  | |
+| 15 | Edit the workshop title or schedule and save the changes. | The system updates the workshop successfully, shows a success notification, and reflects the updated details in the workshop view. |  | |
+| 16 | Attempt to save an invalid edited state such as an empty title or invalid time range. | The system blocks the invalid update and keeps the existing workshop data unchanged. |  | |
+| 17 | Start the workshop cancellation flow and cancel the confirmation dialog. | The system closes the dialog and leaves the workshop active and unchanged. |  | |
+| 18 | Start the cancellation flow again and confirm the cancellation. | The system marks the workshop as canceled, shows a success notification, and updates its visible status accordingly. |  | |
+| 19 | As a participant, re-open the canceled workshop. | The system shows the canceled status and does not allow new participation actions that conflict with cancellation. |  | |
+| 20 | As a non-host community member, inspect the workshop detail page in a separate run before cancellation. | The system does not expose host-only edit or cancel controls to non-host users. |  | |
+
+---
+
+### Traceability Matrix
+
+| Requirement ID | Requirement Description | Test Step(s) | Coverage |
+|---|---|---|---|
+| 1.1.9.1 | The system should allow mentors to create and schedule collective training sessions (workshops). | 1-6, 14-18 | Full |
+| 1.1.9.2 | The system should allow mentors to define minimum and maximum participant thresholds for workshops. | 4, 11, 12, 13 | Partial |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 3, 4, 5, 8, 10, 12, 15, 18 | Full |
+| 2.5.2 | Core entities shall include auditable timestamps. | 5, 15, 18 | Partial |
+
+---
+
+### Summary of User Value Delivered
+
+This acceptance test validates that the platform can support structured group learning inside communities while preserving clear host controls and reliable participation limits.
+

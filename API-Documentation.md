@@ -5958,6 +5958,7 @@ cover_letter: ""
   "slot_end_time": "string",
   "status": "PENDING",
   "cover_letter": "string",
+  "is_mentor_overloaded": true,
   "created_at": "2019-08-24T14:15:22Z",
   "responded_at": "2019-08-24T14:15:22Z"
 }
@@ -6184,6 +6185,7 @@ action: accept
   "slot_end_time": "string",
   "status": "PENDING",
   "cover_letter": "string",
+  "is_mentor_overloaded": true,
   "created_at": "2019-08-24T14:15:22Z",
   "responded_at": "2019-08-24T14:15:22Z"
 }
@@ -6382,6 +6384,7 @@ List all mentorship requests where the authenticated user is either the mentor o
     "slot_end_time": "string",
     "status": "PENDING",
     "cover_letter": "string",
+    "is_mentor_overloaded": true,
     "created_at": "2019-08-24T14:15:22Z",
     "responded_at": "2019-08-24T14:15:22Z"
   }
@@ -6421,6 +6424,7 @@ Status Code **200**
 |» slot_end_time|string¦null|true|read-only|Return selected slot end time in project local timezone.|
 |» status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
 |» cover_letter|string|true|read-only|none|
+|» is_mentor_overloaded|boolean|true|read-only|Return True when the mentor has reached the active session limit.|
 |» created_at|string(date-time)|true|read-only|none|
 |» responded_at|string(date-time)¦null|true|read-only|none|
 
@@ -6620,6 +6624,7 @@ Cancel the booked session for an active match. Both the mentor and the mentee ca
   "slot_end_time": "string",
   "status": "PENDING",
   "cover_letter": "string",
+  "is_mentor_overloaded": true,
   "created_at": "2019-08-24T14:15:22Z",
   "responded_at": "2019-08-24T14:15:22Z"
 }
@@ -6846,6 +6851,7 @@ new_slot_id: b8edf5f2-7159-4e28-b148-64e4c515aab0
   "slot_end_time": "string",
   "status": "PENDING",
   "cover_letter": "string",
+  "is_mentor_overloaded": true,
   "created_at": "2019-08-24T14:15:22Z",
   "responded_at": "2019-08-24T14:15:22Z"
 }
@@ -8800,7 +8806,15 @@ Public listing of visible mentor profiles with optional search and filters. Supp
 |pageSize|query|integer|false|Results per page (default 6, max 50).|
 |q|query|string|false|Search by name, title, bio, or skills.|
 |skill|query|string|false|Filter by specific skill (comma-separated).|
+|sort|query|string|false|Sort order (default: quality). 'quality' favors well-reviewed mentors; 'recent' shows newest profiles first.|
 |tag|query|string|false|Filter by community tag slug or name (comma-separated).|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort|quality|
+|sort|recent|
 
 > Example responses
 
@@ -8828,7 +8842,9 @@ Public listing of visible mentor profiles with optional search and filters. Supp
         "string"
       ],
       "average_rating": "string",
+      "review_count": 0,
       "total_mentee_count": 0,
+      "is_overloaded": true,
       "distance_km": 0.1
     }
   ]
@@ -9019,7 +9035,11 @@ Get profile by username. Returns a mentee or mentor profile shape based on the u
     "string"
   ],
   "average_rating": "string",
-  "total_mentee_count": 0
+  "review_count": 0,
+  "total_mentee_count": 0,
+  "is_overloaded": true,
+  "active_matches_count": 0,
+  "overload_threshold": 0
 }
 ```
 
@@ -14455,7 +14475,9 @@ Return the most popular visible mentor profiles, sorted by average rating descen
         "string"
       ],
       "average_rating": "string",
+      "review_count": 0,
       "total_mentee_count": 0,
+      "is_overloaded": true,
       "distance_km": 0.1
     }
   ]
@@ -14650,7 +14672,9 @@ Return the most recently created visible mentor profiles, sorted by creation dat
         "string"
       ],
       "average_rating": "string",
+      "review_count": 0,
       "total_mentee_count": 0,
+      "is_overloaded": true,
       "distance_km": 0.1
     }
   ]
@@ -16572,7 +16596,9 @@ List the profiles that have joined a given community tag, ordered by most recent
         "string"
       ],
       "average_rating": "string",
+      "review_count": 0,
       "total_mentee_count": 0,
+      "is_overloaded": true,
       "distance_km": 0.1
     }
   ]
@@ -21202,7 +21228,11 @@ Read serializer for canonical mentorship meeting sessions.
     "string"
   ],
   "average_rating": "string",
-  "total_mentee_count": 0
+  "review_count": 0,
+  "total_mentee_count": 0,
+  "is_overloaded": true,
+  "active_matches_count": 0,
+  "overload_threshold": 0
 }
 
 ```
@@ -21222,7 +21252,11 @@ Read serializer for mentor profile data.
 |picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback, respecting privacy.|
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
+|review_count|integer|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
+|is_overloaded|boolean|true|read-only|Return True when active matches meet or exceed the threshold.|
+|active_matches_count|integer|true|read-only|Return number of currently active mentorship matches for this mentor.|
+|overload_threshold|integer|true|read-only|Return current overload threshold from settings.|
 
 <h2 id="tocS_MentorshipRequest">MentorshipRequest</h2>
 <!-- backwards compatibility -->
@@ -21254,6 +21288,7 @@ Read serializer for mentor profile data.
   "slot_end_time": "string",
   "status": "PENDING",
   "cover_letter": "string",
+  "is_mentor_overloaded": true,
   "created_at": "2019-08-24T14:15:22Z",
   "responded_at": "2019-08-24T14:15:22Z"
 }
@@ -21275,6 +21310,7 @@ Read serializer for mentorship requests.
 |slot_end_time|string¦null|true|read-only|Return selected slot end time in project local timezone.|
 |status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
 |cover_letter|string|true|read-only|none|
+|is_mentor_overloaded|boolean|true|read-only|Return True when the mentor has reached the active session limit.|
 |created_at|string(date-time)|true|read-only|none|
 |responded_at|string(date-time)¦null|true|read-only|none|
 
@@ -22178,7 +22214,9 @@ Compact profile representation for embedding in request/match responses.
         "string"
       ],
       "average_rating": "string",
+      "review_count": 0,
       "total_mentee_count": 0,
+      "is_overloaded": true,
       "distance_km": 0.1
     }
   ]
@@ -22221,7 +22259,9 @@ Paginated response wrapper for public mentor discovery.
     "string"
   ],
   "average_rating": "string",
+  "review_count": 0,
   "total_mentee_count": 0,
+  "is_overloaded": true,
   "distance_km": 0.1
 }
 
@@ -22248,7 +22288,9 @@ Notes:
 |show_initials_only|boolean|true|read-only|none|
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
+|review_count|integer|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
+|is_overloaded|boolean|true|read-only|Return True when active matches meet or exceed the threshold.|
 |distance_km|number(float)|true|read-only|Return distance annotated by the view.|
 
 <h2 id="tocS_PublicProfileReview">PublicProfileReview</h2>

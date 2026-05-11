@@ -71,6 +71,8 @@ Neighborship App API Documentation
   - [GET /api/profiles/{username}/workshops/attendance/](#opIdprofile_user_workshop_attendance_list)
   - [GET /api/profiles/me/](#opIdprofiles_me_retrieve)
   - [PATCH /api/profiles/me/](#opIdprofiles_me_partial_update)
+  - [POST /api/profiles/me/audio/](#opIdprofiles_me_audio_create)
+  - [DELETE /api/profiles/me/audio/](#opIdprofiles_me_audio_destroy)
   - [GET /api/profiles/me/availability-slots/](#opIdprofiles_me_availability_slots_list)
   - [POST /api/profiles/me/availability-slots/](#opIdprofiles_me_availability_slots_create)
   - [GET /api/profiles/me/availability-slots/{slot_id}/](#opIdprofiles_me_availability_slots_retrieve)
@@ -84,6 +86,8 @@ Neighborship App API Documentation
   - [DELETE /api/profiles/me/posts/{event_id}/](#opIdprofiles_me_posts_destroy)
   - [POST /api/profiles/me/uploads/](#opIdprofiles_me_uploads_create)
   - [PATCH /api/profiles/me/username/](#opIdprofiles_me_username_partial_update)
+  - [POST /api/profiles/me/video/](#opIdprofiles_me_video_create)
+  - [DELETE /api/profiles/me/video/](#opIdprofiles_me_video_destroy)
   - [GET /api/profiles/me/workshops/attendance/](#opIdprofile_me_workshop_attendance_list)
   - [GET /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_get)
   - [PATCH /api/profiles/me/workshops/attendance/{workshop_id}/](#opIdprofile_me_workshop_attendance_detail_patch)
@@ -303,7 +307,7 @@ Accept: application/json
 
 ```javascript
 const inputBody = '{
-  "status": "IN_REVIEW",
+  "status": "OPEN",
   "resolution_note": ""
 }';
 const headers = {
@@ -442,13 +446,13 @@ Admin only: update a report's status and resolution note.
 
 ```json
 {
-  "status": "IN_REVIEW",
+  "status": "OPEN",
   "resolution_note": ""
 }
 ```
 
 ```yaml
-status: IN_REVIEW
+status: OPEN
 resolution_note: ""
 
 ```
@@ -8102,7 +8106,7 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[[Notification](#schemanotification)]|false|none|[Serializer for Notification model.]|
 |» id|string(uuid)|true|read-only|none|
-|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest|
+|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved|
 |» title|string|false|none|none|
 |» message|string|true|none|none|
 |» actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
@@ -8135,6 +8139,7 @@ Status Code **200**
 |type|tag_description_updated|
 |type|tag_deleted|
 |type|tag_matches_interest|
+|type|report_resolved|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8845,7 +8850,10 @@ Public listing of visible mentor profiles with optional search and filters. Supp
       "review_count": 0,
       "total_mentee_count": 0,
       "is_overloaded": true,
-      "distance_km": 0.1
+      "distance_km": 0.1,
+      "linkedin_url": "http://example.com",
+      "audio_url": "http://example.com",
+      "video_url": "http://example.com"
     }
   ]
 }
@@ -9030,6 +9038,7 @@ Get profile by username. Returns a mentee or mentor profile shape based on the u
   "title": "string",
   "bio": "string",
   "show_initials_only": true,
+  "share_precise_location": true,
   "picture_url": "http://example.com",
   "skills": [
     "string"
@@ -9037,6 +9046,9 @@ Get profile by username. Returns a mentee or mentor profile shape based on the u
   "average_rating": "string",
   "review_count": 0,
   "total_mentee_count": 0,
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com",
   "is_overloaded": true,
   "active_matches_count": 0,
   "overload_threshold": 0
@@ -10425,11 +10437,15 @@ Get authenticated user's own profile using canonical `/api/profiles/me/`.
     "longitude": 0.1
   },
   "show_initials_only": true,
+  "share_precise_location": true,
   "skills": [
     "string"
   ],
   "created_at": "2019-08-24T14:15:22Z",
-  "updated_at": "2019-08-24T14:15:22Z"
+  "updated_at": "2019-08-24T14:15:22Z",
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com"
 }
 ```
 
@@ -10485,7 +10501,8 @@ const inputBody = '{
   "show_initials_only": true,
   "skills": [
     "string"
-  ]
+  ],
+  "linkedin_url": "http://example.com"
 }';
 const headers = {
   'Content-Type':'application/json',
@@ -10636,7 +10653,8 @@ Partially update authenticated user's profile using `/api/profiles/me/`.
   "show_initials_only": true,
   "skills": [
     "string"
-  ]
+  ],
+  "linkedin_url": "http://example.com"
 }
 ```
 
@@ -10653,6 +10671,7 @@ share_precise_location: true
 show_initials_only: true
 skills:
   - string
+linkedin_url: http://example.com
 
 ```
 
@@ -10679,11 +10698,15 @@ skills:
     "longitude": 0.1
   },
   "show_initials_only": true,
+  "share_precise_location": true,
   "skills": [
     "string"
   ],
   "created_at": "2019-08-24T14:15:22Z",
-  "updated_at": "2019-08-24T14:15:22Z"
+  "updated_at": "2019-08-24T14:15:22Z",
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com"
 }
 ```
 
@@ -10695,6 +10718,341 @@ skills:
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/me/audio/
+
+<a id="opIdprofiles_me_audio_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/me/audio/ \
+  -H 'Content-Type: multipart/form-data' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/me/audio/ HTTP/1.1
+
+Content-Type: multipart/form-data
+
+```
+
+```javascript
+const inputBody = '{
+  "audio": "string"
+}';
+const headers = {
+  'Content-Type':'multipart/form-data',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/audio/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'multipart/form-data',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/me/audio/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'multipart/form-data',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/me/audio/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'multipart/form-data',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/me/audio/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/audio/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"multipart/form-data"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/me/audio/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Upload a profile audio for the authenticated user.
+
+> Body parameter
+
+```yaml
+audio: string
+
+```
+
+<h3 id="profiles_me_audio_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|false|none|
+|» audio|body|string(binary)|true|none|
+
+<h3 id="profiles_me_audio_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Profile audio uploaded.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/me/audio/
+
+<a id="opIdprofiles_me_audio_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/me/audio/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/me/audio/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/audio/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/me/audio/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/me/audio/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/me/audio/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/audio/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/me/audio/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Remove the uploaded profile audio.
+
+<h3 id="profiles_me_audio_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Profile audio removed.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
 
 <aside class="warning">
@@ -13267,11 +13625,15 @@ username: string
     "longitude": 0.1
   },
   "show_initials_only": true,
+  "share_precise_location": true,
   "skills": [
     "string"
   ],
   "created_at": "2019-08-24T14:15:22Z",
-  "updated_at": "2019-08-24T14:15:22Z"
+  "updated_at": "2019-08-24T14:15:22Z",
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com"
 }
 ```
 
@@ -13283,6 +13645,341 @@ username: string
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Account banned.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## POST /api/profiles/me/video/
+
+<a id="opIdprofiles_me_video_create"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /api/profiles/me/video/ \
+  -H 'Content-Type: multipart/form-data' \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+POST /api/profiles/me/video/ HTTP/1.1
+
+Content-Type: multipart/form-data
+
+```
+
+```javascript
+const inputBody = '{
+  "video": "string"
+}';
+const headers = {
+  'Content-Type':'multipart/form-data',
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/video/',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'multipart/form-data',
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.post '/api/profiles/me/video/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'multipart/form-data',
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.post('/api/profiles/me/video/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'multipart/form-data',
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/api/profiles/me/video/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/video/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"multipart/form-data"},
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/api/profiles/me/video/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Upload a profile video for the authenticated user.
+
+> Body parameter
+
+```yaml
+video: string
+
+```
+
+<h3 id="profiles_me_video_create-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|false|none|
+|» video|body|string(binary)|true|none|
+
+<h3 id="profiles_me_video_create-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Profile video uploaded.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Validation error.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## DELETE /api/profiles/me/video/
+
+<a id="opIdprofiles_me_video_destroy"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /api/profiles/me/video/ \
+  -H 'Authorization: Bearer {access-token}'
+
+```
+
+```http
+DELETE /api/profiles/me/video/ HTTP/1.1
+
+```
+
+```javascript
+
+const headers = {
+  'Authorization':'Bearer {access-token}'
+};
+
+fetch('/api/profiles/me/video/',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Authorization' => 'Bearer {access-token}'
+}
+
+result = RestClient.delete '/api/profiles/me/video/',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Authorization': 'Bearer {access-token}'
+}
+
+r = requests.delete('/api/profiles/me/video/', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Authorization' => 'Bearer {access-token}',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/api/profiles/me/video/', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/api/profiles/me/video/");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Authorization": []string{"Bearer {access-token}"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/api/profiles/me/video/", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+
+Remove the uploaded profile video.
+
+<h3 id="profiles_me_video_destroy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Profile video removed.|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Authentication required.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Profile not found.|None|
 
 <aside class="warning">
@@ -14478,7 +15175,10 @@ Return the most popular visible mentor profiles, sorted by average rating descen
       "review_count": 0,
       "total_mentee_count": 0,
       "is_overloaded": true,
-      "distance_km": 0.1
+      "distance_km": 0.1,
+      "linkedin_url": "http://example.com",
+      "audio_url": "http://example.com",
+      "video_url": "http://example.com"
     }
   ]
 }
@@ -14675,7 +15375,10 @@ Return the most recently created visible mentor profiles, sorted by creation dat
       "review_count": 0,
       "total_mentee_count": 0,
       "is_overloaded": true,
-      "distance_km": 0.1
+      "distance_km": 0.1,
+      "linkedin_url": "http://example.com",
+      "audio_url": "http://example.com",
+      "video_url": "http://example.com"
     }
   ]
 }
@@ -16599,7 +17302,10 @@ List the profiles that have joined a given community tag, ordered by most recent
       "review_count": 0,
       "total_mentee_count": 0,
       "is_overloaded": true,
-      "distance_km": 0.1
+      "distance_km": 0.1,
+      "linkedin_url": "http://example.com",
+      "audio_url": "http://example.com",
+      "video_url": "http://example.com"
     }
   ]
 }
@@ -21223,6 +21929,7 @@ Read serializer for canonical mentorship meeting sessions.
   "title": "string",
   "bio": "string",
   "show_initials_only": true,
+  "share_precise_location": true,
   "picture_url": "http://example.com",
   "skills": [
     "string"
@@ -21230,6 +21937,9 @@ Read serializer for canonical mentorship meeting sessions.
   "average_rating": "string",
   "review_count": 0,
   "total_mentee_count": 0,
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com",
   "is_overloaded": true,
   "active_matches_count": 0,
   "overload_threshold": 0
@@ -21249,11 +21959,15 @@ Read serializer for mentor profile data.
 |title|string|true|read-only|none|
 |bio|string|true|read-only|none|
 |show_initials_only|boolean|true|read-only|none|
+|share_precise_location|boolean|true|read-only|none|
 |picture_url|string(uri)|true|read-only|Return uploaded picture URL or external URL fallback, respecting privacy.|
 |skills|[string]|true|read-only|none|
 |average_rating|string(decimal)|true|read-only|none|
 |review_count|integer|true|read-only|none|
 |total_mentee_count|integer|true|read-only|none|
+|linkedin_url|string(uri)|true|read-only|none|
+|audio_url|string(uri)|true|read-only|Return audio URL, respecting privacy.|
+|video_url|string(uri)|true|read-only|Return video URL, respecting privacy.|
 |is_overloaded|boolean|true|read-only|Return True when active matches meet or exceed the threshold.|
 |active_matches_count|integer|true|read-only|Return number of currently active mentorship matches for this mentor.|
 |overload_threshold|integer|true|read-only|Return current overload threshold from settings.|
@@ -21455,7 +22169,7 @@ Serializer for Notification model.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
-|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest|
+|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved|
 |title|string|false|none|none|
 |message|string|true|none|none|
 |actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
@@ -21712,7 +22426,8 @@ Write serializer for partially updating a profile post.
   "show_initials_only": true,
   "skills": [
     "string"
-  ]
+  ],
+  "linkedin_url": "http://example.com"
 }
 
 ```
@@ -21734,6 +22449,7 @@ Partial update serializer for authenticated user's profile.
 |share_precise_location|boolean|false|none|none|
 |show_initials_only|boolean|false|none|none|
 |skills|[string]|false|none|none|
+|linkedin_url|string(uri)|false|none|none|
 
 <h2 id="tocS_PatchedProfileUsernameUpdate">PatchedProfileUsernameUpdate</h2>
 <!-- backwards compatibility -->
@@ -21766,7 +22482,7 @@ Dedicated serializer for updating only the username.
 
 ```json
 {
-  "status": "IN_REVIEW",
+  "status": "OPEN",
   "resolution_note": ""
 }
 
@@ -21778,7 +22494,7 @@ Serializer for admin to resolve/dismiss a report.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|status|[ReportResolveStatusEnum](#schemareportresolvestatusenum)|false|none|* `IN_REVIEW` - IN_REVIEW<br>* `RESOLVED` - RESOLVED<br>* `DISMISSED` - DISMISSED|
+|status|[ReportStatusEnum](#schemareportstatusenum)|false|none|* `OPEN` - Open<br>* `IN_REVIEW` - In Review<br>* `RESOLVED` - Resolved<br>* `DISMISSED` - Dismissed|
 |resolution_note|string|false|none|none|
 
 <h2 id="tocS_PatchedUserAppUsageModeUpdate">PatchedUserAppUsageModeUpdate</h2>
@@ -21851,7 +22567,7 @@ Write serializer for profile-scoped attendance updates.
 |scheduled_at|string(date-time)|false|none|none|
 |end_at|string(date-time)|false|none|none|
 |max_participants|integer|false|none|none|
-|status|[Status998Enum](#schemastatus998enum)|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+|status|[WorkshopStatusEnum](#schemaworkshopstatusenum)|false|none|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
 
 <h2 id="tocS_PatchedWorkshopParticipantCreate">PatchedWorkshopParticipantCreate</h2>
 <!-- backwards compatibility -->
@@ -21905,7 +22621,7 @@ Write serializer for updating a workshop.
 |scheduled_at|string(date-time)|false|none|none|
 |end_at|string(date-time)|false|none|none|
 |max_participants|integer|false|none|none|
-|status|[Status998Enum](#schemastatus998enum)|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
+|status|[WorkshopStatusEnum](#schemaworkshopstatusenum)|false|none|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
 
 <h2 id="tocS_PrPCreate">PrPCreate</h2>
 <!-- backwards compatibility -->
@@ -22126,11 +22842,15 @@ Paginated response wrapper for profile posts feed.
     "longitude": 0.1
   },
   "show_initials_only": true,
+  "share_precise_location": true,
   "skills": [
     "string"
   ],
   "created_at": "2019-08-24T14:15:22Z",
-  "updated_at": "2019-08-24T14:15:22Z"
+  "updated_at": "2019-08-24T14:15:22Z",
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com"
 }
 
 ```
@@ -22151,9 +22871,13 @@ Fallback read serializer for profile data (when app_usage_mode is not set).
 |» latitude|number(float)|false|none|none|
 |» longitude|number(float)|false|none|none|
 |show_initials_only|boolean|true|read-only|none|
+|share_precise_location|boolean|true|read-only|none|
 |skills|[string]|true|read-only|none|
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
+|linkedin_url|string(uri)|true|read-only|none|
+|audio_url|string(uri)|true|read-only|Return audio URL, respecting privacy.|
+|video_url|string(uri)|true|read-only|Return video URL, respecting privacy.|
 
 <h2 id="tocS_ProfileSummary">ProfileSummary</h2>
 <!-- backwards compatibility -->
@@ -22217,7 +22941,10 @@ Compact profile representation for embedding in request/match responses.
       "review_count": 0,
       "total_mentee_count": 0,
       "is_overloaded": true,
-      "distance_km": 0.1
+      "distance_km": 0.1,
+      "linkedin_url": "http://example.com",
+      "audio_url": "http://example.com",
+      "video_url": "http://example.com"
     }
   ]
 }
@@ -22262,7 +22989,10 @@ Paginated response wrapper for public mentor discovery.
   "review_count": 0,
   "total_mentee_count": 0,
   "is_overloaded": true,
-  "distance_km": 0.1
+  "distance_km": 0.1,
+  "linkedin_url": "http://example.com",
+  "audio_url": "http://example.com",
+  "video_url": "http://example.com"
 }
 
 ```
@@ -22292,6 +23022,9 @@ Notes:
 |total_mentee_count|integer|true|read-only|none|
 |is_overloaded|boolean|true|read-only|Return True when active matches meet or exceed the threshold.|
 |distance_km|number(float)|true|read-only|Return distance annotated by the view.|
+|linkedin_url|string(uri)|true|read-only|none|
+|audio_url|string(uri)|true|read-only|Return audio URL, respecting privacy.|
+|video_url|string(uri)|true|read-only|Return video URL, respecting privacy.|
 
 <h2 id="tocS_PublicProfileReview">PublicProfileReview</h2>
 <!-- backwards compatibility -->
@@ -22498,32 +23231,34 @@ Read-only serializer for listing reports.
 |created_at|string(date-time)|true|none|none|
 |resolved_at|string(date-time)|true|none|none|
 
-<h2 id="tocS_ReportResolveStatusEnum">ReportResolveStatusEnum</h2>
+<h2 id="tocS_ReportStatusEnum">ReportStatusEnum</h2>
 <!-- backwards compatibility -->
-<a id="schemareportresolvestatusenum"></a>
-<a id="schema_ReportResolveStatusEnum"></a>
-<a id="tocSreportresolvestatusenum"></a>
-<a id="tocsreportresolvestatusenum"></a>
+<a id="schemareportstatusenum"></a>
+<a id="schema_ReportStatusEnum"></a>
+<a id="tocSreportstatusenum"></a>
+<a id="tocsreportstatusenum"></a>
 
 ```json
-"IN_REVIEW"
+"OPEN"
 
 ```
 
-* `IN_REVIEW` - IN_REVIEW
-* `RESOLVED` - RESOLVED
-* `DISMISSED` - DISMISSED
+* `OPEN` - Open
+* `IN_REVIEW` - In Review
+* `RESOLVED` - Resolved
+* `DISMISSED` - Dismissed
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string|false|none|* `IN_REVIEW` - IN_REVIEW<br>* `RESOLVED` - RESOLVED<br>* `DISMISSED` - DISMISSED|
+|*anonymous*|string|false|none|* `OPEN` - Open<br>* `IN_REVIEW` - In Review<br>* `RESOLVED` - Resolved<br>* `DISMISSED` - Dismissed|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
+|*anonymous*|OPEN|
 |*anonymous*|IN_REVIEW|
 |*anonymous*|RESOLVED|
 |*anonymous*|DISMISSED|
@@ -22650,66 +23385,6 @@ Read serializer for skills.
 |id|integer|true|read-only|none|
 |name|string|true|read-only|none|
 
-<h2 id="tocS_Status422Enum">Status422Enum</h2>
-<!-- backwards compatibility -->
-<a id="schemastatus422enum"></a>
-<a id="schema_Status422Enum"></a>
-<a id="tocSstatus422enum"></a>
-<a id="tocsstatus422enum"></a>
-
-```json
-"SCHEDULED"
-
-```
-
-* `SCHEDULED` - Scheduled
-* `COMPLETED` - Completed
-* `CANCELLED` - Cancelled
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|string|false|none|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|*anonymous*|SCHEDULED|
-|*anonymous*|COMPLETED|
-|*anonymous*|CANCELLED|
-
-<h2 id="tocS_Status998Enum">Status998Enum</h2>
-<!-- backwards compatibility -->
-<a id="schemastatus998enum"></a>
-<a id="schema_Status998Enum"></a>
-<a id="tocSstatus998enum"></a>
-<a id="tocsstatus998enum"></a>
-
-```json
-"SCHEDULED"
-
-```
-
-* `SCHEDULED` - SCHEDULED
-* `COMPLETED` - COMPLETED
-* `CANCELLED` - CANCELLED
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|string|false|none|* `SCHEDULED` - SCHEDULED<br>* `COMPLETED` - COMPLETED<br>* `CANCELLED` - CANCELLED|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|*anonymous*|SCHEDULED|
-|*anonymous*|COMPLETED|
-|*anonymous*|CANCELLED|
-
 <h2 id="tocS_TaggableUser">TaggableUser</h2>
 <!-- backwards compatibility -->
 <a id="schemataggableuser"></a>
@@ -22788,12 +23463,13 @@ Response wrapper for taggable users in a community.
 * `tag_description_updated` - Tag Description Updated
 * `tag_deleted` - Tag Deleted
 * `tag_matches_interest` - Tag Matches Interest
+* `report_resolved` - Report Resolved
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest|
+|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved|
 
 #### Enumerated Values
 
@@ -22812,6 +23488,7 @@ Response wrapper for taggable users in a community.
 |*anonymous*|tag_description_updated|
 |*anonymous*|tag_deleted|
 |*anonymous*|tag_matches_interest|
+|*anonymous*|report_resolved|
 
 <h2 id="tocS_UserResponse">UserResponse</h2>
 <!-- backwards compatibility -->
@@ -23072,7 +23749,7 @@ Detail view serializer for workshop with full nested objects.
 |participant_count|integer|true|read-only|Return current number of enrolled participants.|
 |is_full|boolean|true|read-only|Return whether workshop has reached max capacity.|
 |participants|[[WorkshopParticipant](#schemaworkshopparticipant)]|true|read-only|[Read serializer for workshop participants.]|
-|status|[Status422Enum](#schemastatus422enum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
+|status|[WorkshopStatusEnum](#schemaworkshopstatusenum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
 |current_user_enrolled|boolean|true|read-only|Return whether authenticated user is enrolled.|
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
@@ -23180,7 +23857,7 @@ List view serializer for workshops in community feed.
 |max_participants|integer|true|read-only|none|
 |participant_count|integer|true|read-only|Return current number of enrolled participants.|
 |is_full|boolean|true|read-only|Return whether workshop has reached max capacity.|
-|status|[Status422Enum](#schemastatus422enum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
+|status|[WorkshopStatusEnum](#schemaworkshopstatusenum)|true|read-only|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
 |current_user_enrolled|boolean|true|read-only|Return whether authenticated user is enrolled.|
 |created_at|string(date-time)|true|read-only|none|
 |updated_at|string(date-time)|true|read-only|none|
@@ -23281,4 +23958,34 @@ Read serializer for paginated workshop participant list envelope.
 |offset|integer|true|read-only|none|
 |limit|integer|true|read-only|none|
 |results|[[WorkshopParticipant](#schemaworkshopparticipant)]|true|read-only|[Read serializer for workshop participants.]|
+
+<h2 id="tocS_WorkshopStatusEnum">WorkshopStatusEnum</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkshopstatusenum"></a>
+<a id="schema_WorkshopStatusEnum"></a>
+<a id="tocSworkshopstatusenum"></a>
+<a id="tocsworkshopstatusenum"></a>
+
+```json
+"SCHEDULED"
+
+```
+
+* `SCHEDULED` - Scheduled
+* `COMPLETED` - Completed
+* `CANCELLED` - Cancelled
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string|false|none|* `SCHEDULED` - Scheduled<br>* `COMPLETED` - Completed<br>* `CANCELLED` - Cancelled|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anonymous*|SCHEDULED|
+|*anonymous*|COMPLETED|
+|*anonymous*|CANCELLED|
 

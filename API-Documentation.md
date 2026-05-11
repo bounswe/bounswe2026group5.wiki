@@ -8106,7 +8106,7 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[[Notification](#schemanotification)]|false|none|[Serializer for Notification model.]|
 |» id|string(uuid)|true|read-only|none|
-|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved|
+|» type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved<br>* `workshop_cancelled` - Workshop Cancelled<br>* `workshop_rescheduled` - Workshop Rescheduled|
 |» title|string|false|none|none|
 |» message|string|true|none|none|
 |» actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
@@ -8140,6 +8140,8 @@ Status Code **200**
 |type|tag_deleted|
 |type|tag_matches_interest|
 |type|report_resolved|
+|type|workshop_cancelled|
+|type|workshop_rescheduled|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22169,7 +22171,7 @@ Serializer for Notification model.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string(uuid)|true|read-only|none|
-|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved|
+|type|[TypeEnum](#schematypeenum)|true|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved<br>* `workshop_cancelled` - Workshop Cancelled<br>* `workshop_rescheduled` - Workshop Rescheduled|
 |title|string|false|none|none|
 |message|string|true|none|none|
 |actor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
@@ -23464,12 +23466,14 @@ Response wrapper for taggable users in a community.
 * `tag_deleted` - Tag Deleted
 * `tag_matches_interest` - Tag Matches Interest
 * `report_resolved` - Report Resolved
+* `workshop_cancelled` - Workshop Cancelled
+* `workshop_rescheduled` - Workshop Rescheduled
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved|
+|*anonymous*|string|false|none|* `new_mentorship_request` - New Mentorship Request<br>* `mentorship_request_rejected` - Mentorship Request Rejected<br>* `new_match` - New Match<br>* `slot_booked` - Slot Booked<br>* `session_canceled` - Session Canceled<br>* `session_rescheduled` - Session Rescheduled<br>* `match_deactivated` - Match Deactivated<br>* `new_message` - New Message<br>* `new_feedback_available` - New Feedback Available<br>* `tag_new_member` - Tag New Member<br>* `tag_description_updated` - Tag Description Updated<br>* `tag_deleted` - Tag Deleted<br>* `tag_matches_interest` - Tag Matches Interest<br>* `report_resolved` - Report Resolved<br>* `workshop_cancelled` - Workshop Cancelled<br>* `workshop_rescheduled` - Workshop Rescheduled|
 
 #### Enumerated Values
 
@@ -23489,6 +23493,8 @@ Response wrapper for taggable users in a community.
 |*anonymous*|tag_deleted|
 |*anonymous*|tag_matches_interest|
 |*anonymous*|report_resolved|
+|*anonymous*|workshop_cancelled|
+|*anonymous*|workshop_rescheduled|
 
 <h2 id="tocS_UserResponse">UserResponse</h2>
 <!-- backwards compatibility -->

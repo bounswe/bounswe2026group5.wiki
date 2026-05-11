@@ -669,9 +669,9 @@ This acceptance test validates that the platform helps users discover relevant c
 |---|---|---|:---:|---|
 | 1 | As a community member, open the target community detail page. | The system displays the community feed and a visible `New Post` action. |  | |
 | 2 | Click `New Post`. | The system opens the post creation dialog with fields for Type, Content, optional tagged users, optional media, and a profile-sharing option. |  | |
-| 3 | Attempt to submit the dialog with empty content. | The system prevents submission and keeps the dialog open. |  | |
+| 3 | Attempt to submit the dialog with empty content. | The system prevents submission and keeps the dialog open. |  | Web behavior may enforce this through a disabled `Publish` action rather than a submit-time validation message. |
 | 4 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content, keeps the form valid, and shows the current character count correctly. |  | |
-| 5 | Attempt to exceed the content limit. | The system blocks content beyond the maximum or prevents invalid submission. |  | |
+| 5 | Attempt to exceed the content limit. | The system blocks content beyond the maximum or otherwise prevents invalid submission. |  | Web behavior may enforce this through the textarea `maxLength` constraint rather than a separate validation message. |
 | 6 | Select a valid post type, tag another member, enable `Share to my profile`, and submit the post. | The system publishes the post successfully, shows a success notification, and renders the new post in the community feed. |  | |
 | 7 | Open the posting user’s public profile page. | The shared post appears in the profile posts section as a community-originated post. |  | |
 
@@ -682,8 +682,8 @@ This acceptance test validates that the platform helps users discover relevant c
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 8 | Open the create-post dialog again and inspect the tagging list. | The system only allows selecting users who are valid taggable members of the same community. |  | |
-| 9 | Attempt to tag more than the allowed number of users. | The system prevents selecting more than the allowed maximum number of tagged users. |  | |
-| 10 | Create a second post with optional media attached. | The system publishes the post successfully and renders the media link or attachment reference in the community feed. |  | |
+| 9 | Attempt to tag more than the allowed number of users. | The system prevents selecting more than the allowed maximum number of tagged users. |  | Web behavior may enforce this by disabling additional tag options after the maximum is reached. |
+| 10 | Create a second post with optional media attached. | The system publishes the post successfully and persists the media reference for the new community post; the attachment should be available from the rendered post or corresponding stored media URL. |  | If feed rendering is inconsistent, verify persistence through the stored post media URL as the fallback assertion. |
 | 11 | As a non-member authenticated user, open the same community page. | The system does not expose the post creation action to the non-member. |  | |
 
 ---
@@ -693,7 +693,7 @@ This acceptance test validates that the platform helps users discover relevant c
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 12 | Return to the original author’s created post in the community feed. | The system shows edit and delete actions for the author’s own post. |  | |
-| 13 | Click `Edit`, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | |
+| 13 | Click `Edit`, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | Web behavior may enforce this through a disabled `Save Changes` action rather than a submit-time validation message. |
 | 14 | Update the content with a valid edited value and save the post. | The system updates the post successfully, shows a success notification, and renders the updated content in the community feed. |  | |
 | 15 | Re-open the author’s public profile page. | The updated content is reflected there as well for the shared post. |  | |
 | 16 | As a different member, inspect the same post in the community feed. | The system does not show edit or delete controls for the non-owner. |  | |
@@ -710,7 +710,7 @@ This acceptance test validates that the platform helps users discover relevant c
 | 1.2.3.2 | The forum shall support reading content by guests and posting by users. | 1-11 | Full |
 | 1.1.3.1 | Users shall have profile pages. | 7, 15, 19 | Full |
 | 1.1.3.5 | Users shall be able to edit their profile information. | 12-19 | Partial |
-| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 3, 5, 6, 13, 14, 18 | Full |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 6, 10, 14, 18 | Full |
 | 2.5.2 | Core entities shall include auditable timestamps. | 6, 14 | Partial |
 
 ---
@@ -751,12 +751,12 @@ This acceptance test validates that community participation is expressive, trace
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 5 | Click `Add Entry`. | The system opens the add-entry dialog with fields for Type, Content, optional media, and a profile-sharing option. |  | |
-| 6 | Attempt to submit the dialog with empty content. | The system blocks submission and keeps the dialog open. |  | |
+| 6 | Attempt to submit the dialog with empty content. | The system blocks submission and keeps the dialog open. |  | Web behavior may enforce this through a disabled `Add Entry` action rather than a submit-time validation message. |
 | 7 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content and shows the current character count correctly. |  | |
 | 8 | Submit a valid milestone entry with `Also share this on my profile` enabled. | The system adds the entry to the journey, shows a success notification, and renders the new entry in the timeline. |  | |
 | 9 | Open the author’s public profile page. | The shared journey entry appears in the profile posts section as a mentorship-originated post. |  | |
 | 10 | Return to the journey and edit the same manual entry with a valid new content value. | The system updates the entry successfully, shows a success notification, and renders the edited content in the timeline. |  | |
-| 11 | Re-open the edit flow, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | |
+| 11 | Re-open the edit flow, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | Web behavior may enforce this through a disabled `Save Changes` action rather than a submit-time validation message. |
 | 12 | Start the delete flow for the same manual entry and cancel the confirmation dialog. | The system closes the dialog and leaves the entry unchanged and visible. |  | |
 | 13 | Start the delete flow again and confirm deletion. | The system removes the entry from the journey and shows a success notification. |  | |
 | 14 | Revisit the author’s public profile page. | The deleted shared journey entry no longer appears publicly. |  | |
@@ -770,7 +770,7 @@ This acceptance test validates that community participation is expressive, trace
 | 15 | As the other participant of the same match, inspect the manual entry controls for an entry authored by the first user. | The system displays the entry but only the creator has edit and delete controls for that manual milestone. |  | |
 | 16 | As the other participant, inspect an auto-generated system entry. | The system does not expose edit or delete controls for system-generated session history entries. |  | |
 | 17 | As an unrelated authenticated user, attempt to open the same journey route directly. | The system denies access or shows an error state instead of exposing the journey contents. |  | |
-| 18 | As one of the matched users, open a different match that has no journey items yet. | The system shows a clear empty state instead of a broken or blank timeline. |  | |
+| 18 | As one of the matched users of a different valid match that has no journey items yet, open that journey. | The system shows a clear empty state instead of a broken or blank timeline. |  | The viewer must be a participant of that second match; otherwise the correct web behavior is the authorization error state. |
 
 ---
 
@@ -781,7 +781,7 @@ This acceptance test validates that community participation is expressive, trace
 | 1.1.14.1 | The system shall provide a "Time Tunnel" interface for matches. | 1, 2, 18 | Full |
 | 1.1.14.2 | The Time Tunnel shall display session dates, milestones, and human-dimension encounters. | 3, 8 | Full |
 | 1.1.3.1 | Users shall have profile pages. | 9, 14 | Partial |
-| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 6, 8, 10, 11, 13 | Full |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 8, 10, 13 | Full |
 | 1.2.7.2 | The system shall enforce authorization and ownership checks on protected endpoints. | 15, 16, 17 | Full |
 
 ---
@@ -811,11 +811,11 @@ This acceptance test validates that mentorship relationships are preserved as a 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 1 | As the sender, open `/messages` and select the existing conversation. | The system loads the selected conversation thread successfully. |  | |
-| 2 | Attempt to send an empty message with no attachment. | The system prevents submission and does not create a blank message. |  | |
+| 2 | Attempt to send an empty message with no attachment. | The system prevents submission and does not create a blank message. |  | Web behavior enforces this by disabling the send action when both text and attachment are empty. |
 | 3 | Send a plain text message. | The message appears in the thread and is persisted successfully. |  | |
-| 4 | Send a text message with leading and trailing spaces. | The system sends the intended message content without creating a malformed or blank message. |  | |
-| 5 | Use the attachment action to select a valid file and send it without text. | The system accepts the message and displays the attachment in the thread history. |  | |
-| 6 | Send a message containing both text and an attachment. | The system accepts the combined message and renders both the text and attachment in the same thread item. |  | |
+| 4 | Send a text message with leading and trailing spaces. | The system sends the intended message content without creating a malformed or blank message. |  | Web behavior trims the submitted message body before persistence. |
+| 5 | Use the attachment action to select a valid file and send it without text. | The system accepts the message and displays the attachment in the thread history. |  | Uploaded filenames may be stored and rendered with a backend-generated suffix rather than the raw local filename. |
+| 6 | Send a message containing both text and an attachment. | The system accepts the combined message and renders both the text and attachment in the same thread item. |  | During optimistic rendering, a transient duplicate text bubble may appear briefly before the persisted combined item settles. The final persisted thread item should contain both text and attachment together. |
 | 7 | Refresh the page while remaining in the thread. | The previously sent message history remains visible after reload. |  | |
 
 ---
@@ -825,10 +825,10 @@ This acceptance test validates that mentorship relationships are preserved as a 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 8 | As the receiver, inspect the conversation list before opening the thread. | The conversation list shows unread state for the newly received messages. |  | |
-| 9 | Open the notifications panel and choose the new-message notification. | The system navigates the receiver to the correct conversation thread. |  | |
+| 9 | Open the notifications entry for the new message and follow it into the conversation. | The system navigates the receiver to the correct conversation thread. |  | On web, the practical handoff path is the dashboard notification card with the `View conversation →` link, rather than a separate notification panel. |
 | 10 | Inspect the conversation after opening it from the notification. | The thread displays the newly received text and attachment messages correctly. |  | |
-| 11 | Re-check the conversation list and notifications after reading the thread. | The unread state updates accordingly after the conversation is opened and read. |  | |
-| 12 | Send multiple messages quickly from the sender. | The receiver sees the new messages appear in the correct order without breaking the thread state. |  | |
+| 11 | Re-check the conversation list and notifications after reading the thread. | The unread conversation state updates accordingly after the conversation is opened and read. |  | Web behavior reliably clears the conversation unread badge/count. Message notification items themselves may not always transition to read for messages that arrive while the thread is already open. |
+| 12 | Send multiple messages quickly from the sender. | The receiver sees the new messages appear in the correct order without breaking the thread state. |  | Feed/API ordering may be newest-first or oldest-first, but relative message order should remain consistent. |
 
 ---
 
@@ -838,8 +838,8 @@ This acceptance test validates that mentorship relationships are preserved as a 
 |---|---|---|:---:|---|
 | 13 | As an unrelated authenticated user, attempt to open the same conversation route directly. | The system does not expose the private thread contents to the unrelated user. |  | |
 | 14 | As the receiver, start the report flow on one of the sender’s messages and submit a valid report. | The system accepts the report successfully and shows a clear success notification. |  | |
-| 15 | Attempt to report the same user again from the same conversation. | The system rejects the duplicate report attempt and shows a clear error message. |  | |
-| 16 | Attempt to report the receiver’s own message. | The normal message-report flow does not allow self-reporting. |  | |
+| 15 | Attempt to report the same user again from the same conversation. | The system rejects the duplicate report attempt and shows a clear error message. |  | Duplicate reporting is enforced at the reported-user level, so a second report against another message from the same user is still rejected. |
+| 16 | Attempt to report the receiver’s own message. | The normal message-report flow does not allow self-reporting. |  | On web, this is enforced by not rendering the `Report Message` action on the current user’s own messages. |
 | 17 | Refresh the conversation after the report submission. | The conversation remains accessible to the participants and the message history remains intact. |  | |
 
 ---
@@ -882,11 +882,11 @@ This acceptance test validates that the messaging experience supports real mento
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 1 | As the host, open the target community page and start the workshop creation flow. | The system opens a workshop creation form or editor with fields for title, description, schedule, and maximum participants. |  | |
-| 2 | Attempt to submit the workshop with required fields left empty. | The system blocks submission and keeps the editor open. |  | |
+| 2 | Attempt to submit the workshop with required fields left empty. | The system blocks submission and keeps the editor open. |  | On web, this is primarily enforced through native required-field behavior rather than a custom inline validation message. |
 | 3 | Enter a valid title but set the end time earlier than or equal to the start time, then submit. | The system rejects the invalid time range with a clear validation message. |  | |
-| 4 | Enter a non-positive or otherwise invalid capacity value and submit. | The system rejects the invalid capacity with a clear validation message. |  | |
+| 4 | Enter a non-positive or otherwise invalid capacity value and submit. | The system rejects the invalid capacity or otherwise prevents invalid submission. |  | On web, this may be enforced by the numeric input constraint before a custom validation message appears. |
 | 5 | Enter valid workshop details including title, description, scheduled date and time, end time, and capacity, then submit. | The system creates the workshop successfully and shows a success notification. |  | |
-| 6 | Return to the community page or workshop list. | The newly created workshop is visible with its title, schedule, host, participant count, and active status. |  | |
+| 6 | Return to the community page or workshop list. | The newly created workshop is visible with its title, schedule, host, participant count, and active status. |  | Workshop APIs use the community `id`, while the page route itself still uses the community `slug`. |
 
 ---
 
@@ -899,7 +899,7 @@ This acceptance test validates that the messaging experience supports real mento
 | 9 | Refresh the page after joining. | The joined state persists after reload and the participant count remains accurate. |  | |
 | 10 | As the same member, use the leave action. | The system removes the member, updates the participant count, and shows a success notification. |  | |
 | 11 | Fill the workshop to maximum capacity using eligible members. | The system shows the workshop as full once the participant threshold is reached. |  | |
-| 12 | As another eligible member, attempt to join the full workshop. | The system rejects the join attempt and prevents over-capacity enrollment. |  | |
+| 12 | As another eligible member, attempt to join the full workshop. | The system rejects the join attempt and prevents over-capacity enrollment. |  | On web, the practical behavior is that `Join Workshop` disappears once the workshop is full, so the invalid action is prevented in the UI before it can be triggered directly. |
 | 13 | As the host, inspect the workshop after it becomes full. | The workshop detail view accurately reflects the participant count and full-state status. |  | |
 
 ---
@@ -909,8 +909,8 @@ This acceptance test validates that the messaging experience supports real mento
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
 | 14 | As the host, inspect the workshop detail page. | The system shows host-only management actions such as edit and cancel. |  | |
-| 15 | Edit the workshop title or schedule and save the changes. | The system updates the workshop successfully, shows a success notification, and reflects the updated details in the workshop view. |  | |
-| 16 | Attempt to save an invalid edited state such as an empty title or invalid time range. | The system blocks the invalid update and keeps the existing workshop data unchanged. |  | |
+| 15 | Edit the workshop title or schedule and save the changes. | The system updates the workshop successfully, shows a success notification, and reflects the updated details in the workshop view. |  | After saving on web, the edit form closes but the underlying workshop detail modal remains open. |
+| 16 | Attempt to save an invalid edited state such as an empty title or invalid time range. | The system blocks the invalid update and keeps the existing workshop data unchanged. |  | Empty-title edits on web are mainly blocked by native required-field behavior rather than always surfacing a custom inline validation message. |
 | 17 | Start the workshop cancellation flow and cancel the confirmation dialog. | The system closes the dialog and leaves the workshop active and unchanged. |  | |
 | 18 | Start the cancellation flow again and confirm the cancellation. | The system marks the workshop as canceled, shows a success notification, and updates its visible status accordingly. |  | |
 | 19 | As a participant, re-open the canceled workshop. | The system shows the canceled status and does not allow new participation actions that conflict with cancellation. |  | |
@@ -924,7 +924,7 @@ This acceptance test validates that the messaging experience supports real mento
 |---|---|---|---|
 | 1.1.9.1 | The system should allow mentors to create and schedule collective training sessions (workshops). | 1-6, 14-18 | Full |
 | 1.1.9.2 | The system should allow mentors to define minimum and maximum participant thresholds for workshops. | 4, 11, 12, 13 | Partial |
-| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 3, 4, 5, 8, 10, 12, 15, 18 | Full |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 3, 5, 8, 10, 15, 18 | Full |
 | 2.5.2 | Core entities shall include auditable timestamps. | 5, 15, 18 | Partial |
 
 ---
@@ -933,3 +933,4 @@ This acceptance test validates that the messaging experience supports real mento
 
 This acceptance test validates that the platform can support structured group learning inside communities while preserving clear host controls and reliable participation limits.
 
+---

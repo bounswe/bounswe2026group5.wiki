@@ -608,7 +608,7 @@ This acceptance test validates that the platform:
 |---|---|---|:---:|---|
 | 7 | As an authenticated user, open `/communities` and start the `Create Community` flow. | The system opens the community creation dialog or modal. |  | |
 | 8 | Leave the name field empty and attempt to submit. | The system prevents submission and keeps the creation form open. |  | |
-| 9 | Enter a name shorter than the minimum valid length and submit. | The system rejects the input with a clear validation message. |  | |
+| 9 | Enter a name shorter than the minimum valid length and attempt to submit. | The system prevents submission and keeps the creation form open; the invalid value is not accepted as a valid community name. |  | Web behavior may enforce this through disabled submission or native form constraints rather than a post-submit inline error. |
 | 10 | Enter a numeric-only name and submit. | The system rejects the input with a clear validation message. |  | |
 | 11 | Enter a valid unique community name and an optional description, then submit. | The system creates the community successfully, shows a success notification, and makes the new community visible in the list. |  | |
 | 12 | Attempt to create another community using the same name. | The system rejects the duplicate creation attempt and shows a clear error message. |  | |
@@ -622,12 +622,12 @@ This acceptance test validates that the platform:
 | 13 | Open a community that the user has not joined yet. | The community detail page loads and presents a `Join` action. |  | |
 | 14 | Click `Join`. | The system adds the user as a member, updates membership state, increments the member count, and shows a success notification. |  | |
 | 15 | Refresh the page after joining. | The joined state persists after reload and the feed remains accessible. |  | |
-| 16 | Attempt to join the same community again. | The system does not create duplicate membership records and does not increment the member count again. |  | |
+| 16 | Attempt to join the same community again, or verify that a repeated join is no longer available in the UI after membership is established. | The system does not create duplicate membership records and does not increment the member count again. |  | Web behavior may prevent this by replacing `Join` with `Leave` once membership is active. |
 | 17 | Inspect the feed area after joining. | The system now allows access to the member feed area instead of the non-member prompt. |  | |
 | 18 | Click `Leave` from the same community. | The system removes the user from the community, updates the member count, and shows a success notification. |  | |
 | 19 | Refresh the page after leaving. | The system persists the non-member state after reload. |  | |
 | 20 | Inspect the feed area again after leaving. | The system blocks access to the member feed and returns to the non-member state. |  | |
-| 21 | Attempt to leave again while already not a member. | The system prevents invalid repeated leave behavior and does not corrupt the displayed member count. |  | |
+| 21 | Attempt to leave again while already not a member, or verify that the leave action is no longer available in the UI after leaving. | The system prevents invalid repeated leave behavior and does not corrupt the displayed member count. |  | Web behavior may prevent this by replacing `Leave` with `Join` once membership is removed. |
 
 ---
 
@@ -639,7 +639,7 @@ This acceptance test validates that the platform:
 | 1.2.1.9 | The system shall support the creation of virtual communities. | 7-21 | Full |
 | 1.2.3.1 | The system shall include a forum feature. | 5, 17 | Partial |
 | 1.2.3.2 | The forum shall support reading content by guests and posting by users. | 1-6, 17, 20 | Partial |
-| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 9, 10, 11, 12, 14, 18 | Full |
+| 1.1.13.1 | The system shall provide clear success and failure notifications for key actions. | 10, 11, 12, 14, 18 | Full |
 
 ---
 

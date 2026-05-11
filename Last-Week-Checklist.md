@@ -29,8 +29,8 @@ To streamline the final release, we have made the following executive decisions 
 ## Final Week Action Items (Checklist)
 
 ### Bug Fixes & Refinements
-- [ ] **1.1.3.3 / 1.1.3.7 Initials Visibility:** Clean up mismatched backend booleans and ensure Web UI handles initial visibility correctly.
-- [ ] **1.1.8.3 Mentee Cancel Button (Web):** Fix the UI bug preventing mentees from canceling sessions on the web.
+- [x] **1.1.3.3 / 1.1.3.7 Initials Visibility:** Clean up mismatched backend booleans and ensure Web UI handles initial visibility correctly.
+- [x] **1.1.8.3 Mentee Cancel Button (Web):** Fix the UI bug preventing mentees from canceling sessions on the web.
 - [x] **1.1.13.2 Global Form Validations:** Enforce strict validations (e.g., no numbers in names) and display permanent password rules (Django settings) beneath forms.
 - [x] **Guest Role Access:** Restrict tokenless users to Guest access. Setup the About page, tab titles, and favicons.
 
@@ -41,12 +41,12 @@ To streamline the final release, we have made the following executive decisions 
 - [x] **Overload Warnings:** Merge pending PR for the soft UI warning on mobile.
 - [x] **Push Notifications:** Implement push notification feature.
 - [x] **Reset Password:** Review and finalize the password reset flow.
-- [ ] **Mentor Introduction**: Add options for mentor introduction (linkedin connection, text, audio and video).
+- [x] **Mentor Introduction**: Add options for mentor introduction (linkedin connection, text, audio and video).
 
 ### 🧪 Testing, Quality & Documentation
 - [x] **Review & Merge Open PRs:** Clear the backlog of pull requests by the end of the day.
 - [x] **Playwright E2E Tests (Pending 3):** Claim ownership of remaining Wiki test issues by 9 PM.
-- [ ] **Playwright E2E Tests (New):** Design and implement tests for Community, Journey, and remaining features.
+- [x] **Playwright E2E Tests (New):** Design and implement tests for Community, Journey, and remaining features.
 - [x] **Accessibility Reports:** Run Axe DevTools or WAVE Evaluation Tool on all pages and document the reports.
 - [ ] **Utilized Standards:** Review the 5-6 standards identified in the lab and map them to our final implementation for the report.
 

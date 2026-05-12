@@ -6422,9 +6422,9 @@ Status Code **200**
 |»» picture_url|string|true|read-only|Return uploaded picture URL or external URL fallback.|
 |»» title|string|true|read-only|none|
 |» slot_id|string(uuid)|true|read-only|none|
-|» slot_date|string¦null|true|read-only|Return selected slot date in project local timezone.|
-|» slot_start_time|string¦null|true|read-only|Return selected slot start time in project local timezone.|
-|» slot_end_time|string¦null|true|read-only|Return selected slot end time in project local timezone.|
+|» slot_date|string|true|read-only|Return slot start date in project local timezone.|
+|» slot_start_time|string|true|read-only|Return slot start time in project local timezone.|
+|» slot_end_time|string|true|read-only|Return slot end time in project local timezone.|
 |» status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
 |» cover_letter|string|true|read-only|none|
 |» is_mentor_overloaded|boolean|true|read-only|Return True when the mentor has reached the active session limit.|
@@ -7675,7 +7675,7 @@ func main() {
 ```
 
 
-Mark all messages in a private conversation as read by the authenticated user.
+Mark all messages in a conversation as read by the authenticated user.
 
 <h3 id="messages_mark_read-parameters">Parameters</h3>
 
@@ -21821,9 +21821,9 @@ Read serializer for mentorship requests.
 |mentor|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |mentee|[ProfileSummary](#schemaprofilesummary)|true|read-only|Compact profile representation for embedding in request/match responses.|
 |slot_id|string(uuid)|true|read-only|none|
-|slot_date|string¦null|true|read-only|Return selected slot date in project local timezone.|
-|slot_start_time|string¦null|true|read-only|Return selected slot start time in project local timezone.|
-|slot_end_time|string¦null|true|read-only|Return selected slot end time in project local timezone.|
+|slot_date|string|true|read-only|Return slot start date in project local timezone.|
+|slot_start_time|string|true|read-only|Return slot start time in project local timezone.|
+|slot_end_time|string|true|read-only|Return slot end time in project local timezone.|
 |status|[MentorshipRequestStatusEnum](#schemamentorshiprequeststatusenum)|true|read-only|* `PENDING` - Pending<br>* `ACCEPTED` - Accepted<br>* `REJECTED` - Rejected|
 |cover_letter|string|true|read-only|none|
 |is_mentor_overloaded|boolean|true|read-only|Return True when the mentor has reached the active session limit.|

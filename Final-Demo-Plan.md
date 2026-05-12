@@ -229,12 +229,12 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 ## 5. Role Assignments
 
 - **Narrator:** Barkın Akkol
-- **Web Presenter / Mentor:** Göksel Deniz Celik
-- **Mobile Presenter / Mentee:** Turgut Gurel
-- **Timekeeper:** Mehmet Emin Algul
-- **Note Takers:** Mehmet Ali Ozdemir / Enes Ozturk
-- **Web Mirroring / Backup Support:** Inan Kazanci
-- **Mobile Mirroring / Backup Support:** Ebubekir Siddik Erden
+- **Web Presenter / Mentor:** Göksel Deniz Çelik
+- **Mobile Presenter / Mentee:** Mehmet Ali Özdemir
+- **Timekeeper:** Mehmet Emin Algül
+- **Note Takers:** Enes ÖztÜrk, Turgut Gürel
+- **Web Mirroring / Backup Support:** İnan Kazancı
+- **Mobile Mirroring / Backup Support:** Ebubekir Sıddık Erden
 
 ---
 

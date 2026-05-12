@@ -1,11 +1,8 @@
-# Final Demo Plan
+## Final Demo Plan
 
-**Live URL:** https://neighborship.app
-
-**Demo Length:** 8 minutes
-
-**Devices:** Web (laptop) + Mobile (phone)
-
+**Live URL:** [https://neighborship.app](https://neighborship.app)  
+**Demo Length:** 8 minutes  
+**Devices:** Web (laptop) + Mobile (phone)  
 **Start State:** Both presenters are already authenticated. Web is on the mentor dashboard, mobile is on the mentee home screen.
 
 ---
@@ -17,14 +14,20 @@
 This demo showcases a dynamic mentorship ecosystem. We move beyond simple matching to show how learning flows from broad communities into targeted individual interactions, and finally back into collective group workshops.
 
 **Theme:**  
-"Scaling Impact and Tracking Growth." We show how a mentor uses community tools to address common student needs efficiently, and how a mentee manages their learning journey across multiple mentors and activities.
+**Scaling Impact and Tracking Growth.** We show how a mentor uses community tools to address common student needs efficiently, and how a mentee manages their learning journey across multiple mentors and activities.
 
 **Core flow:**
-1.  **Community Impact (Web):** Mentor identifies a common need and scales their help through a community workshop.
-2.  **Connected Learning (Mobile):** Mentee receives real-time support via push notifications and resource sharing.
-3.  **Building Trust (Mobile):** Mentee contributes back to the ecosystem through feedback and rating.
-4.  **Celebrating Progress (Mobile):** Mentee documents their personal growth journey.
-5.  **Collective Success (Mobile/Web):** The individual journey leads back to community participation.
+1. **Community Impact (Web):** Mentor identifies a common need and scales help through a community workshop.
+2. **Connected Learning (Mobile):** Mentee receives real-time support via push notifications and resource sharing.
+3. **Building Trust (Mobile):** Mentee contributes back to the ecosystem through feedback and rating.
+4. **Celebrating Progress (Mobile):** Mentee documents personal growth.
+5. **Collective Success (Mobile/Web):** The individual journey leads back into community participation.
+
+**Important consistency:**
+- **Deniz Arman** is Mehmet Ali’s main mentor.
+- **Göksel Deniz Çelik** is not directly mentoring Mehmet Ali in the core story.
+- Mehmet Ali discovers Göksel through **Student Product Builders**.
+- Göksel and Mehmet Ali are connected by the community and workshop flow, not by a direct mentorship match.
 
 ---
 
@@ -32,71 +35,185 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 ### 0:00 - 0:40 — Opening (Narrator: Barkın Akkol)
 
-- **Devices:** Web (Mentor) + Mobile (Mentee) visible side-by-side.
-- **Dialogue (Narrator):**
-  "Welcome to the final demo of the Campus Neighborhood Mentorship Network. Mentorship is often thought of as a closed door between two people. But in a vibrant campus, knowledge should be accessible, social, and trackable. Today, we’ll show you a realistic story of how our platform transforms private interactions into community-driven growth."
+**Devices:** Web and mobile visible side-by-side.
+
+**Dialogue (Narrator):**  
+“Welcome to the demo of the Campus Neighborhood Mentorship Network. Mentorship is often thought of as a closed door between two people, but on a real campus, learning is much more social than that. Students face repeated problems, communities form around shared needs, and progress becomes more meaningful when it is visible and connected. Today, we’ll show how our platform turns private support into community-driven growth.”
+
+---
 
 ### 0:40 - 2:00 — Web Mentor: The Power of Community (Web Presenter: Göksel Deniz Çelik)
 
-- **User:** Web Presenter presents Mentor **Göksel**.
-- **Action:** Open `Communities` -> Open `Student Product Builders`.
-- **Action:** Scroll slowly through the feed, pausing to look at a post.
-- **Action:** Click `Create Workshop`.
-- **Action:** Fill in Workshop details (Title: `Web Project Planning Clinic`).
-- **Dialogue (Web Presenter):**
-  "As a mentor, my time is limited. I’ve noticed a lot of students in the 'Student Product Builders' community asking the same questions about project structure. Instead of answering them one by one, I want to scale my impact. I'll check the community feed... yeah, the engagement here is great. 
-  
-  Right here, I’m going to create a 'Web Project Planning Clinic.' By moving from one-on-one sessions to a group workshop, I can help 12 students at once. This is why communities are the heart of our platform—they turn individual expertise into a shared campus resource."
+**Action:** On web, open `Communities`.
+
+**Dialogue (Web Presenter):**  
+“Before I create any session, I want to understand what students actually need right now.”
+
+**Action:** Open `Student Product Builders`.
+
+**Dialogue (Web Presenter):**  
+“This community is a good place to look because students here are actively building MVPs, demos, and product ideas.”
+
+**Action:** Scroll slowly through the feed.
+
+**Dialogue (Web Presenter):**  
+“As I scroll, I’m seeing the same kind of friction come up again and again.”
+
+**Action:** Pause on a post about MVP page scope.
+
+**Dialogue (Web Presenter):**  
+“One student is unsure which pages belong in version one.”
+
+**Action:** Scroll and pause on a post about weekly planning.
+
+**Dialogue (Web Presenter):**  
+“Another is struggling to turn a large web idea into realistic weekly goals.”
+
+**Action:** Scroll and pause on a post about frontend scope affecting API plans.
+
+**Dialogue (Web Presenter):**  
+“And here, a technical problem is really starting from unclear product boundaries. That is the pattern I care about. These students are not only asking implementation questions. They are struggling with planning the first release itself.”
+
+**Action:** Click `Create Workshop`.
+
+**Dialogue (Web Presenter):**  
+“If I answer these one by one, I help a few students. But if I turn that repeated confusion into a workshop, I can help many students at once.”
+
+**Action:** Fill in Workshop Title: `Web Project Planning Clinic`
+
+**Action:** Fill in Workshop Description:  
+`A guided session on structuring student web projects, defining page scope, and turning large goals into testable weekly plans.`
+
+**Dialogue (Web Presenter):**  
+“So I’m creating something focused: Web Project Planning Clinic. The goal is to help students define the MVP, reduce confusion early, and leave with a plan they can actually build.”
+
+---
 
 ### 2:00 - 3:00 — Mobile Mentee: Staying Connected (Mobile Presenter: Mehmet Ali Özdemir)
 
-- **User:** Mobile Presenter presents Mentee **Mehmet Ali**.
-- **Action:** Start on the mobile home screen. Wait for the **Push Notification**.
-- **Show:** Notification: `New message from Mentor Deniz Arman: "I've sent you the resources..."`
-- **Action:** Tap the notification.
-- **Action:** Inside the chat, tap and 'view' the PDF attachment.
-- **Dialogue (Mobile Presenter):**
-  "I'm actually between classes right now, but my project is always on my mind. (Notification pops up) Oh, look! A push notification from Deniz, my other mentor. He's helping me with my backend setup. 
-  
-  I love that I don't have to keep checking the app; it finds me when it matters. He’s sent over a project checklist PDF. Having these resources right here in the conversation—not buried in an email thread—keeps me organized and moving forward even when I'm on the go."
+**Action:** Start on the mobile home screen.
+
+**Dialogue (Mobile Presenter):**  
+“While that is happening on the community side, I’m in a different part of the journey.”
+
+**Action:** Wait for or show the push notification from Deniz.
+
+**Dialogue (Mobile Presenter):**  
+“I already have an active mentorship flow with Deniz, so support reaches me in real time.”
+
+**Action:** Tap the notification.
+
+**Dialogue (Mobile Presenter):**  
+“He just sent me something useful, and I don’t have to keep checking the app to catch it.”
+
+**Action:** Open the conversation with Deniz Arman.
+
+**Dialogue (Mobile Presenter):**  
+“Deniz has been helping me simplify my web project structure and make the next steps clearer.”
+
+**Action:** Tap and view the PDF attachment.
+
+**Dialogue (Mobile Presenter):**  
+“Here’s the planning checklist he shared. I like that this stays inside the conversation. It keeps the resources tied directly to the mentorship instead of scattering them across email or chat groups.”
+
+---
 
 ### 3:00 - 3:45 — Mobile Mentee: Closing the Loop (Mobile Presenter)
 
-- **Action:** Navigate to `Connections` -> Select **Deniz Arman**.
-- **Action:** Click `Give Feedback`.
-- **Action:** Submit a 5-star rating and comment: `Incredible support with the project structure!`
-- **Dialogue (Mobile Presenter):**
-  "Deniz has been a lifesaver this week. I really want to make sure his impact is recognized. I’m going to give him a 5-star rating right now. Why? Because in this network, feedback is what builds trust. It helps other students find the right mentors and keeps our community quality high. It’s my way of giving back to the ecosystem."
+**Action:** Navigate to `Connections`.
+
+**Dialogue (Mobile Presenter):**  
+“After a helpful session, I can also give something back.”
+
+**Action:** Open `Deniz Arman`.
+
+**Action:** Tap `Give Feedback`.
+
+**Dialogue (Mobile Presenter):**  
+“Trust in a mentorship network should not stay invisible, so I’m leaving feedback while the value of the session is still fresh.”
+
+**Action:** Submit a 5-star rating and comment:  
+`Incredible support with the project structure. The resources sent were exactly what I needed!`
+
+**Dialogue (Mobile Presenter):**  
+“This helps other students find the right mentors, and it recognizes mentors whose guidance is actually making a difference.”
+
+---
 
 ### 3:45 - 5:00 — Mobile Mentee: My Personal Journey (Mobile Presenter)
 
-- **Action:** Navigate to `My Journey`.
-- **Action:** Briefly scroll past existing events.
-- **Action:** Click `Add Event`.
-- **Action:** Enter text: `Successfully restructured the landing page and finalized the MVP task list.`
-- **Dialogue (Mobile Presenter):**
-  "Sometimes it’s hard to see how much you’ve learned. That’s why I use the 'Journey' feature. It’s my personal record of growth. I just finished a major task—restructuring my landing page—so I’m adding it to my timeline. Looking back at these milestones gives me the confidence to keep pushing. It’s not just a log; it’s a motivation engine."
+**Action:** Navigate to `My Journey`.
+
+**Dialogue (Mobile Presenter):**  
+“Mentorship is not only about conversations. It is also about seeing your own progress.”
+
+**Action:** Briefly scroll through existing events.
+
+**Dialogue (Mobile Presenter):**  
+“This timeline helps me look back and understand how the project is evolving over time.”
+
+**Action:** Tap `Add Event`.
+
+**Dialogue (Mobile Presenter):**  
+“I’ve just finished an important milestone, so I want to record it.”
+
+**Action:** Enter text:  
+`Successfully restructured the landing page and finalized the MVP task list.`
+
+**Action:** Save.
+
+**Dialogue (Mobile Presenter):**  
+“Now that progress becomes visible. It is a small action, but it matters because it turns effort into something I can reflect on later.”
+
+---
 
 ### 5:00 - 6:45 — Mobile Mentee: Group Growth (Mobile Presenter)
 
-- **Action:** Navigate to `Communities` -> `Student Product Builders` -> `Workshops`.
-- **Show:** The `Web Project Planning Clinic` created by Göksel.
-- **Action:** Click `Join Workshop`.
-- **Dialogue (Mobile Presenter):**
-  "Speaking of pushing forward... I want to see what's happening in the 'Product Builders' community. Wait, Göksel just opened a workshop on project planning! This is perfect. Individual mentoring with Deniz got me through the technical hurdles, but now I need the strategic view. I’m joining this. I learn so much better when I’m surrounded by peers who are facing the same challenges."
+**Action:** Navigate to `Communities`.
+
+**Dialogue (Mobile Presenter):**  
+“Now I want to go from my personal progress back into the wider student network.”
+
+**Action:** Open `Student Product Builders`.
+
+**Dialogue (Mobile Presenter):**  
+“This is the same community where students are sharing product and planning struggles.”
+
+**Action:** Open `Workshops`.
+
+**Dialogue (Mobile Presenter):**  
+“And now I can see a new workshop from Göksel: Web Project Planning Clinic. This is exactly the right moment for me to discover it.”
+
+**Dialogue (Mobile Presenter):**  
+“Deniz has been helping me through my own project directly, but Göksel is responding to a broader pattern that many students are facing together.”
+
+**Action:** Tap `Join Workshop`.
+
+**Dialogue (Mobile Presenter):**  
+“So I’m joining this workshop now. It complements one-to-one mentorship with something more collective: shared planning, shared questions, and peer learning around the same challenge.”
+
+---
 
 ### 6:45 - 7:20 — Web Mentor: The Result (Web Presenter)
 
-- **Action:** On Web, refresh the Workshop participants list.
-- **Show:** **Mehmet Ali** is now in the list.
-- **Dialogue (Web Presenter):**
-  "And just like that, the loop is closed. I see Mehmet Ali has joined the clinic. My community initiative found exactly the right student at the right time. This isn't just a list of features; it’s a living network where everyone’s progress contributes to the whole."
+**Action:** On web, refresh or open the workshop participants list.
 
-### 7:20 - 8:00 — Closing (Narrator)
+**Dialogue (Web Presenter):**  
+“And here is the result.”
 
-- **Devices:** Both Web and Mobile visible.
-- **Dialogue (Narrator):**
-  "You’ve seen how our platform scales mentorship. From Göksel’s community-wide impact to Mehmet Ali’s personal journey of growth and feedback. We’ve built a place where knowledge isn't static—it's mobile, it's social, and it's transformative. Thank you for joining us."
+**Action:** Show **Mehmet Ali Özdemir** in the participant list.
+
+**Dialogue (Web Presenter):**  
+“Mehmet Ali has joined the clinic. We were not connected through direct mentorship. What connected us was the community itself. That matters, because it shows the platform is not only matching people privately. It is also helping the right students discover the right opportunities at the right time.”
+
+---
+
+### 7:20 - 8:00 — Closing (Narrator: Barkın Akkol)
+
+**Devices:** Web and mobile visible together.
+
+**Dialogue (Narrator):**  
+“In a few minutes, you’ve seen a full loop of learning. Göksel noticed a repeated student need and turned it into a workshop. Mehmet Ali received personal support from Deniz, recorded progress, contributed feedback, and then re-entered the community through a group learning opportunity. This is not a set of isolated features. It is a system where personal mentorship, public trust, and community growth reinforce one another. Thank you.”
 
 ---
 
@@ -104,15 +221,16 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 **Reporting + Admin Moderation**
 
-This segment highlights platform governance and safety, showcasing how admins handle user reports.
+This segment highlights platform governance and safety.
 
 - **Optional Flow:**
-  - **Mobile:** Mentee reports a message or user from the conversation or profile.
-  - **Web:** Admin opens `Moderation` panel.
-  - **Show:** Report list updated with the new report.
-  - **Action:** Admin marks the report as `In Review` or `Resolved`.
-- **Optional Dialogue (Narrator):**
-  "If we have a little extra time, we can also show platform safety. Users can submit reports, and admins can review and resolve them through the moderation panel, ensuring a safe learning environment."
+  - **Mobile:** Mentee reports a message or user.
+  - **Web:** Admin opens `Moderation`.
+  - **Show:** Report list updated.
+  - **Action:** Admin marks it `In Review` or `Resolved`.
+
+**Optional Dialogue (Narrator):**  
+“If we have extra time, we can also show platform safety. Users can submit reports, and admins can review and resolve them through the moderation panel.”
 
 **Admin Credentials:**
 - **Admin email:** `{{ADMIN_EMAIL}}`
@@ -125,24 +243,24 @@ This segment highlights platform governance and safety, showcasing how admins ha
 Our demo uses seeded synthetic data designed to look realistic while protecting privacy and ensuring repeatability.
 
 **What is seeded for this demo:**
-- Ongoing mentorship match and shared Journey history (Accepted requests, scheduled sessions).
-- Seeded conversation history for messaging with pre-sent attachments.
-- Community membership counts, member lists, and active feed history.
-- Workshop-supporting community structure.
-- Mentor ratings and review counts.
+- Ongoing mentorship match and shared journey history for **Mehmet Ali + Deniz**
+- Seeded conversation history with pre-sent attachment
+- Community memberships, counts, and active feed history
+- Workshop-supporting community structure
+- Extra active connections and sessions around **Deniz** and **Göksel**
+- A secondary mentor and session for **Mehmet Ali**
+- Mentor ratings and review counts
 
-**What is prepared manually for the live demo:**
-- **Timeline event text:** `Successfully restructured the landing page...`
-- **Message text:** `I uploaded the project planning checklist...`
-- **Community post text/image:** Pre-selected visual of a kanban board or sitemap.
-- **Workshop details:** Title and description for the Planning Clinic.
-- **Feedback comment:** `Incredible support with the project structure!`
-- **File attachment:** `Project Planning Checklist.pdf`
+**Important data rule:**
+- Messages are now seeded only for **active connections**
+- Old inactive matches do not create inbox clutter
+- Workshop authors are not shown as attending their own workshop
 
-**Why this works:**
-- **Scenario-based:** Makes the product feel lived-in instead of empty.
-- **Consistency:** Relational consistency keeps matches, messages, posts, and workshops connected.
-- **Repeatability:** Deterministic data ensures smooth rehearsals and live performance.
+**What is created live during the demo:**
+- `Web Project Planning Clinic`
+- Mehmet Ali’s new journey event
+- Mehmet Ali’s new feedback for Deniz
+- Mehmet Ali joining Göksel’s workshop
 
 ---
 
@@ -160,36 +278,31 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 
 ## 6. Demo Input Sheet
 
-These are the prepared live inputs that presenters can paste or trigger during the demo.
-
 - **Timeline Event (Mobile):**  
   `Successfully restructured the landing page and finalized the MVP task list.`
-- **Message (Mobile):**  
-  `I uploaded the project planning checklist for tomorrow’s session. Please skim the page structure and testing sections.`
-- **Community Post (Mobile):**  
-  `Today’s mentor session helped me simplify my web project plan. Sharing a snapshot from my updated board in case it helps someone else.`
+
 - **Workshop Title (Web):**  
   `Web Project Planning Clinic`
+
 - **Workshop Description (Web):**  
   `A guided session on structuring student web projects, defining page scope, and turning large goals into testable weekly plans.`
+
 - **Feedback (Mobile):**  
   `Incredible support with the project structure. The resources sent were exactly what I needed!`
+
 - **File Attachment:**  
   `Project Planning Checklist.pdf`
-- **Image Suggestions:**  
-  - Clean screenshot of a kanban board.
-  - Sitemaps or low-fidelity wireframes.
-  - Planning checklist with completed items.
 
 ---
 
 ## 7. Backup Plan (Failure Cases)
 
-- **Journey Refresh Delay:** Explicitly refresh on mobile; narrate it as state synchronization.
-- **File Upload Failure:** Use a pre-seeded attachment already present in the conversation.
-- **Image Upload Failure:** Publish text-only version and continue the community narrative.
-- **Feed Update Latency:** Narrator continues explaining community benefits while the feed reloads.
-- **Workshop Creation Failure:** Switch to a pre-seeded "Backup Workshop" card.
-- **Mirroring Failure:** Support team triggers pre-recorded mobile segments.
-- **API Latency:** Narrator fills gaps with product philosophy (social learning, scale).
-- **Time Constraints:** Shorten community/workshop narration; prioritize messaging and social posting.
+- **Push notification delay:** Open Deniz conversation manually.
+- **Journey refresh delay:** Refresh once and continue.
+- **Workshop creation latency:** Keep narrating while filling the form.
+- **Participant refresh delay:** Refresh once and continue.
+- **Attachment preview failure:** Describe the checklist verbally and continue.
+- **Mirroring failure:** Use pre-recorded mobile fallback.
+- **API latency:** Keep the presenter speaking through the transition.
+
+If you want, I can also turn this into a **very compact one-page stage sheet** with just `time | speaker | action | line`.

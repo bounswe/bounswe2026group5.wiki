@@ -104,7 +104,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Tap the notification.
 
 **Dialogue (Mobile Presenter):**  
-“He just sent me something useful, and I don’t have to keep checking the app to catch it.”
+“He sent me something useful, and I don’t have to keep checking the app to catch it.”
 
 **Action:** Open the conversation with Deniz Arman.
 
@@ -127,7 +127,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 **Action:** Open `Deniz Arman`.
 
-**Action:** Tap `Give Feedback`.
+**Action:** Open actions from 3-dots and tap `Review`.
 
 **Dialogue (Mobile Presenter):**  
 “Trust in a mentorship network should not stay invisible, so I’m leaving feedback while the value of the session is still fresh.”
@@ -142,7 +142,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 ### 3:45 - 5:00 — Mobile Mentee: My Personal Journey (Mobile Presenter)
 
-**Action:** Navigate to `My Journey`.
+**Action:** Navigate to `Journey` through connections page 3-dot action.
 
 **Dialogue (Mobile Presenter):**  
 “Mentorship is not only about conversations. It is also about seeing your own progress.”
@@ -152,13 +152,13 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Dialogue (Mobile Presenter):**  
 “This timeline helps me look back and understand how the project is evolving over time.”
 
-**Action:** Tap `Add Event`.
+**Action:** Tap `Event Composer` button.
 
 **Dialogue (Mobile Presenter):**  
 “I’ve just finished an important milestone, so I want to record it.”
 
-**Action:** Enter text:  
-`Successfully restructured the landing page and finalized the MVP task list.`
+**Action:** Select progress, enter text:  
+`Successfully restructured the landing page and finalized the MVP task list.`, no image
 
 **Action:** Save.
 
@@ -187,7 +187,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Dialogue (Mobile Presenter):**  
 “Deniz has been helping me through my own project directly, but Göksel is responding to a broader pattern that many students are facing together.”
 
-**Action:** Tap `Join Workshop`.
+**Action:** Open workshop page, explore and tap `Join Workshop`.
 
 **Dialogue (Mobile Presenter):**  
 “So I’m joining this workshop now. It complements one-to-one mentorship with something more collective: shared planning, shared questions, and peer learning around the same challenge.”
@@ -204,7 +204,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Show **Mehmet Ali Özdemir** in the participant list.
 
 **Dialogue (Web Presenter):**  
-“Mehmet Ali has joined the clinic. We were not connected through direct mentorship. What connected us was the community itself. That matters, because it shows the platform is not only matching people privately. It is also helping the right students discover the right opportunities at the right time.”
+“Mehmet Ali has joined the clinic. We were only connected through the community. That matters, because it shows the platform is not only matching people privately but also helping me connect with right students in a larger population.”
 
 ---
 

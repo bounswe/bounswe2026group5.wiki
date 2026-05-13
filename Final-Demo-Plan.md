@@ -80,7 +80,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Tap the notification.
 
 **Dialogue (Mobile Presenter):**  
-“My mentor Deniz supported me these days a lot about software engineering. It looks like something useful, so Let's check the what's in it.”
+“It looks like something useful, so Let's check the what's in it.”
 
 **Action:** Tap and view the PDF attachment.
 

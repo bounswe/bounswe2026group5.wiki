@@ -85,7 +85,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Tap and view the PDF attachment.
 
 **Dialogue (Mobile Presenter):**  
-“This planning checklist looks good. It will simplify my web project structure and make the next steps clearer. Let it be there I will check it in details later.”
+“This planning checklist looks good. It will simplify my web project structure and make the next steps clearer. Let it be there. I will check it in details later.”
 
 ### 3:00 - 4:15 — Mobile Mentee: My Personal Journey (Mobile Presenter)
 

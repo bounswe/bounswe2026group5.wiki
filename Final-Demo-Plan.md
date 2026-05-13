@@ -24,8 +24,8 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 5. **Collective Success (Mobile/Web):** The individual journey leads back into community participation.
 
 **Important consistency:**
-- **Deniz Arman** is Mehmet Ali’s main mentor.
-- **Göksel Deniz Çelik** is not directly mentoring Mehmet Ali in the core story.
+- **Göksel Deniz Çelik** is Mehmet Ali’s main mentor.
+- **Deniz Arman** is not directly mentoring Mehmet Ali in the core story.
 - Mehmet Ali discovers Göksel through **Student Product Builders**.
 - Göksel and Mehmet Ali are connected by the community and workshop flow, not by a direct mentorship match.
 
@@ -42,50 +42,29 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 ---
 
-### 0:40 - 2:00 — Web Mentor: The Power of Community (Web Presenter: Göksel Deniz Çelik)
+### 0:40 - 2:00 — Web Mentor: The Power of Community (Web Presenter: İnan Kazacnı)
 
+**Dialogue (Web Presenter): In Dashboard**  
+“I have been using this app to monitor my mentees and their learning journeys for a while. But, I noticed a thing about the neighborhood. There were so many students, wanting to build projects, but they did not know how to start or how to proceed. So I decided to create a community for this, therefore any nearby mentors can also join, and connect with mentee's. And everyone can share their experience in their learning journey. Let's check the community.”
 **Action:** On web, open `Communities`.
-
-**Dialogue (Web Presenter):**  
-“Before I create any session, I want to understand what students actually need right now.”
 
 **Action:** Open `Student Product Builders`.
 
 **Dialogue (Web Presenter):**  
-“This community is a good place to look because students here are actively building MVPs, demos, and product ideas.”
+“Comments on the posts, slowly, comment on Onur Balcı.”
 
 **Action:** Scroll slowly through the feed.
-
-**Dialogue (Web Presenter):**  
-“As I scroll, I’m seeing the same kind of friction come up again and again.”
-
-**Action:** Pause on a post about MVP page scope.
-
-**Dialogue (Web Presenter):**  
-“One student is unsure which pages belong in version one.”
-
-**Action:** Scroll and pause on a post about weekly planning.
-
-**Dialogue (Web Presenter):**  
-“Another is struggling to turn a large web idea into realistic weekly goals.”
 
 **Action:** Scroll and pause on a post about frontend scope affecting API plans.
 
 **Dialogue (Web Presenter):**  
-“And here, a technical problem is really starting from unclear product boundaries. That is the pattern I care about. These students are not only asking implementation questions. They are struggling with planning the first release itself.”
-
+“There is this shared problem among students, they are eager to build something, but they do not know how to plan ahead. I will create a workshop session for this. Most of the mentorship apps limits the learning journey to one-to-one relationship. Yet, that is certainly not true. Mentee's can also learn from each other, and also fuel each other in learning process. So, workshop sessions not only give me a chance to reach multiple mentee's at the same time, it also gives the community to socialize and learn from each other. And  since mentors in community is also welcome, workshops creates a neighborship feeling.”
 **Action:** Click `Create Workshop`.
-
-**Dialogue (Web Presenter):**  
-“If I answer these one by one, I help a few students. But if I turn that repeated confusion into a workshop, I can help many students at once.”
 
 **Action:** Fill in Workshop Title: `Web Project Planning Clinic`
 
 **Action:** Fill in Workshop Description:  
 `A guided session on structuring student web projects, defining page scope, and turning large goals into testable weekly plans.`
-
-**Dialogue (Web Presenter):**  
-“So I’m creating something focused: Web Project Planning Clinic. The goal is to help students define the MVP, reduce confusion early, and leave with a plan they can actually build.”
 
 ---
 
@@ -267,7 +246,7 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 ## 5. Role Assignments
 
 - **Narrator:** Barkın Akkol
-- **Web Presenter / Mentor:** Göksel Deniz Çelik
+- **Web Presenter / Mentor:** İnan Kazancı
 - **Mobile Presenter / Mentee:** Mehmet Ali Özdemir
 - **Timekeeper:** Mehmet Emin Algül
 - **Note Takers:** Enes Öztürk, Turgut Gürel

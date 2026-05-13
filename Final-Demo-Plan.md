@@ -75,7 +75,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Start on the mobile home screen. A push notification is appearing on the screen.
 
 **Dialogue (Mobile Presenter):**  
-“I have a notification. Let's see what is it.”
+“I have a notification. Let's see what it is.”
 
 **Action:** Tap the notification.
 

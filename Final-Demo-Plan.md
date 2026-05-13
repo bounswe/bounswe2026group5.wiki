@@ -70,61 +70,27 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 ### 2:00 - 3:00 — Mobile Mentee: Staying Connected (Mobile Presenter: Mehmet Ali Özdemir)
 
-**Action:** Start on the mobile home screen.
+**Action:** Start on the mobile home screen. A push notification is appearing on the screen.
 
 **Dialogue (Mobile Presenter):**  
-“While that is happening on the community side, I’m in a different part of the journey.”
-
-**Action:** Wait for or show the push notification from Deniz.
-
-**Dialogue (Mobile Presenter):**  
-“I already have an active mentorship flow with Deniz, so support reaches me in real time.”
+“I have a notification. Let's see what is it.”
 
 **Action:** Tap the notification.
 
 **Dialogue (Mobile Presenter):**  
-“He sent me something useful, and I don’t have to keep checking the app to catch it.”
-
-**Action:** Open the conversation with Deniz Arman.
-
-**Dialogue (Mobile Presenter):**  
-“Deniz has been helping me simplify my web project structure and make the next steps clearer.”
+“My mentor Deniz supported me these days a lot about software engineering. It looks like something useful, so Let's check the what's in it.”
 
 **Action:** Tap and view the PDF attachment.
 
 **Dialogue (Mobile Presenter):**  
-“Here’s the planning checklist he shared. I like that this stays inside the conversation. It keeps the resources tied directly to the mentorship instead of scattering them across email or chat groups.”
+“This planning checklist looks good. It will simplify my web project structure and make the next steps clearer. Let it be there I will check it in details later.”
 
----
+### 3:00 - 4:15 — Mobile Mentee: My Personal Journey (Mobile Presenter)
 
-### 3:00 - 3:45 — Mobile Mentee: Closing the Loop (Mobile Presenter)
-
-**Action:** Navigate to `Connections`.
-
-**Dialogue (Mobile Presenter):**  
-“After a helpful session, I can also give something back.”
-
-**Action:** Open `Deniz Arman`.
-
-**Action:** Open actions from 3-dots and tap `Review`.
-
-**Dialogue (Mobile Presenter):**  
-“Trust in a mentorship network should not stay invisible, so I’m leaving feedback while the value of the session is still fresh.”
-
-**Action:** Submit a 5-star rating and comment:  
-`Incredible support with the project structure. The resources sent were exactly what I needed!`
-
-**Dialogue (Mobile Presenter):**  
-“This helps other students find the right mentors, and it recognizes mentors whose guidance is actually making a difference.”
-
----
-
-### 3:45 - 5:00 — Mobile Mentee: My Personal Journey (Mobile Presenter)
+**Dialogue (Mobile Presenter):** 
+"Let's log this into my journey to not forget."
 
 **Action:** Navigate to `Journey` through connections page 3-dot action.
-
-**Dialogue (Mobile Presenter):**  
-“Mentorship is not only about conversations. It is also about seeing your own progress.”
 
 **Action:** Briefly scroll through existing events.
 
@@ -134,42 +100,56 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Tap `Event Composer` button.
 
 **Dialogue (Mobile Presenter):**  
-“I’ve just finished an important milestone, so I want to record it.”
+“Let's add a progress event which is that I received the checklist file today and aim to review it until tomorrow.”
 
-**Action:** Select progress, enter text:  
-`Successfully restructured the landing page and finalized the MVP task list.`, no image
 
 **Action:** Save.
 
+
+---
+
+### 4:15 - 5:00 — Mobile Mentee: Closing the Loop (Mobile Presenter)
+
 **Dialogue (Mobile Presenter):**  
-“Now that progress becomes visible. It is a small action, but it matters because it turns effort into something I can reflect on later.”
+“I think it is time to rate my mentor Deniz. Lets give him a feedback.”
+
+**Action:** Navigate to `Connections`.
+
+**Action:** Open actions from 3-dots and tap `Review`.
+
+**Dialogue (Mobile Presenter):**  
+“He has been an excellent mentor for me. He helped me through our mentorship besides the project development. I will give him a 5 star.”
+
+**Action:** Submit a 5-star rating and comment:  
+`He has been an outstanding mentor throughout our time working together. What truly sets him apart is that his support went far beyond just the technical side of project development. He took the time to guide me through the nuances of the industry and offered genuine mentorship that helped me grow personally and professionally. I’m incredibly grateful for his insights and support—definitely a 5-star experience!`
+
+**Dialogue (Mobile Presenter):**  
+“I hope this helps other students find the right mentors, and it recognizes mentors whose guidance is actually making a difference.”
+
 
 ---
 
 ### 5:00 - 6:45 — Mobile Mentee: Group Growth (Mobile Presenter)
 
-**Action:** Navigate to `Communities`.
-
 **Dialogue (Mobile Presenter):**  
-“Now I want to go from my personal progress back into the wider student network.”
+"Let's see what's happening in my communities"
+
+**Action:** Navigate to `Communities`.
 
 **Action:** Open `Student Product Builders`.
 
 **Dialogue (Mobile Presenter):**  
-“This is the same community where students are sharing product and planning struggles.”
+“I love that this is a space where students feel comfortable sharing their planning and product struggles. It’s this culture of transparency and mutual support that truly defines the value of our community.”
 
 **Action:** Open `Workshops`.
 
 **Dialogue (Mobile Presenter):**  
-“And now I can see a new workshop from Göksel: Web Project Planning Clinic. This is exactly the right moment for me to discover it.”
-
-**Dialogue (Mobile Presenter):**  
-“Deniz has been helping me through my own project directly, but Göksel is responding to a broader pattern that many students are facing together.”
+“Oh, there is a new workshop about web project planning from Göksel. It looks interesting.”
 
 **Action:** Open workshop page, explore and tap `Join Workshop`.
 
 **Dialogue (Mobile Presenter):**  
-“So I’m joining this workshop now. It complements one-to-one mentorship with something more collective: shared planning, shared questions, and peer learning around the same challenge.”
+“This is the workshop I am looking for. So I’m joining this workshop now. It will be more fun to learn with my peers in this workshop.”
 
 ---
 
@@ -258,16 +238,16 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 ## 6. Demo Input Sheet
 
 - **Timeline Event (Mobile):**  
-  `Successfully restructured the landing page and finalized the MVP task list.`
+  `I received the checklist file today and aim to review it until tomorrow.`
 
 - **Workshop Title (Web):**  
-  `Web Project Planning Clinic`
+  `Web Project Planning Workshop`
 
 - **Workshop Description (Web):**  
-  `A guided session on structuring student web projects, defining page scope, and turning large goals into testable weekly plans.`
+  `This session is all about turning big ideas into reality. We’ll cover the essentials of web project structure and how to prevent 'scope creep' by defining exactly what each page needs to achieve. We’re moving beyond just coding; we’re learning how to architect a roadmap that transforms massive objectives into actionable weekly plans that you can actually test and ship.`
 
 - **Feedback (Mobile):**  
-  `Incredible support with the project structure. The resources sent were exactly what I needed!`
+  `He has been an outstanding mentor throughout our time working together. What truly sets him apart is that his support went far beyond just the technical side of project development. He took the time to guide me through the nuances of the industry and offered genuine mentorship that helped me grow personally and professionally. I’m incredibly grateful for his insights and support—definitely a 5-star experience!`
 
 - **File Attachment:**  
   `Project Planning Checklist.pdf`

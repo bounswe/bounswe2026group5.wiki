@@ -38,7 +38,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Devices:** Web and mobile visible side-by-side.
 
 **Dialogue (Narrator):**  
-“Welcome to the demo of the Campus Neighborhood Mentorship Network. Mentorship is often thought of as a closed door between two people, but on a real campus, learning is much more social than that. Students face repeated problems, communities form around shared needs, and progress becomes more meaningful when it is visible and connected. Today, we’ll show how our platform turns private support into community-driven growth.”
+“Welcome everybody to the demo of the Campus Neighborhood Mentorship Network. I'm with group 5, and today we will be presenting how our Mentorship system facilitates information transfer. Our project has 3 main focuses: Community, Mentorship, and Network. Through communities, we gather users with varying level of proficiency based on common interests. These users can then share their experience, progress, and achievements with others. These communities basically create networks between users. In terms of Mentorships, we have also implemented a timeline feature where mentors and mentees can track their mentorship progress through manually and automatically generated events, and a feedback feature where users can review each other. Together, these features create an environment where knowledge and progress sharing is the priority. To showcase these features, we have prepared a flow. Enjoy."
 
 ---
 
@@ -46,6 +46,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 **Dialogue (Web Presenter): In Dashboard**  
 “I have been using this app to monitor my mentees and their learning journeys for a while. But, I noticed a thing about the neighborhood. There were so many students, wanting to build projects, but they did not know how to start or how to proceed. So I decided to create a community for this, therefore any nearby mentors can also join, and connect with mentee's. And everyone can share their experience in their learning journey. Let's check the community.”
+
 **Action:** On web, open `Communities`.
 
 **Action:** Open `Student Product Builders`.
@@ -59,6 +60,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 **Dialogue (Web Presenter):**  
 “There is this shared problem among students, they are eager to build something, but they do not know how to plan ahead. I will create a workshop session for this. Most of the mentorship apps limits the learning journey to one-to-one relationship. Yet, that is certainly not true. Mentee's can also learn from each other, and also fuel each other in learning process. So, workshop sessions not only give me a chance to reach multiple mentee's at the same time, it also gives the community to socialize and learn from each other. And  since mentors in community is also welcome, workshops creates a neighborship feeling.”
+
 **Action:** Click `Create Workshop`.
 
 **Action:** Fill in Workshop Title: `Web Project Planning Clinic`
@@ -172,7 +174,8 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Devices:** Web and mobile visible together.
 
 **Dialogue (Narrator):**  
-“In a few minutes, you’ve seen a full loop of learning. Göksel noticed a repeated student need and turned it into a workshop. Mehmet Ali received personal support from Deniz, recorded progress, contributed feedback, and then re-entered the community through a group learning opportunity. This is not a set of isolated features. It is a system where personal mentorship, public trust, and community growth reinforce one another. Thank you.”
+“This concludes our scenario. We have shown how the different components of our system work together to facilitate information transfer. 
+Thank you for listening to us, we will now be taking questions.”
 
 ---
 

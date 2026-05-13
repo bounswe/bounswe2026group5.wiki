@@ -249,8 +249,8 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 - **Web Presenter / Mentor:** İnan Kazancı
 - **Mobile Presenter / Mentee:** Mehmet Ali Özdemir
 - **Timekeeper:** Mehmet Emin Algül
-- **Note Takers:** Enes Öztürk, Turgut Gürel
-- **Web Support:** İnan Kazancı
+- **Note Takers:** Göksel Deniz Çelik, Turgut Gürel
+- **Web Support:** Enes Öztürk
 - **Mobile Support:** Ebubekir Sıddık Erden
 
 ---

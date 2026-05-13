@@ -24,10 +24,10 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 5. **Collective Success (Mobile/Web):** The individual journey leads back into community participation.
 
 **Important consistency:**
-- **Göksel Deniz Çelik** is Mehmet Ali’s main mentor.
+- **İnan Kazancı** is Mehmet Ali’s main mentor.
 - **Deniz Arman** is not directly mentoring Mehmet Ali in the core story.
-- Mehmet Ali discovers Göksel through **Student Product Builders**.
-- Göksel and Mehmet Ali are connected by the community and workshop flow, not by a direct mentorship match.
+- Mehmet Ali discovers İnan through **Student Product Builders**.
+- İnan and Mehmet Ali are connected by the community and workshop flow, not by a direct mentorship match.
 
 ---
 
@@ -146,7 +146,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 **Action:** Open `Workshops`.
 
 **Dialogue (Mobile Presenter):**  
-“Oh, there is a new workshop about web project planning from Göksel. It looks interesting.”
+“Oh, there is a new workshop about web project planning from İnan. It looks interesting.”
 
 **Action:** Open workshop page, explore and tap `Join Workshop`.
 
@@ -209,7 +209,7 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 - Seeded conversation history with pre-sent attachment
 - Community memberships, counts, and active feed history
 - Workshop-supporting community structure
-- Extra active connections and sessions around **Deniz** and **Göksel**
+- Extra active connections and sessions around **Deniz** and **İnan**
 - A secondary mentor and session for **Mehmet Ali**
 - Mentor ratings and review counts
 
@@ -222,7 +222,7 @@ Our demo uses seeded synthetic data designed to look realistic while protecting 
 - `Web Project Planning Clinic`
 - Mehmet Ali’s new journey event
 - Mehmet Ali’s new feedback for Deniz
-- Mehmet Ali joining Göksel’s workshop
+- Mehmet Ali joining İnan’s workshop
 
 ---
 

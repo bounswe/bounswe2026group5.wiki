@@ -90,7 +90,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 ### 3:00 - 4:15 — Mobile Mentee: My Personal Journey (Mobile Presenter)
 
 **Dialogue (Mobile Presenter):** 
-"Oh, I forgot that uploading the photo from last meeting. Let's go to the journey and do it."
+"Oh, I forgot to upload the photo from last meeting. Let's go to the journey and do it."
 
 **Action:** Navigate to `Journey` through connections page 3-dot action.
 

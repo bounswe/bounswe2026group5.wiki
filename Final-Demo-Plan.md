@@ -42,7 +42,7 @@ This demo showcases a dynamic mentorship ecosystem. We move beyond simple matchi
 
 ---
 
-### 0:40 - 2:00 — Web Mentor: The Power of Community (Web Presenter: İnan Kazacnı)
+### 0:40 - 2:00 — Web Mentor: The Power of Community (Web Presenter: İnan Kazancı)
 
 **Dialogue (Web Presenter): In Dashboard**  
 “I have been using this app to monitor my mentees and their learning journeys for a while. But, I noticed a thing about the neighborhood. There were so many students, wanting to build projects, but they did not know how to start or how to proceed. So I decided to create a community for this, therefore any nearby mentors can also join, and connect with mentee's. And everyone can share their experience in their learning journey. Let's check the community.”

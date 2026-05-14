@@ -35,6 +35,11 @@
   <li><a href="Final-Demo-Plan">Final Demo Plan</a></li>
 </ul>
 
+<h2><b>Final Deliverables</b></h2>
+<ul>
+  <li><a href="API-Endpoints-Report">API Endpoints Report</a></li>
+</ul>
+
 <h2><b>Weekly Meetings</b></h2>
 <ul>
   <li><a href="Weekly-Meeting-1">Weekly Meeting 1 (18/02/2026)</a></li>

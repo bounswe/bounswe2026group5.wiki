@@ -1,5 +1,5 @@
 
-<img width="2172" height="500" alt="campus-neighbothood-banner" src="https://github.com/user-attachments/assets/bcf5893c-9cf3-4f3c-bb79-a0f25c522d79" />
+<img width="1800" height="450" alt="campus-neighbothood-banner" src="https://github.com/user-attachments/assets/bcf5893c-9cf3-4f3c-bb79-a0f25c522d79" />
 
 
 ---

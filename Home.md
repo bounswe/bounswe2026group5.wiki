@@ -1,6 +1,6 @@
-# Campus-Neighborhood Mentorship Network
 
-**Boğaziçi University | Software Engineering | Spring 2026 | Group 5**
+<img width="2172" height="500" alt="campus-neighbothood-banner" src="https://github.com/user-attachments/assets/bcf5893c-9cf3-4f3c-bb79-a0f25c522d79" />
+
 
 ---
 

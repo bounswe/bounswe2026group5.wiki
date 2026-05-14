@@ -2,6 +2,7 @@
 
 - Live API documentation: [https://neighborship.app/api/docs/](https://neighborship.app/api/docs/)
 - Generated OpenAPI schema: [https://neighborship.app/api/schema/](https://neighborship.app/api/schema/)
+- Detailed API documentation generated using OpenAPI schema: [API Documentation](https://github.com/bounswe/bounswe2026group5/wiki/API-Documentation)
 
 The final release publishes its API surface under the following namespaces:
 

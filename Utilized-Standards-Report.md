@@ -1,11 +1,13 @@
-This report documents the standards that were actually applied in the final milestone release of the Neighborship project. It is based on two sources:
+# Utilized Standards Report
+
+The final milestone release of the Neighborship project was evaluated against the team’s documented standards using the following two sources:
 
 - The project wiki standards pages:
   - [Project Standards & Workflow](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
   - [Use of Standards](https://github.com/bounswe/bounswe2026group5/wiki/Use-of-Standards)
 - Repository evidence from the final codebase, configuration files, automated tests, and pull requests.
 
-The report intentionally distinguishes between standards that were planned in the wiki and standards that are demonstrably implemented in the final release. This prevents overstating compliance.
+The document distinguishes between standards that were planned in the wiki and standards that are demonstrably implemented in the final release. This prevents overstating compliance.
 
 ## 1. Summary
 
@@ -15,7 +17,7 @@ The following standards are implemented and evidenced in the final milestone rel
 | --- | --- | --- |
 | HTML5 semantic structure | Implemented | semantic landmark usage in web routes and layouts |
 | WAI-ARIA 1.2 | Implemented | `aria-label`, `aria-hidden`, `aria-modal`, `role="dialog"`, `role="status"` across web UI |
-| WCAG 2.1 AA-oriented accessibility practices | Implemented | accessibility linting, runtime axe checks, Playwright + axe audit suite, contrast/accessibility PRs |
+| WCAG 2.1 AA-oriented accessibility practices | Implemented | accessibility linting, runtime axe checks, Playwright + axe audit suite, generated HTML accessibility reports, contrast/accessibility PRs |
 | OpenAPI 3.0-compatible API documentation | Implemented | `drf-spectacular`, `/api/schema/`, `/api/docs/`, wiki sync workflow |
 | OAuth 2.0 and JWT-based authentication | Implemented | Google OAuth integration, JWT auth classes, token refresh/blacklist flow |
 | ISO 8601 date-time exchange and timezone handling | Implemented | UTC-aware backend handling, localized serializers, `toISOString()` usage in clients |
@@ -23,7 +25,7 @@ The following standards are implemented and evidenced in the final milestone rel
 | ECMAScript/TypeScript linting conventions | Implemented | ESLint configuration, `jsx-a11y`, TypeScript-oriented frontend rules |
 | SonarQube / SonarLint code-quality workflow | Used during development | SonarLint IDE recommendations and PRs explicitly resolving SonarQube findings |
 
-The following standards appear in the wiki but are not claimed as implemented in this report because repository evidence is not sufficient:
+The following standards appear in the wiki but are not listed as implemented in the final release because repository evidence is not sufficient:
 
 - JSON-LD / Schema.org structured data
 - Ruff as an actively configured backend linter
@@ -99,7 +101,7 @@ The project uses ARIA and native accessibility semantics in places where plain m
 
 **Reasoning:**
 
-The project does not merely mention accessibility as a design goal; it includes dedicated enforcement and auditing mechanisms. The web frontend extends ESLint with `plugin:jsx-a11y/recommended`, includes `@axe-core/react` for development-time checks, and defines a Playwright accessibility suite that audits major routes with `@axe-core/playwright` and generates HTML reports. In addition, PR #567 documents explicit contrast and screen-reader improvements, including color contrast corrections, button labeling, icon hiding, and form feedback changes. This does not justify claiming formal external certification, but it is strong evidence that WCAG 2.1 AA requirements were actively implemented and verified in the final release.
+The project does not merely mention accessibility as a design goal; it includes dedicated enforcement and auditing mechanisms. The web frontend extends ESLint with `plugin:jsx-a11y/recommended`, includes `@axe-core/react` for development-time checks, and defines a Playwright accessibility suite that audits major routes with `@axe-core/playwright`. That suite also uses `axe-html-reporter` to generate per-route HTML accessibility reports under `web/accessibility-reports/html/`, which turns accessibility checks into reviewable artifacts rather than only console output. In addition, PR #567 documents explicit contrast and screen-reader improvements, including color contrast corrections, button labeling, icon hiding, and form feedback changes. This does not justify claiming formal external certification, but it is strong evidence that WCAG 2.1 AA requirements were actively implemented and verified in the final release.
 
 ### 2.4 OpenAPI 3.0-Compatible API Documentation
 
@@ -229,7 +231,7 @@ The web frontend extends recommended ESLint rules for TypeScript, React hooks, a
 
 **Reasoning:**
 
-The repository does not contain a dedicated committed Sonar scanner configuration such as `sonar-project.properties`, so this report does not claim a repository-level SonarQube CI pipeline. However, the development workflow clearly used SonarQube/SonarLint as a code-quality reference. The recommended VS Code extensions include SonarLint, the workspace settings define SonarLint behavior for test files, and multiple PRs explicitly state that SonarQube findings were addressed. Therefore, SonarQube should be described as an actively used quality-control standard in development, but not overstated as a standalone committed CI standard unless such a pipeline is later added.
+The repository does not contain a dedicated committed Sonar scanner configuration such as `sonar-project.properties`, so no repository-level SonarQube CI pipeline is claimed here. However, the development workflow clearly used SonarQube/SonarLint as a code-quality reference. The recommended VS Code extensions include SonarLint, the workspace settings define SonarLint behavior for test files, and multiple PRs explicitly state that SonarQube findings were addressed. SonarQube is therefore represented as an actively used quality-control standard during development, but not as a standalone committed CI standard.
 
 ## 4. Standards Mentioned in the Wiki but Not Claimed as Implemented
 
@@ -241,7 +243,103 @@ The wiki's “Use of Standards” page includes JSON-LD and Schema.org as a plan
 
 The wiki's “Project Standards & Workflow” page mentions Ruff in the backend linting/tooling discussion. In the final repository, the active backend linting and formatting configuration is expressed through Flake8, Black, and isort instead. No committed Ruff configuration or workflow evidence was found, so Ruff is not listed as an implemented standard in this report.
 
-## 5. Conclusion
+## 5. Commands and Pipelines Supporting Standards Compliance
+
+The repository includes both direct standards-verification mechanisms and broader automation that supports standards-sensitive functionality through regression protection.
+
+### 5.1 Accessibility Commands and Pipeline
+
+**Available command:**
+
+- `cd web && npm run test:access`
+
+**Repository evidence:**
+
+- [web/package.json](https://github.com/bounswe/bounswe2026group5/blob/main/web/package.json)
+- [web/e2e/accessibility.spec.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/accessibility.spec.ts)
+- [web/playwright.config.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/playwright.config.ts)
+
+**What it does:**
+
+This command runs the dedicated Playwright accessibility project, scans major routes with axe, and writes HTML reports through `axe-html-reporter`. It is the clearest direct standards-verification command in the repository because it directly produces reviewable accessibility artifacts.
+
+### 5.2 API Documentation Generation Pipeline
+
+**Available pipeline:**
+
+- GitHub Actions workflow: `api-docs-wiki.yml`
+
+**Repository evidence:**
+
+- [.github/workflows/api-docs-wiki.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/api-docs-wiki.yml)
+- [backend/core/urls.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/urls.py)
+
+**What it does:**
+
+This workflow regenerates OpenAPI-based backend documentation when API view or URL files change, then syncs the generated output into the project wiki. It is a direct automation layer for the OpenAPI documentation standard.
+
+### 5.3 Frontend and Mobile Test Pipelines Supporting Quality and Accessibility
+
+**Available pipelines:**
+
+- GitHub Actions workflow: `frontend-tests.yml`
+- GitHub Actions workflow: `mobile-tests.yml`
+- GitHub Actions workflow: `playwright.yml`
+
+**Repository evidence:**
+
+- [.github/workflows/frontend-tests.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/frontend-tests.yml)
+- [.github/workflows/mobile-tests.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/mobile-tests.yml)
+- [.github/workflows/playwright.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/playwright.yml)
+
+**What they do:**
+
+These workflows are not standards-specific by themselves. They are included because they provide automated regression protection for frontend and mobile implementations where accessibility semantics, form behavior, and other standards-sensitive UI interactions are implemented.
+
+### 5.4 Backend Quality and Coverage Pipeline
+
+**Available pipeline:**
+
+- GitHub Actions workflow: `backend-tests.yml`
+
+**Repository evidence:**
+
+- [.github/workflows/backend-tests.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/backend-tests.yml)
+- [backend/requirements-dev.txt](https://github.com/bounswe/bounswe2026group5/blob/main/backend/requirements-dev.txt)
+
+**What it does:**
+
+This workflow runs backend tests with coverage in CI. It supports quality assurance for standards-sensitive backend concerns such as authorization, API behavior, time handling, and data integrity. However, it is not a direct standards-enforcement pipeline in the same sense as the accessibility command or API documentation workflow.
+
+### 5.5 Local IDE Enforcement for Formatting and Static Analysis
+
+**Available local tooling:**
+
+- VS Code auto-format and code actions on save
+- Flake8 configuration in workspace settings
+- SonarLint extension recommendation
+
+**Repository evidence:**
+
+- [.vscode/settings.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/settings.json)
+- [.vscode/extensions.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/extensions.json)
+
+**What it does:**
+
+The repository includes editor-level automation for formatting, ESLint fixes, import organization, Python formatting, Flake8 configuration, and SonarLint recommendation. This is meaningful evidence that standards were supported continuously during development, even where a dedicated CI lint workflow is not committed in the repository.
+
+### 5.6 Scope of Automation in the Final Release
+
+The final release includes direct automation for two standards-heavy areas: accessibility verification and API documentation generation. Accessibility verification is supported by a dedicated command and HTML report generation flow, while API documentation is supported by a GitHub Actions workflow that regenerates and synchronizes OpenAPI-based documentation.
+
+In addition, the repository includes broader quality-assurance automation through frontend, mobile, backend, and Playwright-based test workflows. These workflows primarily serve regression protection, but they also support standards compliance by continuously exercising interfaces and backend behaviors where accessibility, API consistency, time handling, and authorization rules are implemented.
+
+Formatting, linting, and static-analysis support are also present at the editor level through committed workspace settings and extension recommendations. This includes automated formatting, ESLint-assisted fixes, Flake8 configuration, and SonarLint guidance during development.
+
+In the final release, Flake8 and SonarLint support are visible primarily through committed development tooling and repository configuration, while JSON-LD does not appear as an implemented automation or content-generation layer in the delivered codebase.
+
+## 6. Conclusion
 
 The strongest W3C-oriented standards implemented in the final release are semantic HTML structure, WAI-ARIA usage, and WCAG 2.1 AA-oriented accessibility practices, all of which are supported by concrete code and PR evidence. In addition, the project applies complementary engineering standards that materially affect interoperability and maintainability, especially OpenAPI 3.0, OAuth 2.0, JWT, ISO 8601, PEP 8, ESLint-based frontend linting, and SonarQube/SonarLint-guided quality cleanup.
 
+Overall, the final release demonstrates a standards-aware implementation strategy grounded in repository evidence. Implemented standards are supported with concrete code, configuration, tests, and pull requests, while planned but unimplemented standards are intentionally excluded from the implementation claims.

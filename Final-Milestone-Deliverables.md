@@ -296,7 +296,7 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.1.2.2 | Email addresses shall be unique across all accounts. | Completed |
 | 1.1.2.3 | User passwords shall meet minimum safety criteria. | Completed |
 | 1.1.2.4 | Users shall be able to log in and log out of the system. | Completed |
-| 1.1.2.5 | The system shall support user authentication via third-party OAuth providers (e.g., Google, Apple, Facebook) in addition to email and password. | Completed |
+| 1.1.2.5 | The system shall support user authentication via third-party OAuth providers (e.g., Google,) in addition to email and password. | Completed |
 | 1.1.2.6 | The system shall assign each registered user a unique username in addition to a unique email address. | Completed |
 | 1.1.2.7 | Users shall be able to change their system-assigned default usernames during onboarding, provided the requested username is unique and satisfies the platform format rules. | Completed |
 | 1.1.2.8 | The system shall support password-reset workflows using time-limited reset tokens. | Completed |
@@ -305,7 +305,7 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.1.2.11 | The system shall prevent banned users from obtaining new authenticated sessions through token refresh. | Completed |
 | 1.1.3.1 | Users shall have profile pages. | Completed |
 | 1.1.3.2 | Users shall be able to provide profile information including a description/about section. | Completed |
-| 1.1.3.3 | The system shall support profile fields with visibility settings (public vs. hidden/optional) implemented profile privacy controls, including whether a user's full name or initials are displayed publicly and whether the user's precise location is shared. | Completed |
+| 1.1.3.3 | The system should support implemented profile privacy controls, including whether a user's full name or initials are displayed publicly and whether the user's precise location is shared. | Completed |
 | 1.1.3.4 | Guests shall be able to view only the public parts of user profiles. | Completed |
 | 1.1.3.5 | Users shall be able to edit their profile information. | Completed |
 | 1.1.3.6 | User profiles should include a picture field. | Completed |
@@ -315,9 +315,9 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.1.3.10 | Users should be able to provide external professional-link fields such as a LinkedIn URL. | Completed |
 | 1.1.3.11 | The system shall support username-based public profile URLs. | Completed |
 | 1.1.3.12 | The system should allow users to choose whether their precise location is shared or privacy-masked in discovery results. | Completed |
-| 1.1.4.1 | The system shall support many-to-many mentorship relationships (a user may have multiple mentors and or multiple mentees according to their app usage mode). | Completed |
+| 1.1.4.1 | The system shall support many-to-many mentorship relationships (a user may have multiple mentors or multiple mentees according to their app usage mode). | Completed |
 | 1.1.4.3 | The system shall support mentorship topics/skills as metadata for matching and discovery. | Completed |
-| 1.1.4.4 | The system shall allow users mentees to send mentorship requests to mentors. | Completed |
+| 1.1.4.4 | The system shall allow mentees to send mentorship requests to mentors. | Completed |
 | 1.1.4.5 | The system shall allow mentors to accept or reject received mentorship requests. | Completed |
 | 1.1.4.7 | The system shall allow mentees to include a text-based introductory note (cover letter) when submitting a mentorship request, but shall accept submissions where this field is left empty (an empty string). | Completed |
 | 1.1.4.8 | The system shall restrict mentees to having only one active or pending mentorship request per mentor at any given time to prevent spam. | Completed |
@@ -325,9 +325,9 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.1.5.2 | Messages shall be private between the communicating users. | Completed |
 | 1.1.5.3 | The system shall provide a mechanism for users to report problematic communication. | Completed |
 | 1.1.5.4 | The system shall allow users to share files (e.g., PDFs, images, text, and audio) within the messaging interface and display these files directly within the message history. | Completed |
-| 1.1.5.5 | The system shall support Markdown formatting for user messages and simple note-taking areas. | Completed |
+| 1.1.5.5 | The system should support Markdown formatting for user messages and simple note-taking areas. | Completed |
 | 1.1.5.6 | The system should support message read-receipt states such as sent, delivered, and read. | Completed |
-| 1.1.6.1 | The system shall allow mentors and mentees to provide feedback to each other mentors after an interaction. | Completed |
+| 1.1.6.1 | The system shall allow mentees to provide feedback to mentors after an interaction. | Completed |
 | 1.1.6.2 | Feedback shall be associated with the relevant mentorship relationship. | Completed |
 | 1.1.6.3 | The system shall update and display a mentor's average public rating only after receiving a defined threshold of new feedback entries (e.g., every 5 reviews) to preserve user anonymity. | Completed |
 | 1.1.6.4 | Feedback shall be anonymized. | Completed |
@@ -340,16 +340,16 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.1.7.7 | Users shall be able to mark individual notifications as read. | Completed |
 | 1.1.7.8 | Users should be able to mark all notifications as read in bulk. | Completed |
 | 1.1.7.9 | The system should support push-notification token registration for supported client platforms. | Completed |
-| 1.1.8.1 | Users Mentors shall be able to create and manage availability schedules. | Completed |
+| 1.1.8.1 | Mentors shall be able to create and manage availability schedules. | Completed |
 | 1.1.8.2 | Users shall be able to view their upcoming mentorship sessions in the form of a calendar. | Completed |
-| 1.1.8.3 | Users Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar. | Completed |
-| 1.1.8.4 | Users Authorized mentorship participants shall be able to cancel their upcoming mentorship sessions from the calendar. | Completed |
-| 1.1.8.7 | The system shall support scheduling for both one-time meetings and recurring mentorship sessions. | Completed |
+| 1.1.8.3 | Mentees shall be able to reschedule their upcoming mentorship sessions from the calendar. | Completed |
+| 1.1.8.4 | Authorized mentorship participants shall be able to cancel their upcoming mentorship sessions from the calendar. | Completed |
+| 1.1.8.7 | The system shall support scheduling for one-time meetings. | Completed |
 | 1.1.8.8 | The system shall represent mentorship meetings as explicit session records with statuses including scheduled, rescheduled, canceled, and completed. | Completed |
 | 1.1.8.9 | The system shall record which participant canceled a session and preserve cancellation metadata. | Completed |
 | 1.1.9.1 | The system should allow mentors to create and schedule community-scoped collective training sessions (workshops). | Completed |
-| 1.1.9.2 | The system should allow mentors to define minimum and maximum participant thresholds for workshops. | Completed |
-| 1.1.9.3 | The system should allow mentees to request group attendance (e.g., bringing friends) for a session, subject to mentor approval join and leave workshops individually. | Completed |
+| 1.1.9.2 | The system should allow mentors to define maximum participant thresholds for workshops. | Completed |
+| 1.1.9.3 | The system should allow mentees to join and leave workshops individually. | Completed |
 | 1.1.9.4 | Workshop authors shall be able to edit and cancel their workshops. | Completed |
 | 1.1.9.5 | Mentors should be able to see their hosted workshops on their profiles. | Completed |
 | 1.1.10.1 | The system shall allow authenticated users to retrieve their current account context (e.g., id, email, role/mode flags). | Completed |
@@ -365,26 +365,26 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.1.12.4 | The system shall allow cancellation of booked slots only by authorized users (e.g., booked mentee and/or slot owner). | Completed |
 | 1.1.12.5 | The system shall preserve booking metadata (e.g., who booked and when booked) for booked slots. | Completed |
 | 1.1.13.1 | The system shall provide clear success and failure notifications (e.g., Toast messages or alerts) for all key actions, such as sending mentorship requests, profile updates, or form errors. | Completed |
-| 1.1.13.2 | The system shall enforce stricter validation on all forms to prevent the use of special characters in name fields and numeric-only names username fields to prevent invalid characters and conflicting usernames. | Completed |
-| 1.1.14.1 | The system shall provide a "Time Tunnel" interface for matches to visualize their mentorship history. a shared mentorship journey interface for matches to visualize their mentorship history. | Completed |
-| 1.1.14.2 | The Time Tunnel shall display specific data points including session dates, major milestones (e.g., "Learned Python basics," "Hired at Tech Corp"), and human-dimension encounters (e.g., "Met for coffee"). The mentorship journey interface should display session lifecycle events, major milestones, and selected human-dimension encounters contributed by match participants. | Completed |
+| 1.1.13.2 | The system shall enforce stricter validation on username fields to prevent invalid characters and conflicting usernames. | Completed |
+| 1.1.14.1 | The system shall provide a shared mentorship journey interface for matches to visualize their mentorship history. | Completed |
+| 1.1.14.2 | The mentorship journey interface should display session lifecycle events, major milestones, and selected human-dimension encounters contributed by match participants. | Completed |
 | 1.1.14.3 | The system shall provide a shared mentorship journey feed for each active or historical match. | Completed |
 | 1.1.14.4 | Match participants shall be able to create, edit, and delete manual entries in the shared journey feed. | Completed |
 | 1.1.14.5 | Manual entries should support visibility control for whether they are also shown on the author's profile. | Completed |
-| 1.1.15.1 | The system shall issue notifications or warnings to Mentees Mentors if they exceed a reasonable number of active mentorships, though no hard limit will be enforced. | Completed |
+| 1.1.15.1 | The system shall issue warnings to Mentors if they exceed a reasonable number of active mentorships, though no hard limit will be enforced. | Completed |
 | 1.1.15.2 | The system shall rely on a natural balancing mechanism where Mentor ratings and feedback reflect their capacity to handle multiple mentees. | Completed |
 | 1.2.1.1 | The system shall allow searching mentors by skill/topic. | Completed |
 | 1.2.1.2 | The system shall allow viewing mentor profiles as search results. | Completed |
 | 1.2.1.3 | The system shall allow guests to search and view mentors without authentication. | Completed |
 | 1.2.1.4 | The system shall allow filtering the mentors by criteria. | Completed |
 | 1.2.1.6 | The system should allow users to filter mentors by geographical distance or radius. | Completed |
-| 1.2.1.7 | The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Listings Mentors" and "Popular Mentors". | Completed |
+| 1.2.1.7 | The system shall feature dynamic UI lists to improve discovery, such as "Recently Added Mentors" and "Popular Mentors". | Completed |
 | 1.2.1.9 | The system shall support the creation of "virtual communities" to bridge geographical gaps between users with similar interests. | Completed |
 | 1.2.1.10 | The system should expose mentor overload indicators when a mentor reaches a configurable active-match threshold. | Completed |
 | 1.2.2.1 | The system shall provide admins with a report review interface. | Completed |
 | 1.2.2.2 | The system shall not provide admins direct access to read user messages unless required by a report workflow. | Completed |
-| 1.2.3.1 | The system shall include community-based forum discussion features. | Completed |
-| 1.2.3.2 | The forum shall Community discussion areas should support reading content by guests and posting by users. | Completed |
+| 1.2.3.1 | The system should include community-based discussion features. | Completed |
+| 1.2.3.2 | Community discussion areas should support reading content by guests and posting by users. | Completed |
 | 1.2.3.3 | The system should provide public interest-based communities organized by community tags. | Completed |
 | 1.2.3.4 | Authenticated users shall be able to create, join, and leave community tags. | Completed |
 | 1.2.3.5 | Guests shall be able to browse public community information and public community content. | Completed |
@@ -404,12 +404,12 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 1.2.7.2 | The system shall enforce authorization and ownership checks on protected API endpoints. | Completed |
 | 2.1.1 | The system shall not include monetization features. | Completed |
 | 2.1.2 | The system shall not include skill verification mechanisms (e.g., certification checks). | Completed |
-| 2.1.3 | All third-party libraries used in the project shall should be open-source. | Completed |
+| 2.1.3 | All third-party libraries used in the project should be open-source. | Completed |
 | 2.2.1 | Private messages shall not be publicly visible. | Completed |
-| 2.2.3 | The system shall allow users to control the visibility of their profile page implemented profile privacy settings, including name-display privacy and precise-location sharing. | Completed |
+| 2.2.3 | The system shall allow users to control implemented profile privacy settings, including name-display privacy and precise-location sharing. | Completed |
 | 2.3.1 | User passwords shall be stored as hashed in the database. | Completed |
 | 2.3.2 | The system shall ensure that one email corresponds to one account. | Completed |
-| 2.4.1 | The system shall should comply with the WCAG 2.1 AA accessibility standards. | Completed |
+| 2.4.1 | The system should comply with the WCAG 2.1 AA accessibility standards. | Completed |
 | 2.5.1 | Critical lifecycle operations (e.g., request acceptance and slot booking) shall be executed atomically to avoid inconsistent states. | Completed |
 | 2.5.2 | Core entities (e.g., mentorship requests, matches, slots, reports) shall include auditable timestamps. | Completed |
 | 2.5.3 | The system shall enforce data integrity constraints to prevent duplicate or conflicting lifecycle records. | Completed |

@@ -148,43 +148,43 @@ I primarily contributed to the project’s mobile development and quality-assura
 ### 2. **Main Contributions:**  
 During this milestone, I worked on both mobile feature development and testing-oriented tasks. On the mobile side, I contributed to workshop support, journey/timeline/post interfaces, community and discovery-related experiences, and user-facing systems such as notifications, feedback, reporting, media upload, markdown support, and error handling. In parallel, I helped prepare and implement acceptance and end-to-end test scenarios to improve release confidence ahead of the final demo.
 
-### 3. **Significant Issues:**  
-The examples below were selected to represent my most notable contributions across code-related work, non-code contributions, and pull requests.
+### 3. **Significant Issues (Top 3 per category):**
 
 - **Code-Related:**  
-  - [#239](https://github.com/bounswe/bounswe2026group5/issues/239) `[FEATURE]: [Mobile] Group Sessions & Workshops UI`  
-    I contributed to the mobile workshops experience by supporting UI and flow design for group sessions and workshop bookings, helping extend the mentoring experience beyond one-to-one interactions.
-  - [#362](https://github.com/bounswe/bounswe2026group5/issues/362) `[FEATURE]: [Mobile] Community Forum Interface`  
-    I contributed to the mobile community/forum interface, enabling users to browse discussions, view thread details, and create posts from the mobile application.
-  - [#486](https://github.com/bounswe/bounswe2026group5/issues/486) `[TASK]: Implement Acceptance Test for Meeting Session Management (AT-003)`  
-    I contributed to the implementation and planning of a Playwright-based acceptance test for meeting session management, covering important flows such as session viewing, rescheduling, and cancellation.
+  - [#239](https://github.com/bounswe/bounswe2026group5/issues/239): I contributed to the mobile workshops experience by supporting UI and flow design for group sessions and workshop bookings, helping extend the mentoring experience beyond one-to-one interactions.  
+  - [#362](https://github.com/bounswe/bounswe2026group5/issues/362): I contributed to the mobile community/forum interface, enabling users to browse discussions, view thread details, and create posts from the mobile application.  
+  - [#486](https://github.com/bounswe/bounswe2026group5/issues/486): I contributed to the implementation and planning of a Playwright-based acceptance test for meeting session management, covering important flows such as session viewing, rescheduling, and cancellation.
 
 - **Non-Code-Related:**  
-  - [#571](https://github.com/bounswe/bounswe2026group5/issues/571) `[TASK]: Define new web acceptance test flows for advanced features`  
-    I helped define and structure advanced acceptance-test scenarios for newer platform capabilities, ensuring that important product flows were documented and could later be validated systematically.
-  - [#356](https://github.com/bounswe/bounswe2026group5/issues/356) `[TASK]: Document Platform Standards & Accessibility Guidelines`  
-    I contributed to project documentation and quality practices by helping document platform standards and accessibility expectations more clearly.
+  - [#571](https://github.com/bounswe/bounswe2026group5/issues/571): I helped define and structure advanced acceptance-test scenarios for newer platform capabilities, ensuring that important product flows were documented and could later be validated systematically.  
+  - [#356](https://github.com/bounswe/bounswe2026group5/issues/356): I contributed to project documentation and quality practices by helping document platform standards and accessibility expectations more clearly.
 
 ### 4. **Pull Requests:**  
-- [#581](https://github.com/bounswe/bounswe2026group5/pull/581) `test: new e2e tests implementations`  
-  This PR reflects my contribution to automated testing by expanding acceptance/end-to-end coverage and improving the stability of the test suite for advanced user flows.
-- [#564](https://github.com/bounswe/bounswe2026group5/pull/564) `feat: mobile workshop support`  
-  This PR highlights my contribution to the mobile workshops experience, including workshop-related UI surfaces, creation and management flows, and integration with profile, dashboard, and schedule views.
-- [#466](https://github.com/bounswe/bounswe2026group5/pull/466) `feat: mobile ui for journey/timeline/post systems`  
-  This PR demonstrates my work on mobile UI development for journey, timeline, profile-post, and community-post systems, along with related frontend structure and edge-case handling.
+- [#581](https://github.com/bounswe/bounswe2026group5/pull/581): Expanded acceptance/end-to-end coverage and improved the stability of the test suite for advanced user flows. During integration, overlapping changes were handled by synchronizing with the latest shared branch state and keeping testing-related fixes grouped consistently.  
+- [#564](https://github.com/bounswe/bounswe2026group5/pull/564): Implemented major parts of the mobile workshops experience, including workshop-related UI surfaces, creation and management flows, and integration with profile, dashboard, and schedule views. Scope overlaps were resolved by aligning the implementation with the latest shared project structure.  
+- [#466](https://github.com/bounswe/bounswe2026group5/pull/466): Developed mobile UI support for journey, timeline, profile-post, and community-post systems, together with related frontend structure and edge-case handling. Where branch conflicts arose, they were resolved by reviewing ownership boundaries and adapting the work to the current shared codebase.
 
-### 5. **Conflict Resolution:**  
-When merge conflicts or scope overlaps arose, they were resolved by reviewing branch and pull request ownership, keeping related work grouped logically, and adapting implementations to the latest shared project structure to maintain consistency across the codebase.
+### 5. **AI Transparency & Documentation:**  
 
-### 6. **AI Transparency & Documentation:**  
-I used AI tools such as ChatGPT, Gemini, and Codex as supervised development assistants throughout the project. ChatGPT was used mainly for pull request review, bug identification, technical explanations, and documentation support. Gemini was used for planning, architectural clarification, scope and branching decisions, and implementation reasoning. Codex was used more directly for repository inspection, code generation/refactoring, debugging, and mobile development support. Prompt logging was not fully systematic from the beginning of the project, but all preserved records currently available have been documented on a separate page. Final decisions, verification, testing, and responsibility for submitted work remained with me.
+1. **Tool summary:**  
+   1. **ChatGPT:** Used mainly for pull request review, bug identification, technical explanations, and documentation support.  
+   2. **Gemini:** Used for planning, architectural clarification, scope and branching decisions, and implementation reasoning.  
+   3. **Codex:** Used for repository inspection, code generation/refactoring, debugging, and mobile development support.  
 
-You can reach the prompt log from [Individual Prompt Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
+2. **Prompts:**  
+   Prompt logging was not fully systematic from the beginning of the project, but all preserved records currently available have been documented on a separate page: [Individual Prompt Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
 
-### 7. **Individual Testing Efforts:**  
-I contributed to unit, acceptance, and end-to-end testing throughout the project. My testing work included Playwright-based acceptance scenarios for core and advanced user flows, as well as mobile screen, component, and query-level test updates related to features I implemented. For clarity, the detailed list of my testing contributions, including test names, related pull requests, and associated files, is maintained on a separate page: [Individual Tests Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Tests-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
+Final decisions, verification, testing, and responsibility for submitted work remained with me.
 
-### 8. **Additional Information:**  
+### 6. **Individual Testing Efforts:**  
+1. **AT-003 Meeting Session Management, [PR #500](https://github.com/bounswe/bounswe2026group5/pull/500):** I contributed Playwright-based acceptance coverage for meeting session viewing, rescheduling, and cancellation flows.  
+2. **AT-008 Feedback and Reviews, [PR #533](https://github.com/bounswe/bounswe2026group5/pull/533):** I contributed end-to-end coverage for feedback and review behavior.  
+3. **AT-009 to AT-013 Advanced Acceptance Flows, [PR #581](https://github.com/bounswe/bounswe2026group5/pull/581):** I contributed advanced acceptance/end-to-end scenarios and related stabilization work for communities, posts, journey, messaging, and workshops.  
+4. **Mobile workshop and journey/post test coverage, [PR #564](https://github.com/bounswe/bounswe2026group5/pull/564) and [PR #466](https://github.com/bounswe/bounswe2026group5/pull/466):** I contributed mobile screen, component, and query-level tests related to workshops, journey/timeline flows, and post systems.
+
+For the full detailed list of my testing contributions, see: [Individual Tests Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Tests-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
+
+### 7. **Additional Information:**  
 My contributions were concentrated on mobile product development, user-facing workflow support, and improving confidence in the system through acceptance/end-to-end testing and project documentation. I also contributed to demo preparation and planning, and during the demo I took the role of mobile presenter.
 
 ---

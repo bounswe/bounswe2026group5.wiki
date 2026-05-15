@@ -61,6 +61,7 @@ Final release notes summary (1.0.0):
 | Reflection Topic            | Observation                                                                                                   | Lesson learned                                                                                                 |
 | --------------------------- | ------------ | ----------------------- |
 | Feature showcase| Mentorship tracking through journey/timeline posts was not showcased clearly. | The demo should have had a portion dedicated to showcasing how a mentor can track their mentee's progress with other mentors by checking posts showcased on their profile.|
+|TODO |TODO  | TODO|
 
 ## 6. What Could Have Been Done Differently
    | What could have been done earlier | Why it matters |

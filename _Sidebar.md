@@ -11,6 +11,13 @@
     <li><a href="Enes-Öztürk">Enes Öztürk</a></li>
   </ul>
 </details>
+
+<h2><b>Final Milestone</b></h2>
+<ul>
+  <li><a href="Final-Milestone-Deliverables">Final Milestone Deliverables</a></li>
+</ul>
+
+
 <h2><b>Milestone Resources</b></h2>
 <ul>
   <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>

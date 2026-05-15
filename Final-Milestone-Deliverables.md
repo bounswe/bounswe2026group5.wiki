@@ -43,7 +43,7 @@ Group Number: 5
 
 The project reached a feature-complete final release (1.0.0, tag final-milestone) after progressing through MVP and Milestone 2, where Milestone 2 served as a stepping stone between the MVP and the final milestones, which wasn't required but decided on by the team. The team delivered a full-stack mentorship platform across backend, web, and mobile with production deployment support, CI/CD automation, and expanded testing. Final scope includes messaging, notifications, community and workshop flows, advanced profile/media support, moderation capabilities, and quality hardening before final release.
 
-### 3.1. Project Status Summary
+### 3.1 Project Status Summary
 
 | Phase                     | Status                                      | Evidence from milestone progression                                                                                                                                                                                      |
 | ------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -61,7 +61,7 @@ Project maturity at final release:
 | CI/CD         | Active across backend, web, and mobile workflows                   |
 | Documentation | Comprehensive wiki and release documentation available             |
 
-### 3.2. Deliverable Status
+### 3.2 Deliverable Status
    | Deliverable | Status |
    | --- | --- |
    | Meeting Notes | |
@@ -72,7 +72,7 @@ Project maturity at final release:
 | Individual Contributions | |
 | Final Release | |
 
-### 3.3. Final Release Notes.
+### 3.3 Final Release Notes.
    Release baseline:
 
 | Release     | Tag             | Scope                            |
@@ -94,7 +94,7 @@ Final release notes summary (1.0.0):
 | Infrastructure and DevOps       | Nginx/SSL readiness, Docker improvements, seeded demo data improvements                                                                              |
 | Testing and Quality             | Expanded acceptance/E2E suite, increased unit/integration coverage, linter/static-analysis cleanup                                                   |
 
-### 3.4. Process Improvements
+### 3.4 Process Improvements
    | Improvement Area | MVP / early pain point | Change made in Milestone 2 + Final Milestone | Impact |
    | --- | --- | --- | --- |
    | Architecture boundaries | Cross-module coupling and evolving contracts slowed integration | Full-stack domain architecture refactor and clearer module boundaries | Reduced long-term maintenance friction and improved feature delivery consistency |
@@ -104,14 +104,14 @@ Final release notes summary (1.0.0):
    | Quality controls | Static-analysis and lint debt accumulated during rapid iteration | Final-phase cleanup of SonarQube and Pylance issues, plus bug-fix sweeps | Improved code quality baseline and release stability |
    | Documentation continuity | Needed ongoing synchronization under fast delivery pressure | Continued wiki-centric documentation and final deliverables consolidation | Better traceability, handover quality, and milestone auditability |
 
-### 3.5. Final Milestone Demo Reflections
+### 3.5 Final Milestone Demo Reflections
 
 | Reflection Topic            | Observation                                                                                                   | Lesson learned                                                                                                 |
 | --------------------------- | ------------ | ----------------------- |
 | Feature showcase| Mentorship tracking through journey/timeline posts was not showcased clearly. | The demo should have had a portion dedicated to showcasing how a mentor can track their mentee's progress with other mentors by checking posts showcased on their profile.|
 |TODO |TODO  | TODO|
 
-### 3.6. What Could Have Been Done Differently
+### 3.6 What Could Have Been Done Differently
    | What could have been done earlier | Why it matters |
    | --- | --- |
    | Freeze core API and database contracts earlier (with versioned payload specs) | Would have reduced repeated frontend/backend rework caused by evolving response shapes and missing fields |
@@ -127,9 +127,9 @@ Overall, the project still converged successfully, but earlier contract discipli
 
 > **Scope.** Each team member's **major** contributions merged into the final product (`main`) across the project lifetime. Rows are sorted **alphabetically by surname**, and within each member in **reverse chronological order**. Sync/merge/chore PRs and exploratory work that did not ship are excluded. Linked issues are traceable through each PR.
 
-### 4.1. Team Contribution Summary
+### 4.1 Team Contribution Summary
 
-#### 4.1.1. Contribution Table
+#### 4.1.1 Contribution Table
 
 | Member | PR · Date | Description |
 |---|---|---|
@@ -256,7 +256,7 @@ Overall, the project still converged successfully, but earlier contract discipli
 | Enes Öztürk (`EnesOzturk11`) | [#198](https://github.com/bounswe/bounswe2026group5/pull/198) · 2026-03-28 | feat: web discover page (search, skill filters, profile cards) |
 | Enes Öztürk (`EnesOzturk11`) | [#143](https://github.com/bounswe/bounswe2026group5/pull/143) · 2026-03-25 | feat: register screen |
 
-#### 4.1.2. Summary - Merged-PR Volume per Member (full project)
+#### 4.1.2 Summary - Merged-PR Volume per Member (full project)
 
 > _Includes every merged PR (incl. chores/syncs) to reflect overall activity. The curated table above lists only **major** efforts._
 
@@ -271,11 +271,13 @@ Overall, the project still converged successfully, but earlier contract discipli
 | Mehmet Ali Özdemir (`Cydonia01`) | 110 |
 | Enes Öztürk (`EnesOzturk11`) | 20 |
 
-#### 4.1.3. Notes & Methodology
+#### 4.1.3 Notes & Methodology
 
 - **Source of truth:** GitHub merged-PR history for `bounswe/bounswe2026group5` as of 2026-05-15. Each row links to the merged PR; reviewers can verify scope, diff, and linked issues directly.
 - **"Major" criterion:** a PR was retained if it satisfied at least one of — (a) `priority: high` / `very high` label, (b) `effort: high` / `very high` label, (c) cross-cutting scope (≥2 of frontend/backend/mobile/database/infrastructure), (d) foundational/system-level work (initial repo setup, CI pipeline, auth system, deployment, refactors).
 - **Excluded from the table:** `chore: sync`/merge-only PRs, reverts, trivial UI copy/typo fixes, and PRs that did not affect the final product (`main`).
 - **Bot-authored PRs** (Copilot) are not listed as team-member contributions.
 
-### 4.2. Status of Requirements
+### 4.2 Status of Requirements
+
+### 4.3 API Endpoints

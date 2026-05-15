@@ -498,7 +498,7 @@ Standard:
 
 ## 6. Final Software Release & Setup
 - Release Tag: `final-milestone`
-- Live Deployment: [URL]
-- README Instructions: [Link to README.md]
-- Docker Setup: [Link to docker-compose.yml]
-- Mobile APK: [Link to release asset]
+- Live Deployment: neighborship.app
+- README Instructions: [README.md](https://github.com/bounswe/bounswe2026group5/blob/main/README.md)
+- Docker Setup: [docker-compose.yml](https://github.com/bounswe/bounswe2026group5/blob/main/docker-compose.yml)
+- Mobile APK: [Neighborship.apk](https://github.com/bounswe/bounswe2026group5/releases/download/final-milestone/Neighborship.apk)

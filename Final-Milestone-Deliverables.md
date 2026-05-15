@@ -492,3 +492,13 @@ Standard:
 [Link to wiki page containing notes]
 #### Reflections
 [Link to wiki page containing reflections]
+
+## 5. Individual Contributions
+[Paste when everyone has written them]
+
+## 6. Final Software Release & Setup
+- Release Tag: `final-milestone`
+- Live Deployment: [URL]
+- README Instructions: [Link to README.md]
+- Docker Setup: [Link to docker-compose.yml]
+- Mobile APK: [Link to release asset]

@@ -483,8 +483,8 @@ Standard:
 ### Impact Analysis
 - Coverage:
 - Bug Detection:
-  1.
-  2.
+1.
+2. 
 - Readiness:
 
 ### 4.7 Demo Reflections & Notes

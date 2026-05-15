@@ -487,13 +487,13 @@ Standard:
 2. 
 - Readiness:
 
-### 4.7 Demo Reflections & Notes
+### 4.7 Demo Reflections & Notes
 #### Notes Taken During the Demo
 [Link to wiki page containing notes]
 #### Reflections
 [Link to wiki page containing reflections]
 
-## 5. Individual Contributions
+## 5. Individual Contributions
 [Paste when everyone has written them]
 
 ## 6. Final Software Release & Setup

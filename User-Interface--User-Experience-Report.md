@@ -61,7 +61,7 @@ On web, the journey-related flow strengthens continuity between active communica
 
 **Screenshot**
 
-<img width="2000" height="800" alt="web-journey" src="https://github.com/user-attachments/assets/5d6978e0-055a-48a2-828b-9def8da1351f" />
+<img alt="web-journey" src="https://github.com/user-attachments/assets/5d6978e0-055a-48a2-828b-9def8da1351f" />
 
 ### 2.2 Mobile Journey Interfaces
 
@@ -103,8 +103,8 @@ These changes make profiles more useful for both discovery and decision-making. 
 
 **Screenshots**
 
-<img width="2000" height="800" alt="web-profile-1" src="https://github.com/user-attachments/assets/f8754507-b75c-42b1-a1ec-77855373146a" />
-<img width="1800" height="700" alt="web-profile-2" src="https://github.com/user-attachments/assets/b0af58e5-79c0-4e4a-9136-89ef5a17ced7" />
+<img alt="web-profile-1" src="https://github.com/user-attachments/assets/f8754507-b75c-42b1-a1ec-77855373146a" />
+<img alt="web-profile-2" src="https://github.com/user-attachments/assets/b0af58e5-79c0-4e4a-9136-89ef5a17ced7" />
 
 ### 3.2 Mobile Profile Interfaces
 
@@ -147,7 +147,7 @@ These updates reduce friction in mentor discovery by making search and filtering
 
 **Screenshot**
 
-<img width="2000" height="800" alt="image" src="https://github.com/user-attachments/assets/80a1ca8f-75ad-4444-9221-0a365d247329" />
+<img alt="image" src="https://github.com/user-attachments/assets/80a1ca8f-75ad-4444-9221-0a365d247329" />
 
 ### 4.2 Mobile Discovery Interfaces
 
@@ -184,7 +184,7 @@ Notification interfaces were introduced or significantly expanded in this milest
 The web notification design improves awareness and responsiveness by surfacing unread status and contextual event summaries directly in the main authenticated interface.
 
 **Screenshot**
-<img width="2345" height="350" alt="web-notification" src="https://github.com/user-attachments/assets/b6f52192-a040-41bb-904d-a00165ff533f" />
+<img alt="web-notification" src="https://github.com/user-attachments/assets/b6f52192-a040-41bb-904d-a00165ff533f" />
 
 
 ### 5.2 Mobile Notification Interfaces
@@ -225,7 +225,7 @@ These interfaces improve the usability of direct mentorship communication by kee
 
 **Screenshot**
 
-<img width="2000" height="800" alt="web-messaging" src="https://github.com/user-attachments/assets/5eab709a-4d80-4b60-9ee7-7a203e07fd29" />
+<img alt="web-messaging" src="https://github.com/user-attachments/assets/5eab709a-4d80-4b60-9ee7-7a203e07fd29" />
 
 ### 6.2 Mobile Messaging Interfaces
 

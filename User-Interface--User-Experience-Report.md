@@ -21,7 +21,7 @@ These interfaces improve usability by making public communities discoverable, su
 
 **Screenshot**
 
-<img width="2000" height="800" alt="web-community" src="https://github.com/user-attachments/assets/c5f4847d-bc80-4f5c-bccf-6cc2e45c25ed" />
+<img alt="web-community" src="https://github.com/user-attachments/assets/c5f4847d-bc80-4f5c-bccf-6cc2e45c25ed" />
 
 ### 1.2 Mobile Community Interfaces
 

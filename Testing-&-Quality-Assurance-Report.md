@@ -52,13 +52,17 @@ Direct links to the source code for the tests developed or significantly expande
 ## 3. Impact Analysis
 
 ### Coverage
-The tests implemented in this milestone provide high coverage for the most critical user-facing changes:
-*   **Community Interactions**: 100% coverage for "Join/Leave Community" and "Post to Community" logic.
-*   **Workshop Lifecycle**: Exhaustive testing of edge cases for workshop capacity, including simultaneous "Join" requests.
-*   **Privacy Controls**: Verified that private location data and full names are correctly hidden according to user settings in all API responses.
-*   **Detailed Coverage Reports**:
-    *   [Backend Coverage (HTML)](file:///home/cydonia01/Desktop/bounswe2026group5%20backup/reports/coverage/backend/index.html)
-    *   [Frontend Coverage (LCOV)](file:///home/cydonia01/Desktop/bounswe2026group5%20backup/reports/coverage/web/lcov-report/index.html)
+The tests implemented in this milestone provide high coverage for the most critical user-facing changes, ensuring that core business logic is verified across all platforms.
+
+- **Backend (Django)**: Achieved **87% overall statement coverage**. The mentorship engine, timeline milestones, and profile visibility logic are the most heavily verified areas, with several modules reaching 100% logic coverage.
+- **Web Application (Vitest/Playwright)**: Achieved **49.9% statement coverage** and **73.8% branch coverage**. While UI-only components have lower line coverage, the critical authentication and authorization guards are at **98%**.
+- **Mobile Application (Jest)**: Achieved **73.1% statement coverage**. Component rendering and state management hooks for messaging and notifications are fully verified.
+
+**Detailed Coverage Reports (Live Links):**
+
+- [Backend Coverage Report](https://github.com/user-attachments/files/27812084/backend_coverage.zip)
+- [Web Coverage Report](https://github.com/user-attachments/files/27812152/web_coverage.zip)
+- [Mobile Coverage Report](https://github.com/user-attachments/files/27812109/mobile_coverage.zip)
 
 ### Bug Detection
 The rigorous testing suite identified and resolved several critical issues before the final release:
@@ -75,80 +79,23 @@ The current test suite confirms that the system is stable and ready for an **Off
 
 ---
 
-## Appendix: Report Generation Guide
+## Appendix: Viewing Web & Coverage Reports
 
-To generate the reports linked above, execute the following commands in your local environment:
+The Web Application test reports and all Coverage reports are interactive Single Page Applications (SPAs). To view them correctly with all interactive features enabled, they should be served via a local web server.
 
-### Backend Reports
-To generate reports inside the Docker container:
+### 1. Interactive Viewing with `npx serve`
+If you have the report files locally (unzipped), run the following command to start a local server:
+
 ```bash
-# 1. Ensure dependencies are installed (one-time or rebuild)
-docker compose exec backend pip install pytest-django pytest-html pytest-cov
-
-# 2. Run tests and generate self-contained HTML
-docker compose exec backend python -m pytest --html=reports/backend_report.html --self-contained-html --junitxml=reports/backend_report.xml --cov=. --cov-report=html:reports/coverage
-```
-### Web Reports
-To generate reports inside the Docker container:
-```bash
-# Portable Single-File Report
-# This now uses the built-in 'html' reporter with 'singleFile: true' configured in vite.config.ts
-docker compose exec frontend npm run test -- --coverage
-
-# Interactive SPA Report (For local deep-dive)
-docker compose exec frontend npm run test -- --reporter=html --reporter=junit --outputFile.junit=reports/web_report.xml --outputFile.html=reports/test-results/index.html --coverage
-
-# Playwright E2E reports
-# 1. Install browsers inside the container (Required for first run in Docker)
-docker compose exec frontend npx playwright install --with-deps chromium
-
-# 2. Run the tests
-docker compose exec frontend npx playwright test --reporter=html,junit
-```
-
-**Viewing Web Reports (Test & Coverage):**
-The HTML reports (both Test Results and Coverage) are interactive applications and **must be served** via a web server to load data correctly.
-
-1. **Reclaim Ownership** (if generated via Docker):
-```bash
-sudo chown -R $USER:$USER web/reports
-```
-
-2. **Serve and View**:
-```bash
-# To view Test Results
-npx serve web/reports/test-results
+# To view Web Test Results
+npx serve path/to/web_report_folder
 
 # To view Coverage Reports
-npx serve web/reports/coverage
+npx serve path/to/coverage_folder
 ```
 
-3. **Sharing Reports**:
-If you need to send these reports to someone else, the best method is to **zip the folder** first to preserve the interactive assets:
-```bash
-zip -r web_coverage_report.zip web/reports/coverage
-```
-Alternatively, if running locally:
-```bash
-cd web
-# Unit/Integration reports
-npm run test -- --reporter=html --reporter=junit --outputFile=reports/web_report.xml --coverage
-# Playwright E2E reports
-npx playwright test --reporter=html,junit
-```
-
-### Mobile Reports
-To generate reports locally:
-```bash
-cd mobile
-# 1. Install required reporters
-npm install --save-dev jest-html-reporter jest-junit
-
-# 2. Run Jest with HTML test results and Coverage reports
-npm test -- --reporters=default --reporters=jest-html-reporter --reporters=jest-junit --coverage --coverageDirectory=reports/coverage
-```
-
-**Generated Artifacts:**
-- **Test Result HTML**: `mobile/test-report.html`
-- **JUnit XML**: `mobile/junit.xml`
-- **Coverage HTML**: `mobile/reports/coverage/lcov-report/index.html`
+### 2. Compressed Reports
+For portability, all interactive reports have been provided as ZIP files in the links above. To view these:
+1. Download and extract the `.zip` file.
+2. Use the `npx serve` method described above on the extracted folder.
+3. Alternatively, you can open the `index.html` file directly in a browser, though some interactive sorting or filtering features may be limited by browser security policies.

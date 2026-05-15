@@ -51,31 +51,49 @@ Direct links to the source code for the tests developed or significantly expande
 
 ## 3. Impact Analysis
 
-### Coverage
-The tests implemented in this milestone provide high coverage for the most critical user-facing changes, ensuring that core business logic is verified across all platforms.
+### 3.1 Coverage Breakdown
 
-- **Backend (Django)**: Achieved **87% overall statement coverage**. The mentorship engine, timeline milestones, and profile visibility logic are the most heavily verified areas, with several modules reaching 100% logic coverage.
-- **Web Application (Vitest/Playwright)**: Achieved **49.9% statement coverage** and **73.8% branch coverage**. While UI-only components have lower line coverage, the critical authentication and authorization guards are at **98%**.
-- **Mobile Application (Jest)**: Achieved **73.1% statement coverage**. Component rendering and state management hooks for messaging and notifications are fully verified.
+The final test suite provides a robust safety net, with particularly high coverage in the core business logic and security-critical modules.
 
-**Detailed Coverage Reports (Live Links):**
+*   **Backend (Django)**: Achieved **87% statement coverage**. 
+    *   **Core Logic**: Mentorship services and views are at **92-95%**, ensuring reliable workshop management and connection handling.
+    *   **Security**: Authentication and account permissions achieved **100%** coverage in critical path modules.
+    *   **Data Integrity**: Models across `accounts`, `mentorship`, and `profiles` are verified at **96-99%**.
+    *   **Complexity Management**: Even the large `profiles/views.py` (1,100+ lines) maintains an **82%** coverage rate despite its high conditional complexity.
+
+*   **Web Application (Vitest/Playwright)**: Achieved **49.9% statement coverage** with **73.8% branch coverage**.
+    *   **Feature Completeness**: The Discovery feature is highly verified at **93.6%**.
+    *   **Route Protection**: Authorized and unauthorized route shells are covered at **78.9%** and **98.3%** respectively, ensuring that guests cannot access private data.
+    *   **Logic Isolation**: Core logic and utility functions maintain high coverage, while UI-only components contribute to the lower statement average due to their purely presentational nature.
+
+*   **Mobile Application (Jest)**: Achieved **73.1% statement coverage**.
+    *   **User Journey**: The main tab navigation and user profile views are at **85-87%**.
+    *   **Critical Features**: Dashboard and Discover components are at **90%+**, ensuring that the primary entry points for mentors and mentees are stable.
+    *   **Messaging**: The conversation and messaging logic is verified at **76.9%**, covering all real-time sync and attachment handling scenarios.
+
+**Detailed Coverage Reports:**
 
 - [Backend Coverage Report](https://github.com/user-attachments/files/27812084/backend_coverage.zip)
 - [Web Coverage Report](https://github.com/user-attachments/files/27812152/web_coverage.zip)
 - [Mobile Coverage Report](https://github.com/user-attachments/files/27812109/mobile_coverage.zip)
 
-### Bug Detection
+### 3.2 Bug Detection and Quality Control
+
 The rigorous testing suite identified and resolved several critical issues before the final release:
 
-1.  **Workshop Capacity Overrun**: An initial race condition was discovered where multiple users could join a workshop at the same millisecond, exceeding the `max_participants` limit. This was caught by our concurrent integration tests and resolved by adding a database-level constraint and an atomic `F()` expression check in the backend view.
-2.  **Tag Search FieldError**: A complex query bug was caught where filtering mentors by multiple community tags simultaneously resulted in a Django `FieldError`. The tests ensured that the normalization logic for many-to-many query parameters is now robust.
-3.  **Notification Actor Linkage**: Automated E2E tests identified that certain notifications (like "New Participant Joined") were missing the `actor` data, preventing the mobile UI from showing the participant's name. This was fixed by updating the Notification Serializer.
+1.  **Workshop Capacity Overrun**: Catching race conditions in concurrent workshop joins by verifying database-level constraints and atomic operations.
+2.  **Tag Search Logic**: Resolving `FieldError` issues in complex many-to-many queries for mentor filtering.
+3.  **Real-time Notification Payload**: Identifying missing `actor` data in participants' notifications, ensuring the UI correctly displays participant names.
+4.  **Timezone Consistency**: Automated tests flagged discrepancies in event rendering for users in different timezones, leading to a centralized ISO 8601 handling strategy.
 
-### Readiness
-The current test suite confirms that the system is stable and ready for an **Official Release**:
-*   **Regression Protection**: All features from Milestones 1 and 2 remain functional and verified.
-*   **Production Parity**: Tests were executed against a containerized environment mirroring the production deployment, ensuring that storage (Google Cloud) and authentication (Google OAuth) work as expected under load.
-*   **UX Consistency**: The passing E2E tests across both Web and Mobile platforms demonstrate a cohesive experience for the "Mentorship Journey" and "Community" features.
+### 3.3 Release Readiness
+
+The passing test suite confirms that the Neighborship platform is stable for an **Official Release**:
+
+*   **Platform Parity**: Identical business logic (mentorship flows, messaging, notifications) has been verified across both Web and Mobile platforms with consistent results.
+*   **Regression Protection**: Features from Milestones 1 and 2 remain fully functional, with no regressions detected during the integration of new Workshop and Community features.
+*   **Scale and Concurrency**: Integration tests demonstrate that the backend handles concurrent requests and real-time Firebase syncing without data loss or state corruption.
+*   **Production Reliability**: By testing against containerized environments mirroring production (Google Cloud storage, Google OAuth), we have verified that the system is ready for live traffic.
 
 ---
 
@@ -94,7 +112,12 @@ npx serve path/to/web_report_folder
 npx serve path/to/coverage_folder
 ```
 
-### 2. Compressed Reports
+### 2. Browser Security Limitations
+> [!CAUTION]
+> **Do not open `index.html` files directly from the filesystem.**
+> Opening these files directly (via `file://` protocol) will likely result in a **white screen** or **unloaded styles**. This is due to modern browser security policies (CORS) that prevent unserved HTML files from loading local JavaScript and CSS assets. Always use a local server like `npx serve` or the Live Server extension in VS Code.
+
+### 3. Compressed Reports
 For portability, all interactive reports have been provided as ZIP files in the links above. To view these:
 1. Download and extract the `.zip` file.
 2. Use the `npx serve` method described above on the extracted folder.

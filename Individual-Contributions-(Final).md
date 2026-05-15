@@ -140,59 +140,52 @@ Each shipped PR includes its corresponding tests in the same diff (no test-debt 
 
 ---
 
-## Ebubekir Sıddık Erden (Mobile)
+## Ebubekir Sıddık Erden (Mobile / Testing)
 
-### 1. Responsibilities
+### 1. **Responsibilities:**  
+I primarily contributed to the project’s mobile development and quality-assurance efforts. My responsibilities included implementing mobile UI and user flows for mentoring-related features, extending workshop and community functionality, and contributing to acceptance and end-to-end testing for key product scenarios.
 
-- Mobile developer responsible for the React Native (Expo) application — feature screens, backend integration, and the end-to-end (E2E) acceptance test suite.
+### 2. **Main Contributions:**  
+During this milestone, I worked on both mobile feature development and testing-oriented tasks. On the mobile side, I contributed to workshop support, journey/timeline/post interfaces, community and discovery-related experiences, and user-facing systems such as notifications, feedback, reporting, media upload, markdown support, and error handling. In parallel, I helped prepare and implement acceptance and end-to-end test scenarios to improve release confidence ahead of the final demo.
 
-### 2. Main Contributions
+### 3. **Significant Issues:**  
+The examples below were selected to represent my most notable contributions across code-related work, non-code contributions, and pull requests.
 
-Since MVP, delivered the **mobile UI for the journey / timeline / post systems**, the **end-to-end community flow** in the mobile app, **mobile workshop support**, **media & profile-picture upload**, **reporting and ban enforcement**, **location-based mentor discovery**, and **structured notification history**. Also built and stabilized the **Playwright E2E acceptance test suite** (AT-003, AT-004, AT-006, AT-007, AT-008 and the new advanced-feature flows).
+- **Code-Related:**  
+  - [#239](https://github.com/bounswe/bounswe2026group5/issues/239) `[FEATURE]: [Mobile] Group Sessions & Workshops UI`  
+    I contributed to the mobile workshops experience by supporting UI and flow design for group sessions and workshop bookings, helping extend the mentoring experience beyond one-to-one interactions.
+  - [#362](https://github.com/bounswe/bounswe2026group5/issues/362) `[FEATURE]: [Mobile] Community Forum Interface`  
+    I contributed to the mobile community/forum interface, enabling users to browse discussions, view thread details, and create posts from the mobile application.
+  - [#486](https://github.com/bounswe/bounswe2026group5/issues/486) `[TASK]: Implement Acceptance Test for Meeting Session Management (AT-003)`  
+    I contributed to the implementation and planning of a Playwright-based acceptance test for meeting session management, covering important flows such as session viewing, rescheduling, and cancellation.
 
-### 3. Significant Issues (Top 3 per category)
+- **Non-Code-Related:**  
+  - [#571](https://github.com/bounswe/bounswe2026group5/issues/571) `[TASK]: Define new web acceptance test flows for advanced features`  
+    I helped define and structure advanced acceptance-test scenarios for newer platform capabilities, ensuring that important product flows were documented and could later be validated systematically.
+  - [#356](https://github.com/bounswe/bounswe2026group5/issues/356) `[TASK]: Document Platform Standards & Accessibility Guidelines`  
+    I contributed to project documentation and quality practices by helping document platform standards and accessibility expectations more clearly.
 
-- **Code-Related:**
-  - [Issue #464](https://github.com/bounswe/bounswe2026group5/issues/464): Mobile Post UI for the journey/timeline/post systems.
-  - [Issue #239](https://github.com/bounswe/bounswe2026group5/issues/239): Mobile Group Sessions & Workshops UI.
-  - [Issue #473](https://github.com/bounswe/bounswe2026group5/issues/473): Mobile post media upload.
-- **Non-Code-Related:**
-  - [Issue #356](https://github.com/bounswe/bounswe2026group5/issues/356): Document Platform Standards & Accessibility Guidelines.
-  - [Issue #354](https://github.com/bounswe/bounswe2026group5/issues/354): Create the Use of Standards wiki page.
+### 4. **Pull Requests:**  
+- [#581](https://github.com/bounswe/bounswe2026group5/pull/581) `test: new e2e tests implementations`  
+  This PR reflects my contribution to automated testing by expanding acceptance/end-to-end coverage and improving the stability of the test suite for advanced user flows.
+- [#564](https://github.com/bounswe/bounswe2026group5/pull/564) `feat: mobile workshop support`  
+  This PR highlights my contribution to the mobile workshops experience, including workshop-related UI surfaces, creation and management flows, and integration with profile, dashboard, and schedule views.
+- [#466](https://github.com/bounswe/bounswe2026group5/pull/466) `feat: mobile ui for journey/timeline/post systems`  
+  This PR demonstrates my work on mobile UI development for journey, timeline, profile-post, and community-post systems, along with related frontend structure and edge-case handling.
 
-### 4. Pull Requests
+### 5. **Conflict Resolution:**  
+When merge conflicts or scope overlaps arose, they were resolved by reviewing branch and pull request ownership, keeping related work grouped logically, and adapting implementations to the latest shared project structure to maintain consistency across the codebase.
 
-- [PR #581](https://github.com/bounswe/bounswe2026group5/pull/581) — New E2E test implementations.
-- [PR #564](https://github.com/bounswe/bounswe2026group5/pull/564) — Mobile workshop support.
-- [PR #538](https://github.com/bounswe/bounswe2026group5/pull/538) — Location-based mentor discovery and profile UX fixes.
-- [PR #533](https://github.com/bounswe/bounswe2026group5/pull/533) — AT-008 feedback & reviews E2E coverage.
-- [PR #519](https://github.com/bounswe/bounswe2026group5/pull/519) — Mobile reporting and ban enforcement.
-- [PR #510](https://github.com/bounswe/bounswe2026group5/pull/510) — Mobile media upload support.
-- [PR #466](https://github.com/bounswe/bounswe2026group5/pull/466) — Mobile UI for journey/timeline/post systems.
-- [PR #501](https://github.com/bounswe/bounswe2026group5/pull/501) / [#500](https://github.com/bounswe/bounswe2026group5/pull/500) — AT-006 / AT-003 E2E coverage.
-- [PR #450](https://github.com/bounswe/bounswe2026group5/pull/450) — End-to-end community flow in the mobile app.
-- [PR #430](https://github.com/bounswe/bounswe2026group5/pull/430) — Refactor of mobile profile, settings, notifications, and request flows.
-- [PR #396](https://github.com/bounswe/bounswe2026group5/pull/396) — Structured notifications and recent-history support in mobile.
-- [PR #349](https://github.com/bounswe/bounswe2026group5/pull/349) — Mobile new mentorship endpoints.
-- [PR #321](https://github.com/bounswe/bounswe2026group5/pull/321) — Unify connections and profile flows in mobile.
+### 6. **AI Transparency & Documentation:**  
+I used AI tools such as ChatGPT, Gemini, and Codex as supervised development assistants throughout the project. ChatGPT was used mainly for pull request review, bug identification, technical explanations, and documentation support. Gemini was used for planning, architectural clarification, scope and branching decisions, and implementation reasoning. Codex was used more directly for repository inspection, code generation/refactoring, debugging, and mobile development support. Prompt logging was not fully systematic from the beginning of the project, but all preserved records currently available have been documented on a separate page. Final decisions, verification, testing, and responsibility for submitted work remained with me.
 
-### 5. Conflict Resolution
+You can reach the prompt log from [Individual Prompt Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
 
-_To be completed by Ebubekir._
+### 7. **Individual Testing Efforts:**  
+I contributed to unit, acceptance, and end-to-end testing throughout the project. My testing work included Playwright-based acceptance scenarios for core and advanced user flows, as well as mobile screen, component, and query-level test updates related to features I implemented. For clarity, the detailed list of my testing contributions, including test names, related pull requests, and associated files, is maintained on a separate page: [Individual Tests Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Tests-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
 
-### 6. AI Transparency & Documentation
-
-- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompt Logs:** No structured prompt log was maintained.
-- **Claude Code (Anthropic):** Used for React Native / Expo screen boilerplate, debugging mobile state and navigation issues, and scaffolding Playwright E2E test flows.
-
-### 7. Individual Testing Efforts
-
-Built a large portion of the Playwright E2E acceptance suite (AT-003, AT-004, AT-006, AT-007, AT-008 and advanced-feature flows). _Detailed test links to be completed by Ebubekir._
-
-### 8. Additional Information
-
-_To be completed by Ebubekir._
+### 8. **Additional Information:**  
+My contributions were concentrated on mobile product development, user-facing workflow support, and improving confidence in the system through acceptance/end-to-end testing and project documentation. I also contributed to demo preparation and planning, and during the demo I took the role of mobile presenter.
 
 ---
 

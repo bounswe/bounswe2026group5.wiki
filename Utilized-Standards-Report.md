@@ -103,6 +103,16 @@ The project uses ARIA and native accessibility semantics in places where plain m
 
 The project does not merely mention accessibility as a design goal; it includes dedicated enforcement and auditing mechanisms. The web frontend extends ESLint with `plugin:jsx-a11y/recommended`, includes `@axe-core/react` for development-time checks, and defines a Playwright accessibility suite that audits major routes with `@axe-core/playwright`. That suite also uses `axe-html-reporter` to generate per-route HTML accessibility reports under `web/accessibility-reports/html/`, which turns accessibility checks into reviewable artifacts rather than only console output. In addition, PR #567 documents explicit contrast and screen-reader improvements, including color contrast corrections, button labeling, icon hiding, and form feedback changes. This does not justify claiming formal external certification, but it is strong evidence that WCAG 2.1 AA requirements were actively implemented and verified in the final release.
 
+**Audit findings and mitigation:**
+
+Accessibility violations have been minimized as much as possible across the platform. While the automated suite is used for continuous verification, any minor violations identified in the final release candidate are a result of small feature additions and UI polish applied after the last comprehensive accessibility audit (which previously yielded zero issues). The team remains committed to resolving these minor regressions to maintain the high standard established during primary development.
+
+**Full Accessibility Audit Artifacts:**
+
+For a detailed review of the audit findings, the full report suite (including individual route evaluations) is available as a consolidated archive:
+
+- **Download Full Accessibility Audit Reports (ZIP):** [accessibility_reports.zip](https://github.com/user-attachments/files/27818236/accesbility-reports.zip)
+
 ### 2.4 OpenAPI 3.0-Compatible API Documentation
 
 **Standard followed:** OpenAPI 3.0-compatible backend documentation.

@@ -41,7 +41,7 @@ Since MVP, delivered the **private messaging API** and the **in-app notification
 ### 5. AI Transparency & Documentation
 
 - **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompts:** No structured prompt log was maintained.
+- **Prompts:** No structured prompt log was maintained, but I used the "Plan" and "Ask" modes to plan my implementations and to understand how other developers' backend implementations worked.
 - **Tool Summary**:
   - **Github Copilot:** Used for Django REST Framework view/serializer boilerplate, debugging, and reviewing backend logic before PR submission.
   - **ChatGPT (OpenAI):** Used for one-off debugging of environment/setup issues.

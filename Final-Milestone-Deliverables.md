@@ -32,10 +32,10 @@ Group Number: 5
 </ul>
 
 ## 2. Project Documentation
-- Final SRS
-- Final Design
-- Deployed Web App
-- Mobile Release
+- [Final SRS](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
+- [Final Design](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram)
+- [Deployed Web App](https://neighborship.app)
+- [Mobile Release](https://github.com/bounswe/bounswe2026group5/releases/tag/final-milestone)
 
 ## 3. Project Review
 

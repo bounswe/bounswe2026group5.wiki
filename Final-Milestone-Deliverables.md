@@ -438,3 +438,57 @@ Overall, the project still converged successfully, but earlier contract discipli
 | 2.2.2 | The system shall allow users to control the visibility of optional profile fields. | Taken Out of Scope |
 
 ### 4.3 API Endpoints
+#### API Documentation
+- [Live API documentation](https://neighborship.app/api/docs/)
+#### Sample Usage Scenarios
+##### Scenario 1: [Name of Scenario]
+- Endpoint: [TODO]
+- Scenario Description: [TODO]
+- The Request: [TODO]
+- The Response: [TODO]
+##### Scenario 2: [Name of Scenario]
+- Endpoint: [TODO]
+- Scenario Description: [TODO]
+- The Request: [TODO]
+- The Response: [TODO]
+##### Scenario 3: [Name of Scenario]
+- Endpoint: [TODO]
+- Scenario Description: [TODO]
+- The Request: [TODO]
+- The Response: [TODO]
+### 4.4 User Interface / User Experience
+#### Artifacts
+- Link to Frontend Code: [Link]
+- Screenshots:
+  - [Link] & [Description]
+  - [Link] & [Description]
+
+### 4.5 Utilized Standards
+#### Compliance Summary
+ - [TODO]
+#### Deep Dive
+Standard:
+- Evidence:
+- Reasoning:
+
+### 4.6 Testing & Quality Assurance
+#### Test Execution Reports
+- Backend API: [Link to HTML Report] | [Link to XML]
+- Web App: [Link to HTML Report] | [Link to XML]
+- Mobile App: [Link to HTML Report] | [Link to XML]
+#### New Test Evidence
+- Integration Tests: [Link to source code]
+- End-to-end (E2E) Tests: [Link to source code]
+- UI/UX Tests: [Link to source code]
+### Impact Analysis
+- Coverage:
+- Bug Detection:
+  1.
+  2.
+- Readiness:
+
+### 4.7 Demo Reflections & Notes
+#### Notes Taken During the Demo
+[Link to wiki page containing notes]
+#### Reflections
+[Link to wiki page containing reflections]

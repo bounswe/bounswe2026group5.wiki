@@ -127,7 +127,9 @@ Overall, the project still converged successfully, but earlier contract discipli
 
 > **Scope.** Each team member's **major** contributions merged into the final product (`main`) across the project lifetime. Rows are sorted **alphabetically by surname**, and within each member in **reverse chronological order**. Sync/merge/chore PRs and exploratory work that did not ship are excluded. Linked issues are traceable through each PR.
 
-### 4.1.1. Contribution Table
+### 4.1. Team Contribution Summary
+
+#### 4.1.1. Contribution Table
 
 | Member | PR · Date | Description |
 |---|---|---|
@@ -254,7 +256,7 @@ Overall, the project still converged successfully, but earlier contract discipli
 | Enes Öztürk (`EnesOzturk11`) | [#198](https://github.com/bounswe/bounswe2026group5/pull/198) · 2026-03-28 | feat: web discover page (search, skill filters, profile cards) |
 | Enes Öztürk (`EnesOzturk11`) | [#143](https://github.com/bounswe/bounswe2026group5/pull/143) · 2026-03-25 | feat: register screen |
 
-### 4.1.2. Summary - Merged-PR Volume per Member (full project)
+#### 4.1.2. Summary - Merged-PR Volume per Member (full project)
 
 > _Includes every merged PR (incl. chores/syncs) to reflect overall activity. The curated table above lists only **major** efforts._
 
@@ -269,7 +271,7 @@ Overall, the project still converged successfully, but earlier contract discipli
 | Mehmet Ali Özdemir (`Cydonia01`) | 110 |
 | Enes Öztürk (`EnesOzturk11`) | 20 |
 
-### 4.1.3. Notes & Methodology
+#### 4.1.3. Notes & Methodology
 
 - **Source of truth:** GitHub merged-PR history for `bounswe/bounswe2026group5` as of 2026-05-15. Each row links to the merged PR; reviewers can verify scope, diff, and linked issues directly.
 - **"Major" criterion:** a PR was retained if it satisfied at least one of — (a) `priority: high` / `very high` label, (b) `effort: high` / `very high` label, (c) cross-cutting scope (≥2 of frontend/backend/mobile/database/infrastructure), (d) foundational/system-level work (initial repo setup, CI pipeline, auth system, deployment, refactors).

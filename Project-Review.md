@@ -20,9 +20,15 @@ Project maturity at final release:
 | Documentation | Comprehensive wiki and release documentation available             |
 
 ## 2. Deliverable Status
-   | Deliverable | Current Status |
+   | Deliverable | Status |
    | --- | --- |
-   | TODO | TODO |
+   | Meeting Notes | |
+| Finalized Project Documentation: Final SRS  | |
+| Finalized Project Documentation: Final Design | |
+| Project Review | |
+| Progress Based On Teamwork | |
+| Individual Contributions | |
+| Final Release | |
 
 ## 3. Final Release Notes.
    Release baseline:

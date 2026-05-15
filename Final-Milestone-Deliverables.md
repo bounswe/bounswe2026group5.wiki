@@ -277,3 +277,5 @@ Overall, the project still converged successfully, but earlier contract discipli
 - **"Major" criterion:** a PR was retained if it satisfied at least one of — (a) `priority: high` / `very high` label, (b) `effort: high` / `very high` label, (c) cross-cutting scope (≥2 of frontend/backend/mobile/database/infrastructure), (d) foundational/system-level work (initial repo setup, CI pipeline, auth system, deployment, refactors).
 - **Excluded from the table:** `chore: sync`/merge-only PRs, reverts, trivial UI copy/typo fixes, and PRs that did not affect the final product (`main`).
 - **Bot-authored PRs** (Copilot) are not listed as team-member contributions.
+
+### 4.2. Status of Requirements

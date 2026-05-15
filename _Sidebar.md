@@ -44,11 +44,11 @@
 
 <h2><b>Final Deliverables</b></h2>
 <ul>
+  <li><a href="Progress-Based-on-Teamwork">Progress Based on Teamwork</a></li>
   <li><a href="API-Endpoints-Report">API Endpoints Report</a></li>
   <li><a href="User-Interface--User-Experience-Report">User Interface / User Experience Report</a></li>
   <li><a href="Utilized-Standards-Report">Utilized Standards Report</a></li>
   <li><a href="Testing-&-Quality-Assurance-Report">Testing & Quality Assurance Report</a></li>
-  <li><a href="Progress-Based-on-Teamwork">Progress Based on Teamwork</a></li>
   <li><a href="Individual-Contributions-(Final)">Individual Contributions (Final)</a></li>
 </ul>
 

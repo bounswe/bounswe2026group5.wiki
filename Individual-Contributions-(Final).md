@@ -8,14 +8,14 @@
 
 ### 1. Responsibilities
 
-- Backend developer responsible for the **messaging**, **notifications**, **mentorship journey / Time Tunnel**, **community posts**, and **workshops** API surfaces.
+- Backend developer responsible for the **messaging**, **notifications**, **mentorship journey / Time Tunnel**, **community posts**, **profile posts**, **reviews**, and **workshops** API surfaces.
 - Designing the data models and endpoints behind the social/timeline features used by both clients.
 
 ### 2. Main Contributions
 
-Since MVP, delivered the **private messaging API** and the **in-app notification trigger system** with structured payloads, the **mentorship journey / Time Tunnel** (journey log, milestones model, unified timeline API, manually-created timeline events), the **community posts** endpoints and profile cross-posting, **public profile reviews**, and the **workshops API** including reschedule/cancellation notifications to participants.
+Since MVP, delivered the **private messaging API** and the **in-app notification trigger system** with structured payloads, the **mentorship journey / Time Tunnel** (mentorship journey log, manually-created timeline events), the **community posts** endpoints and profile cross-posting, **public profile reviews**, and the **workshops API** including reschedule/cancellation notifications to participants.
 
-### 3. Significant Issues (Top 3 per category)
+### 3. Significant Issues
 
 - **Code-Related:**
   - [Issue #181](https://github.com/bounswe/bounswe2026group5/issues/181): Implement Private Messaging API for matched users.
@@ -28,37 +28,37 @@ Since MVP, delivered the **private messaging API** and the **in-app notification
 
 ### 4. Pull Requests
 
-- [PR #595](https://github.com/bounswe/bounswe2026group5/pull/595) — Extend notification handling in the UI for workshop cancel & reschedule.
+- [PR #595](https://github.com/bounswe/bounswe2026group5/pull/595) — Extend notification handling in the UI for workshop cancel & reschedule. — Due to the deadline closing in, I handled the frontend portion of issue #590 directly to allow for better notification presentation. This is my only direct contribution to frontend development.
 - [PR #590](https://github.com/bounswe/bounswe2026group5/pull/590) — Workshop reschedule/cancellation notifications to participants.
-- [PR #557](https://github.com/bounswe/bounswe2026group5/pull/557) — Workshop API.
+- [PR #557](https://github.com/bounswe/bounswe2026group5/pull/557) — Workshop API. — There existed another Workshop API implementation that drifted apart from what the group envisioned from the Workshop feature, so a separate implementation was required from scratch.
 - [PR #562](https://github.com/bounswe/bounswe2026group5/pull/562) — View and control workshops from profile.
-- [PR #506](https://github.com/bounswe/bounswe2026group5/pull/506) — Community Posts endpoints.
-- [PR #465](https://github.com/bounswe/bounswe2026group5/pull/465) — Profile Posts API.
-- [PR #462](https://github.com/bounswe/bounswe2026group5/pull/462) — Manually Created Timeline Events (MCTE) in Timeline.
-- [PR #459](https://github.com/bounswe/bounswe2026group5/pull/459) — Unify the Timeline system with the proposed Post system.
-- [PR #445](https://github.com/bounswe/bounswe2026group5/pull/445) — Mentorship journey.
-- [PR #377](https://github.com/bounswe/bounswe2026group5/pull/377) — Profile Reviews & review deletion.
-- [PR #386](https://github.com/bounswe/bounswe2026group5/pull/386) — Extended notification coverage.
+- [PR #509](https://github.com/bounswe/bounswe2026group5/pull/509), [PR #506](https://github.com/bounswe/bounswe2026group5/pull/506), [PR #465](https://github.com/bounswe/bounswe2026group5/pull/465), [PR #462](https://github.com/bounswe/bounswe2026group5/pull/462), [PR #459](https://github.com/bounswe/bounswe2026group5/pull/459), [PR #445](https://github.com/bounswe/bounswe2026group5/pull/445) — Posts feature (automatically-generated and manually-created milestone events, profile posts, and community posts) — At a certain point, the expectations of the frontend and the assumptions made by me diverged, leading to a different implementation than what was needed for the project. I rectified this after direct feedback from the frontend team, alligning implementation details with system requirements.
+- [PR #377](https://github.com/bounswe/bounswe2026group5/pull/377) — Profile Reviews. — Due to the considerations of anonymity, I implemented a system-wide configurable batch feature (in the live version the batch size is set to 1 for better showcase of the reviews feature, effectively making batching irrelevant). This feature allowed for greater anonymity but came at a cost of it being harder to implement. A simple batch implementation would result in deleted reviews to cause its entire batch to fall out of view together, causing non-deleted already-shown reviews to be hidden errouneously. I had to come up with a different approach.
+- [PR #386](https://github.com/bounswe/bounswe2026group5/pull/386) — Extended notification coverage. — The previous notification system was created as a sort-of demo of the notification system, therefore needed more coverage. I worked with the frontend team, incorporating their expectations and requirements in my work.
 - [PR #348](https://github.com/bounswe/bounswe2026group5/pull/348) — In-app notification triggers.
 - [PR #347](https://github.com/bounswe/bounswe2026group5/pull/347) — Private messaging API.
 
-### 5. Conflict Resolution
-
-_To be completed by Barkın._
-
-### 6. AI Transparency & Documentation
+### 5. AI Transparency & Documentation
 
 - **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompt Logs:** No structured prompt log was maintained.
-- **Claude Code (Anthropic):** Used for Django REST Framework view/serializer boilerplate, debugging, and reviewing backend logic before PR submission.
+- **Prompts:** No structured prompt log was maintained.
+- **Tool Summary**:
+  - **Github Copilot:** Used for Django REST Framework view/serializer boilerplate, debugging, and reviewing backend logic before PR submission.
+  - **ChatGPT (OpenAI):** Used for one-off debugging of environment/setup issues.
+  - **Claude AI (Anthropic):** Used to assist document creation, such as turning data into a markdown table format for better visual style.
 
-### 7. Individual Testing Efforts
+### 6. Individual Testing Efforts
 
-Backend tests for messaging, notifications, journey, and community-posts modules were added alongside the corresponding feature PRs. _Detailed test links to be completed by Barkın._
+Backend tests for messaging, notifications, journey (timeline), and community-posts modules were added alongside the corresponding feature PRs. All tests are in the following tests.py files:
+- backend/profiles/tests.py
+- backend/messaging/tests.py
+- backend/notifications/tests.py
+- backend/mentorship/tests.py
+- backend/timeline/tests.py
 
-### 8. Additional Information
+### 7. Additional Information
 
-_To be completed by Barkın._
+I aimed to be more active following the MVP milestone. I had direct communication with the frontend team while implementing certain features and modified the issues according to the feedback I got. I had help from other backend team members on certain implementations and how to best implement them.
 
 ---
 

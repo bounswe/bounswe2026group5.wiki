@@ -6,13 +6,65 @@
 
 ## Barkın Akkol (Backend)
 
-_TODO — to be filled in by Barkın._
+### 1. Responsibilities
+
+- Backend developer responsible for the **messaging**, **notifications**, **mentorship journey / Time Tunnel**, **community posts**, and **workshops** API surfaces.
+- Designing the data models and endpoints behind the social/timeline features used by both clients.
+
+### 2. Main Contributions
+
+Since MVP, delivered the **private messaging API** and the **in-app notification trigger system** with structured payloads, the **mentorship journey / Time Tunnel** (journey log, milestones model, unified timeline API, manually-created timeline events), the **community posts** endpoints and profile cross-posting, **public profile reviews**, and the **workshops API** including reschedule/cancellation notifications to participants.
+
+### 3. Significant Issues (Top 3 per category)
+
+- **Code-Related:**
+  - [Issue #181](https://github.com/bounswe/bounswe2026group5/issues/181): Implement Private Messaging API for matched users.
+  - [Issue #443](https://github.com/bounswe/bounswe2026group5/issues/443): Unified Time Tunnel Timeline API combining journey logs, milestones, and posts.
+  - [Issue #554](https://github.com/bounswe/bounswe2026group5/issues/554): Workshops API with lifecycle and participant notifications.
+- **Non-Code-Related:**
+  - [Issue #352](https://github.com/bounswe/bounswe2026group5/issues/352): Create the Project Retrospective for Lab 8.
+  - [Issue #330](https://github.com/bounswe/bounswe2026group5/issues/330): Create the Milestone Review page on the wiki.
+  - [Issue #291](https://github.com/bounswe/bounswe2026group5/issues/291): Finalize Non-Functional Deliverables.
+
+### 4. Pull Requests
+
+- [PR #595](https://github.com/bounswe/bounswe2026group5/pull/595) — Extend notification handling in the UI for workshop cancel & reschedule.
+- [PR #590](https://github.com/bounswe/bounswe2026group5/pull/590) — Workshop reschedule/cancellation notifications to participants.
+- [PR #557](https://github.com/bounswe/bounswe2026group5/pull/557) — Workshop API.
+- [PR #562](https://github.com/bounswe/bounswe2026group5/pull/562) — View and control workshops from profile.
+- [PR #506](https://github.com/bounswe/bounswe2026group5/pull/506) — Community Posts endpoints.
+- [PR #465](https://github.com/bounswe/bounswe2026group5/pull/465) — Profile Posts API.
+- [PR #462](https://github.com/bounswe/bounswe2026group5/pull/462) — Manually Created Timeline Events (MCTE) in Timeline.
+- [PR #459](https://github.com/bounswe/bounswe2026group5/pull/459) — Unify the Timeline system with the proposed Post system.
+- [PR #445](https://github.com/bounswe/bounswe2026group5/pull/445) — Mentorship journey.
+- [PR #377](https://github.com/bounswe/bounswe2026group5/pull/377) — Profile Reviews & review deletion.
+- [PR #386](https://github.com/bounswe/bounswe2026group5/pull/386) — Extended notification coverage.
+- [PR #348](https://github.com/bounswe/bounswe2026group5/pull/348) — In-app notification triggers.
+- [PR #347](https://github.com/bounswe/bounswe2026group5/pull/347) — Private messaging API.
+
+### 5. Conflict Resolution
+
+_To be completed by Barkın._
+
+### 6. AI Transparency & Documentation
+
+- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+- **Prompt Logs:** No structured prompt log was maintained.
+- **Claude Code (Anthropic):** Used for Django REST Framework view/serializer boilerplate, debugging, and reviewing backend logic before PR submission.
+
+### 7. Individual Testing Efforts
+
+Backend tests for messaging, notifications, journey, and community-posts modules were added alongside the corresponding feature PRs. _Detailed test links to be completed by Barkın._
+
+### 8. Additional Information
+
+_To be completed by Barkın._
 
 ---
 
 ## Mehmet Emin Algül (Frontend)
 
-_TODO — to be filled in by Mehmet Emin._
+_TODO — to be filled in by Mehmet Emin. (No pull requests were merged in the post-MVP window; please add any issues, documentation, or review efforts here.)_
 
 ---
 
@@ -90,28 +142,268 @@ Each shipped PR includes its corresponding tests in the same diff (no test-debt 
 
 ## Ebubekir Sıddık Erden (Mobile)
 
-_TODO — to be filled in by Ebubekir._
+### 1. Responsibilities
+
+- Mobile developer responsible for the React Native (Expo) application — feature screens, backend integration, and the end-to-end (E2E) acceptance test suite.
+
+### 2. Main Contributions
+
+Since MVP, delivered the **mobile UI for the journey / timeline / post systems**, the **end-to-end community flow** in the mobile app, **mobile workshop support**, **media & profile-picture upload**, **reporting and ban enforcement**, **location-based mentor discovery**, and **structured notification history**. Also built and stabilized the **Playwright E2E acceptance test suite** (AT-003, AT-004, AT-006, AT-007, AT-008 and the new advanced-feature flows).
+
+### 3. Significant Issues (Top 3 per category)
+
+- **Code-Related:**
+  - [Issue #464](https://github.com/bounswe/bounswe2026group5/issues/464): Mobile Post UI for the journey/timeline/post systems.
+  - [Issue #239](https://github.com/bounswe/bounswe2026group5/issues/239): Mobile Group Sessions & Workshops UI.
+  - [Issue #473](https://github.com/bounswe/bounswe2026group5/issues/473): Mobile post media upload.
+- **Non-Code-Related:**
+  - [Issue #356](https://github.com/bounswe/bounswe2026group5/issues/356): Document Platform Standards & Accessibility Guidelines.
+  - [Issue #354](https://github.com/bounswe/bounswe2026group5/issues/354): Create the Use of Standards wiki page.
+
+### 4. Pull Requests
+
+- [PR #581](https://github.com/bounswe/bounswe2026group5/pull/581) — New E2E test implementations.
+- [PR #564](https://github.com/bounswe/bounswe2026group5/pull/564) — Mobile workshop support.
+- [PR #538](https://github.com/bounswe/bounswe2026group5/pull/538) — Location-based mentor discovery and profile UX fixes.
+- [PR #533](https://github.com/bounswe/bounswe2026group5/pull/533) — AT-008 feedback & reviews E2E coverage.
+- [PR #519](https://github.com/bounswe/bounswe2026group5/pull/519) — Mobile reporting and ban enforcement.
+- [PR #510](https://github.com/bounswe/bounswe2026group5/pull/510) — Mobile media upload support.
+- [PR #466](https://github.com/bounswe/bounswe2026group5/pull/466) — Mobile UI for journey/timeline/post systems.
+- [PR #501](https://github.com/bounswe/bounswe2026group5/pull/501) / [#500](https://github.com/bounswe/bounswe2026group5/pull/500) — AT-006 / AT-003 E2E coverage.
+- [PR #450](https://github.com/bounswe/bounswe2026group5/pull/450) — End-to-end community flow in the mobile app.
+- [PR #430](https://github.com/bounswe/bounswe2026group5/pull/430) — Refactor of mobile profile, settings, notifications, and request flows.
+- [PR #396](https://github.com/bounswe/bounswe2026group5/pull/396) — Structured notifications and recent-history support in mobile.
+- [PR #349](https://github.com/bounswe/bounswe2026group5/pull/349) — Mobile new mentorship endpoints.
+- [PR #321](https://github.com/bounswe/bounswe2026group5/pull/321) — Unify connections and profile flows in mobile.
+
+### 5. Conflict Resolution
+
+_To be completed by Ebubekir._
+
+### 6. AI Transparency & Documentation
+
+- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+- **Prompt Logs:** No structured prompt log was maintained.
+- **Claude Code (Anthropic):** Used for React Native / Expo screen boilerplate, debugging mobile state and navigation issues, and scaffolding Playwright E2E test flows.
+
+### 7. Individual Testing Efforts
+
+Built a large portion of the Playwright E2E acceptance suite (AT-003, AT-004, AT-006, AT-007, AT-008 and advanced-feature flows). _Detailed test links to be completed by Ebubekir._
+
+### 8. Additional Information
+
+_To be completed by Ebubekir._
 
 ---
 
 ## Turgut Gürel (Web Frontend)
 
-_TODO — to be filled in by Turgut._
+### 1. Responsibilities
+
+- Web frontend developer working on dashboard slot-state UX and registration-flow fixes.
+
+### 2. Main Contributions
+
+Since MVP, added the **pending/booked state display for requested slots** on the dashboard, **friendly error messages** across forms, and a **register back-button fix**. Also contributed to keeping milestone planning documentation in sync with customer feedback.
+
+### 3. Significant Issues (Top 3 per category)
+
+- **Code-Related:**
+  - [Issue #374](https://github.com/bounswe/bounswe2026group5/issues/374): Display "pending/booked" state for requested slots.
+- **Non-Code-Related:**
+  - [Issue #355](https://github.com/bounswe/bounswe2026group5/issues/355): Update the Milestone Roadmap based on Customer Meeting 2 decisions.
+  - [Issue #353](https://github.com/bounswe/bounswe2026group5/issues/353): Update Requirements based on Customer Meeting 2 feedback.
+
+### 4. Pull Requests
+
+- [PR #415](https://github.com/bounswe/bounswe2026group5/pull/415) — Friendly error messages.
+- [PR #411](https://github.com/bounswe/bounswe2026group5/pull/411) — Register back-button fix.
+- [PR #407](https://github.com/bounswe/bounswe2026group5/pull/407) — Display pending/booked state for requested slots.
+
+### 5. Conflict Resolution
+
+_To be completed by Turgut._
+
+### 6. AI Transparency & Documentation
+
+- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+- **Prompt Logs:** No structured prompt log was maintained.
+- **Claude Code (Anthropic):** Used for React component boilerplate and debugging form/validation behavior.
+
+### 7. Individual Testing Efforts
+
+_To be completed by Turgut._
+
+### 8. Additional Information
+
+_To be completed by Turgut._
 
 ---
 
 ## İnan Kazancı (Frontend)
 
-_TODO — to be filled in by İnan._
+### 1. Responsibilities
+
+- Web frontend developer responsible for connecting React pages to the backend APIs — community, posting/timeline, messaging, notifications, feedback, and file upload.
+
+### 2. Main Contributions
+
+Since MVP, delivered the **web community interface** and **community posting**, the **profile posts / timeline UI**, the **web messaging interface**, the **notification system** and dashboard UI updates, the **user feedback & rating system**, **file-upload support**, **global form validation**, and the **guest-view** role experience.
+
+### 3. Significant Issues (Top 3 per category)
+
+- **Code-Related:**
+  - [Issue #479](https://github.com/bounswe/bounswe2026group5/issues/479): Web — add Community interface.
+  - [Issue #381](https://github.com/bounswe/bounswe2026group5/issues/381): Web messaging interface and its backend connection.
+  - [Issue #516](https://github.com/bounswe/bounswe2026group5/issues/516): Global form validations & password rules.
+- **Non-Code-Related:**
+  - [Issue #356](https://github.com/bounswe/bounswe2026group5/issues/356): Document Platform Standards & Accessibility Guidelines.
+  - [Issue #354](https://github.com/bounswe/bounswe2026group5/issues/354): Create the Use of Standards wiki page.
+
+### 4. Pull Requests
+
+- [PR #567](https://github.com/bounswe/bounswe2026group5/pull/567) — Web UI enhancements.
+- [PR #556](https://github.com/bounswe/bounswe2026group5/pull/556) — Web form validation.
+- [PR #555](https://github.com/bounswe/bounswe2026group5/pull/555) — Web guest view.
+- [PR #550](https://github.com/bounswe/bounswe2026group5/pull/550) — Web file upload.
+- [PR #549](https://github.com/bounswe/bounswe2026group5/pull/549) — Web community posting.
+- [PR #507](https://github.com/bounswe/bounswe2026group5/pull/507) — Web profile posting + timeline.
+- [PR #481](https://github.com/bounswe/bounswe2026group5/pull/481) — Web community.
+- [PR #419](https://github.com/bounswe/bounswe2026group5/pull/419) — Mentee-to-mentor rating system + profile changes.
+- [PR #414](https://github.com/bounswe/bounswe2026group5/pull/414) — Web patch username.
+- [PR #402](https://github.com/bounswe/bounswe2026group5/pull/402) — Notifications + dashboard UI changes.
+- [PR #388](https://github.com/bounswe/bounswe2026group5/pull/388) — Web messaging.
+- [PR #385](https://github.com/bounswe/bounswe2026group5/pull/385) — Discover popular/new mentors.
+- [PR #384](https://github.com/bounswe/bounswe2026group5/pull/384) — User feedback system.
+
+### 5. Conflict Resolution
+
+_To be completed by İnan._
+
+### 6. AI Transparency & Documentation
+
+- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+- **Prompt Logs:** No structured prompt log was maintained.
+- **Claude Code (Anthropic):** Used for React component / React Query boilerplate, UI debugging, and wiring frontend pages to backend endpoints.
+
+### 7. Individual Testing Efforts
+
+_To be completed by İnan._
+
+### 8. Additional Information
+
+_To be completed by İnan._
 
 ---
 
 ## Mehmet Ali Özdemir (Backend / Full-stack)
 
-_TODO — to be filled in by Mehmet Ali._
+### 1. Responsibilities
+
+- Full-stack lead working across backend, web, mobile, and infrastructure — database design, deployment, CI/CD, real-time messaging, push notifications, and code quality.
+
+### 2. Main Contributions
+
+Since MVP, delivered **Firestore-based real-time messaging**, the **end-to-end push & in-app notification** system with fallback behavior, **third-party OAuth integration** (backend/web/mobile), the **cloud-based file upload system** (Google Cloud Storage), the **admin moderation** API and web UI, **advanced profile introduction** (video/audio/LinkedIn), and **location-based filtering**. Also set up the **Playwright E2E framework**, drove the **full-stack architecture refactor**, raised **backend test coverage**, and resolved the remaining **Pylance / SonarQube** issues for the final release.
+
+### 3. Significant Issues (Top 3 per category)
+
+- **Code-Related:**
+  - [Issue #545](https://github.com/bounswe/bounswe2026group5/issues/545): Real-time messaging & pipeline stabilization.
+  - [Issue #520](https://github.com/bounswe/bounswe2026group5/issues/520): End-to-end push and in-app notifications.
+  - [Issue #175](https://github.com/bounswe/bounswe2026group5/issues/175): OAuth integration API endpoints.
+- **Non-Code-Related:**
+  - [Issue #390](https://github.com/bounswe/bounswe2026group5/issues/390): Create the API Documentation wiki page.
+  - [Issue #404](https://github.com/bounswe/bounswe2026group5/issues/404): Create Milestone 2 Resources.
+  - [Issue #539](https://github.com/bounswe/bounswe2026group5/issues/539): Create the Lab 10 Report wiki page.
+
+### 4. Pull Requests
+
+- [PR #605](https://github.com/bounswe/bounswe2026group5/pull/605) — Resolve remaining Pylance & SonarQube issues.
+- [PR #601](https://github.com/bounswe/bounswe2026group5/pull/601) — Increase backend test coverage.
+- [PR #575](https://github.com/bounswe/bounswe2026group5/pull/575) — Advanced profile introduction (video, audio, LinkedIn).
+- [PR #573](https://github.com/bounswe/bounswe2026group5/pull/573) — Location-based filtering.
+- [PR #570](https://github.com/bounswe/bounswe2026group5/pull/570) — Push notification fallback behavior.
+- [PR #568](https://github.com/bounswe/bounswe2026group5/pull/568) — Overload warnings & quality-based prioritization.
+- [PR #552](https://github.com/bounswe/bounswe2026group5/pull/552) — AT-005 messaging E2E + double-report prevention.
+- [PR #546](https://github.com/bounswe/bounswe2026group5/pull/546) — Firestore-based real-time messaging.
+- [PR #521](https://github.com/bounswe/bounswe2026group5/pull/521) — Push notifications.
+- [PR #497](https://github.com/bounswe/bounswe2026group5/pull/497) — Admin moderation API endpoints + web UI.
+- [PR #494](https://github.com/bounswe/bounswe2026group5/pull/494) — AT-001 Authentication & Onboarding acceptance test.
+- [PR #493](https://github.com/bounswe/bounswe2026group5/pull/493) — Initialize the Playwright environment.
+- [PR #474](https://github.com/bounswe/bounswe2026group5/pull/474) — Cloud-based file upload (GCS integration).
+- [PR #461](https://github.com/bounswe/bounswe2026group5/pull/461) — OAuth integration (backend/web/mobile).
+- [PR #398](https://github.com/bounswe/bounswe2026group5/pull/398) — API documentation auto-update workflow.
+- [PR #389](https://github.com/bounswe/bounswe2026group5/pull/389) — Increase quality and coverage of backend tests.
+- [PR #372](https://github.com/bounswe/bounswe2026group5/pull/372) — Full backend/web/mobile architecture refactor.
+
+### 5. Conflict Resolution
+
+_To be completed by Mehmet Ali._
+
+### 6. AI Transparency & Documentation
+
+- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+- **Prompt Logs:** No structured prompt log was maintained.
+- **Claude Code (Anthropic):** Used for full-stack boilerplate, debugging across backend/web/mobile, infrastructure/CI scripting, and code review before merge.
+
+### 7. Individual Testing Efforts
+
+Set up the Playwright E2E framework and contributed AT-001/AT-002/AT-005 acceptance tests plus backend coverage increases. _Detailed test links to be completed by Mehmet Ali._
+
+### 8. Additional Information
+
+_To be completed by Mehmet Ali._
 
 ---
 
 ## Enes Öztürk (Mobile, Web)
 
-_TODO — to be filled in by Enes._
+### 1. Responsibilities
+
+- Frontend developer working on both web and mobile — authentication flows, workshop/session UI, in-app messaging, and unit-test coverage.
+
+### 2. Main Contributions
+
+Since MVP, delivered the **forgot/reset password** pages on web and mobile, the **email verification UI** and API integration, the **workshop & group-session support** on the frontend, the **session reschedule & cancel** flow on the web dashboard, and **in-app messaging screens** for mobile. Also raised **web and mobile unit-test coverage** and fixed community-page UI bugs.
+
+### 3. Significant Issues (Top 3 per category)
+
+- **Code-Related:**
+  - [Issue #566](https://github.com/bounswe/bounswe2026group5/issues/566): Frontend Group Session and Workshop UI.
+  - [Issue #229](https://github.com/bounswe/bounswe2026group5/issues/229): Email verification UI & routing flow.
+  - [Issue #422](https://github.com/bounswe/bounswe2026group5/issues/422): Session rescheduling flow on web.
+- **Non-Code-Related:**
+  - [Issue #341](https://github.com/bounswe/bounswe2026group5/issues/341): Conduct Customer Meeting 2 with the TAs.
+  - [Issue #329](https://github.com/bounswe/bounswe2026group5/issues/329): Create the Milestone Report wiki page.
+  - [Issue #532](https://github.com/bounswe/bounswe2026group5/issues/532): Create the Weekly Meeting wiki page.
+
+### 4. Pull Requests
+
+- [PR #604](https://github.com/bounswe/bounswe2026group5/pull/604) — Increase web unit-test coverage.
+- [PR #603](https://github.com/bounswe/bounswe2026group5/pull/603) — Increase mobile unit-test coverage.
+- [PR #572](https://github.com/bounswe/bounswe2026group5/pull/572) — Workshop & group-session support on the frontend.
+- [PR #565](https://github.com/bounswe/bounswe2026group5/pull/565) — Mobile forgot password.
+- [PR #544](https://github.com/bounswe/bounswe2026group5/pull/544) — Web email verification UI and API integration.
+- [PR #528](https://github.com/bounswe/bounswe2026group5/pull/528) — Web forgot password & reset password pages.
+- [PR #424](https://github.com/bounswe/bounswe2026group5/pull/424) — Session reschedule and cancel on the web dashboard.
+- [PR #413](https://github.com/bounswe/bounswe2026group5/pull/413) — Expand mobile test coverage across screens and components.
+- [PR #410](https://github.com/bounswe/bounswe2026group5/pull/410) — In-app messaging screens and navigation for mobile.
+
+### 5. Conflict Resolution
+
+_To be completed by Enes._
+
+### 6. AI Transparency & Documentation
+
+- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+- **Prompt Logs:** No structured prompt log was maintained.
+- **Claude Code (Anthropic):** Used for React / React Native screen boilerplate, debugging navigation and form flows, and scaffolding unit tests.
+
+### 7. Individual Testing Efforts
+
+Raised web and mobile unit-test coverage ([PR #604](https://github.com/bounswe/bounswe2026group5/pull/604), [PR #603](https://github.com/bounswe/bounswe2026group5/pull/603), [PR #413](https://github.com/bounswe/bounswe2026group5/pull/413)). _Detailed test links to be completed by Enes._
+
+### 8. Additional Information
+
+_To be completed by Enes._

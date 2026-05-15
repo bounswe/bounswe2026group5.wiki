@@ -40,6 +40,7 @@
   <li><a href="API-Endpoints-Report">API Endpoints Report</a></li>
   <li><a href="User-Interface--User-Experience-Report">User Interface / User Experience Report</a></li>
   <li><a href="Utilized-Standards-Report">Utilized Standards Report</a></li>
+  <li><a href="Progress-Based-on-Teamwork">Progress Based on Teamwork</a></li>
 </ul>
 
 <h2><b>Weekly Meetings</b></h2>

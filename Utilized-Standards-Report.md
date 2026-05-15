@@ -304,7 +304,7 @@ This workflow regenerates OpenAPI-based backend documentation when API view or U
 
 **What they do:**
 
-These workflows are not standards-specific by themselves. They are included because they provide automated regression protection for frontend and mobile implementations where accessibility semantics, form behavior, and other standards-sensitive UI interactions are implemented.
+These workflows are not standards-specific by themselves. They are included because they provide automated regression protection for frontend and mobile implementations where accessibility semantics, form behavior, and other standards-sensitive UI interactions are implemented. In addition to functional testing, both the frontend and mobile pipelines are configured to report statement and branch coverage directly within the GitHub Actions job summary, providing immediate visibility into test depth during the integration process.
 
 ### 5.4 Backend Quality and Coverage Pipeline
 
@@ -319,7 +319,7 @@ These workflows are not standards-specific by themselves. They are included beca
 
 **What it does:**
 
-This workflow runs backend tests with coverage in CI. It supports quality assurance for standards-sensitive backend concerns such as authorization, API behavior, time handling, and data integrity. However, it is not a direct standards-enforcement pipeline in the same sense as the accessibility command or API documentation workflow.
+This workflow runs backend tests with coverage in CI and reports the results (including percentage-based statement coverage) in the GitHub Actions job summary. It supports quality assurance for standards-sensitive backend concerns such as authorization, API behavior, time handling, and data integrity. However, it is not a direct standards-enforcement pipeline in the same sense as the accessibility command or API documentation workflow.
 
 ### 5.5 Local IDE Enforcement for Formatting and Static Analysis
 

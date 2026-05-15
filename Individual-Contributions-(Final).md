@@ -38,7 +38,7 @@ Since MVP, delivered the full **password-recovery and email-verification flow** 
 - **Non-Code-Related:**
   - [Issue #291](https://github.com/bounswe/bounswe2026group5/issues/291): Finalize Non-Functional Deliverables — coordinated and authored the non-functional requirements documentation required for milestone submission.
   - [Issue #352](https://github.com/bounswe/bounswe2026group5/issues/352): Project Retrospective for Lab 8 — wrote up the team's retrospective notes and posted them to the wiki.
-  - **Final Milestone — Progress Based on Teamwork RAM:** Built the team contribution table for the Final Milestone deliverable. Wiki page: [Progress Based on Teamwork](https://github.com/bounswe/bounswe2026group5/wiki/Progress-Based-on-Teamwork) (wiki commit `96f888f`).
+  - [Issue #615](https://github.com/bounswe/bounswe2026group5/issues/615): Build Final Milestone team contribution RAM table — curated the project's full merged-PR history into a per-member major-contributions table sorted by surname, and published it on the wiki. Page: [Progress Based on Teamwork](https://github.com/bounswe/bounswe2026group5/wiki/Progress-Based-on-Teamwork).
 
 ### 4. Pull Requests
 

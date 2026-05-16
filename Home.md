@@ -97,18 +97,7 @@ The platform bridges the gap between university campuses and local communities b
 ## Weekly Meetings
 | Date | Meeting Link |
 | --- | --- |
-| 18/02/2026 | [Weekly Meeting 1](Weekly-Meeting-1) |
-| 25/02/2026 | [Weekly Meeting 2](Weekly-Meeting-2) |
-| 04/03/2026 | [Weekly Meeting 3](Weekly-Meeting-3) |
-| 11/03/2026 | [Weekly Meeting 4](Weekly-Meeting-4) |
-| 19/03/2026 | [Weekly Meeting 5](Weekly-Meeting-5) |
-| 25/03/2026 | [Weekly Meeting 6](Weekly-Meeting-6) |
-| 01/04/2026 | [Weekly Meeting 7](Weekly-Meeting-7) |
-| 08/04/2026 | [Weekly Meeting 8](Weekly-Meeting-8) |
-| 15/04/2026 | [Weekly Meeting 9](Weekly-Meeting-9) |
-| 22/04/2026 | [Weekly Meeting 10](Weekly-Meeting-10) |
-| 29/04/2026 | [Weekly Meeting 11](Weekly-Meeting-11) |
-| 06/05/2026 | [Weekly Meeting 12](Weekly-Meeting-12) |
+| TBD | No meetings yet |
 
 ## Customer Meetings
 | Date | Meeting Link |
@@ -125,16 +114,7 @@ The platform bridges the gap between university campuses and local communities b
 ## Lab Reports
 | Date | Lab Report Link |
 | --- | --- |
-| 12/02/2026 | [Lab 1 Report](Lab-1-Report) |
-| 19/02/2026 | [Lab 2 Report](Lab-2-Report) |
-| 26/02/2026 | [Lab 3 Report](Lab-3-Report) |
-| 05/03/2026 | [Lab 4 Report](Lab-4-Report) |
-| 12/03/2026 | [Lab 5 Report](Lab-5-Report) |
-| 26/03/2026 | [Lab 6 Report](Lab-6-Report) |
-| 02/04/2026 | [Lab 7 Report](Lab-7-Report) |
-| 16/04/2026 | [Lab 8 Report](Lab-8-Report) |
-| 30/04/2026 | [Lab 9 Report](Lab-9-Report) |
-| 07/04/2026 | [Lab 10 Report](Lab-10-Report) |
+| TBD | No lab reports yet |
 
 ## Resources
 

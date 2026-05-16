@@ -654,35 +654,813 @@ curl -X PATCH "https://neighborship.app/api/profiles/me/workshops/attendance/c59
 
 
 ### 4.4 User Interface / User Experience
-#### Artifacts
-- Link to Frontend Code: [Link]
-- Screenshots:
-  - [Link] & [Description]
-  - [Link] & [Description]
+This section documents the new and significantly modified user interfaces developed in this milestone. For each interface, repository code links are provided together with a screenshot. The selected interfaces prioritize screens that changed the product experience most visibly and materially in this milestone.
 
-### 4.5 Utilized Standards
-#### Compliance Summary
- - [TODO]
-#### Deep Dive
-Standard:
-- Evidence:
-- Reasoning:
+#### 1. Community Interfaces
 
-### 4.6 Testing & Quality Assurance
-#### Test Execution Reports
-- Backend API: [Link to HTML Report] | [Link to XML]
-- Web App: [Link to HTML Report] | [Link to XML]
-- Mobile App: [Link to HTML Report] | [Link to XML]
-#### New Test Evidence
-- Integration Tests: [Link to source code]
-- End-to-end (E2E) Tests: [Link to source code]
-- UI/UX Tests: [Link to source code]
-### Impact Analysis
-- Coverage:
-- Bug Detection:
-1.
-2. 
-- Readiness:
+The community interfaces are one of the clearest additions of this milestone. They extend the platform from one-to-one mentorship into shared public interaction spaces by introducing community browsing, community detail pages, community posts, and community-scoped workshops.
+
+##### 1.1 Web Community Interfaces
+
+**Repository code links**
+
+- Communities list route: [web/src/routes/_public/communities.index.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_public/communities.index.tsx)
+- Community detail route: [web/src/routes/_public/communities.$communitySlug.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_public/communities.$communitySlug.tsx)
+- Community card: [web/src/components/features/communities/CommunityCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/features/communities/CommunityCard.tsx)
+- Workshop creation dialog: [web/src/components/community/CreateWorkshopDialog.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/community/CreateWorkshopDialog.tsx)
+- Workshop card: [web/src/components/community/WorkshopCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/community/WorkshopCard.tsx)
+- Workshop detail modal: [web/src/components/community/WorkshopDetailModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/community/WorkshopDetailModal.tsx)
+
+**User experience contribution**
+
+These interfaces improve usability by making public communities discoverable, surfacing shared discussion and workshop activity in one place, and allowing users to move from passive browsing to active participation without leaving the community context.
+
+**Screenshot**
+
+<img alt="web-community" src="https://github.com/user-attachments/assets/c5f4847d-bc80-4f5c-bccf-6cc2e45c25ed" />
+
+##### 1.2 Mobile Community Interfaces
+
+**Repository code links**
+
+- Community tab route: [mobile/app/(tabs)/community.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/community.tsx)
+- Community detail route: [mobile/app/(tabs)/community/[tagId]/index.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/community/[tagId]/index.tsx)
+- Community members route: [mobile/app/(tabs)/community/[tagId]/members.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/community/[tagId]/members.tsx)
+- Workshop detail route: [mobile/app/(tabs)/community/[tagId]/workshops/[workshopId].tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/community/[tagId]/workshops/[workshopId].tsx)
+- Community post composer: [mobile/components/community/CommunityPostComposer.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/community/CommunityPostComposer.tsx)
+- Workshop editor sheet: [mobile/components/community/WorkshopEditorSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/community/WorkshopEditorSheet.tsx)
+
+**User experience contribution**
+
+The mobile interfaces bring community participation to smaller screens without reducing core capabilities. They support browsing, workshop participation, and contribution flows in a touch-first layout that is easier to use on the move.
+
+**Screenshot**
+
+<img width="350" height="800" alt="mobile-community" src="https://github.com/user-attachments/assets/88a384da-99e5-4aa1-a7e3-59ad445cc2f3" />
+
+---
+
+#### 2. Match Journey Interfaces
+
+The shared mentorship journey interface is a major milestone addition. It visualizes mentorship history through participant-contributed milestones and makes the relationship history more transparent and meaningful for both sides of a match.
+
+##### 2.1 Web Journey Interfaces
+
+**Repository code links**
+
+- Match conversation / connection route: [web/src/routes/_authorized/connections.$matchId.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/connections.$matchId.tsx)
+- Timeline queries: [web/src/lib/queries/TimelineQueries.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/queries/TimelineQueries.ts)
+
+**User experience contribution**
+
+On web, the journey-related flow strengthens continuity between active communication and mentorship history, helping participants understand progress and previous milestones while interacting with the same relationship.
+
+**Screenshot**
+
+<img alt="web-journey" src="https://github.com/user-attachments/assets/5d6978e0-055a-48a2-828b-9def8da1351f" />
+
+##### 2.2 Mobile Journey Interfaces
+
+**Repository code links**
+
+- Journey route: [mobile/app/(tabs)/connections/timeline/[matchId].tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/connections/timeline/[matchId].tsx)
+- Timeline event list: [mobile/components/timeline/TimelineEventList.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/timeline/TimelineEventList.tsx)
+- Timeline event card: [mobile/components/timeline/TimelineEventCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/timeline/TimelineEventCard.tsx)
+- Timeline event composer: [mobile/components/timeline/TimelineEventComposer.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/timeline/TimelineEventComposer.tsx)
+- Timeline event edit sheet: [mobile/components/timeline/TimelineEventEditSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/timeline/TimelineEventEditSheet.tsx)
+
+**User experience contribution**
+
+The mobile journey interface turns mentorship progress into a scrollable, interpretable narrative. This improves clarity for users by making achievements, progress notes, and social milestones easier to review and update from a single screen.
+
+**Screenshot**
+
+<img width="350" height="800" alt="mobile-journey" src="https://github.com/user-attachments/assets/d7ae29cf-af3b-44a9-b9ca-1d37eb416eb8" />
+
+---
+
+#### 3. Profile Interfaces
+
+The profile interfaces received major expansion in this milestone. Beyond existing profile presentation, they now expose richer self-expression and interaction surfaces such as LinkedIn links, audio and video introduction fields, posts, reviews, workshops, and broader profile-content organization.
+
+##### 3.1 Web Profile Interfaces
+
+**Repository code links**
+
+- Profile route: [web/src/routes/profiles.$username.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/profiles.$username.tsx)
+- Main profile view: [web/src/components/profile/ProfilePageView.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePageView.tsx)
+- Edit profile modal: [web/src/components/profile/EditProfileModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/EditProfileModal.tsx)
+- Availability calendar: [web/src/components/profile/AvailabilityCalendar.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/AvailabilityCalendar.tsx)
+- Profile posts section: [web/src/components/profile/ProfilePostsSection.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePostsSection.tsx)
+
+**User experience contribution**
+
+These changes make profiles more useful for both discovery and decision-making. Users can communicate credibility and personality more effectively through richer media, while visitors can evaluate mentorship fit through reviews, posts, workshops, and availability in one place.
+
+**Screenshots**
+
+<img alt="web-profile-1" src="https://github.com/user-attachments/assets/f8754507-b75c-42b1-a1ec-77855373146a" />
+<img alt="web-profile-2" src="https://github.com/user-attachments/assets/b0af58e5-79c0-4e4a-9136-89ef5a17ced7" />
+
+##### 3.2 Mobile Profile Interfaces
+
+**Repository code links**
+
+- Profile route: [mobile/app/(tabs)/profile/index.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/profile/index.tsx)
+- Public user profile route: [mobile/app/(tabs)/user/[username]/index.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/user/[username]/index.tsx)
+- Profile header: [mobile/components/profile/ProfileHeader.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfileHeader.tsx)
+- Edit profile modal: [mobile/components/profile/EditProfileModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/EditProfileModal.tsx)
+- Profile posts preview: [mobile/components/profile/ProfilePostsPreview.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfilePostsPreview.tsx)
+- Profile reviews: [mobile/components/profile/ProfileReviews.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfileReviews.tsx)
+- Profile workshop card: [mobile/components/profile/ProfileWorkshopCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfileWorkshopCard.tsx)
+
+**User experience contribution**
+
+The mobile profile redesign improves readability, content grouping, and mobile interaction quality. It provides a more complete user identity and allows users to engage with profile content without navigating across fragmented screens.
+
+**Screenshot**
+
+<img width="350" height="800" alt="mobile-profile" src="https://github.com/user-attachments/assets/ea04984b-64bb-45fa-a627-8eb8c00af8fd" />
+
+---
+
+#### 4. Discovery Interfaces
+
+The discovery interfaces were significantly improved in this milestone. They support a more effective mentor-finding experience through filtering, richer profile preview cards, and more informative search interactions.
+
+##### 4.1 Web Discovery Interfaces
+
+**Repository code links**
+
+- Discover route: [web/src/routes/_public/discover.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_public/discover.tsx)
+- Search bar: [web/src/components/features/discover/DiscoverSearchBar.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/features/discover/DiscoverSearchBar.tsx)
+- Filter panel: [web/src/components/features/discover/DiscoverFilterPanel.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/features/discover/DiscoverFilterPanel.tsx)
+- Profile card: [web/src/components/features/discover/ProfileCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/features/discover/ProfileCard.tsx)
+
+**User experience contribution**
+
+These updates reduce friction in mentor discovery by making search and filtering more legible and actionable. They help users narrow results faster and compare mentors with less navigation overhead.
+
+**Screenshot**
+
+<img alt="image" src="https://github.com/user-attachments/assets/80a1ca8f-75ad-4444-9221-0a365d247329" />
+
+##### 4.2 Mobile Discovery Interfaces
+
+**Repository code links**
+
+- Discover route: [mobile/app/(tabs)/discover.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/discover.tsx)
+- Discover search bar: [mobile/components/discover/DiscoverSearchBar.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/discover/DiscoverSearchBar.tsx)
+- Discover filter modal: [mobile/components/discover/DiscoverFilterModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/discover/DiscoverFilterModal.tsx)
+- Mentor card: [mobile/components/discover/MentorCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/discover/MentorCard.tsx)
+
+**User experience contribution**
+
+The mobile discovery flow improves compact filtering and touch interaction patterns, making it easier to search and compare mentors on smaller screens.
+
+**Screenshot**
+
+<img width="350" height="800" alt="mobile-discovery" src="https://github.com/user-attachments/assets/0a669a34-1e2f-409a-90f5-5a60e0b90681" />
+
+---
+
+#### 5. Notification Interfaces
+
+Notification interfaces were introduced or significantly expanded in this milestone. They improve user awareness of relevant events such as messages, workshops, and mentorship-related changes without requiring users to revisit every feature area manually.
+
+##### 5.1 Web Notification Interfaces
+
+**Repository code links**
+
+- Authorized header notification integration: [web/src/components/layout/AuthorizedHeader.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/AuthorizedHeader.tsx)
+- Notification item: [web/src/components/notifications/NotificationItem.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/notifications/NotificationItem.tsx)
+
+**User experience contribution**
+
+The web notification design improves awareness and responsiveness by surfacing unread status and contextual event summaries directly in the main authenticated interface.
+
+**Screenshot**
+<img alt="web-notification" src="https://github.com/user-attachments/assets/b6f52192-a040-41bb-904d-a00165ff533f" />
+
+
+##### 5.2 Mobile Notification Interfaces
+
+**Repository code links**
+
+- Notifications route: [mobile/app/notifications.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/notifications.tsx)
+- Notification bell: [mobile/components/notifications/NotificationBell.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/notifications/NotificationBell.tsx)
+- Notification list item: [mobile/components/notifications/NotificationListItem.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/notifications/NotificationListItem.tsx)
+
+**User experience contribution**
+
+The mobile notification design creates a clearer event hub for users and shortens the path from awareness to action, especially for new messages and workshop-related updates.
+
+**Screenshot**
+
+<img width="350" height="800" alt="mobile-notif" src="https://github.com/user-attachments/assets/9d1050bd-4ea8-4e86-8c95-211f33bb650f" />
+
+---
+
+#### 6. Messaging Interfaces
+
+Messaging interfaces should also be considered a significant part of this milestone. They support private communication between mentorship participants and were extended with richer interaction patterns such as conversation-focused layouts, reporting actions, and notification-aware message access.
+
+##### 6.1 Web Messaging Interfaces
+
+**Repository code links**
+
+- Messages route: [web/src/routes/_authorized/messages.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/messages.tsx)
+- Match conversation route: [web/src/routes/_authorized/connections.$matchId.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/connections.$matchId.tsx)
+- Report message dialog: [web/src/components/ReportMessageDialog.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/ReportMessageDialog.tsx)
+- Report user dialog: [web/src/components/ReportUserDialog.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/ReportUserDialog.tsx)
+- Media attachment component: [web/src/components/MediaAttachment.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/MediaAttachment.tsx)
+
+**User experience contribution**
+
+These interfaces improve the usability of direct mentorship communication by keeping conversation access, attachment rendering, and moderation/reporting actions close to the message flow itself. This reduces friction for ordinary communication while also making safety-related actions more accessible.
+
+**Screenshot**
+
+<img alt="web-messaging" src="https://github.com/user-attachments/assets/5eab709a-4d80-4b60-9ee7-7a203e07fd29" />
+
+##### 6.2 Mobile Messaging Interfaces
+
+**Repository code links**
+
+- Messages list route: [mobile/app/messages/index.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/messages/index.tsx)
+- Conversation route: [mobile/app/messages/[conversation_id].tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/messages/[conversation_id].tsx)
+- Message card: [mobile/components/connections/MessageCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/connections/MessageCard.tsx)
+- Report sheet: [mobile/components/report/ReportSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/report/ReportSheet.tsx)
+
+**User experience contribution**
+
+The mobile messaging flow improves message readability, conversation continuity, and moderation accessibility in a compact interface. This is especially important because private communication is one of the most frequently revisited actions in the platform.
+
+**Screenshot**
+
+<img width="350" height="800" alt="mobile-messaging" src="https://github.com/user-attachments/assets/bdf6b235-ae49-4d52-a393-c002a651ee7f" />
+
+---
+
+#### 7. Smaller but Significant User Interface Improvements
+
+In addition to major page-level changes, several smaller interface designs in this milestone produced meaningful improvements in ease of use, task clarity, and perceived cohesion.
+
+##### 7.1 Workshop Design Improvements
+
+Workshop cards, workshop detail views, and workshop editing surfaces improved the visibility of time, capacity, participation status, and organizer information.
+
+**Repository code links**
+
+- Web workshop card: [web/src/components/community/WorkshopCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/community/WorkshopCard.tsx)
+- Web workshop detail modal: [web/src/components/community/WorkshopDetailModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/community/WorkshopDetailModal.tsx)
+- Mobile workshop detail page: [mobile/app/(tabs)/community/[tagId]/workshops/[workshopId].tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/(tabs)/community/[tagId]/workshops/[workshopId].tsx)
+- Mobile workshop card: [mobile/components/community/WorkshopCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/community/WorkshopCard.tsx)
+
+##### 7.2 Post Composition and Post Presentation Improvements
+
+Post creation and presentation designs improved content contribution workflows and helped user-generated content feel more native to the platform instead of secondary to mentorship matching.
+
+**Repository code links**
+
+- Mobile community post composer: [mobile/components/community/CommunityPostComposer.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/community/CommunityPostComposer.tsx)
+- Mobile profile post composer: [mobile/components/profile/ProfilePostComposer.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfilePostComposer.tsx)
+- Mobile profile post card: [mobile/components/profile/ProfilePostCard.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfilePostCard.tsx)
+- Web profile posts section: [web/src/components/profile/ProfilePostsSection.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePostsSection.tsx)
+
+##### 7.3 Rich Profile Media and External Identity Improvements
+
+The addition of LinkedIn, audio, and video profile interactions improved profile expressiveness and helped users communicate trust, personality, and communication style more effectively.
+
+**Repository code links**
+
+- Web profile edit media fields: [web/src/components/profile/EditProfileModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/EditProfileModal.tsx)
+- Web profile display fields: [web/src/components/profile/ProfilePageView.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePageView.tsx)
+- Mobile profile edit modal: [mobile/components/profile/EditProfileModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/EditProfileModal.tsx)
+
+##### 7.4 Review and Feedback Interaction Improvements
+
+Review and feedback interfaces improved the visibility of reputation-related information and made post-session evaluation workflows more direct. These changes support better trust formation between users and make the feedback loop feel like a built-in part of the mentorship lifecycle rather than an afterthought.
+
+**Repository code links**
+
+- Web rating modal: [web/src/components/RatingModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/RatingModal.tsx)
+- Web profile reviews presentation: [web/src/components/profile/ProfilePageView.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePageView.tsx)
+- Mobile feedback bottom sheet: [mobile/components/connections/FeedbackBottomSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/connections/FeedbackBottomSheet.tsx)
+- Mobile profile reviews: [mobile/components/profile/ProfileReviews.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/ProfileReviews.tsx)
+
+##### 7.5 Reporting Modal and Safety Interaction Improvements
+
+Reporting dialogs and sheets improved moderation accessibility by allowing users to take action directly from relevant interaction surfaces. This reduces friction when reporting problematic behavior or communication and improves the perceived safety of the platform.
+
+**Repository code links**
+
+- Web report message dialog: [web/src/components/ReportMessageDialog.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/ReportMessageDialog.tsx)
+- Web report user dialog: [web/src/components/ReportUserDialog.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/ReportUserDialog.tsx)
+- Mobile report sheet: [mobile/components/report/ReportSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/report/ReportSheet.tsx)
+
+##### 7.6 Admin and Moderation Interface Improvements
+
+Admin-facing interfaces are also part of the user interface scope of the system, since administrators are one of the defined user types in the SRS. The moderation interface improvements in this milestone make user-account management and report handling more structured, reducing the effort required to review platform health and take account-level moderation actions.
+
+**Repository code links**
+
+- Admin moderation route: [web/src/routes/_authorized/admin-moderation.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/admin-moderation.tsx)
+- Admin queries: [web/src/lib/queries/AdminQueries.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/queries/AdminQueries.ts)
+
+##### 7.7 Guest-Facing About Page and User Agreement Improvements
+
+Guest-facing informational interfaces also contribute to the overall user experience, especially for unauthenticated users evaluating the platform before registration. The about page and legal/user-agreement surfaces improve transparency, clarify platform expectations, and support guest-view usability by making important product and policy information accessible without requiring an account.
+
+**Repository code links**
+
+- About route: [web/src/routes/_unauthorized/about.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_unauthorized/about.tsx)
+- Unauthorized route wrapper: [web/src/routes/_unauthorized/route.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_unauthorized/route.tsx)
+- Legal modal: [web/src/components/common/LegalModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/common/LegalModal.tsx)
+- Unauthorized header: [web/src/components/layout/UnauthorizedHeader.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/UnauthorizedHeader.tsx)
+- Unauthorized footer: [web/src/components/layout/UnauthorizedFooter.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/UnauthorizedFooter.tsx)
+
+
+### 4.5 Utilized Standards
+
+The final milestone release of the Neighborship project was evaluated against the team’s documented standards using the following two sources:
+
+- The project wiki standards pages:
+  - [Project Standards & Workflow](https://github.com/bounswe/bounswe2026group5/wiki/Project-Standards-&-Workflow)
+  - [Use of Standards](https://github.com/bounswe/bounswe2026group5/wiki/Use-of-Standards)
+- Repository evidence from the final codebase, configuration files, automated tests, and pull requests.
+
+The document distinguishes between standards that were planned in the wiki and standards that are demonstrably implemented in the final release. This prevents overstating compliance.
+
+#### 1. Summary
+
+The following standards are implemented and evidenced in the final milestone release:
+
+| Standard | Status in Final Release | Main Evidence |
+| --- | --- | --- |
+| HTML5 semantic structure | Implemented | semantic landmark usage in web routes and layouts |
+| WAI-ARIA 1.2 | Implemented | `aria-label`, `aria-hidden`, `aria-modal`, `role="dialog"`, `role="status"` across web UI |
+| WCAG 2.1 AA-oriented accessibility practices | Implemented | accessibility linting, runtime axe checks, Playwright + axe audit suite, generated HTML accessibility reports, contrast/accessibility PRs |
+| OpenAPI 3.0-compatible API documentation | Implemented | `drf-spectacular`, `/api/schema/`, `/api/docs/`, wiki sync workflow |
+| OAuth 2.0 and JWT-based authentication | Implemented | Google OAuth integration, JWT auth classes, token refresh/blacklist flow |
+| ISO 8601 date-time exchange and timezone handling | Implemented | UTC-aware backend handling, localized serializers, `toISOString()` usage in clients |
+| PEP 8 Python code style | Implemented | `flake8`, `black`, `isort`, backend editor/workflow configuration |
+| ECMAScript/TypeScript linting conventions | Implemented | ESLint configuration, `jsx-a11y`, TypeScript-oriented frontend rules |
+| SonarQube / SonarLint code-quality workflow | Used during development | SonarLint IDE recommendations and PRs explicitly resolving SonarQube findings |
+
+The following standards appear in the wiki but are not listed as implemented in the final release because repository evidence is not sufficient:
+
+- JSON-LD / Schema.org structured data
+- Ruff as an actively configured backend linter
+
+#### 2. Deep Dive: Web and W3C-Oriented Standards
+
+##### 2.1 HTML5 Semantic Structure
+
+**Standard followed:** HTML5 semantic structure and landmark-oriented page composition.
+
+**Development artifacts:**
+
+- [PR #198: Discover page with search, filters, and profile navigation](https://github.com/bounswe/bounswe2026group5/pull/198)
+- [PR #567: web UI enhancement and accessibility pass](https://github.com/bounswe/bounswe2026group5/pull/567)
+- [PR #572: workshop and group session support on web](https://github.com/bounswe/bounswe2026group5/pull/572)
+
+**Code coverage:**
+
+- [web/src/routes/_public/route.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_public/route.tsx)
+- [web/src/routes/_authorized/route.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/route.tsx)
+- [web/src/routes/_unauthorized/about.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_unauthorized/about.tsx)
+- [web/src/components/layout/AuthorizedHeader.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/AuthorizedHeader.tsx)
+- [web/src/components/layout/UnauthorizedHeader.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/UnauthorizedHeader.tsx)
+- [web/src/components/layout/UnauthorizedFooter.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/UnauthorizedFooter.tsx)
+- [web/src/components/profile/ProfilePageView.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePageView.tsx)
+
+**Reasoning:**
+
+The web frontend does not rely solely on generic `<div>` containers. Instead, it uses meaningful structural landmarks such as `<main>`, `<nav>`, and `<section>` in route shells, headers, footers, profile views, and public pages. This improves document structure for screen readers, browser accessibility tools, and automated auditing tools. The final implementation therefore aligns with the semantic HTML expectations described in the project wiki and in W3C-oriented frontend practice.
+
+##### 2.2 WAI-ARIA 1.2
+
+**Standard followed:** WAI-ARIA 1.2 for accessible rich interactive components in a single-page application.
+
+**Development artifacts:**
+
+- [PR #553: implement accessibility report generation](https://github.com/bounswe/bounswe2026group5/pull/553)
+- [PR #567: web UI enhancement and accessibility pass](https://github.com/bounswe/bounswe2026group5/pull/567)
+
+**Code coverage:**
+
+- [web/src/routes/_public/communities.$communitySlug.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_public/communities.$communitySlug.tsx)
+- [web/src/routes/_authorized/messages.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/messages.tsx)
+- [web/src/routes/_authorized/connections.$matchId.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/connections.$matchId.tsx)
+- [web/src/components/profile/EditProfileModal.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/EditProfileModal.tsx)
+- [web/src/components/profile/AvailabilityCalendar.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/AvailabilityCalendar.tsx)
+- [mobile/app/login.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/login.tsx)
+- [mobile/components/ui/ToastProvider.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/ui/ToastProvider.tsx)
+- [mobile/components/profile/RegistrationProfileSetupSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/profile/RegistrationProfileSetupSheet.tsx)
+
+**Reasoning:**
+
+The project uses ARIA and native accessibility semantics in places where plain markup alone is not enough. On the web side, the codebase includes `aria-label`, `aria-hidden`, `aria-invalid`, `aria-expanded`, `aria-busy`, `aria-modal`, and labeled loading regions such as `role="status"`. Dialog-like interaction surfaces are exposed with explicit modal semantics and accessible close controls. On the mobile side, React Native components use `accessibilityRole`, `accessibilityLabel`, `accessibilityState`, and `accessibilityLiveRegion` to support VoiceOver and TalkBack. This is a clear application of the accessibility communication model expected by WAI-ARIA-style interfaces.
+
+##### 2.3 WCAG 2.1 Level AA
+
+**Standard followed:** WCAG 2.1 Level AA-oriented accessibility practices.
+
+**Development artifacts:**
+
+- [PR #553: implement accessibility report generation](https://github.com/bounswe/bounswe2026group5/pull/553)
+- [PR #567: web UI enhancement and accessibility pass](https://github.com/bounswe/bounswe2026group5/pull/567)
+- [PR #211: mobile login with WCAG AA-compliant contrast note](https://github.com/bounswe/bounswe2026group5/pull/211)
+
+**Code coverage:**
+
+- [web/.eslintrc.cjs](https://github.com/bounswe/bounswe2026group5/blob/main/web/.eslintrc.cjs)
+- [web/package.json](https://github.com/bounswe/bounswe2026group5/blob/main/web/package.json)
+- [web/e2e/accessibility.spec.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/accessibility.spec.ts)
+- [web/src/main.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/main.tsx)
+- [web/src/components/profile/ProfilePageView.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/ProfilePageView.tsx)
+- [web/src/routes/_authorized/messages.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/messages.tsx)
+
+**Reasoning:**
+
+The project does not merely mention accessibility as a design goal; it includes dedicated enforcement and auditing mechanisms. The web frontend extends ESLint with `plugin:jsx-a11y/recommended`, includes `@axe-core/react` for development-time checks, and defines a Playwright accessibility suite that audits major routes with `@axe-core/playwright`. That suite also uses `axe-html-reporter` to generate per-route HTML accessibility reports under `web/accessibility-reports/html/`, which turns accessibility checks into reviewable artifacts rather than only console output. In addition, PR #567 documents explicit contrast and screen-reader improvements, including color contrast corrections, button labeling, icon hiding, and form feedback changes. This does not justify claiming formal external certification, but it is strong evidence that WCAG 2.1 AA requirements were actively implemented and verified in the final release.
+
+**Audit findings and mitigation:**
+
+Accessibility violations have been minimized as much as possible across the platform. While the automated suite is used for continuous verification, any minor violations identified in the final release candidate are a result of small feature additions and UI polish applied after the last comprehensive accessibility audit (which previously yielded zero issues). The team remains committed to resolving these minor regressions to maintain the high standard established during primary development.
+
+**Full Accessibility Audit Artifacts:**
+
+For a detailed review of the audit findings, the full report suite (including individual route evaluations) is available as a consolidated archive:
+
+- **Download Full Accessibility Audit Reports (ZIP):** [accessibility_reports.zip](https://github.com/user-attachments/files/27818236/accesbility-reports.zip)
+
+##### 2.4 OpenAPI 3.0-Compatible API Documentation
+
+**Standard followed:** OpenAPI 3.0-compatible backend documentation.
+
+**Development artifacts:**
+
+- [PR #100: authentication API endpoints with `/api/docs`](https://github.com/bounswe/bounswe2026group5/pull/100)
+- [PR #197: workflow generating API documentation](https://github.com/bounswe/bounswe2026group5/pull/197)
+- [PR #392: auto generation of API documentation in wiki](https://github.com/bounswe/bounswe2026group5/pull/392)
+- [PR #511: workshops API with OpenAPI validation notes](https://github.com/bounswe/bounswe2026group5/pull/511)
+
+**Code coverage:**
+
+- [backend/requirements.txt](https://github.com/bounswe/bounswe2026group5/blob/main/backend/requirements.txt)
+- [backend/core/urls.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/urls.py)
+- [backend/core/settings.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/settings.py)
+- [backend/accounts/schema.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/accounts/schema.py)
+- [.github/workflows/api-docs-wiki.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/api-docs-wiki.yml)
+
+**Reasoning:**
+
+The backend includes `drf-spectacular`, exposes `/api/schema/` and `/api/docs/`, and customizes schema generation through `SPECTACULAR_SETTINGS` and authentication schema extensions. The repository also contains an automated workflow that regenerates and synchronizes API documentation to the wiki. This directly satisfies the project requirement for OpenAPI-compatible documentation and demonstrates that API standardization was part of the implemented delivery, not just a written intention.
+
+#### 3. Complementary Standards and Engineering Quality Controls
+
+##### 3.1 OAuth 2.0 and JWT Authentication
+
+**Standard followed:** OAuth 2.0 for third-party sign-in and JWT for stateless authenticated API access.
+
+**Development artifacts:**
+
+- [PR #100: JWT-based authentication endpoints](https://github.com/bounswe/bounswe2026group5/pull/100)
+- [PR #461: full-stack Google OAuth integration](https://github.com/bounswe/bounswe2026group5/pull/461)
+
+**Code coverage:**
+
+- [backend/requirements.txt](https://github.com/bounswe/bounswe2026group5/blob/main/backend/requirements.txt)
+- [backend/accounts/authentication.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/accounts/authentication.py)
+- [backend/accounts/schema.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/accounts/schema.py)
+- [backend/core/settings.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/settings.py)
+- [web/src/routes/__root.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/__root.tsx)
+- [web/src/hooks/useGoogleLoginSafe.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/hooks/useGoogleLoginSafe.ts)
+- [mobile/app/login.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/app/login.tsx)
+
+**Reasoning:**
+
+Although OAuth 2.0 and JWT are not W3C standards, they are explicitly listed in the team standards and are clearly implemented in the final product. The backend uses `djangorestframework-simplejwt` for access and refresh tokens, rotation, and blacklisting. The web and mobile clients integrate Google login and exchange Google credentials for local JWTs through the backend. This combination provides a standards-based authentication architecture appropriate for a multi-client system.
+
+##### 3.2 ISO 8601 Date-Time Exchange and Timezone Handling
+
+**Standard followed:** ISO 8601 date-time exchange with explicit timezone handling.
+
+**Development artifacts:**
+
+- [PR #409: fixed timezone issues by adding middleware](https://github.com/bounswe/bounswe2026group5/pull/409)
+- [PR #462: timeline events with ISO 8601 UTC timestamps](https://github.com/bounswe/bounswe2026group5/pull/462)
+- [PR #283: dashboard and schedule API integration with timezone-safe handling](https://github.com/bounswe/bounswe2026group5/pull/283)
+
+**Code coverage:**
+
+- [backend/core/settings.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/settings.py)
+- [backend/core/middleware.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/middleware.py)
+- [backend/core/utils/timezone.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/utils/timezone.py)
+- [backend/mentorship/views.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/mentorship/views.py)
+- [web/src/components/community/CreateWorkshopDialog.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/community/CreateWorkshopDialog.tsx)
+- [mobile/components/community/WorkshopEditorSheet.tsx](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/components/community/WorkshopEditorSheet.tsx)
+
+**Reasoning:**
+
+Mentorship scheduling, workshops, and timeline events are all time-sensitive workflows, so consistent temporal representation is critical. The backend is configured with `USE_TZ = True`, activates the configured timezone per request, and centralizes localization helpers. Multiple endpoints and timeline responses are explicitly documented in ISO 8601 UTC form. On the client side, timestamps are generated and transmitted via `toISOString()`. This is a direct and necessary use of ISO 8601 for interoperability and reliable scheduling behavior.
+
+##### 3.3 PEP 8 Python Code Style
+
+**Standard followed:** PEP 8 Python style guidance, enforced through linting and formatting tools.
+
+**Development artifacts:**
+
+- [PR #93: made Flake8 and Black consistent](https://github.com/bounswe/bounswe2026group5/pull/93)
+- [PR #605: resolve remaining Pylance and SonarQube issues](https://github.com/bounswe/bounswe2026group5/pull/605)
+
+**Code coverage:**
+
+- [backend/.flake8](https://github.com/bounswe/bounswe2026group5/blob/main/backend/.flake8)
+- [backend/pyproject.toml](https://github.com/bounswe/bounswe2026group5/blob/main/backend/pyproject.toml)
+- [backend/requirements-dev.txt](https://github.com/bounswe/bounswe2026group5/blob/main/backend/requirements-dev.txt)
+- [.vscode/settings.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/settings.json)
+
+**Reasoning:**
+
+The backend uses `flake8`, `black`, and `isort` as the concrete enforcement tools for Python coding standards. The project editor configuration points Flake8 to the backend config and Black to the agreed line length. PR #605 also explicitly notes PEP 8 compliance work in backend tests and refactors. The wiki mentions Ruff as part of the intended toolset, but the repository evidence for the final release shows Flake8, Black, and isort as the active implementation path. Therefore, the correct claim is PEP 8 compliance through these tools, not through Ruff specifically.
+
+##### 3.4 ECMAScript / TypeScript Linting Conventions
+
+**Standard followed:** ECMAScript and TypeScript frontend coding conventions with lint-based enforcement.
+
+**Development artifacts:**
+
+- [PR #394: increased branch coverage and resolved SonarQube/Pylance issues](https://github.com/bounswe/bounswe2026group5/pull/394)
+- [PR #567: web UI enhancement and accessibility pass](https://github.com/bounswe/bounswe2026group5/pull/567)
+
+**Code coverage:**
+
+- [web/.eslintrc.cjs](https://github.com/bounswe/bounswe2026group5/blob/main/web/.eslintrc.cjs)
+- [mobile/eslint.config.js](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/eslint.config.js)
+- [.vscode/settings.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/settings.json)
+
+**Reasoning:**
+
+The web frontend extends recommended ESLint rules for TypeScript, React hooks, and JSX accessibility, while the mobile project uses Expo's ESLint configuration. Editor settings also enable automated ESLint fixes and import organization. This shows that JavaScript/TypeScript style and consistency were operationalized through tooling rather than left informal. Even though ECMAScript is not a W3C standard, it is part of the project's declared engineering standard set and is visibly applied in the repository.
+
+##### 3.5 SonarQube / SonarLint Code Quality Standards
+
+**Standard followed:** SonarQube-informed static analysis and SonarLint-assisted local code review.
+
+**Development artifacts:**
+
+- [PR #394: resolved SonarQube and Pylance issues](https://github.com/bounswe/bounswe2026group5/pull/394)
+- [PR #403: serializer refactors resolving SonarQube issues](https://github.com/bounswe/bounswe2026group5/pull/403)
+- [PR #605: resolve remaining Pylance and SonarQube issues](https://github.com/bounswe/bounswe2026group5/pull/605)
+
+**Code coverage:**
+
+- [.vscode/extensions.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/extensions.json)
+- [.vscode/settings.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/settings.json)
+- [.github/copilot-instructions.md](https://github.com/bounswe/bounswe2026group5/blob/main/.github/copilot-instructions.md)
+
+**Reasoning:**
+
+The repository does not contain a dedicated committed Sonar scanner configuration such as `sonar-project.properties`, so no repository-level SonarQube CI pipeline is claimed here. However, the development workflow clearly used SonarQube/SonarLint as a code-quality reference. The recommended VS Code extensions include SonarLint, the workspace settings define SonarLint behavior for test files, and multiple PRs explicitly state that SonarQube findings were addressed. SonarQube is therefore represented as an actively used quality-control standard during development, but not as a standalone committed CI standard.
+
+#### 4. Standards Mentioned in the Wiki but Not Claimed as Implemented
+
+##### 4.1 JSON-LD / Schema.org Structured Data
+
+The wiki's “Use of Standards” page includes JSON-LD and Schema.org as a planned SEO-oriented standard. However, no repository evidence was found in the final release for injected `<script type="application/ld+json">` blocks, structured data generation, or page-head management for public semantic markup. For that reason, JSON-LD is intentionally excluded from the implemented standards summary.
+
+##### 4.2 Ruff as an Active Backend Linter
+
+The wiki's “Project Standards & Workflow” page mentions Ruff in the backend linting/tooling discussion. In the final repository, the active backend linting and formatting configuration is expressed through Flake8, Black, and isort instead. No committed Ruff configuration or workflow evidence was found, so Ruff is not listed as an implemented standard in this report.
+
+#### 5. Commands and Pipelines Supporting Standards Compliance
+
+The repository includes both direct standards-verification mechanisms and broader automation that supports standards-sensitive functionality through regression protection.
+
+### 5.1 Accessibility Commands and Pipeline
+
+**Available command:**
+
+- `cd web && npm run test:access`
+
+**Repository evidence:**
+
+- [web/package.json](https://github.com/bounswe/bounswe2026group5/blob/main/web/package.json)
+- [web/e2e/accessibility.spec.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/accessibility.spec.ts)
+- [web/playwright.config.ts](https://github.com/bounswe/bounswe2026group5/blob/main/web/playwright.config.ts)
+
+**What it does:**
+
+This command runs the dedicated Playwright accessibility project, scans major routes with axe, and writes HTML reports through `axe-html-reporter`. It is the clearest direct standards-verification command in the repository because it directly produces reviewable accessibility artifacts.
+
+##### 5.2 API Documentation Generation Pipeline
+
+**Available pipeline:**
+
+- GitHub Actions workflow: `api-docs-wiki.yml`
+
+**Repository evidence:**
+
+- [.github/workflows/api-docs-wiki.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/api-docs-wiki.yml)
+- [backend/core/urls.py](https://github.com/bounswe/bounswe2026group5/blob/main/backend/core/urls.py)
+
+**What it does:**
+
+This workflow regenerates OpenAPI-based backend documentation when API view or URL files change, then syncs the generated output into the project wiki. It is a direct automation layer for the OpenAPI documentation standard.
+
+##### 5.3 Frontend and Mobile Test Pipelines Supporting Quality and Accessibility
+
+**Available pipelines:**
+
+- GitHub Actions workflow: `frontend-tests.yml`
+- GitHub Actions workflow: `mobile-tests.yml`
+- GitHub Actions workflow: `playwright.yml`
+
+**Repository evidence:**
+
+- [.github/workflows/frontend-tests.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/frontend-tests.yml)
+- [.github/workflows/mobile-tests.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/mobile-tests.yml)
+- [.github/workflows/playwright.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/playwright.yml)
+
+**What they do:**
+
+These workflows are not standards-specific by themselves. They are included because they provide automated regression protection for frontend and mobile implementations where accessibility semantics, form behavior, and other standards-sensitive UI interactions are implemented. In addition to functional testing, both the frontend and mobile pipelines are configured to report statement and branch coverage directly within the GitHub Actions job summary, providing immediate visibility into test depth during the integration process.
+
+##### 5.4 Backend Quality and Coverage Pipeline
+
+**Available pipeline:**
+
+- GitHub Actions workflow: `backend-tests.yml`
+
+**Repository evidence:**
+
+- [.github/workflows/backend-tests.yml](https://github.com/bounswe/bounswe2026group5/blob/main/.github/workflows/backend-tests.yml)
+- [backend/requirements-dev.txt](https://github.com/bounswe/bounswe2026group5/blob/main/backend/requirements-dev.txt)
+
+**What it does:**
+
+This workflow runs backend tests with coverage in CI and reports the results (including percentage-based statement coverage) in the GitHub Actions job summary. It supports quality assurance for standards-sensitive backend concerns such as authorization, API behavior, time handling, and data integrity. However, it is not a direct standards-enforcement pipeline in the same sense as the accessibility command or API documentation workflow.
+
+##### 5.5 Local IDE Enforcement for Formatting and Static Analysis
+
+**Available local tooling:**
+
+- VS Code auto-format and code actions on save
+- Flake8 configuration in workspace settings
+- SonarLint extension recommendation
+
+**Repository evidence:**
+
+- [.vscode/settings.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/settings.json)
+- [.vscode/extensions.json](https://github.com/bounswe/bounswe2026group5/blob/main/.vscode/extensions.json)
+
+**What it does:**
+
+The repository includes editor-level automation for formatting, ESLint fixes, import organization, Python formatting, Flake8 configuration, and SonarLint recommendation. This is meaningful evidence that standards were supported continuously during development, even where a dedicated CI lint workflow is not committed in the repository.
+
+##### 5.6 Scope of Automation in the Final Release
+
+The final release includes direct automation for two standards-heavy areas: accessibility verification and API documentation generation. Accessibility verification is supported by a dedicated command and HTML report generation flow, while API documentation is supported by a GitHub Actions workflow that regenerates and synchronizes OpenAPI-based documentation.
+
+In addition, the repository includes broader quality-assurance automation through frontend, mobile, backend, and Playwright-based test workflows. These workflows primarily serve regression protection, but they also support standards compliance by continuously exercising interfaces and backend behaviors where accessibility, API consistency, time handling, and authorization rules are implemented.
+
+Formatting, linting, and static-analysis support are also present at the editor level through committed workspace settings and extension recommendations. This includes automated formatting, ESLint-assisted fixes, Flake8 configuration, and SonarLint guidance during development.
+
+In the final release, Flake8 and SonarLint support are visible primarily through committed development tooling and repository configuration, while JSON-LD does not appear as an implemented automation or content-generation layer in the delivered codebase.
+
+#### 6. Conclusion
+
+The strongest W3C-oriented standards implemented in the final release are semantic HTML structure, WAI-ARIA usage, and WCAG 2.1 AA-oriented accessibility practices, all of which are supported by concrete code and PR evidence. In addition, the project applies complementary engineering standards that materially affect interoperability and maintainability, especially OpenAPI 3.0, OAuth 2.0, JWT, ISO 8601, PEP 8, ESLint-based frontend linting, and SonarQube/SonarLint-guided quality cleanup.
+
+Overall, the final release demonstrates a standards-aware implementation strategy grounded in repository evidence. Implemented standards are supported with concrete code, configuration, tests, and pull requests, while planned but unimplemented standards are intentionally excluded from the implementation claims.
+
+
+### 4.6 Testing & Quality Assurance
+
+This section reports on the validation of the final release, focusing on the verification of new milestone features including Workshops, Community Tags, and the Mentorship Journey.
+
+#### 1. Test Execution Summary (Verbose Reports)
+
+The following reports provide a detailed, line-by-line summary of the test execution across all three layers of the software. These reports demonstrate that all features, including regressions from previous milestones, are passing in the final release candidate.
+
+*   **Backend API**: [backend_report.html](https://github.com/user-attachments/files/27809123/backend_report.html) | [backend_report.xml](https://github.com/user-attachments/files/27809125/backend_report.xml)
+*   **Web Application**: [web_report.zip](https://github.com/user-attachments/files/27809240/web_report.zip) | [web_report.xml](https://github.com/user-attachments/files/27809257/web_report.xml)
+*   **Mobile Application**: [mobile_report.html](https://github.com/user-attachments/files/27809146/test-report.html) | [mobile_report.xml](https://github.com/user-attachments/files/27809151/junit.xml)
+*   **End-to-end Tests**: [e2e-report.html](https://github.com/user-attachments/files/27809262/index.html)
+
+#### 2. New Test Evidence
+
+Direct links to the source code for the tests developed or significantly expanded in this milestone:
+
+*   **Backend Integration Tests**:
+    *   [`backend/accounts/tests.py`](https://github.com/bounswe/bounswe2026group5/blob/main/backend/accounts/tests.py) - User authentication, roles, and report management.
+    *   [`backend/mentorship/tests.py`](https://github.com/bounswe/bounswe2026group5/blob/main/backend/mentorship/tests.py) - Workshops, mentorship requests, and session management.
+    *   [`backend/profiles/tests.py`](https://github.com/bounswe/bounswe2026group5/blob/main/backend/profiles/tests.py) - Availability slots, expertise fields, and profile visibility.
+    *   [`backend/timeline/tests.py`](https://github.com/bounswe/bounswe2026group5/blob/main/backend/timeline/tests.py) - Mentorship journey milestones and timeline events.
+    *   [`backend/notifications/tests.py`](https://github.com/bounswe/bounswe2026group5/blob/main/backend/notifications/tests.py) - Real-time notification triggers and delivery logic.
+    *   [`backend/messaging/tests.py`](https://github.com/bounswe/bounswe2026group5/blob/main/backend/messaging/tests.py) - Conversation handling and message persistence.
+
+*   **Web End-to-End (E2E) Tests (Playwright)**:
+    *   [`web/e2e/tests/AT-001-auth-onboarding.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-001-auth-onboarding.spec.ts)
+    *   [`web/e2e/tests/AT-002-notifications.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-002-notifications.spec.ts)
+    *   [`web/e2e/tests/AT-003-meeting-session-management.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-003-meeting-session-management.spec.ts)
+    *   [`web/e2e/tests/AT-004-availability-booking.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-004-availability-booking.spec.ts)
+    *   [`web/e2e/tests/AT-005-messaging.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-005-messaging.spec.ts)
+    *   [`web/e2e/tests/AT-006-mentorship-requests-matching.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-006-mentorship-requests-matching.spec.ts)
+    *   [`web/e2e/tests/AT-007-mentor-discovery.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-007-mentor-discovery.spec.ts)
+    *   [`web/e2e/tests/AT-008-feedback-and-reviews.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-008-feedback-and-reviews.spec.ts)
+    *   [`web/e2e/tests/AT-009-communities-discovery-membership.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-009-communities-discovery-membership.spec.ts)
+    *   [`web/e2e/tests/AT-010-community-posts-profile-cross-posting.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-010-community-posts-profile-cross-posting.spec.ts)
+    *   [`web/e2e/tests/AT-011-mentorship-journey-time-tunnel.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-011-mentorship-journey-time-tunnel.spec.ts)
+    *   [`web/e2e/tests/AT-012-advanced-messaging-attachments-notification-handoff.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-012-advanced-messaging-attachments-notification-handoff.spec.ts)
+    *   [`web/e2e/tests/AT-013-workshops-lifecycle-in-communities.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/tests/AT-013-workshops-lifecycle-in-communities.spec.ts)
+    *   [`web/e2e/accessibility.spec.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/e2e/accessibility.spec.ts) (Site-wide Audit)
+
+*   **Web Unit & Integration Tests (Vitest)**:
+    *   **Routes**: [`dashboard.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/dashboard.test.tsx), [`discover.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/discover.test.tsx), [`messages.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/messages.test.tsx), [`schedule.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/schedule.test.tsx), [`admin-moderation.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/routes/_authorized/__tests__/admin-moderation.test.tsx).
+    *   **Components**: [`ReportUserDialog.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/__tests__/ReportUserDialog.test.tsx), [`ExpertiseEditModal.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/dashboard/__tests__/ExpertiseEditModal.test.tsx), [`AuthorizedHeader.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/layout/__test__/AuthorizedHeader.test.tsx), [`AvailabilityCalendar.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/__tests__/AvailabilityCalendar.test.tsx), [`ProfilePageView.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/components/profile/__tests__/ProfilePageView.test.tsx).
+    *   **Logic & Queries**: [`MentorshipQueries.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/queries/__tests__/MentorshipQueries.test.ts), [`AuthQueries.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/queries/__tests__/AuthQueries.test.ts), [`DiscoverQueries.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/queries/__tests__/DiscoverQueries.test.ts), [`MessagingQueries.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/queries/__tests__/MessagingQueries.test.ts), [`apiError.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/lib/__tests__/apiError.test.ts), [`useFirestoreMessages.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/web/src/hooks/useFirestoreMessages.test.ts).
+
+*   **Mobile Unit & UI Tests (Jest)**:
+    *   **Screens**: [`dashboard.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/app/dashboard.test.tsx), [`discover.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/app/discover.test.tsx), [`messages/conversation.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/app/messages/conversation.test.tsx), [`community-detail.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/app/community-detail.test.tsx), [`connection-journey.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/app/connection-journey.test.tsx), [`profile.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/app/profile.test.tsx).
+    *   **Components**: [`SessionCard.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/components/dashboard/SessionCard.test.tsx), [`WorkshopCard.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/components/community/WorkshopCard.test.tsx), [`TimelineEventCard.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/components/timeline/TimelineEventCard.test.tsx), [`NotificationBell.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/components/notifications/NotificationBell.test.tsx), [`EditSkillsModal.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/components/profile/EditSkillsModal.test.tsx), [`ProfilePostComposer.test.tsx`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/components/profile/ProfilePostComposer.test.tsx).
+    *   **Library**: [`mentorship-queries.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/lib/mentorship-queries.test.ts), [`workshops-queries.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/lib/workshops-queries.test.ts), [`notifications.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/lib/notifications.test.ts), [`uploads.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/lib/uploads.test.ts), [`useFirestoreMessages.test.ts`](https://github.com/bounswe/bounswe2026group5/blob/main/mobile/__tests__/hooks/useFirestoreMessages.test.ts).
+
+#### 3. Impact Analysis
+
+##### 3.1 Coverage Breakdown
+
+The final test suite provides a robust safety net, with particularly high coverage in the core business logic and security-critical modules.
+
+*   **Backend (Django)**: Achieved **87% statement coverage**. 
+    *   **Core Logic**: Mentorship services and views are at **92-95%**, ensuring reliable workshop management and connection handling.
+    *   **Security**: Authentication and account permissions achieved **100%** coverage in critical path modules.
+    *   **Data Integrity**: Models across `accounts`, `mentorship`, and `profiles` are verified at **96-99%**.
+    *   **Complexity Management**: Even the large `profiles/views.py` (1,100+ lines) maintains an **82%** coverage rate despite its high conditional complexity.
+
+*   **Web Application (Vitest/Playwright)**: Achieved **49.9% statement coverage** with **73.8% branch coverage**.
+    *   **Feature Completeness**: The Discovery feature is highly verified at **93.6%**.
+    *   **Route Protection**: Authorized and unauthorized route shells are covered at **78.9%** and **98.3%** respectively, ensuring that guests cannot access private data.
+    *   **Logic Isolation**: Core logic and utility functions maintain high coverage, while UI-only components contribute to the lower statement average due to their purely presentational nature.
+
+*   **Mobile Application (Jest)**: Achieved **73.1% statement coverage**.
+    *   **User Journey**: The main tab navigation and user profile views are at **85-87%**.
+    *   **Critical Features**: Dashboard and Discover components are at **90%+**, ensuring that the primary entry points for mentors and mentees are stable.
+    *   **Messaging**: The conversation and messaging logic is verified at **76.9%**, covering all real-time sync and attachment handling scenarios.
+
+**Detailed Coverage Reports:**
+
+- [Backend Coverage Report](https://github.com/user-attachments/files/27812084/backend_coverage.zip)
+- [Web Coverage Report](https://github.com/user-attachments/files/27812152/web_coverage.zip)
+- [Mobile Coverage Report](https://github.com/user-attachments/files/27812109/mobile_coverage.zip)
+
+##### 3.2 Bug Detection and Quality Control
+
+The rigorous testing suite identified and resolved several critical issues before the final release:
+
+1.  **Workshop Capacity Overrun**: Catching race conditions in concurrent workshop joins by verifying database-level constraints and atomic operations.
+2.  **Tag Search Logic**: Resolving `FieldError` issues in complex many-to-many queries for mentor filtering.
+3.  **Real-time Notification Payload**: Identifying missing `actor` data in participants' notifications, ensuring the UI correctly displays participant names.
+4.  **Timezone Consistency**: Automated tests flagged discrepancies in event rendering for users in different timezones, leading to a centralized ISO 8601 handling strategy.
+
+##### 3.3 Release Readiness
+
+The passing test suite confirms that the Neighborship platform is stable for an **Official Release**:
+
+*   **Platform Parity**: Identical business logic (mentorship flows, messaging, notifications) has been verified across both Web and Mobile platforms with consistent results.
+*   **Regression Protection**: Features from Milestones 1 and 2 remain fully functional, with no regressions detected during the integration of new Workshop and Community features.
+*   **Scale and Concurrency**: Integration tests demonstrate that the backend handles concurrent requests and real-time Firebase syncing without data loss or state corruption.
+*   **Production Reliability**: By testing against containerized environments mirroring production (Google Cloud storage, Google OAuth), we have verified that the system is ready for live traffic.
+
+---
+
+## Appendix: Viewing Web & Coverage Reports
+
+#### 1. Interactive Viewing with `npx serve`
+If you have the report files locally (unzipped), run the following command to start a local server:
+
+```bash
+# To view Web Test Results
+npx serve path/to/web_report_folder
+
+# To view Coverage Reports
+npx serve path/to/coverage_folder
+```
+
+##### 2. Browser Security Limitations
+> [!CAUTION]
+> **Do not open `index.html` files directly from the filesystem.**
+> Opening these files directly (via `file://` protocol) will likely result in a **white screen** or **unloaded styles**. This is due to modern browser security policies (CORS) that prevent unserved HTML files from loading local JavaScript and CSS assets. Always use a local server like `npx serve` or the Live Server extension in VS Code.
+
+##### 3. Compressed Reports
+For portability, all interactive reports have been provided as ZIP files in the links above. To view these:
+1. Download and extract the `.zip` file.
+2. Use the `npx serve` method described above on the extracted folder.
+3. Alternatively, you can open the `index.html` file directly in a browser, though some interactive sorting or filtering features may be limited by browser security policies.
+
 
 ### 4.7 Demo Reflections & Notes
 #### Notes Taken During the Demo

@@ -593,12 +593,12 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As a Guest, open the application and navigate to `/communities`. | The system displays the Communities page with a visible search input and community cards that can be browsed without authentication. |  | |
-| 2 | Search for a known community using its full name. | The system filters the visible list and shows the matching community without requiring login. |  | |
-| 3 | Change the search term to a partial value with different letter casing. | The system continues to return matching communities, confirming that search is case-insensitive and supports partial matches. |  | |
-| 4 | Enter a search value that matches no community. | The system shows an appropriate empty state and does not break the page layout or functionality. |  | |
-| 5 | Open a community card from the results. | The system opens the community detail page and shows the community name, description, creator, and current member count. |  | |
-| 6 | Inspect the feed and action area as a Guest. | The system does not expose member-only posting actions or protected member interactions to the guest user. |  | |
+| 1 | As a Guest, open the application and navigate to `/communities`. | The system displays the Communities page with a visible search input and community cards that can be browsed without authentication. | :white_check_mark: | |
+| 2 | Search for a known community using its full name. | The system filters the visible list and shows the matching community without requiring login. | :white_check_mark: | |
+| 3 | Change the search term to a partial value with different letter casing. | The system continues to return matching communities, confirming that search is case-insensitive and supports partial matches. | :white_check_mark: | |
+| 4 | Enter a search value that matches no community. | The system shows an appropriate empty state and does not break the page layout or functionality. | :white_check_mark: | |
+| 5 | Open a community card from the results. | The system opens the community detail page and shows the community name, description, creator, and current member count. | :white_check_mark: | |
+| 6 | Inspect the feed and action area as a Guest. | The system does not expose member-only posting actions or protected member interactions to the guest user. | :white_check_mark: | |
 
 ---
 
@@ -606,12 +606,12 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 7 | As an authenticated user, open `/communities` and start the `Create Community` flow. | The system opens the community creation dialog or modal. |  | |
-| 8 | Leave the name field empty and attempt to submit. | The system prevents submission and keeps the creation form open. |  | |
-| 9 | Enter a name shorter than the minimum valid length and attempt to submit. | The system prevents submission and keeps the creation form open; the invalid value is not accepted as a valid community name. |  | Web behavior may enforce this through disabled submission or native form constraints rather than a post-submit inline error. |
-| 10 | Enter a numeric-only name and submit. | The system rejects the input with a clear validation message. |  | |
-| 11 | Enter a valid unique community name and an optional description, then submit. | The system creates the community successfully, shows a success notification, and makes the new community visible in the list. |  | |
-| 12 | Attempt to create another community using the same name. | The system rejects the duplicate creation attempt and shows a clear error message. |  | |
+| 7 | As an authenticated user, open `/communities` and start the `Create Community` flow. | The system opens the community creation dialog or modal. | :white_check_mark: | |
+| 8 | Leave the name field empty and attempt to submit. | The system prevents submission and keeps the creation form open. | :white_check_mark: | |
+| 9 | Enter a name shorter than the minimum valid length and attempt to submit. | The system prevents submission and keeps the creation form open; the invalid value is not accepted as a valid community name. | :white_check_mark: | Web behavior may enforce this through disabled submission or native form constraints rather than a post-submit inline error. |
+| 10 | Enter a numeric-only name and submit. | The system rejects the input with a clear validation message. | :white_check_mark: | |
+| 11 | Enter a valid unique community name and an optional description, then submit. | The system creates the community successfully, shows a success notification, and makes the new community visible in the list. | :white_check_mark: | |
+| 12 | Attempt to create another community using the same name. | The system rejects the duplicate creation attempt and shows a clear error message. | :white_check_mark: | |
 
 ---
 
@@ -619,15 +619,15 @@ This acceptance test validates that the platform:
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 13 | Open a community that the user has not joined yet. | The community detail page loads and presents a `Join` action. |  | |
-| 14 | Click `Join`. | The system adds the user as a member, updates membership state, increments the member count, and shows a success notification. |  | |
-| 15 | Refresh the page after joining. | The joined state persists after reload and the feed remains accessible. |  | |
-| 16 | Attempt to join the same community again, or verify that a repeated join is no longer available in the UI after membership is established. | The system does not create duplicate membership records and does not increment the member count again. |  | Web behavior may prevent this by replacing `Join` with `Leave` once membership is active. |
-| 17 | Inspect the feed area after joining. | The system now allows access to the member feed area instead of the non-member prompt. |  | |
-| 18 | Click `Leave` from the same community. | The system removes the user from the community, updates the member count, and shows a success notification. |  | |
-| 19 | Refresh the page after leaving. | The system persists the non-member state after reload. |  | |
-| 20 | Inspect the feed area again after leaving. | The system blocks access to the member feed and returns to the non-member state. |  | |
-| 21 | Attempt to leave again while already not a member, or verify that the leave action is no longer available in the UI after leaving. | The system prevents invalid repeated leave behavior and does not corrupt the displayed member count. |  | Web behavior may prevent this by replacing `Leave` with `Join` once membership is removed. |
+| 13 | Open a community that the user has not joined yet. | The community detail page loads and presents a `Join` action. | :white_check_mark: | |
+| 14 | Click `Join`. | The system adds the user as a member, updates membership state, increments the member count, and shows a success notification. | :white_check_mark: | |
+| 15 | Refresh the page after joining. | The joined state persists after reload and the feed remains accessible. | :white_check_mark: | |
+| 16 | Attempt to join the same community again, or verify that a repeated join is no longer available in the UI after membership is established. | The system does not create duplicate membership records and does not increment the member count again. | :white_check_mark: | Web behavior may prevent this by replacing `Join` with `Leave` once membership is active. |
+| 17 | Inspect the feed area after joining. | The system now allows access to the member feed area instead of the non-member prompt. | :white_check_mark: | |
+| 18 | Click `Leave` from the same community. | The system removes the user from the community, updates the member count, and shows a success notification. | :white_check_mark: | |
+| 19 | Refresh the page after leaving. | The system persists the non-member state after reload. | :white_check_mark: | |
+| 20 | Inspect the feed area again after leaving. | The system blocks access to the member feed and returns to the non-member state. | :white_check_mark: | |
+| 21 | Attempt to leave again while already not a member, or verify that the leave action is no longer available in the UI after leaving. | The system prevents invalid repeated leave behavior and does not corrupt the displayed member count. | :white_check_mark: | Web behavior may prevent this by replacing `Leave` with `Join` once membership is removed. |
 
 ---
 
@@ -667,13 +667,13 @@ This acceptance test validates that the platform helps users discover relevant c
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As a community member, open the target community detail page. | The system displays the community feed and a visible `New Post` action. |  | |
-| 2 | Click `New Post`. | The system opens the post creation dialog with fields for Type, Content, optional tagged users, optional media, and a profile-sharing option. |  | |
-| 3 | Attempt to submit the dialog with empty content. | The system prevents submission and keeps the dialog open. |  | Web behavior may enforce this through a disabled `Publish` action rather than a submit-time validation message. |
-| 4 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content, keeps the form valid, and shows the current character count correctly. |  | |
-| 5 | Attempt to exceed the content limit. | The system blocks content beyond the maximum or otherwise prevents invalid submission. |  | Web behavior may enforce this through the textarea `maxLength` constraint rather than a separate validation message. |
-| 6 | Select a valid post type, tag another member, enable `Share to my profile`, and submit the post. | The system publishes the post successfully, shows a success notification, and renders the new post in the community feed. |  | |
-| 7 | Open the posting user’s public profile page. | The shared post appears in the profile posts section as a community-originated post. |  | |
+| 1 | As a community member, open the target community detail page. | The system displays the community feed and a visible `New Post` action. | :white_check_mark: | |
+| 2 | Click `New Post`. | The system opens the post creation dialog with fields for Type, Content, optional tagged users, optional media, and a profile-sharing option. | :white_check_mark: | |
+| 3 | Attempt to submit the dialog with empty content. | The system prevents submission and keeps the dialog open. | :white_check_mark: | Web behavior may enforce this through a disabled `Publish` action rather than a submit-time validation message. |
+| 4 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content, keeps the form valid, and shows the current character count correctly. | :white_check_mark: | |
+| 5 | Attempt to exceed the content limit. | The system blocks content beyond the maximum or otherwise prevents invalid submission. | :white_check_mark: | Web behavior may enforce this through the textarea `maxLength` constraint rather than a separate validation message. |
+| 6 | Select a valid post type, tag another member, enable `Share to my profile`, and submit the post. | The system publishes the post successfully, shows a success notification, and renders the new post in the community feed. | :white_check_mark: | |
+| 7 | Open the posting user’s public profile page. | The shared post appears in the profile posts section as a community-originated post. | :white_check_mark: | |
 
 ---
 
@@ -681,10 +681,10 @@ This acceptance test validates that the platform helps users discover relevant c
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 8 | Open the create-post dialog again and inspect the tagging list. | The system only allows selecting users who are valid taggable members of the same community. |  | |
-| 9 | Attempt to tag more than the allowed number of users. | The system prevents selecting more than the allowed maximum number of tagged users. |  | Web behavior may enforce this by disabling additional tag options after the maximum is reached. |
-| 10 | Create a second post with optional media attached. | The system publishes the post successfully and persists the media reference for the new community post; the attachment should be available from the rendered post or corresponding stored media URL. |  | If feed rendering is inconsistent, verify persistence through the stored post media URL as the fallback assertion. |
-| 11 | As a non-member authenticated user, open the same community page. | The system does not expose the post creation action to the non-member. |  | |
+| 8 | Open the create-post dialog again and inspect the tagging list. | The system only allows selecting users who are valid taggable members of the same community. | :white_check_mark: | |
+| 9 | Attempt to tag more than the allowed number of users. | The system prevents selecting more than the allowed maximum number of tagged users. | :white_check_mark: | Web behavior may enforce this by disabling additional tag options after the maximum is reached. |
+| 10 | Create a second post with optional media attached. | The system publishes the post successfully and persists the media reference for the new community post; the attachment should be available from the rendered post or corresponding stored media URL. | :white_check_mark: | If feed rendering is inconsistent, verify persistence through the stored post media URL as the fallback assertion. |
+| 11 | As a non-member authenticated user, open the same community page. | The system does not expose the post creation action to the non-member. | :white_check_mark: | |
 
 ---
 
@@ -692,14 +692,14 @@ This acceptance test validates that the platform helps users discover relevant c
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 12 | Return to the original author’s created post in the community feed. | The system shows edit and delete actions for the author’s own post. |  | |
-| 13 | Click `Edit`, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | Web behavior may enforce this through a disabled `Save Changes` action rather than a submit-time validation message. |
-| 14 | Update the content with a valid edited value and save the post. | The system updates the post successfully, shows a success notification, and renders the updated content in the community feed. |  | |
-| 15 | Re-open the author’s public profile page. | The updated content is reflected there as well for the shared post. |  | |
-| 16 | As a different member, inspect the same post in the community feed. | The system does not show edit or delete controls for the non-owner. |  | |
-| 17 | Switch back to the author, start the delete flow, and cancel the confirmation dialog. | The system closes the dialog and leaves the post unchanged and visible. |  | |
-| 18 | Start the delete flow again and confirm deletion. | The system removes the post, shows a success notification, and removes it from the community feed. |  | |
-| 19 | Revisit both the community feed and the author’s profile page. | The deleted post no longer appears in either location. |  | |
+| 12 | Return to the original author’s created post in the community feed. | The system shows edit and delete actions for the author’s own post. | :white_check_mark: | |
+| 13 | Click `Edit`, clear the content, and attempt to save. | The system blocks the invalid empty-content update. | :white_check_mark: | Web behavior may enforce this through a disabled `Save Changes` action rather than a submit-time validation message. |
+| 14 | Update the content with a valid edited value and save the post. | The system updates the post successfully, shows a success notification, and renders the updated content in the community feed. | :white_check_mark: | |
+| 15 | Re-open the author’s public profile page. | The updated content is reflected there as well for the shared post. | :white_check_mark: | |
+| 16 | As a different member, inspect the same post in the community feed. | The system does not show edit or delete controls for the non-owner. | :white_check_mark: | |
+| 17 | Switch back to the author, start the delete flow, and cancel the confirmation dialog. | The system closes the dialog and leaves the post unchanged and visible. | :white_check_mark: | |
+| 18 | Start the delete flow again and confirm deletion. | The system removes the post, shows a success notification, and removes it from the community feed. | :white_check_mark: | |
+| 19 | Revisit both the community feed and the author’s profile page. | The deleted post no longer appears in either location. | :white_check_mark: | |
 
 ---
 
@@ -739,10 +739,10 @@ This acceptance test validates that community participation is expressive, trace
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As a matched user, open the Connections page and select the active match. | The system opens the journey page for that match. |  | |
-| 2 | Inspect the page header and timeline area. | The system displays a dedicated shared journey view with the relationship context and a visible timeline area. |  | |
-| 3 | Verify the existing auto-generated entries. | Session-related history items are visible in chronological order as system-generated journey events. |  | |
-| 4 | Refresh the page while remaining on the same route. | The journey reloads successfully without losing access, duplicating entries, or breaking the layout. |  | |
+| 1 | As a matched user, open the Connections page and select the active match. | The system opens the journey page for that match. | :white_check_mark: | |
+| 2 | Inspect the page header and timeline area. | The system displays a dedicated shared journey view with the relationship context and a visible timeline area. | :white_check_mark: | |
+| 3 | Verify the existing auto-generated entries. | Session-related history items are visible in chronological order as system-generated journey events. | :white_check_mark: | |
+| 4 | Refresh the page while remaining on the same route. | The journey reloads successfully without losing access, duplicating entries, or breaking the layout. | :white_check_mark: | |
 
 ---
 
@@ -750,16 +750,16 @@ This acceptance test validates that community participation is expressive, trace
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 5 | Click `Add Entry`. | The system opens the add-entry dialog with fields for Type, Content, optional media, and a profile-sharing option. |  | |
-| 6 | Attempt to submit the dialog with empty content. | The system blocks submission and keeps the dialog open. |  | Web behavior may enforce this through a disabled `Add Entry` action rather than a submit-time validation message. |
-| 7 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content and shows the current character count correctly. |  | |
-| 8 | Submit a valid milestone entry with `Also share this on my profile` enabled. | The system adds the entry to the journey, shows a success notification, and renders the new entry in the timeline. |  | |
-| 9 | Open the author’s public profile page. | The shared journey entry appears in the profile posts section as a mentorship-originated post. |  | |
-| 10 | Return to the journey and edit the same manual entry with a valid new content value. | The system updates the entry successfully, shows a success notification, and renders the edited content in the timeline. |  | |
-| 11 | Re-open the edit flow, clear the content, and attempt to save. | The system blocks the invalid empty-content update. |  | Web behavior may enforce this through a disabled `Save Changes` action rather than a submit-time validation message. |
-| 12 | Start the delete flow for the same manual entry and cancel the confirmation dialog. | The system closes the dialog and leaves the entry unchanged and visible. |  | |
-| 13 | Start the delete flow again and confirm deletion. | The system removes the entry from the journey and shows a success notification. |  | |
-| 14 | Revisit the author’s public profile page. | The deleted shared journey entry no longer appears publicly. |  | |
+| 5 | Click `Add Entry`. | The system opens the add-entry dialog with fields for Type, Content, optional media, and a profile-sharing option. | :white_check_mark: | |
+| 6 | Attempt to submit the dialog with empty content. | The system blocks submission and keeps the dialog open. | :white_check_mark: | Web behavior may enforce this through a disabled `Add Entry` action rather than a submit-time validation message. |
+| 7 | Enter content up to the allowed maximum length and inspect the form state. | The system accepts the content and shows the current character count correctly. | :white_check_mark: | |
+| 8 | Submit a valid milestone entry with `Also share this on my profile` enabled. | The system adds the entry to the journey, shows a success notification, and renders the new entry in the timeline. | :white_check_mark: | |
+| 9 | Open the author’s public profile page. | The shared journey entry appears in the profile posts section as a mentorship-originated post. | :white_check_mark: | |
+| 10 | Return to the journey and edit the same manual entry with a valid new content value. | The system updates the entry successfully, shows a success notification, and renders the edited content in the timeline. | :white_check_mark: | |
+| 11 | Re-open the edit flow, clear the content, and attempt to save. | The system blocks the invalid empty-content update. | :white_check_mark: | Web behavior may enforce this through a disabled `Save Changes` action rather than a submit-time validation message. |
+| 12 | Start the delete flow for the same manual entry and cancel the confirmation dialog. | The system closes the dialog and leaves the entry unchanged and visible. | :white_check_mark: | |
+| 13 | Start the delete flow again and confirm deletion. | The system removes the entry from the journey and shows a success notification. | :white_check_mark: | |
+| 14 | Revisit the author’s public profile page. | The deleted shared journey entry no longer appears publicly. | :white_check_mark: | |
 
 ---
 
@@ -767,10 +767,10 @@ This acceptance test validates that community participation is expressive, trace
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 15 | As the other participant of the same match, inspect the manual entry controls for an entry authored by the first user. | The system displays the entry but only the creator has edit and delete controls for that manual milestone. |  | |
-| 16 | As the other participant, inspect an auto-generated system entry. | The system does not expose edit or delete controls for system-generated session history entries. |  | |
-| 17 | As an unrelated authenticated user, attempt to open the same journey route directly. | The system denies access or shows an error state instead of exposing the journey contents. |  | |
-| 18 | As one of the matched users of a different valid match that has no journey items yet, open that journey. | The system shows a clear empty state instead of a broken or blank timeline. |  | The viewer must be a participant of that second match; otherwise the correct web behavior is the authorization error state. |
+| 15 | As the other participant of the same match, inspect the manual entry controls for an entry authored by the first user. | The system displays the entry but only the creator has edit and delete controls for that manual milestone. | :white_check_mark: | |
+| 16 | As the other participant, inspect an auto-generated system entry. | The system does not expose edit or delete controls for system-generated session history entries. | :white_check_mark: | |
+| 17 | As an unrelated authenticated user, attempt to open the same journey route directly. | The system denies access or shows an error state instead of exposing the journey contents. | :white_check_mark: | |
+| 18 | As one of the matched users of a different valid match that has no journey items yet, open that journey. | The system shows a clear empty state instead of a broken or blank timeline. | :white_check_mark: | The viewer must be a participant of that second match; otherwise the correct web behavior is the authorization error state. |
 
 ---
 
@@ -810,13 +810,13 @@ This acceptance test validates that mentorship relationships are preserved as a 
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As the sender, open `/messages` and select the existing conversation. | The system loads the selected conversation thread successfully. |  | |
-| 2 | Attempt to send an empty message with no attachment. | The system prevents submission and does not create a blank message. |  | Web behavior enforces this by disabling the send action when both text and attachment are empty. |
-| 3 | Send a plain text message. | The message appears in the thread and is persisted successfully. |  | |
-| 4 | Send a text message with leading and trailing spaces. | The system sends the intended message content without creating a malformed or blank message. |  | Web behavior trims the submitted message body before persistence. |
-| 5 | Use the attachment action to select a valid file and send it without text. | The system accepts the message and displays the attachment in the thread history. |  | Uploaded filenames may be stored and rendered with a backend-generated suffix rather than the raw local filename. |
-| 6 | Send a message containing both text and an attachment. | The system accepts the combined message and renders both the text and attachment in the same thread item. |  | During optimistic rendering, a transient duplicate text bubble may appear briefly before the persisted combined item settles. The final persisted thread item should contain both text and attachment together. |
-| 7 | Refresh the page while remaining in the thread. | The previously sent message history remains visible after reload. |  | |
+| 1 | As the sender, open `/messages` and select the existing conversation. | The system loads the selected conversation thread successfully. | :white_check_mark: | |
+| 2 | Attempt to send an empty message with no attachment. | The system prevents submission and does not create a blank message. | :white_check_mark: | Web behavior enforces this by disabling the send action when both text and attachment are empty. |
+| 3 | Send a plain text message. | The message appears in the thread and is persisted successfully. | :white_check_mark: | |
+| 4 | Send a text message with leading and trailing spaces. | The system sends the intended message content without creating a malformed or blank message. | :white_check_mark: | Web behavior trims the submitted message body before persistence. |
+| 5 | Use the attachment action to select a valid file and send it without text. | The system accepts the message and displays the attachment in the thread history. | :white_check_mark: | Uploaded filenames may be stored and rendered with a backend-generated suffix rather than the raw local filename. |
+| 6 | Send a message containing both text and an attachment. | The system accepts the combined message and renders both the text and attachment in the same thread item. | :white_check_mark: | During optimistic rendering, a transient duplicate text bubble may appear briefly before the persisted combined item settles. The final persisted thread item should contain both text and attachment together. |
+| 7 | Refresh the page while remaining in the thread. | The previously sent message history remains visible after reload. | :white_check_mark: | |
 
 ---
 
@@ -824,11 +824,11 @@ This acceptance test validates that mentorship relationships are preserved as a 
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 8 | As the receiver, inspect the conversation list before opening the thread. | The conversation list shows unread state for the newly received messages. |  | |
-| 9 | Open the notifications entry for the new message and follow it into the conversation. | The system navigates the receiver to the correct conversation thread. |  | On web, the practical handoff path is the dashboard notification card with the `View conversation →` link, rather than a separate notification panel. |
-| 10 | Inspect the conversation after opening it from the notification. | The thread displays the newly received text and attachment messages correctly. |  | |
-| 11 | Re-check the conversation list and notifications after reading the thread. | The unread conversation state updates accordingly after the conversation is opened and read. |  | Web behavior reliably clears the conversation unread badge/count. Message notification items themselves may not always transition to read for messages that arrive while the thread is already open. |
-| 12 | Send multiple messages quickly from the sender. | The receiver sees the new messages appear in the correct order without breaking the thread state. |  | Feed/API ordering may be newest-first or oldest-first, but relative message order should remain consistent. |
+| 8 | As the receiver, inspect the conversation list before opening the thread. | The conversation list shows unread state for the newly received messages. | :white_check_mark: | |
+| 9 | Open the notifications entry for the new message and follow it into the conversation. | The system navigates the receiver to the correct conversation thread. | :white_check_mark: | On web, the practical handoff path is the dashboard notification card with the `View conversation →` link, rather than a separate notification panel. |
+| 10 | Inspect the conversation after opening it from the notification. | The thread displays the newly received text and attachment messages correctly. | :white_check_mark: | |
+| 11 | Re-check the conversation list and notifications after reading the thread. | The unread conversation state updates accordingly after the conversation is opened and read. | :white_check_mark: | Web behavior reliably clears the conversation unread badge/count. Message notification items themselves may not always transition to read for messages that arrive while the thread is already open. |
+| 12 | Send multiple messages quickly from the sender. | The receiver sees the new messages appear in the correct order without breaking the thread state. | :white_check_mark: | Feed/API ordering may be newest-first or oldest-first, but relative message order should remain consistent. |
 
 ---
 
@@ -836,11 +836,11 @@ This acceptance test validates that mentorship relationships are preserved as a 
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 13 | As an unrelated authenticated user, attempt to open the same conversation route directly. | The system does not expose the private thread contents to the unrelated user. |  | |
-| 14 | As the receiver, start the report flow on one of the sender’s messages and submit a valid report. | The system accepts the report successfully and shows a clear success notification. |  | |
-| 15 | Attempt to report the same user again from the same conversation. | The system rejects the duplicate report attempt and shows a clear error message. |  | Duplicate reporting is enforced at the reported-user level, so a second report against another message from the same user is still rejected. |
-| 16 | Attempt to report the receiver’s own message. | The normal message-report flow does not allow self-reporting. |  | On web, this is enforced by not rendering the `Report Message` action on the current user’s own messages. |
-| 17 | Refresh the conversation after the report submission. | The conversation remains accessible to the participants and the message history remains intact. |  | |
+| 13 | As an unrelated authenticated user, attempt to open the same conversation route directly. | The system does not expose the private thread contents to the unrelated user. | :white_check_mark: | |
+| 14 | As the receiver, start the report flow on one of the sender’s messages and submit a valid report. | The system accepts the report successfully and shows a clear success notification. | :white_check_mark: | |
+| 15 | Attempt to report the same user again from the same conversation. | The system rejects the duplicate report attempt and shows a clear error message. | :white_check_mark: | Duplicate reporting is enforced at the reported-user level, so a second report against another message from the same user is still rejected. |
+| 16 | Attempt to report the receiver’s own message. | The normal message-report flow does not allow self-reporting. | :white_check_mark: | On web, this is enforced by not rendering the `Report Message` action on the current user’s own messages. |
+| 17 | Refresh the conversation after the report submission. | The conversation remains accessible to the participants and the message history remains intact. | :white_check_mark: | |
 
 ---
 
@@ -881,12 +881,12 @@ This acceptance test validates that the messaging experience supports real mento
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 1 | As the host, open the target community page and start the workshop creation flow. | The system opens a workshop creation form or editor with fields for title, description, schedule, and maximum participants. |  | |
-| 2 | Attempt to submit the workshop with required fields left empty. | The system blocks submission and keeps the editor open. |  | On web, this is primarily enforced through native required-field behavior rather than a custom inline validation message. |
-| 3 | Enter a valid title but set the end time earlier than or equal to the start time, then submit. | The system rejects the invalid time range with a clear validation message. |  | |
-| 4 | Enter a non-positive or otherwise invalid capacity value and submit. | The system rejects the invalid capacity or otherwise prevents invalid submission. |  | On web, this may be enforced by the numeric input constraint before a custom validation message appears. |
-| 5 | Enter valid workshop details including title, description, scheduled date and time, end time, and capacity, then submit. | The system creates the workshop successfully and shows a success notification. |  | |
-| 6 | Return to the community page or workshop list. | The newly created workshop is visible with its title, schedule, host, participant count, and active status. |  | Workshop APIs use the community `id`, while the page route itself still uses the community `slug`. |
+| 1 | As the host, open the target community page and start the workshop creation flow. | The system opens a workshop creation form or editor with fields for title, description, schedule, and maximum participants. | :white_check_mark: | |
+| 2 | Attempt to submit the workshop with required fields left empty. | The system blocks submission and keeps the editor open. | :white_check_mark: | On web, this is primarily enforced through native required-field behavior rather than a custom inline validation message. |
+| 3 | Enter a valid title but set the end time earlier than or equal to the start time, then submit. | The system rejects the invalid time range with a clear validation message. | :white_check_mark: | |
+| 4 | Enter a non-positive or otherwise invalid capacity value and submit. | The system rejects the invalid capacity or otherwise prevents invalid submission. | :white_check_mark: | On web, this may be enforced by the numeric input constraint before a custom validation message appears. |
+| 5 | Enter valid workshop details including title, description, scheduled date and time, end time, and capacity, then submit. | The system creates the workshop successfully and shows a success notification. | :white_check_mark: | |
+| 6 | Return to the community page or workshop list. | The newly created workshop is visible with its title, schedule, host, participant count, and active status. | :white_check_mark: | Workshop APIs use the community `id`, while the page route itself still uses the community `slug`. |
 
 ---
 
@@ -894,13 +894,13 @@ This acceptance test validates that the messaging experience supports real mento
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 7 | As a community member, open the workshop detail page. | The system displays the workshop details and a join action if the user is eligible. |  | |
-| 8 | Click `Join`. | The system enrolls the member, updates the participant count, and shows a success notification. |  | |
-| 9 | Refresh the page after joining. | The joined state persists after reload and the participant count remains accurate. |  | |
-| 10 | As the same member, use the leave action. | The system removes the member, updates the participant count, and shows a success notification. |  | |
-| 11 | Fill the workshop to maximum capacity using eligible members. | The system shows the workshop as full once the participant threshold is reached. |  | |
-| 12 | As another eligible member, attempt to join the full workshop. | The system rejects the join attempt and prevents over-capacity enrollment. |  | On web, the practical behavior is that `Join Workshop` disappears once the workshop is full, so the invalid action is prevented in the UI before it can be triggered directly. |
-| 13 | As the host, inspect the workshop after it becomes full. | The workshop detail view accurately reflects the participant count and full-state status. |  | |
+| 7 | As a community member, open the workshop detail page. | The system displays the workshop details and a join action if the user is eligible. | :white_check_mark: | |
+| 8 | Click `Join`. | The system enrolls the member, updates the participant count, and shows a success notification. | :white_check_mark: | |
+| 9 | Refresh the page after joining. | The joined state persists after reload and the participant count remains accurate. | :white_check_mark: | |
+| 10 | As the same member, use the leave action. | The system removes the member, updates the participant count, and shows a success notification. | :white_check_mark: | |
+| 11 | Fill the workshop to maximum capacity using eligible members. | The system shows the workshop as full once the participant threshold is reached. | :white_check_mark: | |
+| 12 | As another eligible member, attempt to join the full workshop. | The system rejects the join attempt and prevents over-capacity enrollment. | :white_check_mark: | On web, the practical behavior is that `Join Workshop` disappears once the workshop is full, so the invalid action is prevented in the UI before it can be triggered directly. |
+| 13 | As the host, inspect the workshop after it becomes full. | The workshop detail view accurately reflects the participant count and full-state status. | :white_check_mark: | |
 
 ---
 
@@ -908,13 +908,13 @@ This acceptance test validates that the messaging experience supports real mento
 
 | # | Instruction | Expectation | Result | Note |
 |---|---|---|:---:|---|
-| 14 | As the host, inspect the workshop detail page. | The system shows host-only management actions such as edit and cancel. |  | |
-| 15 | Edit the workshop title or schedule and save the changes. | The system updates the workshop successfully, shows a success notification, and reflects the updated details in the workshop view. |  | After saving on web, the edit form closes but the underlying workshop detail modal remains open. |
-| 16 | Attempt to save an invalid edited state such as an empty title or invalid time range. | The system blocks the invalid update and keeps the existing workshop data unchanged. |  | Empty-title edits on web are mainly blocked by native required-field behavior rather than always surfacing a custom inline validation message. |
-| 17 | Start the workshop cancellation flow and cancel the confirmation dialog. | The system closes the dialog and leaves the workshop active and unchanged. |  | |
-| 18 | Start the cancellation flow again and confirm the cancellation. | The system marks the workshop as canceled, shows a success notification, and updates its visible status accordingly. |  | |
-| 19 | As a participant, re-open the canceled workshop. | The system shows the canceled status and does not allow new participation actions that conflict with cancellation. |  | |
-| 20 | As a non-host community member, inspect the workshop detail page in a separate run before cancellation. | The system does not expose host-only edit or cancel controls to non-host users. |  | |
+| 14 | As the host, inspect the workshop detail page. | The system shows host-only management actions such as edit and cancel. | :white_check_mark: | |
+| 15 | Edit the workshop title or schedule and save the changes. | The system updates the workshop successfully, shows a success notification, and reflects the updated details in the workshop view. | :white_check_mark: | After saving on web, the edit form closes but the underlying workshop detail modal remains open. |
+| 16 | Attempt to save an invalid edited state such as an empty title or invalid time range. | The system blocks the invalid update and keeps the existing workshop data unchanged. | :white_check_mark: | Empty-title edits on web are mainly blocked by native required-field behavior rather than always surfacing a custom inline validation message. |
+| 17 | Start the workshop cancellation flow and cancel the confirmation dialog. | The system closes the dialog and leaves the workshop active and unchanged. | :white_check_mark: | |
+| 18 | Start the cancellation flow again and confirm the cancellation. | The system marks the workshop as canceled, shows a success notification, and updates its visible status accordingly. | :white_check_mark: | |
+| 19 | As a participant, re-open the canceled workshop. | The system shows the canceled status and does not allow new participation actions that conflict with cancellation. | :white_check_mark: | |
+| 20 | As a non-host community member, inspect the workshop detail page in a separate run before cancellation. | The system does not expose host-only edit or cancel controls to non-host users. | :white_check_mark: | |
 
 ---
 
@@ -932,5 +932,3 @@ This acceptance test validates that the messaging experience supports real mento
 ### Summary of User Value Delivered
 
 This acceptance test validates that the platform can support structured group learning inside communities while preserving clear host controls and reliable participation limits.
-
----

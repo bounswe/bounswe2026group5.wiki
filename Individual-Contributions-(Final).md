@@ -221,25 +221,32 @@ Since MVP, added the **pending/booked state display for requested slots** on the
 - [PR #411](https://github.com/bounswe/bounswe2026group5/pull/411) — Register back-button fix.
 - [PR #407](https://github.com/bounswe/bounswe2026group5/pull/407) — Display pending/booked state for requested slots.
 
-### 5. Conflict Resolution
+5. Conflict Resolution
+During this milestone, the main coordination challenges I encountered were merge conflicts on the web codebase as multiple PRs touched the same query and toast-handling files in parallel. To resolve these without losing work:
+- I rebased my feature branches onto the latest `dev` before opening pull requests instead of merging `dev` in, which kept the history linear and made review easier for the team.
+- For PR #415 (friendly error messages), my branch fell behind after the dashboard slot-state changes landed; rather than producing a messy merge commit, I created a fresh branch from the up-to-date `dev`, re-applied my changes cleanly, and force-pushed with `--force-with-lease` so the CI re-ran on a clean baseline.
+- When CI failures appeared on PR #411 due to a backend test referencing a missing import, I traced the failure, confirmed it was unrelated to my frontend-only changes, and flagged it to the backend members instead of trying to patch it myself — avoiding scope creep on the PR.
+- For requirement-level disagreements (Issue #353, #355), I cross-checked the wiki against Customer Meeting 2 notes before pushing changes and aligned with teammates on the wording in chat before editing the source-of-truth pages.
 
-_To be completed by Turgut._
+6. AI Transparency & Documentation
+Approach: AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+Prompt Logs: No structured prompt log was maintained.
+Claude Code (Anthropic): Used for React component boilerplate and debugging form/validation behavior.
 
-### 6. AI Transparency & Documentation
+7. Individual Testing Efforts
+Beyond shipping features, I contributed actively to the web frontend's test coverage:
+- Authored the unit test suite for the new error-mapping utility at `web/src/lib/__tests__/apiError.test.ts`, covering 8 scenarios including known-detail mapping, unknown passthroughs, field-level validation errors, non-JSON responses, login failure mapping, permission errors, duplicate-email mapping, and the mentee-only request error.
+- Updated query-layer test suites to reflect the new friendly error contract: `AuthQueries.test.ts`, `MentorshipQueries.test.ts`, and `DiscoverQueries.test.ts` — adjusting failure-path assertions to expect the centralized message instead of hard-coded backend strings.
+- Updated `dashboard.test.tsx` so the `respondToRequest` error path asserts a single-argument `toast.error(message)` call, matching the simplified toast contract introduced in PR #415.
+- Confirmed locally that the full web test suite (128 tests) passed on the rebased branch before pushing, ensuring no regressions were introduced by the error-handling refactor.
+- For PR #407 (pending/booked slot state), I exercised the feature manually in the browser against the dockerized backend, including the past-slot disabled state and the duplicate-request guard, before requesting review.
 
-- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompt Logs:** No structured prompt log was maintained.
-- **Claude Code (Anthropic):** Used for React component boilerplate and debugging form/validation behavior.
+8. Additional Information
+- Acted as a secondary reviewer on teammates' frontend pull requests during the milestone, focusing on UX consistency (toast wording, button states, loading indicators) and on catching cases where backend error strings were leaking into the UI.
+- Maintained a strict "frontend-only" scope on this milestone per team agreement, deferring any backend fixes I discovered (e.g., a pre-existing import issue surfaced by CI) to the responsible team members rather than expanding the PR scope.
+- Contributed to the Lab 9 acceptance testing deliverable by drafting acceptance tests for the Availability & Booking, Mentorship Requests & Matching, and Messaging epics in the required tabular format, mapping each step back to specific SRS requirement IDs.
+- Helped keep the wiki aligned with Customer Meeting 2 decisions (Issues #353 and #355) so that requirements and milestone roadmap reflected the latest customer expectations going into the final milestone.
 
-### 7. Individual Testing Efforts
-
-_To be completed by Turgut._
-
-### 8. Additional Information
-
-_To be completed by Turgut._
-
----
 
 ## İnan Kazancı (Frontend)
 

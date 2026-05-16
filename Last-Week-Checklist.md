@@ -48,7 +48,7 @@ To streamline the final release, we have made the following executive decisions 
 - [x] **Playwright E2E Tests (Pending 3):** Claim ownership of remaining Wiki test issues by 9 PM.
 - [x] **Playwright E2E Tests (New):** Design and implement tests for Community, Journey, and remaining features.
 - [x] **Accessibility Reports:** Run Axe DevTools or WAVE Evaluation Tool on all pages and document the reports.
-- [ ] **Utilized Standards:** Review the 5-6 standards identified in the lab and map them to our final implementation for the report.
+- [x] **Utilized Standards:** Review the 5-6 standards identified in the lab and map them to our final implementation for the report.
 
 ---
 

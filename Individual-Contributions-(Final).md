@@ -245,7 +245,7 @@ _To be completed by Turgut._
 
 ### 1. Responsibilities
 
-- Web frontend developer responsible for connecting React pages to the backend APIs — community, posting/timeline, messaging, notifications, feedback, and file upload.
+- Main Web frontend developer responsible for connecting React pages to the backend APIs. community, posting/timeline, messaging, notifications, feedback, and file upload. Also, any stylish decision in web given by me.
 
 ### 2. Main Contributions
 
@@ -256,7 +256,7 @@ Since MVP, delivered the **web community interface** and **community posting**, 
 - **Code-Related:**
   - [Issue #479](https://github.com/bounswe/bounswe2026group5/issues/479): Web — add Community interface.
   - [Issue #381](https://github.com/bounswe/bounswe2026group5/issues/381): Web messaging interface and its backend connection.
-  - [Issue #516](https://github.com/bounswe/bounswe2026group5/issues/516): Global form validations & password rules.
+  - [Issue #516](https://github.com/bounswe/bounswe2026group5/issues/382): Web, Notification System for mentee and mentor
 - **Non-Code-Related:**
   - [Issue #356](https://github.com/bounswe/bounswe2026group5/issues/356): Document Platform Standards & Accessibility Guidelines.
   - [Issue #354](https://github.com/bounswe/bounswe2026group5/issues/354): Create the Use of Standards wiki page.
@@ -279,21 +279,48 @@ Since MVP, delivered the **web community interface** and **community posting**, 
 
 ### 5. Conflict Resolution
 
-_To be completed by İnan._
-
+After milestone, most of the web frontend (I think roughly 80%) code is implemented by me. So, I did not face much conflicts, simply because I was the only one changing those files. There were some conflictings regarding routing from time to time, but they are trivial to solve since they occur due to new pages in repo, and you should just accept the existence of new pages. Conflict resolution is not a problem because your code cannot conflict with your own code history :D
 ### 6. AI Transparency & Documentation
 
 - **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompt Logs:** No structured prompt log was maintained.
-- **Claude Code (Anthropic):** Used for React component / React Query boilerplate, UI debugging, and wiring frontend pages to backend endpoints.
+- **Prompt Logs:** I could not retrieve every prompt of mine. But all prompts, related to final milestone (I want to indicate our final milestone, as you know we have 2nd milestone of our own, those are not incldued here) can be found [here](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-%C4%B0nan-Kazanc%C4%B1)
+- **Claude Code (Anthropic):** Until milestone, I barely used any AI, other than asking how to implement a certain feature, or just branstorming about components. But after milestone, we became best buddies with Claude Code
 
-### 7. Individual Testing Efforts
+  ### 7. Individual Testing Efforts
 
-_To be completed by İnan._
+  Throughout the development process, unit tests were typically updated and
+  committed alongside their corresponding features to ensure immediate
+  validation. The dedicated test commits listed below represent both initial
+  coverage efforts and continuous upkeep to keep tests aligned with evolving
+  features.
 
-### 8. Additional Information
 
-_To be completed by İnan._
+  1. **Test Suite Refactor — Removing Mock Data, [PR 
+  [#274](https://github.com/bounswe/bounswe2026group5/pull/274), 
+  [#283](https://github.com/bounswe/bounswe2026group5/pull/283), 
+  [#284](https://github.com/bounswe/bounswe2026group5/pull/284)]**: Refactored
+  all existing tests to remove hardcoded mock data and replace them with
+  realistic API response shapes, making tests meaningful rather than
+  always-passing stubs. Rewrote `schedule`, `dashboard`, `AuthorizedHeader`, and
+   `connections` tests. Updated `connections` test after page integration.
+
+  2. **Feature-Driven Test Updates, [PR 
+  [#388](https://github.com/bounswe/bounswe2026group5/pull/388), 
+  [#402](https://github.com/bounswe/bounswe2026group5/pull/402), 
+  [#414](https://github.com/bounswe/bounswe2026group5/pull/414), 
+  [#419](https://github.com/bounswe/bounswe2026group5/pull/419),
+  [#481](https://github.com/bounswe/bounswe2026group5/pull/481),
+  [#507](https://github.com/bounswe/bounswe2026group5/pull/507),
+  [#550](https://github.com/bounswe/bounswe2026group5/pull/550),
+  [#555](https://github.com/bounswe/bounswe2026group5/pull/555)]**: Kept the
+  test suite continuously in sync with feature work — updated `discover` tests
+  for infinite scroll behavior; `messages` tests for the `conversationId` search
+   param introduced with messaging; `AvailabilityCalendar` and `ProfilePageView`
+   tests for new backend data types; and minor fixes across `discover`,
+  `connections`, and `messages` tests after community, timeline, file-upload,
+  and guest-view routing changes.
+
+
 
 ---
 

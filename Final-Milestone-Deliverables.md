@@ -69,7 +69,7 @@ Project maturity at final release:
 | Finalized Project Documentation: Final Design | Completed |
 | Project Review | Completed |
 | Progress Based On Teamwork | Completed |
-| Individual Contributions | |
+| Individual Contributions | Completed |
 | Final Release | Completed |
 
 ### 3.3 Final Release Notes.

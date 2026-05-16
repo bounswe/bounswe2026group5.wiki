@@ -1,10 +1,6 @@
 This page documents my AI tool usage and the prompt records that were preserved during the project. Prompt logging was not fully systematic from the beginning of the term; therefore, the log below contains the records that were available and retained from my development process.
 
-The following entries summarize the preserved prompt records grouped by tool. Antigravity part has 490 prompts and VS Code part has 14 prompts. All prompts are raw (not modified in any way maybe except that VS Code parts because of collection process). So, below are 11842 lines.
-
-This page documents the AI tool usage and prompt records preserved during the project.
-
-This page documents the AI tool usage and prompt records preserved during the project.
+The following entries are the preserved prompt records grouped by tool. Antigravity part has 484 prompts and VS Code part has 14 prompts. Originally, there were 11842 lines but GitHub wiki pages does not render after some lines (I think it is 10000), so I removed bloated prompts that contains traceback text (test debugging prompts). Now, the below is 9791 lines long.
 
 ## Antigravity (Gemini 3 Flash, Gemini 3.1 Pro, Claude Opus 4.6)
 

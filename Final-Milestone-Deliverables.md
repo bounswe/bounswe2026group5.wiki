@@ -1473,7 +1473,7 @@ For portability, all interactive reports have been provided as ZIP files in the 
 
 ## 6. Final Software Release & Setup
 - Release Tag: `final-milestone`
-- Live Deployment: neighborship.app
+- Live Deployment: [neighborship.app](https://neighborship.app)
 - README Instructions: [README.md](https://github.com/bounswe/bounswe2026group5/blob/main/README.md)
 - Docker Setup: [docker-compose.yml](https://github.com/bounswe/bounswe2026group5/blob/main/docker-compose.yml)
 - Mobile APK: [Neighborship.apk](https://github.com/bounswe/bounswe2026group5/releases/download/final-milestone/Neighborship.apk)

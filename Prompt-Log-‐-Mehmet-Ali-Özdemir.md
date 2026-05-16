@@ -4,53 +4,15 @@ The following entries summarize the preserved prompt records grouped by tool. An
 
 This page documents the AI tool usage and prompt records preserved during the project.
 
+This page documents the AI tool usage and prompt records preserved during the project.
+
 ## Antigravity (Gemini 3 Flash, Gemini 3.1 Pro, Claude Opus 4.6)
 
 ### 1
 
-Found 257 test(s).
-Creating test database for alias 'default'...
-System check identified no issues (0 silenced).
-.......................................E......................................................................................................................................................F..................................................................
-======================================================================
-ERROR: test_cancel_succeeds_when_notification_create_fails (mentorship.tests.CancelSessionAPIViewTests.test_cancel_succeeds_when_notification_create_fails)
 Cancellation should not fail if notification persistence raises an error.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1393, in patched
-    with self.decoration_helper(patched,
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
-    return next(self.gen)
-           ^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1375, in decoration_helper
-    arg = exit_stack.enter_context(patching)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/contextlib.py", line 526, in enter_context
-    result = _enter(cm)
-             ^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1451, in __enter__
-    self.target = self.getter()
-                  ^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/pkgutil.py", line 528, in resolve_name
-    result = getattr(result, p)
-             ^^^^^^^^^^^^^^^^^^
-AttributeError: module 'mentorship.views' has no attribute 'Notification'
 
-======================================================================
-FAIL: test_book_slot_rejects_already_booked (profiles.tests.AvailabilitySlotBookingAPIViewTests.test_book_slot_rejects_already_booked)
 Booking fails when slot is already booked.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 801, in test_book_slot_rejects_already_booked
-    self.assertEqual(response.status_code, 400)
-AssertionError: 200 != 400
-
-----------------------------------------------------------------------
-Ran 257 tests in 100.220s
-
-FAILED (failures=1, errors=1)
-Destroying test database for alias 'default'...
 
 can you fix these two tests ?
 
@@ -94,19 +56,7 @@ add it to package.json
 
 ### 8
 
-.....................................................................................................E.........................................................................................................................
-======================================================================
-ERROR: test_create_my_slot_overlap_returns_400 (profiles.tests.AvailabilitySlotAPIViewTests.test_create_my_slot_overlap_returns_400)
 Create endpoint maps overlap database errors to 400 response.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 742, in test_create_my_slot_overlap_returns_400
-    self.assertIn("overlaps", response.json()["detail"])
-                              ~~~~~~~~~~~~~~~^^^^^^^^^^
-KeyError: 'detail'
-
-----------------------------------------------------------------------
-Ran 379 tests in 152.729s
 
 can you solve this backend error ?
 
@@ -147,7 +97,6 @@ Backend logic to generate secure, time-limited reset tokens, store them (or thei
 ## Notes
 
 Ensure you use a secure random string generator for the tokens and do not log the tokens in plain text in the server console.
-
 
 Closes #226.
 
@@ -247,11 +196,7 @@ Unverified users can **log in, refresh tokens, view profiles, and browse discove
 - [x] Existing mentorship fixtures updated to `is_email_verified=True` so valid-flow tests continue to pass
 - [ ] Reviewer to smoke-test end-to-end via `/api/docs/`: register → check console email backend output → hit `/verify-email/?token=...` → mentorship request succeeds
 
-
-
 @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/migrations/0011_email_verification.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/migrations/0012_grandfather_existing_users_verified.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/models.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/permissions.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/serializers.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/urls.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/views.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/core/settings.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/mentorship/views.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/accounts/tests.py] 
-
-
 
 can you do the same thing for the email verification flow ?
 
@@ -329,7 +274,6 @@ Question: Do we want to introduce "isolated communities" (like specific universi
 1. Communities and Isolation (Campuses/Neighborhoods)
 Decision: The platform should focus on community building rather than strict isolation. While location-based filtering (e.g., within 10–15km) will be implemented, making communities entirely closed was discouraged.
 Implementation: Groups should function more as a way to facilitate real-world encounters and events, such as community-wide workshops or "virtual communities" to bridge gaps.
-
 
 can you verify that this implementation meets the requirements ?
 
@@ -411,7 +355,6 @@ This PR is **stacked on top of #436** (Community Tags API). The base branch is `
 - [ ] Manual smoke test: hit the endpoint with no params, with `limit=3`, and with `window=7d`.
 
 Closes #433
-
 
 does this pr covers the issue?
 @[/home/cydonia01/Desktop/bounswe2026group5/backend/profiles/views.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/profiles/urls.py] @[/home/cydonia01/Desktop/bounswe2026group5/backend/profiles/tests.py]
@@ -571,7 +514,6 @@ This issue covers the full first wave of tag-related in-app notifications, deliv
 - The existing notification model, type enum, and signal patterns live in [backend/notifications/](backend/notifications/) and should be the basis for all wiring here.
 - Email and push delivery are intentionally out of scope; if product later wants them, the events defined here can be consumed by additional delivery channels without changing the core dispatch.
 
-
 ## Summary
 
 Implements #435. Wires Community Tags into the existing in-app notification pipeline so creators see growth on their tags, members are kept informed when the group's description shifts or the tag disappears, and users with matching skills get a discovery nudge when a relevant new tag appears.
@@ -621,7 +563,6 @@ Self-action suppression is handled via a transient `_actor_profile_id` attribute
 - [ ] Manual smoke test: create a tag, have another user join, confirm the creator sees a `TAG_NEW_MEMBER` notification; PATCH the description as the creator and confirm members but not the creator are notified; delete the tag as admin and confirm members are notified.
 
 Closes #435
-
 
 can you do the same for this and give me a fully covering swagger ui test plan with at least 3 members and one tag owner.
 
@@ -698,7 +639,6 @@ This PR fixes the stale mentee count bug by refreshing the mentee count on match
 
 (Any additional information or considerations.)
 
-
 Nice fix — recomputing from `Match` aggregates instead of incrementing keeps this race-safe and idempotent, and the test coverage on create/deactivate/idempotency plus `/me` vs public consistency is solid.
 
 A few things before merging:
@@ -710,7 +650,6 @@ A few things before merging:
 3. **Transaction boundary (minor).** The refresh runs after `get_or_create` / `update(is_active=False)` rather than inside the same atomic block. If the refresh fails post-commit, the count goes stale again. Low likelihood, but wrapping each path in `transaction.atomic()` would make it tight.
 
 (1) feels blocking, (2) is a quick verification, (3) is optional.
-
 
 Does this pr meets the issue? How can I test it in the UI
 
@@ -848,7 +787,6 @@ Event types and payloads:
  - session_completed — emitted when a session transitions to COMPLETED; payload: session_id, scheduled_start_at_utc, scheduled_end_at_utc.
  - mentorship_ended — emitted when the match is deactivated; payload: match_id, notification_id.
 
-
 ## Type of Change
 
 - [ ] Bug fix
@@ -867,7 +805,6 @@ Event types and payloads:
 ## Notes
 
 (Any additional information or considerations.)
-
 
 can you verify that the issue is met.
 
@@ -947,7 +884,6 @@ The backend now supports email verification, and mobile receives `is_email_verif
 
 Depends on backend email verification work from #228 and the token infrastructure from the forgot/reset password flow. Existing users are grandfathered as verified, so this should mainly affect newly registered users.
 
-
 ## Related Issue
 
 - Closes #364
@@ -961,7 +897,6 @@ It adds a dedicated Community tab so users can browse available groups, inspect 
 The PR also updates profile and discovery behavior so community membership and visibility are reflected more consistently across the app. Users can move from communities to relevant people more naturally, while the discovery filters now better support focused mentor search by selected community.
 
 In addition, this PR includes supporting UX improvements for community-related notification routing, email-verification prompts and verification-link handling, mentorship request feedback for unverified users, and targeted polish for the discovery filter flow.
-
 
 ## Type of Change
 
@@ -978,7 +913,6 @@ In addition, this PR includes supporting UX improvements for community-related n
 - [x] I have written or updated tests where applicable
 - [x] I have performed a self-review of my code
 
-
 does this pr closes these issue? How can I test it ?
 
 ---
@@ -986,7 +920,6 @@ does this pr closes these issue? How can I test it ?
 ### 29
 
 CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0013_backfill_total_mentee_count_from_matches, 0014_seed_starter_community_tags in profiles).
-
 
 currently, there is a migration conflicy in dev branch, so backend tests in CI is not passing. Can you first create an issue about this and fix it and write a pr according to the these templates?@[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/bug_report.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md]
 
@@ -1011,19 +944,6 @@ can you write an issue about configuring an smtp server ?@[/home/cydonia01/Deskt
 ---
 
 ### 33
-
-======================================================================
-FAIL: test_new_user_starts_unverified (accounts.tests.RegistrationIssuesVerificationTokenTests.test_new_user_starts_unverified)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/accounts/tests.py", line 1223, in test_new_user_starts_unverified
-    self.assertFalse(response.data["user"]["is_email_verified"])
-AssertionError: True is not false
-
-----------------------------------------------------------------------
-Ran 494 tests in 193.709s
-
-FAILED (failures=1)
 
 currently, this test fails  as expected. can you fix it?
 
@@ -1055,7 +975,6 @@ Scope is user authentication api and database tables
 - [ ] Tested and verified
 - [ ] Reviewed by a team member
 
-
 can you rewrite this issue properly ?
 
 ---
@@ -1082,7 +1001,6 @@ Got it — all four decisions are clear. Let me update the plan and start implem
 
 ### 38
 
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/app/manage.py", line 23, in <module>
 mentorship_backend   |     main()
 mentorship_backend   |   File "/app/manage.py", line 19, in main
@@ -1157,14 +1075,12 @@ it gives error
 
 ### 39
 
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/auth/transport/requests.py", line 27, in <module>
 mentorship_backend   |     import requests
 mentorship_backend   | ModuleNotFoundError: No module named 'requests'
 mentorship_backend   | 
 mentorship_backend   | The above exception was the direct cause of the following exception:
 mentorship_backend   | 
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/app/manage.py", line 23, in <module>
 mentorship_backend   |     main()
 mentorship_backend   |   File "/app/manage.py", line 19, in main
@@ -1470,7 +1386,6 @@ To improve user onboarding and conversion by providing a "one-click" authenticat
 - Consider using `dj-rest-auth` or `social-auth-app-django` if we want to support many more providers in the future, though a custom light implementation might be cleaner for just two providers.
 - Ensure the `username` generation logic handles potential collisions during OAuth signup.
 
-
 currently, we have these issues. Can you also create a web issue for oauth integration ?. Then write a pr @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] about what we have done so far for these 3 issues. You can utilize last 4 commits.
 
 ---
@@ -1546,7 +1461,6 @@ Related:
 - #442: Journey Milestones Model and CRUD API
 - #445: Mentorship journey PR
 - Wiki requirement `1.1.14`: Time Tunnel / Situation Tracking
-
 
 issue above. comment below:
 The team has discussed this issue and the decision is to use the same structure for timeline events (journey logs and milestones) and posts with different fields filled.
@@ -1763,7 +1677,6 @@ MCTE event types (no structured payload; narrative is carried in content):
    - social — a social interaction or informal meeting between participants.
    - progress — an incremental update on an ongoing goal or skill.
 
-
 ## Type of Change
 
 - [ ] Bug fix
@@ -1782,7 +1695,6 @@ MCTE event types (no structured payload; narrative is carried in content):
 ## Notes
 
 Depends on #459.
-
 
 ## Primary Objective
 
@@ -1804,7 +1716,6 @@ This is the second of two Time Tunnel backend issues. It adds the persistence an
 - Standard validation.
 - Show on profile flag.
 - `media_url` field to allow for image/video sharing
-
 
 **Out:**
 - Notifications when a milestone is logged or edited (separate issue).
@@ -1928,7 +1839,6 @@ We need a way to share posts directly to the profile to allow for users to show 
 - Update API docs.
 - Create unit tests.
 
-
 ## Feature Details
 
 **Requirements:**
@@ -1977,7 +1887,6 @@ Frontend chat component upgrades and backend endpoint adjustments to handle mult
 ## Notes
 Consider using a cloud storage bucket (like AWS S3 or Firebase Storage) for handling the actual file persistence to avoid overloading the application server.
 
-
 I want you to analyze the  @[/home/cydonia01/Desktop/bounswe2026group5/backend] folder and implement the features profile picture uploading, the features in the issue, post uploading support if it is not exist and so on. Everything related to uploading an image or a file across all features.
 
 ---
@@ -2022,7 +1931,6 @@ my credential file is in /backend/credentials folder and /backend is mounted to 
 
 mentorship_backend   | [03/May/2026 04:22:16] "POST /api/profiles/me/uploads/ HTTP/1.1" 500 226254
 mentorship_backend   | Internal Server Error: /api/profiles/me/uploads/
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2835, in _prep_and_do_upload
 mentorship_backend   |     created_json = self._do_upload(
 mentorship_backend   |                    ^^^^^^^^^^^^^^^^
@@ -2059,7 +1967,6 @@ mentorship_backend   | google.cloud.storage.exceptions.InvalidResponse: ('Reques
 mentorship_backend   | 
 mentorship_backend   | During handling of the above exception, another exception occurred:
 mentorship_backend   | 
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
 mentorship_backend   |     response = get_response(request)
 mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^
@@ -2273,7 +2180,6 @@ mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView >
 mentorship_backend   | Warning: encountered multiple names for the same choice set (AppUsageModeEnum). This may be unwanted even though the generated schema is technically correct. Add an entry to ENUM_NAME_OVERRIDES to fix the naming.
 mentorship_backend   | Warning: operationId "messages_conversations_list" has collisions [('/api/messages/conversations/', 'get'), ('/api/messages/conversations/{conversation_id}/', 'get')]. resolving with numeral suffixes.
 
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
 mentorship_backend   |     response = get_response(request)
 mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^
@@ -2374,13 +2280,11 @@ Implement a location-based filtering system that allows users to discover mentor
 
 *The interactive map interface shall display mentors within the selected radius on a visual map component.
 
-
 ## Acceptance Criteria
 
 - [ ] Code implemented
 - [ ] Unit tests passed
 - [ ] Reviewed by team
-
 
 Currently, we have this issue for location based filtering. This issue written long before. So, it does not reflect the current status of the repository. Also, interactive map integration feature is abandoned. I want you to analyze the repo and rewrite this issue. Then, implement the feature. The main idea is location based filtering.@[/home/cydonia01/Desktop/bounswe2026group5/requirements.md] you can also utilize requirements file. Implement location related everything. Some of the infrastructure (like postGIS has already been implemented).
 
@@ -2450,13 +2354,11 @@ Implement a location-based filtering system that allows users to discover mentor
 
 *The interactive map interface shall display mentors within the selected radius on a visual map component.
 
-
 ## Acceptance Criteria
 
 - [ ] Code implemented
 - [ ] Unit tests passed
 - [ ] Reviewed by team
-
 
 I told you to rewrite this issue. Then, write a mobile and a web ui issues for location based filtering having the same structure. 
 
@@ -2491,67 +2393,19 @@ currently, when a user creates a community, he/she does not automatically become
 ### 110
 
 currently, in this branch. some backend tests fail.
-FAIL: test_create_tag_success (profiles.tests.CommunityTagsAPITests.test_create_tag_success)
 Authenticated user can create a community tag.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3050, in test_create_tag_success
-    self.assertEqual(data["member_count"], 0)
-AssertionError: 1 != 0
 
-======================================================================
-FAIL: test_delete_tag_by_creator_when_empty (profiles.tests.CommunityTagsAPITests.test_delete_tag_by_creator_when_empty)
 Creator can delete their own tag when no members.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3141, in test_delete_tag_by_creator_when_empty
-    self.assertEqual(response.status_code, 204)
-AssertionError: 400 != 204
 
-======================================================================
-FAIL: test_join_tag_success (profiles.tests.CommunityTagsAPITests.test_join_tag_success)
 Authenticated user can join a tag.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3194, in test_join_tag_success
-    self.assertEqual(response.status_code, 200)
-AssertionError: 400 != 200
 
-======================================================================
-FAIL: test_leave_tag_without_membership_returns_400 (profiles.tests.CommunityTagsAPITests.test_leave_tag_without_membership_returns_400)
 Leaving a tag without membership returns 400.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3277, in test_leave_tag_without_membership_returns_400
-    self.assertEqual(response.status_code, 400)
-AssertionError: 200 != 400
 
-======================================================================
-FAIL: test_members_list_empty_tag (profiles.tests.CommunityTagsAPITests.test_members_list_empty_tag)
 An empty tag returns an empty results array with count zero.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3754, in test_members_list_empty_tag
-    self.assertEqual(data["count"], 0)
-AssertionError: 1 != 0
 
-======================================================================
-FAIL: test_my_tags_returns_joined_tags_only (profiles.tests.CommunityTagsAPITests.test_my_tags_returns_joined_tags_only)
 My tags endpoint returns only tags the user has joined.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3296, in test_my_tags_returns_joined_tags_only
-    self.assertEqual(len(data), 2)
-AssertionError: 3 != 2
 
-======================================================================
-FAIL: test_popular_excludes_zero_member_tags (profiles.tests.CommunityTagsAPITests.test_popular_excludes_zero_member_tags)
 Tags with no members are not included in the popular list.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/profiles/tests.py", line 3544, in test_popular_excludes_zero_member_tags
-    self.assertNotIn("Empty Tag", names)
-AssertionError: 'Empty Tag' unexpectedly found in ['Has Members', 'Empty Tag']
 
 They fail after our previous implementation. Can you fix them then run "docker compose exec backend python manage.py test" command to check if they are pass.
 
@@ -2712,12 +2566,10 @@ Most common reasons include:
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
-
  Test Files  1 failed | 19 passed (20)
       Tests  136 passed (136)
    Start at  22:51:56
    Duration  22.54s (transform 1.50s, setup 4.03s, collect 7.44s, tests 24.01s, environment 17.29s, prepare 2.28s)
-
 
 Error: Error: Playwright Test did not expect test() to be called here.
 Most common reasons include:
@@ -2729,7 +2581,6 @@ Most common reasons include:
  ❯ TestTypeImpl._createTest node_modules/playwright/lib/common/testType.js:88:24
  ❯ node_modules/playwright/lib/transform/transform.js:275:12
  ❯ e2e/example.spec.ts:3:1
-
 
 why frontend tests try to run e2e? is it normal ?
 
@@ -2746,7 +2597,6 @@ Now, I want you to analyze the web and backend folder and implement the first e2
 @[/home/cydonia01/Desktop/bounswe2026group5/web/e2e/pages/LandingPage.ts] 
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('link', { name: /Sign in/i })
-
 
        at pages/LandingPage.ts:21
 
@@ -2781,7 +2631,6 @@ Error: expect(locator).toBeVisible() failed
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText(/Email is required/i)
 
-
        at pages/RegisterPage.ts:39
 
       37 |
@@ -2805,7 +2654,6 @@ Error: locator.fill: Test timeout of 30000ms exceeded.
 Call log:
   - waiting for getByLabel(/email/i)
 
-
    at pages/RegisterPage.ts:19
 
   17 |
@@ -2828,7 +2676,6 @@ This time this did not work
 Error: locator.click: Test timeout of 30000ms exceeded.
 Call log:
   - waiting for getByRole('button', { name: 'Python', exact: true })
-
 
    at pages/OnboardingPage.ts:31
 
@@ -2866,7 +2713,6 @@ Call log:
   - Expect "toBeVisible" with timeout 5000ms
   - waiting for getByRole('heading', { name: /login/i })
 
-
    at pages/LoginPage.ts:15
 
   13 |
@@ -2902,7 +2748,6 @@ Locator: getByText(/Login to your account/i)
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText(/Login to your account/i)
 
-
        at pages/LoginPage.ts:16
 
       14 |   async expectLoaded() {
@@ -2934,7 +2779,6 @@ it did not work.
     Call log:
       - waiting for locator('form').getByRole('button', { name: /Sign in/i })
 
-
        at pages/LoginPage.ts:28
 
       26 |
@@ -2953,7 +2797,6 @@ it did not work.
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     Error Context: test-results/tests-AT-001-auth-onboardi-872e6-g-and-Accesses-the-Platform-chromium/error-context.md
-
 
 This time got this error. maybe because there are exactly two Sign in in the page. One of the is the header. the other is in card
 
@@ -3056,7 +2899,6 @@ Please refer to the [Acceptance Tests Checklist](https://github.com/bounswe/boun
         - waiting for element to be visible, enabled and stable
       - element was detached from the DOM, retrying
 
-
        at pages/LandingPage.ts:28
 
       26 |
@@ -3081,7 +2923,6 @@ Please refer to the [Acceptance Tests Checklist](https://github.com/bounswe/boun
     TimeoutError: locator.click: Timeout 5000ms exceeded.
     Call log:
       - waiting for locator('header').first().getByText(/Get started/i).first()
-
 
        at pages/LandingPage.ts:28
 
@@ -3119,7 +2960,6 @@ Please refer to the [Acceptance Tests Checklist](https://github.com/bounswe/boun
       - attempting click action
         - waiting for element to be visible, enabled and stable
       - element was detached from the DOM, retrying
-
 
        at pages/LandingPage.ts:28
 
@@ -3160,7 +3000,6 @@ Retry #2 ───────────────────────�
     Call log:
       - Expect "toHaveURL" with timeout 5000ms
         9 × unexpected value "http://localhost:3000/register"
-
 
        at pages/OnboardingPage.ts:11
 
@@ -3293,7 +3132,6 @@ instead of seeding admin profile. can you write a migration that reads admin cre
 
 ### 148
 
-mentorship_backend  | Traceback (most recent call last):
 mentorship_backend  |   File "/app/manage.py", line 23, in <module>
 mentorship_backend  |     main()
 mentorship_backend  |   File "/app/manage.py", line 19, in main
@@ -3396,7 +3234,6 @@ We can extend @[/home/cydonia01/Desktop/bounswe2026group5/web/e2e] tests @[/home
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('heading', { name: /Admin Moderation/i })
 
-
        at pages/AdminModerationPage.ts:15
 
       13 |
@@ -3443,7 +3280,6 @@ still have the error
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('heading', { name: /Admin Moderation/i })
-
 
        at pages/AdminModerationPage.ts:15
 
@@ -3492,7 +3328,6 @@ You did not do the changes
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Admin Moderation', { exact: true })
 
-
        at pages/AdminModerationPage.ts:15
 
       13 |
@@ -3531,7 +3366,6 @@ Locator: getByText(/alice_newuser_1777946435362 has been banned/i)
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText(/alice_newuser_1777946435362 has been banned/i)
 
-
        at pages/AdminModerationPage.ts:56
 
       54 |
@@ -3567,7 +3401,6 @@ Running 1 test using 1 worker
     Call log:
       - waiting for locator('tr').filter({ hasText: 'mentee.demo' }).getByRole('button', { name: /Review/i })
 
-
        at pages/AdminModerationPage.ts:47
 
       45 |   async reviewReport(reportedUsername: string) {
@@ -3589,7 +3422,6 @@ Running 1 test using 1 worker
 
   1 failed
     [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform 
-
 
 It cannot click the review because there are no reports exist.
 
@@ -3705,7 +3537,6 @@ To prioritize quality-based balancing over hard capacity limits. If a mentee tri
 
 Coordinate with the backend team to ensure the API provides a clear, structured error response when a user hits the overload threshold, so the frontend isn't forced to guess based on generic 400 errors.
 
-
 ## Primary Objective
 
 > Implement the mobile community forum tab for browsing threads and creating posts.
@@ -3739,7 +3570,6 @@ To fulfill the Milestone 3 objective of providing a space for broader community 
 ## Notes
 
 Ensure the navigation stack is properly configured in Expo Router so users can deep-link directly to specific forum threads if needed.
-
 
 ## Primary Objective
 
@@ -3781,8 +3611,6 @@ The mobile experience should emphasize the "narrative" aspect of mentorship. By 
 * Focus on the "roadmap" feel—ensure the line connecting the milestones is visually continuous and aesthetically pleasing.
 * Since the web version is being built simultaneously, ensure the mobile iconography and color scheme remain consistent with the web platform's brand identity.
 
-
-
 ## Primary Objective
 
 Implement the mobile UI for posts on **Profile**, **Journey**, and **Community** screens.
@@ -3823,7 +3651,6 @@ Connect profile posting for users in web ui.
 
 ## Motivation
 Users shall be able to post into their profiles.
-
 
 ## Acceptance Criteria
 
@@ -3874,7 +3701,6 @@ Users shall be able to post into their profiles.
 
   `connections.tsx` was converted to a thin `<Outlet />` layout wrapper (matching the existing `communities.tsx` pattern) to support the nested `connections.$matchId` route. Existing        
   connections list content was moved to `connections.index.tsx` with no functional changes.
-
 
 does this pr meets the issues? how can I test it in UI?
 
@@ -4079,7 +3905,6 @@ some mobile tests are started to fail. can you identify them and fix them? you c
 ### 180
 
 mentorship_backend exited with code 1 (restarting)
-mentorship_backend  | Traceback (most recent call last):
 mentorship_backend  |   File "/app/manage.py", line 23, in <module>
 mentorship_backend  |     main()
 mentorship_backend  |   File "/app/manage.py", line 19, in main
@@ -4147,8 +3972,6 @@ mentorship_backend  |     operation_id="messages_conversation_messages_list",
 mentorship_backend  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mentorship_backend  | SyntaxError: keyword argument repeated: operation_id
 
-
-
 fix this backend issue quickly
 
 ---
@@ -4207,7 +4030,6 @@ Title: [FEATURE]: Implement Feedback & Rating API with Threshold-Based Public Ra
 
 Labels: enhancement, priority: medium, effort: medium, area: backend
 
-
 ## Primary Objective
 
 > Implement backend API endpoints for mutual mentor-mentee feedback and a threshold-based public rating system.
@@ -4264,9 +4086,7 @@ Closes #183
 - [ ] Swagger UI at `/api/docs/` shows the five workshop endpoints under the `Workshops` tag.
 - [ ] Create a workshop as a MENTOR, then verify a MENTEE can join with `/join/` and request a group with `/join-group/`, and that the mentor can accept/reject via `/participations/{id}/respond/`.
 
-
 @[/home/cydonia01/Desktop/bounswe2026group5/backend/core] @[/home/cydonia01/Desktop/bounswe2026group5/backend/workshops] 
-
 
 does this pr meet the issue? How can I manually test this in swagger UI? Also, does it meet@[/home/cydonia01/Desktop/bounswe2026group5/requirements.md] ?
 
@@ -4328,7 +4148,6 @@ To ensure mobile users have the same reporting capabilities as web users and to 
 
 ## Notes
 - Focus on the reporting flow and ban rejection; the full admin dashboard is handled via web.
-
 
 ## Related Issue
 
@@ -4489,7 +4308,6 @@ can you fix these errors?
 
 ### 193
 
-mentorship_backend  | Traceback (most recent call last):
 mentorship_backend  |   File "/app/manage.py", line 23, in <module>
 mentorship_backend  |     main()
 mentorship_backend  |   File "/app/manage.py", line 19, in main
@@ -4526,86 +4344,17 @@ can you fix failing mobile test?
 ### 195
 
 some backend tests failed after we implemented the feature. Also, remove is_visible field from the database models if it not used anywhere. 
-======================================================================
-FAIL: test_members_list_excludes_hidden_profiles (profiles.tests.CommunityTagsAPITests.test_members_list_excludes_hidden_profiles)
 Profiles with is_visible=False are not included in the response.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 4174, in test_members_list_excludes_hidden_profiles
-    self.assertEqual(data["count"], 1)
-AssertionError: 2 != 1
 
-======================================================================
-FAIL: test_get_profile_private_returns_404_without_authentication (profiles.tests.ProfileByUsernameAPIViewTests.test_get_profile_private_returns_404_without_authentication)
 Private profile remains hidden for unauthenticated requests.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 357, in test_get_profile_private_returns_404_without_authentication
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
 
-======================================================================
-FAIL: test_get_profile_returns_404_for_non_owner (profiles.tests.ProfileByUsernameAPIViewTests.test_get_profile_returns_404_for_non_owner)
 Authenticated users cannot fetch another private profile by username.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 365, in test_get_profile_returns_404_for_non_owner
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
 
-======================================================================
-FAIL: test_list_private_profile_posts_returns_404_for_non_owner (profiles.tests.ProfilePostsAPITests.test_list_private_profile_posts_returns_404_for_non_owner)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 983, in test_list_private_profile_posts_returns_404_for_non_owner
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
-
-======================================================================
-FAIL: test_returns_404_for_invisible_profile (profiles.tests.ProfilePublicReviewsAPITests.test_returns_404_for_invisible_profile)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2790, in test_returns_404_for_invisible_profile
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
-
-======================================================================
-FAIL: test_guest_can_access_endpoint (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_guest_can_access_endpoint)
 Unauthenticated requests can list public mentors.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2410, in test_guest_can_access_endpoint
-    self.assertNotIn("Private Mentor", returned_names)
-AssertionError: 'Private Mentor' unexpectedly found in {'Alice Mentor', 'Private Mentor', 'Bob Zed', 'JD'}
 
-======================================================================
-FAIL: test_pagination_page_and_pageSize (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_pagination_page_and_pageSize)
 Pagination slices results deterministically.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2494, in test_pagination_page_and_pageSize
-    self.assertEqual(payload["count"], 3)  # visible mentors only
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 4 != 3
 
-======================================================================
-FAIL: test_skill_terms_parsing_handles_duplicates_and_empty_parts (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_skill_terms_parsing_handles_duplicates_and_empty_parts)
 Search parser deduplicates repeated terms and ignores empty comma-separated values.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2624, in test_skill_terms_parsing_handles_duplicates_and_empty_parts
-    self.assertEqual(payload["count"], 2)
-AssertionError: 3 != 2
-
-======================================================================
-FAIL: test_only_visible_mentors_returned (profiles.tests.RecentlyAddedMentorsAPITests.test_only_visible_mentors_returned)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2976, in test_only_visible_mentors_returned
-    self.assertNotIn("Hidden Mentor", names)
-AssertionError: 'Hidden Mentor' unexpectedly found in ['Hidden Mentor', 'Second Mentor', 'First Mentor']
-
-----------------------------------------------------------------------
 
 fix these failed tests
 
@@ -4613,7 +4362,6 @@ fix these failed tests
 
 ### 196
 
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
 mentorship_backend   |     self.run()
 mentorship_backend   |   File "/usr/local/lib/python3.12/threading.py", line 1012, in run
@@ -4663,12 +4411,6 @@ why it says availability slots does not have is_booked field ? It is used everyw
 
 ### 197
 
-FAIL: test_list_private_profile_posts_returns_404_for_non_owner (profiles.tests.ProfilePostsAPITests.test_list_private_profile_posts_returns_404_for_non_owner)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 962, in test_list_private_profile_posts_returns_404_for_non_owner
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
 this test failed
 
 ---
@@ -4740,151 +4482,23 @@ can you run backend test with the command "docker compose exec backend python ma
 
 ### 202
 
-======================================================================
-FAIL: test_admin_can_report_message (messaging.tests.MessageReportAPIViewTests.test_admin_can_report_message)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 458, in test_admin_can_report_message
-    self.assertEqual(response.status_code, 201)
-AssertionError: 403 != 201
-
-======================================================================
-FAIL: test_missing_profile_returns_404 (messaging.tests.MessageReportAPIViewTests.test_missing_profile_returns_404)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 482, in test_missing_profile_returns_404
-    self.assertEqual(response.status_code, 404)
-AssertionError: 400 != 404
-
-======================================================================
-FAIL: test_non_participant_returns_403 (messaging.tests.MessageReportAPIViewTests.test_non_participant_returns_403)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 429, in test_non_participant_returns_403
-    self.assertEqual(response.status_code, 403)
-AssertionError: 400 != 403
-
-
 these tests failed
 
 ---
 
 ### 203
 
-Traceback (most recent call last):
-  File "/app/manage.py", line 23, in <module>
-    main()
-  File "/app/manage.py", line 19, in main
-    execute_from_command_line(sys.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-    utility.execute()
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-    self.fetch_command(subcommand).run_from_argv(self.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/test.py", line 24, in run_from_argv
-    super().run_from_argv(argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-    self.execute(*args, **cmd_options)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/test.py", line 63, in handle
-    failures = test_runner.run_tests(test_labels)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/runner.py", line 1133, in run_tests
-    self.run_checks(databases)
-  File "/usr/local/lib/python3.12/site-packages/django/test/runner.py", line 1055, in run_checks
-    call_command("check", verbosity=self.verbosity, databases=databases)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 195, in call_command
-    return command.execute(*args, **defaults)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/check.py", line 81, in handle
-    self.check(
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 496, in check
-    all_issues = checks.run_checks(
-                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/registry.py", line 89, in run_checks
-    new_errors = check(app_configs=app_configs, databases=databases)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 44, in check_url_namespaces_unique
-    all_namespaces = _load_all_namespaces(resolver)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 63, in _load_all_namespaces
-    url_patterns = getattr(resolver, "url_patterns", [])
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-    res = instance.__dict__[self.name] = self.func(instance)
-                                         ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 729, in url_patterns
-    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
-                       ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-    res = instance.__dict__[self.name] = self.func(instance)
-                                         ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
-    return import_module(self.urlconf_name)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/app/core/urls.py", line 29, in <module>
-    path("api/messages/", include("messaging.urls")),
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/conf.py", line 39, in include
-    urlconf_module = import_module(urlconf_module)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/app/messaging/urls.py", line 5, in <module>
-    from .views import (
-  File "/app/messaging/views.py", line 187, in <module>
-    class MessageReportAPIView(APIView):
-  File "/app/messaging/views.py", line 190, in MessageReportAPIView
-    permission_classes = [IsUser]
-                          ^^^^^^
-NameError: name 'IsUser' is not defined
-
----
-
-### 204
-
-Creating test database for alias 'default'...
-System check identified no issues (0 silenced).
-...........................F............
-======================================================================
-FAIL: test_admin_can_report_message (messaging.tests.MessageReportAPIViewTests.test_admin_can_report_message)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 458, in test_admin_can_report_message
-    self.assertEqual(response.status_code, 201)
-AssertionError: 400 != 201
 this test failed
 
 ---
 
-### 205
+### 204
 
 Call log:
       - Expect "toHaveCount" with timeout 5000ms
       - waiting for locator('.cursor-pointer').filter({ hasText: /^Book$/ })
         9 × locator resolved to 1 element
           - unexpected value "1"
-
 
        at pages/ProfilePage.ts:54
 
@@ -4912,12 +4526,11 @@ only this end to end test is failing now
 
 ---
 
-### 206
+### 205
 
 Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for locator('.border-l-4').filter({ hasText: 'Session Canceled' }).filter({ hasText: 'Session Mentor 1778110237044' }).first()
-
 
        at pages/DashboardPage.ts:35
 
@@ -4941,12 +4554,11 @@ Call log:
   1 failed
     [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:8:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces 
 
-
 now got this error
 
 ---
 
-### 207
+### 206
 
 You have done this but this broke the push notification logic:
 
@@ -4963,7 +4575,7 @@ Fix this error. Otherwise we can modify the e2e test case
 
 ---
 
-### 208
+### 207
 
 FAIL  src/components/profile/__tests__/AvailabilityCalendar.test.tsx > AvailabilityCalendar — Pending Slot Display > shows "Requested" label on a slot that has a pending request (mentee view)
  FAIL  src/components/profile/__tests__/AvailabilityCalendar.test.tsx > AvailabilityCalendar — Pending Slot Display > shows "Pending" label on a slot that has a pending request (mentor/owner view)
@@ -4989,25 +4601,25 @@ these tests failed
 
 ---
 
-### 209
+### 208
 
 Can you analyze the repo and decide that if is_booked field in availability slot can be replaced/implemented by status field in availability slot? In other words, can status give the same functionality as is_booked gives? Don't implement anything. Just give me a report.
 
 ---
 
-### 210
+### 209
 
 Then, can you replace is_booked with status without breaking the functionality of the platform/feature. Also, update the tests where necessary. Then tell me how can I manually test the fields that is modified using UI.
 
 ---
 
-### 211
+### 210
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mobile/app/(tabs)/profile/index.tsx] only this file contains is_booked
 
 ---
 
-### 212
+### 211
 
 mentorship_backend  | <class 'profiles.admin.ProfileAdmin'>: (admin.E108) The value of 'list_display[3]' refers to 'is_visible', which is not a callable or attribute of 'ProfileAdmin', or an attribute, method, or field on 'profiles.Profile'.
 mentorship_backend  | <class 'profiles.admin.ProfileAdmin'>: (admin.E116) The value of 'list_filter[0]' refers to 'is_visible', which does not refer to a Field.
@@ -5017,13 +4629,13 @@ why it says like this ?
 
 ---
 
-### 213
+### 212
 
 can you revert is_visible related modifications because it is handled in another branch
 
 ---
 
-### 214
+### 213
 
 Define Demo Structure and User Scenarios: Create a shared document with a clear outline for your demo. Crucially, define the specific user scenarios you will walk through for both the web and mobile portions.
 
@@ -5055,13 +4667,13 @@ Can you fill these and write a markdown file. Focus on details. Analyze the repo
 
 ---
 
-### 215
+### 214
 
 can you create an issue and a pr about last commit according to the templates. IT is about removing replacing is_booked field with status.@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md]
 
 ---
 
-### 216
+### 215
 
 currently our profile page visibility toggle is not working correctly. Have this issue:
 ## Bug Description
@@ -5090,149 +4702,80 @@ Analyze the backend and web folders and fix this feature to its final working st
 
 ---
 
-### 217
+### 216
 
 profile hiding is not scope anymore. Because this is an public an open application. A mentor who hides his profile cannot be discovered by others. So, this is not the aim. You can remove that toogle. After implementation with show_initials_only. Can only remove redundant code parts.
 
 ---
 
-### 218
+### 217
 
 how can I test it manually in ui ?
 
 ---
 
-### 219
+### 218
 
 when I toggle show initials only to open then save and open again, it starts on closed state, not open state
 
 ---
 
-### 220
+### 219
 
 Now, analyze the implementation of the same feature in mobile folder. If it is not consistent with our current implementation, fix it
 
 ---
 
-### 221
+### 220
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mobile/lib/profile/preferences.ts] @[/home/cydonia01/Desktop/bounswe2026group5/mobile/lib/queries/profile.ts] @[/home/cydonia01/Desktop/bounswe2026group5/mobile/components/profile/EditProfileModal.tsx] analyze the same feature in mobile implentation and fix it If it is not consistent with our current implementation
 
 ---
 
-### 222
+### 221
 
 Can you write an issue about implementing what we have done for the web also for the mobile? Use this template.  @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md]
 
 ---
 
-### 223
+### 222
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr about what we have done according to the template ?
 
 ---
 
-### 224
+### 223
 
 some backend tests failed after we implemented the feature. Also, remove is_visible field from the database models if it not used anywhere. 
-======================================================================
-FAIL: test_members_list_excludes_hidden_profiles (profiles.tests.CommunityTagsAPITests.test_members_list_excludes_hidden_profiles)
 Profiles with is_visible=False are not included in the response.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 4174, in test_members_list_excludes_hidden_profiles
-    self.assertEqual(data["count"], 1)
-AssertionError: 2 != 1
 
-======================================================================
-FAIL: test_get_profile_private_returns_404_without_authentication (profiles.tests.ProfileByUsernameAPIViewTests.test_get_profile_private_returns_404_without_authentication)
 Private profile remains hidden for unauthenticated requests.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 357, in test_get_profile_private_returns_404_without_authentication
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
 
-======================================================================
-FAIL: test_get_profile_returns_404_for_non_owner (profiles.tests.ProfileByUsernameAPIViewTests.test_get_profile_returns_404_for_non_owner)
 Authenticated users cannot fetch another private profile by username.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 365, in test_get_profile_returns_404_for_non_owner
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
 
-======================================================================
-FAIL: test_list_private_profile_posts_returns_404_for_non_owner (profiles.tests.ProfilePostsAPITests.test_list_private_profile_posts_returns_404_for_non_owner)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 983, in test_list_private_profile_posts_returns_404_for_non_owner
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
-
-======================================================================
-FAIL: test_returns_404_for_invisible_profile (profiles.tests.ProfilePublicReviewsAPITests.test_returns_404_for_invisible_profile)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2790, in test_returns_404_for_invisible_profile
-    self.assertEqual(response.status_code, 404)
-AssertionError: 200 != 404
-
-======================================================================
-FAIL: test_guest_can_access_endpoint (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_guest_can_access_endpoint)
 Unauthenticated requests can list public mentors.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2410, in test_guest_can_access_endpoint
-    self.assertNotIn("Private Mentor", returned_names)
-AssertionError: 'Private Mentor' unexpectedly found in {'Alice Mentor', 'Private Mentor', 'Bob Zed', 'JD'}
 
-======================================================================
-FAIL: test_pagination_page_and_pageSize (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_pagination_page_and_pageSize)
 Pagination slices results deterministically.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2494, in test_pagination_page_and_pageSize
-    self.assertEqual(payload["count"], 3)  # visible mentors only
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 4 != 3
 
-======================================================================
-FAIL: test_skill_terms_parsing_handles_duplicates_and_empty_parts (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_skill_terms_parsing_handles_duplicates_and_empty_parts)
 Search parser deduplicates repeated terms and ignores empty comma-separated values.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2624, in test_skill_terms_parsing_handles_duplicates_and_empty_parts
-    self.assertEqual(payload["count"], 2)
-AssertionError: 3 != 2
-
-======================================================================
-FAIL: test_only_visible_mentors_returned (profiles.tests.RecentlyAddedMentorsAPITests.test_only_visible_mentors_returned)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2976, in test_only_visible_mentors_returned
-    self.assertNotIn("Hidden Mentor", names)
-AssertionError: 'Hidden Mentor' unexpectedly found in ['Hidden Mentor', 'Second Mentor', 'First Mentor']
-
-----------------------------------------------------------------------
 
 fix these failed tests
 
 ---
 
-### 225
+### 224
 
 I found one blocking issue in ProfileCard.tsx: showInitialsOnly is used inside ProfileAvatar without being destructured from props. This can break discovery profile cards when a profile has a picture URL. Also worth checking whether picture_url should be hidden at the serializer level when show_initials_only is enabled, since the current UI hides it but the API may still expose it.@[/home/cydonia01/Desktop/bounswe2026group5/web/src/components/features/discover/ProfileCard.tsx]
 
 ---
 
-### 226
+### 225
 
 can you write a brief message and a comment
 
 ---
 
-### 227
+### 226
 
 Thanks for implementing push notifications across backend, web, and mobile. The overall structure looks good: backend notification creation now connects to push delivery, web/mobile clients register tokens, and polling is reduced in favor of real-time invalidation.
 
@@ -5256,19 +4799,19 @@ I got the comment above. Can you make a implementation plan? Also, what was the 
 
 ---
 
-### 228
+### 227
 
 can you write a reply comment ?
 
 ---
 
-### 229
+### 228
 
 how to resolve migration conflict?
 
 ---
 
-### 230
+### 229
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:8:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance 
 
@@ -5399,7 +4942,7 @@ why all tests fail with the same reason ?
 
 ---
 
-### 231
+### 230
 
 ## Primary Objective
 
@@ -5436,7 +4979,6 @@ The backend now supports dynamic location-based mentor discovery. The mobile app
 
 Ensure the app handles cases where the user denies location permissions gracefully.
 
-
 ## Related Issue
 
 Closes #237
@@ -5453,7 +4995,6 @@ Messaging and post text now support lightweight formatting without adding a full
 
 Onboarding and profile validation have also been tightened. Suggested display names now strip numeric suffixes, and display names containing numbers are rejected in both onboarding and profile editing.
 
-
 ## Type of Change
 
 - [x] New feature
@@ -5467,42 +5008,41 @@ Onboarding and profile validation have also been tightened. Suggested display na
 - [x] I have written or updated tests where applicable
 - [x] I have performed a self-review of my code
 
-
 does this pr meets the issue? how can I test it manually ?
 
 ---
 
-### 232
+### 231
 
 give a brief commit message
 
 ---
 
-### 233
+### 232
 
 Now. Refresh you context and focus on integration firebase messaging to mobile application. Do not forget to preserve fallback behavior as we did in web. Do we need a separate service account configuration? Provide me a plan
 
 ---
 
-### 234
+### 233
 
 do not focus on push notifications right now. We will do it later. I am using eas build, then downloading the apk to mobile and continue development with npx expo start and scanning the qr code. Our current aim is to ensure that messaging and its fallback works for both web and mobile.
 
 ---
 
-### 235
+### 234
 
 Which configuration should I do in firebase console? how to get eas build ?
 
 ---
 
-### 236
+### 235
 
 message button on connections does not open messaging interface
 
 ---
 
-### 237
+### 236
 
 It seems like messaging and push notificatiions are working both for web and mobile. I will try fallbacks later. Here are some improvements that is need to be made:
 - push notification does not drop down.
@@ -5513,7 +5053,7 @@ got this error when I click attachment message. Also, while fixing this implemen
 
 ---
 
-### 238
+### 237
 
 ERROR  SyntaxError: /home/cydonia01/Desktop/bounswe2026group5/mobile/app/messages/[conversation_id].tsx: Unexpected token, expected "," (330:0)
 
@@ -5577,13 +5117,13 @@ ERROR  SyntaxError: /home/cydonia01/Desktop/bounswe2026group5/mobile/app/message
 
 ---
 
-### 239
+### 238
 
 when attaching pdf to message, show the name of the pdf
 
 ---
 
-### 240
+### 239
 
 does audio uploading supported in backend? If not, implement it. Also, when I try to upload anything to comunity post. IT says enter a valid url. Can you also look at it.
 
@@ -5596,50 +5136,44 @@ Ensure these are fully implemented and work properly in backend and mobile. We w
 
 ---
 
-### 241
+### 240
 
 - on profile edit interface, the profile picture is not rendered.
 - post attachment preview is not working. also full screen upon clicking is not working on posts. Uploading an audio file redirects to google drive, also add current device. Add current device option for all uploadings. the pdf name is not shown in the chat still
 
 ---
 
-### 242
+### 241
 
 when posting a timeline event in journey, it says enter a valid url.
 
 ---
 
-### 243
+### 242
 
 also add clicking full screen to timeline images
 
 ---
 
-### 244
-
-OK. Now, can you write comprehensive backend and mobile tests for new uploading features we have added. You can look at last commit
-
----
-
-### 245
+### 243
 
 Can you move the@[/home/cydonia01/Desktop/bounswe2026group5/backend/core/tests_media.py] to any other existing test files ?
 
 ---
 
-### 246
+### 244
 
 Now, we are in message-firebase branch. Can you add comprehensive tests for our implementation in last 8 commit ?
 
 ---
 
-### 247
+### 245
 
 can you also write web tests? Also, move tests_firebase.py to existing test files
 
 ---
 
-### 248
+### 246
 
 FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > renders messages when a conversation is selected
  FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > can send a message
@@ -5673,133 +5207,50 @@ two tests in web fail. Can you fix them ?
 
 ---
 
-### 249
+### 247
 
-======================================================================
-ERROR: test_message_creation_syncs_to_firestore (messaging.tests.MessagingSignalsFirebaseTests.test_message_creation_syncs_to_firestore)
 Creating a Message should trigger Firestore sync via signal.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1396, in patched
-    return func(*newargs, **newkeywargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/messaging/tests.py", line 655, in test_message_creation_syncs_to_firestore
-    self.assertEqual(ReadReceipt.objects.filter(message=message).count(), 2)
-                     ^^^^^^^^^^^
-NameError: name 'ReadReceipt' is not defined
 
-======================================================================
-ERROR: test_read_receipt_update_syncs_to_firestore (messaging.tests.MessagingSignalsFirebaseTests.test_read_receipt_update_syncs_to_firestore)
 Updating a ReadReceipt should trigger Firestore update via signal.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1396, in patched
-    return func(*newargs, **newkeywargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/messaging/tests.py", line 677, in test_read_receipt_update_syncs_to_firestore
-    receipt = ReadReceipt.objects.get(message=message, user=self.mentee_profile)
-              ^^^^^^^^^^^
-NameError: name 'ReadReceipt' is not defined
 
-======================================================================
-FAIL: test_messages_ordered_most_recent_last (messaging.tests.ConversationDetailAPIViewTests.test_messages_ordered_most_recent_last)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 268, in test_messages_ordered_most_recent_last
-    self.assertEqual(response.data[0]["id"], str(old_message.id))
-AssertionError: '8b075198-fb2d-496c-bc85-00308c70069a' != '2e4f0bb0-4560-49ca-b7af-980abf418487'
 - 8b075198-fb2d-496c-bc85-00308c70069a
 + 2e4f0bb0-4560-49ca-b7af-980abf418487
-
-
-======================================================================
-FAIL: test_admin_can_report_message (messaging.tests.MessageReportAPIViewTests.test_admin_can_report_message)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 459, in test_admin_can_report_message
-    self.assertEqual(response.status_code, 201)
-AssertionError: 404 != 201
-
-======================================================================
-FAIL: test_duplicate_report_rejected (messaging.tests.MessageReportAPIViewTests.test_duplicate_report_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 450, in test_duplicate_report_rejected
-    self.assertEqual(response.status_code, 400)
-AssertionError: 404 != 400
-
-======================================================================
-FAIL: test_invalid_payload_returns_400 (messaging.tests.MessageReportAPIViewTests.test_invalid_payload_returns_400)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 473, in test_invalid_payload_returns_400
-    self.assertEqual(response.status_code, 400)
-AssertionError: 404 != 400
-
-======================================================================
-FAIL: test_non_participant_returns_403 (messaging.tests.MessageReportAPIViewTests.test_non_participant_returns_403)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 430, in test_non_participant_returns_403
-    self.assertEqual(response.status_code, 403)
-AssertionError: 404 != 403
-
-======================================================================
-FAIL: test_participant_can_report_message (messaging.tests.MessageReportAPIViewTests.test_participant_can_report_message)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 435, in test_participant_can_report_message
-    self.assertEqual(response.status_code, 201)
-AssertionError: 404 != 201
-
-======================================================================
-FAIL: test_unauthenticated_returns_401 (messaging.tests.MessageReportAPIViewTests.test_unauthenticated_returns_401)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/messaging/tests.py", line 425, in test_unauthenticated_returns_401
-    self.assertEqual(response.status_code, 401)
-AssertionError: 404 != 401
-
-----------------------------------------------------------------------
-Ran 629 tests in 304.554s
-
-FAILED (failures=7, errors=2)
 
 also seven test failures in backend. Can you fix them ?
 
 ---
 
-### 250
+### 248
 
 Now, I have service-account.json in backend credentials and google-services.json in mobile from gcp to enable oauth and have firebase-service-account.json for push notification and firestore messaging. Which one of these should I put as a github secret for tests and builds pass in workflow? How should I modify the workflows ?@[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows]
 
 ---
 
-### 251
+### 249
 
 do we need to do something for environment variables?
 
 ---
 
-### 252
+### 250
 
 can you write detailed PR and separate issue for what we have done so far. You can analyze last 10 commit. Use these templates. @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md]
 
 ---
 
-### 253
+### 251
 
 @[/home/cydonia01/Desktop/bounswe2026group5/pr_realtime_messaging.md] can you make it more detailed ?
 
 ---
 
-### 254
+### 252
 
 @[/home/cydonia01/Desktop/bounswe2026group5/pr_realtime_messaging.md] can you explain every commit one by one
 
 ---
 
-### 255
+### 253
 
 Run npx playwright test
 [dotenv@17.3.1] injecting env (21) from ../.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
@@ -5833,13 +5284,13 @@ got these errors in CI@[/home/cydonia01/Desktop/bounswe2026group5/.github/workfl
 
 ---
 
-### 256
+### 254
 
 can you remove redundancies in yml files ?
 
 ---
 
-### 257
+### 255
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows/playwright.yml] it said invalid input
 Run # Root .env for Docker Compose
@@ -5879,7 +5330,7 @@ base64: invalid input
 
 ---
 
-### 258
+### 256
 
 One of the mobile test failed after merge. The merge conflict was in@[/home/cydonia01/Desktop/bounswe2026group5/mobile/app/messages/[conversation_id].tsx] this file.
     SyntaxError: /home/runner/work/bounswe2026group5/bounswe2026group5/mobile/app/messages/[conversation_id].tsx: Argument name clash. (185:2)
@@ -5945,16 +5396,14 @@ One of the mobile test failed after merge. The merge conflict was in@[/home/cydo
       at ScriptTransformer.transform (node_modules/@jest/transform/build/ScriptTransformer.js:726:19)
       at Object.require (__tests__/app/messages/conversation.test.tsx:3:1)
 
-
 also test failed because of that
 
 ---
 
-### 259
+### 257
 
 [WebServer] mentorship_backend   | The above exception was the direct cause of the following exception:
 [WebServer] mentorship_backend   | 
-[WebServer] mentorship_backend   | Traceback (most recent call last):
 [WebServer] mentorship_backend   |   File "/app/manage.py", line 23, in <module>
 [WebServer] mentorship_backend   |     main()
 [WebServer] mentorship_backend   |   File "/app/manage.py", line 19, in main
@@ -6014,18 +5463,17 @@ also test failed because of that
 [WebServer] mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [WebServer] mentorship_backend   | django.db.utils.OperationalError: connection to server at "db" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user "admin"
 
-
 Got this in playwright tests. Should we give add global .env file to the github secrets and make the workflow files use them or the problem is on anything else?
 
 ---
 
-### 260
+### 258
 
 can you do this merge ?
 
 ---
 
-### 261
+### 259
 
 338253b5ce5353be30aa6fe23a8c243ee6d156e9
 7f8ce4d7837a6e2c337c0cf5deae84de66a6a108
@@ -6034,7 +5482,7 @@ In this branch we have implemented upload upgrading. You can see commits having 
 
 ---
 
-### 262
+### 260
 
 shows upload errors and does not submit when media upload fails
 removes selected media before submitting
@@ -6045,7 +5493,7 @@ these mobile tests fail. can you fix them ?
 
 ---
 
-### 263
+### 261
 
 ## Description
 
@@ -6078,19 +5526,19 @@ You can modify and the test design to make it sync with the repo or extend to ma
 
 ---
 
-### 264
+### 262
 
 Do not modify source code. Modify specification only
 
 ---
 
-### 265
+### 263
 
 can we extend @[/home/cydonia01/Desktop/bounswe2026group5/web/e2e/tests/AT-002-notifications.spec.ts] @[/home/cydonia01/Desktop/bounswe2026group5/notification-test.md] tests to cover more notification types? It should be more covering, detailed and specific.
 
 ---
 
-### 266
+### 264
 
 3) [chromium] › e2e/tests/AT-002-notifications.spec.ts:132:3 › AT-002: Real-time Notifications (Extended) › Part C: Messaging alerts appear on the Messages link 
 
@@ -6117,7 +5565,7 @@ failed
 
 ---
 
-### 267
+### 265
 
 2) [chromium] › e2e/tests/AT-002-notifications.spec.ts:133:3 › AT-002: Real-time Notifications (Extended) › Part C: Messaging alerts appear on the Messages link 
 
@@ -6142,13 +5590,13 @@ failed
 
 ---
 
-### 268
+### 266
 
 Make it a single test having steps. It should follow the testing convention in other test files
 
 ---
 
-### 269
+### 267
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:46:3 › AT-002: Real-time Notifications (Extended) › Part A: Mentor receives and reviews mentorship request alert 
 
@@ -6162,7 +5610,6 @@ Make it a single test having steps. It should follow the testing convention in o
     Call log:
       - Expect "toBeVisible" with timeout 30000ms
       - waiting for getByRole('link', { name: 'Dashboard' }).locator('span.absolute.bg-accent')
-
 
       71 |
       72 |     // Observe real-time badge
@@ -6183,13 +5630,13 @@ it times out. Investigate the problem and solve it
 
 ---
 
-### 270
+### 268
 
 It still waits indefinitely. Red dot is not that important. You can remove it. Do not forget to update markdown. Also, make all numbers oredered
 
 ---
 
-### 271
+### 269
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship request notifications, responses, and messaging history › 8. Mentee sends a message 
 
@@ -6212,7 +5659,7 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
 
 ---
 
-### 272
+### 270
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship request notifications, responses, and messaging history › 8. Mentee sends a message 
 
@@ -6232,7 +5679,7 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
 
 ---
 
-### 273
+### 271
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship request notifications, responses, and messaging history › 9. Mentor sees message in history 
 
@@ -6246,7 +5693,6 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Chat history test')
-
 
       114 |     await test.step('9. Mentor sees message in history', async () => {
       115 |       await mentorPage.goto('/messages');
@@ -6264,37 +5710,37 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
 
 ---
 
-### 274
+### 272
 
 the markdown lost its specifity and details. Can you make it more detailed without losing the sync?
 
 ---
 
-### 275
+### 273
 
 when the mentor accepts mentee's mentorship request, mentee cannot send another mentorship request to the same mentor. It directly books the time slot
 
 ---
 
-### 276
+### 274
 
 we do not need to include messaging. Also, it says mentee sends second request. There is second request sending.
 
 ---
 
-### 277
+### 275
 
 why it says mentee sends second request in step 5 ?
 
 ---
 
-### 278
+### 276
 
 yes
 
 ---
 
-### 279
+### 277
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship notifications: requests, responses, and direct bookings › 4. Mentee reviews rejection 
 
@@ -6308,7 +5754,6 @@ yes
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for locator('.border-l-4').filter({ hasText: 'Mentorship Request Rejected' }).filter({ hasText: 'Notif Mentor 1778277472789' }).first()
-
 
        at pages/DashboardPage.ts:35
 
@@ -6336,19 +5781,19 @@ I have discarded your modification on unauthorizedheader. I said do not modify t
 
 ---
 
-### 280
+### 278
 
 can you write a brief pr about the implementation according to the template?@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md]
 
 ---
 
-### 281
+### 279
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mesasge-test.md] Now can you implement messaging test. We don't have to extend it. Just ensure that the test and the explanation are in sync.
 
 ---
 
-### 282
+### 280
 
 [dotenv@17.3.1] injecting env (0) from ../.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
   1) [chromium] › e2e/tests/AT-005-messaging.spec.ts:5:3 › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting › 1-2. Mentee navigates to Messages and opens conversation 
@@ -6374,7 +5819,7 @@ can you write a brief pr about the implementation according to the template?@[/h
 
 ---
 
-### 283
+### 281
 
 Locator: getByText('Report Message')
     Expected: visible
@@ -6385,7 +5830,6 @@ Locator: getByText('Report Message')
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Report Message')
-
 
       138 |       
       139 |       // Modal should appear
@@ -6404,16 +5848,15 @@ Locator: getByText('Report Message')
 
 ---
 
-### 284
+### 282
 
 [1/1] … › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting › 11-13. Mentee reports a message
-
 
 it waits here indefinitely
 
 ---
 
-### 285
+### 283
 
 1) [chromium] › e2e/tests/AT-005-messaging.spec.ts:5:3 › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting › 14. Idempotency: Cannot report twice 
 
@@ -6427,7 +5870,6 @@ it waits here indefinitely
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText(/already reported/i)
-
 
       144 |       const reportBtn = menteePage.locator('button').filter({ hasText: 'Report Message' }).first();
       145 |       await reportBtn.click();
@@ -6448,61 +5890,61 @@ it waits here indefinitely
 
 ---
 
-### 286
+### 284
 
 you can implement the logic
 
 ---
 
-### 287
+### 285
 
 it did notwork
 
 ---
 
-### 288
+### 286
 
 still did not work. I can report the same user more than one time in ui
 
 ---
 
-### 289
+### 287
 
 it may be have to implemented in database layer
 
 ---
 
-### 290
+### 288
 
 Now, it works. But it says failed to submit report. Can you fix it to have a good message. Then, fix the test.
 
 ---
 
-### 291
+### 289
 
 step 14 is not working. Remove it and do the necessary. Remove the redundancies across this session implementation. Do not remove double submission prevention implementation. Just refactor the code to have a minimal code
 
 ---
 
-### 292
+### 290
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mesasge-test.md]ensure that this specification is in sync with the actual test. Also, I corrupted@[/home/cydonia01/Desktop/bounswe2026group5/notification-test.md]can you rewrite it ?
 
 ---
 
-### 293
+### 291
 
 Make them more specific (writing urls and mentor mentee usernames, etc.). Also, double report prevention should not be based on message. It shoul be based on user. One user can can report another user at most once
 
 ---
 
-### 294
+### 292
 
 @[/home/cydonia01/Desktop/bounswe2026group5/notification-test.md] can you write this a little bit more detailed ?
 
 ---
 
-### 295
+### 293
 
 FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > renders the conversation list
  FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > shows empty state when no conversation is selected
@@ -6528,14 +5970,12 @@ TypeError: Route.useNavigate is not a function
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
 
-
 web tests fail. can you fix them ?
 
 ---
 
-### 296
+### 294
 
-mentorship_backend  | Traceback (most recent call last):
 mentorship_backend  |   File "/app/manage.py", line 23, in <module>
 mentorship_backend  |     main()
 mentorship_backend  |   File "/app/manage.py", line 19, in main
@@ -6585,52 +6025,37 @@ why this became a problem ? I have fixed this
 
 ---
 
-### 297
+### 295
 
-======================================================================
-FAIL: test_user_can_submit_report_by_id (accounts.tests.ReportAPITests.test_user_can_submit_report_by_id)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/accounts/tests.py", line 1668, in test_user_can_submit_report_by_id
-    self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-AssertionError: 400 != 201
-
-======================================================================
-FAIL: test_user_can_submit_report_by_username (accounts.tests.ReportAPITests.test_user_can_submit_report_by_username)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/bounswe2026group5/bounswe2026group5/backend/accounts/tests.py", line 1681, in test_user_can_submit_report_by_username
-    self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-AssertionError: 400 != 201
 these backend tests failed
 
 ---
 
-### 298
+### 296
 
 what - mean in test output ?
 
 ---
 
-### 299
+### 297
 
 How can we easily generate a report of the website analytics (lighthouse like analytics like accessbility score, performance and best practices)
 
 ---
 
-### 300
+### 298
 
 I don't have anything installed
 
 ---
 
-### 301
+### 299
 
 how to install unlighthouse ?
 
 ---
 
-### 302
+### 300
 
 cydonia01@fedora:~/Desktop/bounswe2026group5/web$ npm run test:analytics
 
@@ -6659,39 +6084,39 @@ got this error
 
 ---
 
-### 303
+### 301
 
 It cannot navigate to anywhere. It should first look at login and register. the log in and crawl other sites
 ℹ Skipping /. Exception thrown when visiting route: TimeoutError: Navigation timeout of 30000 ms exceeded.        Unlighthouse 3:37:53 AM
 
 ---
 
-### 304
+### 302
 
 can this program give me a nice looking html report ?
 
 ---
 
-### 305
+### 303
 
 No, a report that I can present to the assistants. Showing the sucess rate
 
 ---
 
-### 306
+### 304
 
 can't we directly use the html pages in .unlighthouse ?
 
 ---
 
-### 307
+### 305
 
 We can do it later. Now, unlighthouse cannot log in to the system. are you sure that the name of the form is login-form?
 How can we debug. It takes too much time for unlighthouse to finish and it only gives login page
 
 ---
 
-### 308
+### 306
 
 ℹ Skipping /. Exception thrown when visiting route: TimeoutError: Navigation timeout of 30000 ms exceeded.        Unlighthouse 3:49:34 AM
 
@@ -6699,25 +6124,25 @@ it is still running. It finished /. Is it normal to wait that much ?
 
 ---
 
-### 309
+### 307
 
 Is there any other tool besides unlighthouse that can give me good html report ?
 
 ---
 
-### 310
+### 308
 
 If second option is free. The continue with it
 
 ---
 
-### 311
+### 309
 
 Write script but do not limit with login register and dashboard. Log in to to the app and report all paths. You can learn which path exist from analyzing the repo routes
 
 ---
 
-### 312
+### 310
 
 Error: No tests found.
 Make sure that arguments are regular expressions matching test files.
@@ -6729,7 +6154,7 @@ To open last HTML report run:
 
 ---
 
-### 313
+### 311
 
 13) [chromium] › e2e/accessibility.spec.ts:39:5 › Site-wide Accessibility Audit › Audit /admin-moderation 
 
@@ -6738,7 +6163,6 @@ To open last HTML report run:
     Error: page.goto: Test timeout of 30000ms exceeded.
     Call log:
       - navigating to "http://localhost:3000/admin-moderation", waiting until "networkidle"
-
 
       41 |       
       42 |       // Navigate to the route
@@ -6762,7 +6186,6 @@ To open last HTML report run:
     Error: page.goto: Test timeout of 30000ms exceeded.
     Call log:
       - navigating to "http://localhost:3000/forgot-password", waiting until "networkidle"
-
 
       41 |       
       42 |       // Navigate to the route
@@ -6799,19 +6222,19 @@ all failed
 
 ---
 
-### 314
+### 312
 
 Instead of expecting the user registered before. Register an user and the log in with that user. Also, is it possible to integrate all html into one or is it better like this? Check if we have more route.
 
 ---
 
-### 315
+### 313
 
 will profiles/test-user be  exist?
 
 ---
 
-### 316
+### 314
 
 Call log:
   - waiting for locator('input[id="full_name"]')
@@ -6852,25 +6275,25 @@ you may need to do onboarding for registered user.
 
 ---
 
-### 317
+### 315
 
 It did not work this way. Anyway, we don't need a consolidated report. Separate reports is OK For us. Also, can you generate json so we can feed them to the llm agents to fix the accessibility problems easily
 
 ---
 
-### 318
+### 316
 
 They found 0 viaolations. I think they are not working properly. Also, is it possible to create the user once then login all of them in parallel. If that is not possible. We can directly log in as admin
 
 ---
 
-### 319
+### 317
 
 you modified playwright.config.ts. Will this affect other end to end tests?
 
 ---
 
-### 320
+### 318
 
 12) [chromium] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /forgot-password 
 
@@ -6879,7 +6302,6 @@ you modified playwright.config.ts. Will this affect other end to end tests?
     Error: page.goto: Test timeout of 30000ms exceeded.
     Call log:
       - navigating to "http://localhost:3000/forgot-password", waiting until "networkidle"
-
 
       32 |       
       33 |       // Navigate and wait for the page to be STABLE
@@ -6899,7 +6321,6 @@ you modified playwright.config.ts. Will this affect other end to end tests?
     Error: page.goto: Test timeout of 30000ms exceeded.
     Call log:
       - navigating to "http://localhost:3000/communities", waiting until "networkidle"
-
 
       32 |       
       33 |       // Navigate and wait for the page to be STABLE
@@ -6929,9 +6350,8 @@ you modified playwright.config.ts. Will this affect other end to end tests?
 
 ---
 
-### 321
+### 319
 
-Found 1 violations for /forgot-password
 HTML report was saved into the following directory /home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--forgot-password.html
   1) [accessibility] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /connections 
 
@@ -6951,13 +6371,10 @@ HTML report was saved into the following directory /home/cydonia01/Desktop/bouns
     Error Context: test-results/accessibility-Site-wide-Ac-ea964-ity-Audit-Audit-connections-accessibility/error-context.md
 
 [accessibility] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /schedule
-Found 2 violations for /schedule
 HTML report was saved into the following directory /home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--schedule.html
 [accessibility] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /communities
-Found 0 violations for /communities
 HTML report was saved into the following directory /home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--communities.html
 [accessibility] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /discover
-Found 1 violations for /discover
 HTML report was saved into the following directory /home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--discover.html
   2) [accessibility] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /admin-moderation 
 
@@ -6983,63 +6400,63 @@ HTML report was saved into the following directory /home/cydonia01/Desktop/bouns
 
 ---
 
-### 322
+### 320
 
 No need to generate json. Also remove redundanceis like console log
 
 ---
 
-### 323
+### 321
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr description about this according to the template??
 
 ---
 
-### 324
+### 322
 
 @[/home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--discover.html] @[/home/cydonia01/Desktop/bounswe2026group5/web/src/components/features/discover] discover page has 51 violations. most of them are contrast issues. Can you fix it ?
 
 ---
 
-### 325
+### 323
 
 Do you have to make the text really that black ? What is the current contrast ratio ?
 
 ---
 
-### 326
+### 324
 
 will it work if we make it darker teal ?
 
 ---
 
-### 327
+### 325
 
 we have configured the smtp server for local development and it sends email. Now, can you tell me how to configure it for production? I am using sendgrid and name.com as dns server.
 Where to copy them in name.com?
 
 ---
 
-### 328
+### 326
 
 It worked. Just one ui problem. We have fixed this problem:
 - the email verification banner does not disappear until we refresh the page after redirection to dashboard
 
 ---
 
-### 329
+### 327
 
 It did not work
 
 ---
 
-### 330
+### 328
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description according to the template?
 
 ---
 
-### 331
+### 329
 
 FAIL  src/routes/__tests__/verify-email.test.tsx [ src/routes/__tests__/verify-email.test.tsx ]
 TypeError: Cannot read properties of undefined (reading 'update')
@@ -7056,13 +6473,13 @@ fix this web test. only this test is failing. do not create a separate file
 
 ---
 
-### 332
+### 330
 
 can you move queryClient to an existing file ?
 
 ---
 
-### 333
+### 331
 
 ## Related Issue
 
@@ -7104,30 +6521,29 @@ can you move queryClient to an existing file ?
   - `UnauthorizedHeader` restyled to match `AuthorizedHeader` (logo, nav pill highlights, token names).
   - About page rewritten with hero, mission, features grid, how-it-works steps, and CTA.
 
-
 how can I manually test this ?
 
 ---
 
-### 334
+### 332
 
 find the mentorship name in ui header
 
 ---
 
-### 335
+### 333
 
 also there find the occurrences of this, one of them in about page
 
 ---
 
-### 336
+### 334
 
 go on
 
 ---
 
-### 337
+### 335
 
 FAIL  src/routes/__tests__/verify-email.test.tsx [ src/routes/__tests__/verify-email.test.tsx ]
 TypeError: Cannot read properties of undefined (reading 'update')
@@ -7141,7 +6557,6 @@ TypeError: Cannot read properties of undefined (reading 'update')
  ❯ src/router.tsx:2:1
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
-
 
   1) [chromium] › e2e/tests/AT-005-messaging.spec.ts:5:3 › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting 
 
@@ -7238,7 +6653,6 @@ TypeError: Cannot read properties of undefined (reading 'update')
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Request sent!')
 
-
        at pages/ProfilePage.ts:50
 
       48 |     }
@@ -7267,7 +6681,6 @@ TypeError: Cannot read properties of undefined (reading 'update')
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Request sent!')
 
-
        at pages/ProfilePage.ts:50
 
       48 |     }
@@ -7295,7 +6708,7 @@ can you fix web and e2e tests?
 
 ---
 
-### 338
+### 336
 
 1) [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:8:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces 
 
@@ -7349,7 +6762,6 @@ can you fix web and e2e tests?
     Call log:
       - Expect "toHaveURL" with timeout 5000ms
         9 × unexpected value "http://localhost:3000/register"
-
 
        at pages/OnboardingPage.ts:11
 
@@ -7420,7 +6832,6 @@ can you fix web and e2e tests?
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Request sent!')
 
-
        at pages/ProfilePage.ts:50
 
       48 |     }
@@ -7449,7 +6860,6 @@ can you fix web and e2e tests?
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Request sent!')
 
-
        at pages/ProfilePage.ts:50
 
       48 |     }
@@ -7477,13 +6887,13 @@ this test still fails. Why it fails ?
 
 ---
 
-### 339
+### 337
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr according to the template?
 
 ---
 
-### 340
+### 338
 
 1) [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:8:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces › Mentee opens Schedule and sees only their upcoming session 
 
@@ -7497,7 +6907,6 @@ this test still fails. Why it fails ?
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('row', { name: /3 Jun 2026.*14:00 – 15:00.*Session Mentor 1778346224436.*Upcoming/ })
-
 
        at pages/SchedulePage.ts:29
 
@@ -7526,7 +6935,6 @@ this test still fails. Why it fails ?
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('row', { name: /3 Jun 2026.*14:00 – 15:00.*Session Mentor 1778346232846.*Upcoming/ })
-
 
        at pages/SchedulePage.ts:29
 
@@ -7564,7 +6972,6 @@ this test still fails. Why it fails ?
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('row', { name: /3 Jun 2026.*14:00 – 15:00.*Session Mentor 1778346242274.*Upcoming/ })
 
-
        at pages/SchedulePage.ts:29
 
       27 |   async expectSession(session: { peerName: string; date: string; time: string; status: string }) {
@@ -7588,7 +6995,7 @@ why test fails in CI
 
 ---
 
-### 341
+### 339
 
 ## Primary Objective
 
@@ -7747,18 +7154,17 @@ Behavior:
 
 (Any additional information or considerations.)
 
-
 does this pr meets the issue? How can I test it in swagger UI ?
 
 ---
 
-### 342
+### 340
 
 the creator of the workshop is also counted as workshop participant. Can you fix that logic ?
 
 ---
 
-### 343
+### 341
 
 Current branch is a continuation of the previous branch. Can you analyze what was changed in this branch and write a pr description according to the template below:
 ## Related Issue
@@ -7792,13 +7198,13 @@ write only the changes from what we have done previously
 
 ---
 
-### 344
+### 342
 
 How can I test newly implemented feature
 
 ---
 
-### 345
+### 343
 
 ## Primary Objective
 
@@ -7874,54 +7280,53 @@ A mentee accumulating too many active mentorships is unlikely to make meaningful
 
 Tied to the Final Milestone "Mentorship Workflow & Accountability" objective: *"Implementation of Overload Warnings for mentees holding a high number of active sessions."* This is intentionally a warning rather than a cap; a separate future issue could turn it into a soft block if needed.
 
-
 do we need to do anything about the issue above in the backend according to the requirements? soft Warning in the UI is ok for now. Is it working correctly ? @[/home/cydonia01/Desktop/bounswe2026group5/requirements.md]
 
 ---
 
-### 346
+### 344
 
 Now, can you implement mobile and web ui for overload warnings? Do not forget that this is soft warning. The still can have more mentees than the threshold. The popular mentors ui is implemented before.
 
 ---
 
-### 347
+### 345
 
 the overload warning was for mentors, not mentees. Modify the code accordingly
 
 ---
 
-### 348
+### 346
 
 How can I manually test it in web ui ?
 
 ---
 
-### 349
+### 347
 
 why mentee profiles return profile not found ?
 
 ---
 
-### 350
+### 348
 
 What can I test about the quality implementation ?
 
 ---
 
-### 351
+### 349
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr description about our implementation according to the template?
 
 ---
 
-### 352
+### 350
 
 can you move test_quality_signals.py into existing test files ?
 
 ---
 
-### 353
+### 351
 
 ● DashboardScreen session navigation › shows reschedule errors
 
@@ -7979,90 +7384,26 @@ can you move test_quality_signals.py into existing test files ?
       at it (__tests__/components/community/CommunityPostComposer.test.tsx:37:3)
       at Object.describe (__tests__/components/community/CommunityPostComposer.test.tsx:24:1)
 
-
 15 mobile tests are failing along with the above
 
 ---
 
-### 354
+### 352
 
-======================================================================
-ERROR: test_mentor_profile_overload_fields (profiles.tests.MentorOverloadTests.test_mentor_profile_overload_fields)
 Mentor profile should show overload status and count.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5820, in setUp
-    self.mentee_profile = Profile.objects.get(user=self.mentee_user)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
-    raise self.model.DoesNotExist(
 profiles.models.Profile.DoesNotExist: Profile matching query does not exist.
 
-======================================================================
-ERROR: test_mentorship_request_overload_flag (profiles.tests.MentorOverloadTests.test_mentorship_request_overload_flag)
 Mentorship request should flag if mentor is overloaded.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5820, in setUp
-    self.mentee_profile = Profile.objects.get(user=self.mentee_user)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
-    raise self.model.DoesNotExist(
 profiles.models.Profile.DoesNotExist: Profile matching query does not exist.
 
-======================================================================
-ERROR: test_discovery_default_sorting_quality (profiles.tests.MentorQualitySignalsTests.test_discovery_default_sorting_quality)
 Default sorting should favor quality (rating then review count).
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5740, in setUp
-    profile = Profile.objects.get(user=user)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
-    raise self.model.DoesNotExist(
 profiles.models.Profile.DoesNotExist: Profile matching query does not exist.
 
-======================================================================
-ERROR: test_discovery_recent_sorting (profiles.tests.MentorQualitySignalsTests.test_discovery_recent_sorting)
 Recent sorting should favor newest profiles.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5740, in setUp
-    profile = Profile.objects.get(user=user)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
-    raise self.model.DoesNotExist(
 profiles.models.Profile.DoesNotExist: Profile matching query does not exist.
 
-======================================================================
-ERROR: test_review_count_exposed_in_results (profiles.tests.MentorQualitySignalsTests.test_review_count_exposed_in_results)
 review_count should be present in search results.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5740, in setUp
-    profile = Profile.objects.get(user=user)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
-    raise self.model.DoesNotExist(
 profiles.models.Profile.DoesNotExist: Profile matching query does not exist.
-
-----------------------------------------------------------------------
-Ran 652 tests in 309.221s
 
 FAILED (errors=5)
 
@@ -8070,7 +7411,7 @@ can you also fix these backend tests?,
 
 ---
 
-### 355
+### 353
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:8:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance › Mentor creates first availability slot and overlapping slot is rejected 
 
@@ -8084,7 +7425,6 @@ can you also fix these backend tests?,
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Slot added').first()
-
 
        at pages/ProfilePage.ts:32
 
@@ -8115,7 +7455,6 @@ can you also fix these backend tests?,
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Reviews')
 
-
        at pages/ProfilePage.ts:64
 
       62 |
@@ -8138,7 +7477,6 @@ can you also fix these backend tests?,
     Error: locator.click: Test timeout of 120000ms exceeded.
     Call log:
       - waiting for locator('.cursor-pointer').filter({ hasText: /^Book$/ }).first()
-
 
        at pages/ProfilePage.ts:44
 
@@ -8165,193 +7503,37 @@ fix failing end to end tests
 
 ---
 
-### 356
+### 354
 
-======================================================================
-ERROR: test_mentor_profile_overload_fields (profiles.tests.MentorOverloadTests.test_mentor_profile_overload_fields)
 Mentor profile should show overload status and count.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 psycopg2.errors.NotNullViolation: null value in column "request_id" of relation "matches" violates not-null constraint
 DETAIL:  Failing row contains (6c6a8b7f-8fcc-419c-8bc0-69362bd5e088, t, db6e77a8-8b33-41f7-856a-323326677609, d9b32979-2f8b-4e77-b0cf-075fb84448f3, null).
 
-
 The above exception was the direct cause of the following exception:
 
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/test/utils.py", line 458, in inner
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/tests.py", line 5852, in test_mentor_profile_overload_fields
-    Match.objects.create(mentor=self.mentor_profile, mentee=other_profile, is_active=True)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 669, in create
-    obj.save(force_insert=True, using=self.db)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 874, in save
-    self.save_base(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 966, in save_base
-    updated = self._save_table(
-              ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
-    results = self._do_insert(
-              ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1220, in _do_insert
-    return manager._insert(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1918, in _insert
-    return query.get_compiler(using=using).execute_sql(returning_fields)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1925, in execute_sql
-    cursor.execute(sql, params)
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
-    return self._execute_with_wrappers(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
-    return executor(sql, params, many, context)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 100, in _execute
-    with self.db.wrap_database_errors:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/utils.py", line 94, in __exit__
-    raise dj_exc_value.with_traceback(traceback) from exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 django.db.utils.IntegrityError: null value in column "request_id" of relation "matches" violates not-null constraint
 DETAIL:  Failing row contains (6c6a8b7f-8fcc-419c-8bc0-69362bd5e088, t, db6e77a8-8b33-41f7-856a-323326677609, d9b32979-2f8b-4e77-b0cf-075fb84448f3, null).
 
-
-======================================================================
-ERROR: test_mentorship_request_overload_flag (profiles.tests.MentorOverloadTests.test_mentorship_request_overload_flag)
 Mentorship request should flag if mentor is overloaded.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 psycopg2.errors.NotNullViolation: null value in column "request_id" of relation "matches" violates not-null constraint
 DETAIL:  Failing row contains (611db8ce-140b-470b-8d9e-d20eea46179f, t, bf3fd9af-ff6d-4229-85c8-53ba0129c0d3, 2ca3514a-7514-4b5a-bd96-5548e05fd3e9, null).
 
-
 The above exception was the direct cause of the following exception:
 
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/test/utils.py", line 458, in inner
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/tests.py", line 5867, in test_mentorship_request_overload_flag
-    Match.objects.create(mentor=self.mentor_profile, mentee=other_profile, is_active=True)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 669, in create
-    obj.save(force_insert=True, using=self.db)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 874, in save
-    self.save_base(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 966, in save_base
-    updated = self._save_table(
-              ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
-    results = self._do_insert(
-              ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1220, in _do_insert
-    return manager._insert(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1918, in _insert
-    return query.get_compiler(using=using).execute_sql(returning_fields)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1925, in execute_sql
-    cursor.execute(sql, params)
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
-    return self._execute_with_wrappers(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
-    return executor(sql, params, many, context)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 100, in _execute
-    with self.db.wrap_database_errors:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/utils.py", line 94, in __exit__
-    raise dj_exc_value.with_traceback(traceback) from exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 django.db.utils.IntegrityError: null value in column "request_id" of relation "matches" violates not-null constraint
 DETAIL:  Failing row contains (611db8ce-140b-470b-8d9e-d20eea46179f, t, bf3fd9af-ff6d-4229-85c8-53ba0129c0d3, 2ca3514a-7514-4b5a-bd96-5548e05fd3e9, null).
 
-
-======================================================================
-ERROR: test_discovery_default_sorting_quality (profiles.tests.MentorQualitySignalsTests.test_discovery_default_sorting_quality)
 Default sorting should favor quality (rating then review count).
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5740, in setUp
-    profile = Profile.objects.create(
-              ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 667, in create
-    obj = self.model(**kwargs)
-          ^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 590, in __init__
-    raise TypeError(
-TypeError: Profile() got unexpected keyword arguments: 'full_name'
 
-======================================================================
-ERROR: test_discovery_recent_sorting (profiles.tests.MentorQualitySignalsTests.test_discovery_recent_sorting)
 Recent sorting should favor newest profiles.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5740, in setUp
-    profile = Profile.objects.create(
-              ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 667, in create
-    obj = self.model(**kwargs)
-          ^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 590, in __init__
-    raise TypeError(
-TypeError: Profile() got unexpected keyword arguments: 'full_name'
 
-======================================================================
-ERROR: test_review_count_exposed_in_results (profiles.tests.MentorQualitySignalsTests.test_review_count_exposed_in_results)
 review_count should be present in search results.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5740, in setUp
-    profile = Profile.objects.create(
-              ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 667, in create
-    obj = self.model(**kwargs)
-          ^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 590, in __init__
-    raise TypeError(
-TypeError: Profile() got unexpected keyword arguments: 'full_name'
-
-----------------------------------------------------------------------
 
 These tests gave error
 
 ---
 
-### 357
+### 355
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:8:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance 
 
@@ -8382,7 +7564,6 @@ These tests gave error
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText(/This account is banned|banned/i)
 
-
        at pages/LoginPage.ts:32
 
       30 |
@@ -8407,7 +7588,7 @@ two end to end test failed
 
 ---
 
-### 358
+### 356
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:12:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance › Mentor creates first availability slot and overlapping slot is rejected 
 
@@ -8430,7 +7611,7 @@ two end to end test failed
 
 ---
 
-### 359
+### 357
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:12:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance › Duplicate request to same mentor is blocked while pending 
 
@@ -8444,7 +7625,6 @@ two end to end test failed
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByText('Requested')
-
 
        at pages/ProfilePage.ts:55
 
@@ -8466,76 +7646,25 @@ two end to end test failed
 
 ---
 
-### 360
+### 358
 
-======================================================================
-FAIL: test_mentorship_request_overload_flag (profiles.tests.MentorOverloadTests.test_mentorship_request_overload_flag)
 Mentorship request should flag if mentor is overloaded.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/test/utils.py", line 458, in inner
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/tests.py", line 5882, in test_mentorship_request_overload_flag
-    self.assertEqual(response.status_code, 200)
-AssertionError: 404 != 200
 
-======================================================================
-FAIL: test_discovery_default_sorting_quality (profiles.tests.MentorQualitySignalsTests.test_discovery_default_sorting_quality)
 Default sorting should favor quality (rating then review count).
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5774, in test_discovery_default_sorting_quality
-    self.assertEqual(response.status_code, 200)
-AssertionError: 404 != 200
 
-======================================================================
-FAIL: test_discovery_recent_sorting (profiles.tests.MentorQualitySignalsTests.test_discovery_recent_sorting)
 Recent sorting should favor newest profiles.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5793, in test_discovery_recent_sorting
-    self.assertEqual(response.status_code, 200)
-AssertionError: 404 != 200
 
-======================================================================
-FAIL: test_review_count_exposed_in_results (profiles.tests.MentorQualitySignalsTests.test_review_count_exposed_in_results)
 review_count should be present in search results.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5804, in test_review_count_exposed_in_results
-    self.assertEqual(response.status_code, 200)
-AssertionError: 404 != 200
-
-----------------------------------------------------------------------
-Ran 289 tests in 147.546s
-
-FAILED (failures=4)
 
 ---
 
-### 361
+### 359
 
-======================================================================
-FAIL: test_mentorship_request_overload_flag (profiles.tests.MentorOverloadTests.test_mentorship_request_overload_flag)
 Mentorship request should flag if mentor is overloaded.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/test/utils.py", line 458, in inner
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/tests.py", line 5892, in test_mentorship_request_overload_flag
-    self.assertEqual(response.status_code, 200)
-AssertionError: 404 != 200
-
-----------------------------------------------------------------------
-Ran 289 tests in 137.903s
-
-FAILED (failures=1)
 
 ---
 
-### 362
+### 360
 
 ## Primary Objective
 > Support Group Offerings and Workshop Bookings
@@ -8570,37 +7699,37 @@ This PR delivers the complete mobile workshops experience (data layer, UI surfac
 
 ---
 
-### 363
+### 361
 
 We have location based filtering logic in backend and mobile ui. I want you to analyze them and implement similar ui for the web.
 
 ---
 
-### 364
+### 362
 
 Do not do anything about community tag filtering.
 
 ---
 
-### 365
+### 363
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr description about this according to the template?
 
 ---
 
-### 366
+### 364
 
 also we need to implement a toggle in profile to control "share precise location". the logic implementation can be found in backend and mobile
 
 ---
 
-### 367
+### 365
 
 can you rewrite pr description ?
 
 ---
 
-### 368
+### 366
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -8608,7 +7737,6 @@ can you rewrite pr description ?
 AssertionError: expected "spy" to be called with arguments: [ 'fake-google-token', Anything ]
 
 Number of calls: 0
-
 
 Ignored nodes: comments, script, style
 <html>
@@ -8778,30 +7906,23 @@ Ignored nodes: comments, script, style
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
-
 why this frontend test fail in CI. It pass on my local
 
 ---
 
-### 369
-
-OK. Do this, also make sure than frontend-tests.yml uses necessary environment variables
-
----
-
-### 370
+### 367
 
 Don't use env variables like this. Look at other yaml files. ROOT_ENV file is in github secrets. Use it in this file as it is used in other files
 
 ---
 
-### 371
+### 368
 
 It says useatuhstore does not exist
 
 ---
 
-### 372
+### 369
 
 mentorship_frontend  | // ---------------------------------------------------------------------------
 mentorship_frontend  | // Upcoming Workshops Section (shared between mentor and mentee views)
@@ -8970,7 +8091,7 @@ we have got a lot of syntax errors because of merge conflilct. Can you fix them 
 
 ---
 
-### 373
+### 370
 
 Thanks for the PR. The advanced introduction feature is a useful addition, especially adding profile audio/video and LinkedIn-style professional links across backend, mobile, and web.
 
@@ -8986,19 +8107,19 @@ I got this comment on my pr
 
 ---
 
-### 374
+### 371
 
 Continue
 
 ---
 
-### 375
+### 372
 
 can you write a brief commit message?
 
 ---
 
-### 376
+### 373
 
 FAIL  __tests__/app/_layout.test.tsx
   ● RootLayout — session restoration › renders authenticated routes when the user is logged in
@@ -9137,7 +8258,6 @@ FAIL  __tests__/app/_layout.test.tsx
       at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
       at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
 
-
 Test Suites: 4 failed, 70 passed, 74 total
 Tests:       17 failed, 463 passed, 480 total
 
@@ -9145,35 +8265,16 @@ can you fix failing 17 tests
 
 ---
 
-### 377
+### 374
 
 can you fix these failing backend tests:
-======================================================================
-FAIL: test_upload_valid_audio (profiles.tests.ProfileMediaUploadTests.test_upload_valid_audio)
 Uploading valid audio returns 201 Created and updates profile.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5832, in test_upload_valid_audio
-    self.assertEqual(response.status_code, 201)
-AssertionError: 200 != 201
 
-======================================================================
-FAIL: test_upload_valid_video (profiles.tests.ProfileMediaUploadTests.test_upload_valid_video)
 Uploading valid video returns 201 Created and updates profile.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5859, in test_upload_valid_video
-    self.assertEqual(response.status_code, 201)
-AssertionError: 200 != 201
-
-----------------------------------------------------------------------
-Ran 662 tests in 315.399s
-
-FAILED (failures=2)
 
 ---
 
-### 378
+### 375
 
 I have a problem in this scenario. When mentor joins a community. Then another user joins the same community. The mentor has notification. I suppose the error in notification. The error is below:
 installHook.js:1 TypeError: Cannot read properties of undefined (reading 'icon')
@@ -9204,23 +8305,22 @@ can you determine the error and fix it ?
 
 ---
 
-### 379
+### 376
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/bug_report.md] can you write a brief bug issue according to the template?
 
 ---
 
-### 380
+### 377
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description ?
 
 ---
 
-### 381
+### 378
 
 why smtp system does not work now?
 mentorship_backend   | Failed to issue verification email for user dac91335-9c26-42c7-b494-0932b4f4054a
-mentorship_backend   | Traceback (most recent call last):
 mentorship_backend   |   File "/app/accounts/views.py", line 124, in post
 mentorship_backend   |     _send_email_verification_email(user, raw_token)
 mentorship_backend   |   File "/app/accounts/views.py", line 318, in _send_email_verification_email
@@ -9254,31 +8354,31 @@ mentorship_backend   | smtplib.SMTPServerDisconnected: Connection unexpectedly c
 
 ---
 
-### 382
+### 379
 
 Maybe it is because zero left?
 
 ---
 
-### 383
+### 380
 
 do I need to change apikey and the others? Only changin email backend is ok right?
 
 ---
 
-### 384
+### 381
 
 When I refresh the community page by sliding down in mobile, I get this error. Can you inspect it?
 
 ---
 
-### 385
+### 382
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/bug_report.md] can you write a brief bug report issue and pr description according to the template?
 
 ---
 
-### 386
+### 383
 
 1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part C: Login Flow 
 
@@ -9292,7 +8392,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
     Call log:
       - Expect "toHaveURL" with timeout 5000ms
         4 × unexpected value "http://localhost:3000/login"
-
 
        at pages/DashboardPage.ts:15
 
@@ -9321,7 +8420,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
     Call log:
       - Expect "toBeVisible" with timeout 10000ms
       - waiting for locator('.border-l-4').filter({ hasText: 'New Mentorship Request' }).filter({ hasText: 'Notif Mentee 1778516123979' }).first()
-
 
        at pages/DashboardPage.ts:44
 
@@ -9352,7 +8450,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('dialog').getByText('Workshop Host 1778516123869', { exact: true })
 
-
        at pages/CommunityDetailPage.ts:355
 
       353 |     await expect(this.workshopDetailDialog.getByText('Participants')).toBeVisible();
@@ -9381,7 +8478,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
       - Expect "toBeVisible" with timeout 10000ms
       - waiting for locator('.border-l-4').filter({ hasText: 'Session Rescheduled' }).filter({ hasText: 'Session Mentee 1778516124009' }).first()
 
-
        at pages/DashboardPage.ts:44
 
       42 |     }
@@ -9404,7 +8500,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
     Error: locator.click: Test timeout of 90000ms exceeded.
     Call log:
       - waiting for getByRole('button', { name: /Filter by skill/i })
-
 
        at pages/DiscoverPage.ts:38
 
@@ -9430,7 +8525,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
     Call log:
       - waiting for getByRole('button', { name: /Filter by skill/i })
 
-
        at pages/DiscoverPage.ts:38
 
       36 |
@@ -9453,7 +8547,6 @@ When I refresh the community page by sliding down in mobile, I get this error. C
     Error: locator.click: Test timeout of 120000ms exceeded.
     Call log:
       - waiting for getByRole('button', { name: /Filter by skill/i })
-
 
        at pages/DiscoverPage.ts:38
 
@@ -9484,20 +8577,20 @@ these end to end test have failed. Can we fix step by step. Fixing one of them e
 
 ---
 
-### 387
+### 384
 
 Try to modify the test cases first. If not possible. Then modify source code.
 
 ---
 
-### 388
+### 385
 
 The behavior should be like this:
 when we are in dashboard page, we should be able to see notifications. When we refresh, the notifications should persist. When we go to another page and return to dashboard. We should not see the notifications
 
 ---
 
-### 389
+### 386
 
 1) [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:41:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces › Mentee reschedules to the alternate future slot 
 
@@ -9519,7 +8612,6 @@ when we are in dashboard page, we should be able to see notifications. When we r
         - waiting for" http://localhost:3000/dashboard" navigation to finish...
         - navigated to "http://localhost:3000/dashboard"
 
-
        at pages/DashboardPage.ts:132
 
       130 |
@@ -9540,7 +8632,7 @@ when we are in dashboard page, we should be able to see notifications. When we r
 
 ---
 
-### 390
+### 387
 
 The notifications on dashboard behavior is not working correctly. I have told you before. Now, I want it to be like this:
 
@@ -9548,7 +8640,7 @@ When we reload dashboard or go another page and return, they should disappear. I
 
 ---
 
-### 391
+### 388
 
 FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > renders messages when a conversation is selected
  FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > can send a message
@@ -9572,12 +8664,11 @@ TypeError: el.scrollTo is not a function
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
 
-
 can you fix these two tests?
 
 ---
 
-### 392
+### 389
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md] can you write separate issue about increasing test coverage of backend, web and mobile.
 Besides that, create issue about eliminating pylance and sonarqube issues.
@@ -9585,77 +8676,29 @@ Besides that, write an issue about creating realistic mock data for final demo.
 
 ---
 
-### 393
+### 390
 
 @[/home/cydonia01/Desktop/bounswe2026group5/backend] Can you analyze the backend folder and collect a test coverage? Coverage.py is installed. You can run commands with docker compose exec backend prefix. Collect test coverage and provide an implementation plan to increase the test coverage in a meaningful way. In other words. We don't have to make it %100. Increase it one step. Then we will decide. Also, while doing this, consider polishing the code (for example moving inline imports to the top or removing duplicate imports or tests if they do not break the functionality or tests.)
 
 ---
 
-### 394
+### 391
 
 That report was old. Now, I have updated the report. You can look at it and provide a new plan. Current coverage is at 86%
 
 ---
 
-### 395
+### 392
 
 Use mock everywhere instead of real external service if possible.
 
 ---
 
-### 396
-
-OK but do not create separate files for these tests. Move them into existing tests.py files in each app
-
----
-
-### 397
+### 393
 
 E......Failed to issue password reset email for user cb77bd84-3868-44e0-8c7a-accada2bd15f
-Traceback (most recent call last):
-  File "/app/accounts/views.py", line 387, in post
-    _send_password_reset_email(user, raw_token)
-  File "/app/accounts/views.py", line 343, in _send_password_reset_email
-    send_mail(
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1139, in __call__
-    return self._mock_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
-    return self._execute_mock_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
-    raise effect
-Exception: SMTP Timeout
 .Failed to issue verification email for user a73f9590-aff6-4c14-a142-2c0379e096ec
-Traceback (most recent call last):
-  File "/app/accounts/views.py", line 124, in post
-    _send_email_verification_email(user, raw_token)
-  File "/app/accounts/views.py", line 318, in _send_email_verification_email
-    send_mail(
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1139, in __call__
-    return self._mock_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
-    return self._execute_mock_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
-    raise effect
-Exception: SMTP Error
 .Failed to resend verification email for user e6c6204d-fc79-4dad-a717-2cc39f8ecce5
-Traceback (most recent call last):
-  File "/app/accounts/views.py", line 516, in post
-    _send_email_verification_email(user, raw_token)
-  File "/app/accounts/views.py", line 318, in _send_email_verification_email
-    send_mail(
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1139, in __call__
-    return self._mock_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
-    return self._execute_mock_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
-    raise effect
-Exception: Connection Refused
 .......................Unexpected error during Google token verification: System crash
 .Unexpected error during Google token verification: Google Access Token audience mismatch.
 FUnexpected error during Google token verification: Invalid or expired Google access token.
@@ -9666,736 +8709,185 @@ got these errors
 
 ---
 
-### 398
-
-======================================================================
-FAIL: test_community_tag_workshops_invalid_status_filter (profiles.tests.ProfileCoverageTests.test_community_tag_workshops_invalid_status_filter)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6164, in test_community_tag_workshops_invalid_status_filter
-    self.assertEqual(response.status_code, 400)
-AssertionError: 404 != 400
-
-======================================================================
-FAIL: test_popular_mentors_invalid_limit (profiles.tests.ProfileCoverageTests.test_popular_mentors_invalid_limit)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6128, in test_popular_mentors_invalid_limit
-    self.assertEqual(response.status_code, 400)
-AssertionError: 404 != 400
-
-======================================================================
-FAIL: test_recently_added_mentors_invalid_limit (profiles.tests.ProfileCoverageTests.test_recently_added_mentors_invalid_limit)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6124, in test_recently_added_mentors_invalid_limit
-    self.assertEqual(response.status_code, 400)
-AssertionError: 404 != 400
+### 394
 
 got 16 errors and 7 failures total
 
 ---
 
-### 399
+### 395
 
-System check identified no issues (0 silenced).
 E
-======================================================================
-ERROR: notifications.tests (unittest.loader._FailedTest.notifications.tests)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: notifications.tests
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
-    module = self._get_module_from_name(name)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
-    __import__(name)
-  File "/app/notifications/tests.py", line 9, in <module>
-    if TYPE_CHECKING:
-       ^^^^^^^^^^^^^
-NameError: name 'TYPE_CHECKING' is not defined
 
-
-----------------------------------------------------------------------
 got this error in notifications tes
 
 ---
 
-### 400
+### 396
 
-======================================================================
-ERROR: test_upload_image_returns_201_with_url (profiles.tests.PostMediaUploadTests.test_upload_image_returns_201_with_url)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 4569, in test_upload_image_returns_201_with_url
-    response = self.client.post(self.UPLOAD_URL, {"file": file}, format="multipart")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 299, in post
-    response = super().post(
-               ^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 213, in post
-    return self.generic('POST', path, data, content_type, **extra)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 237, in generic
-    return super().generic(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 671, in generic
-    return self.request(**r)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 289, in request
-    return super().request(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 241, in request
-    request = super().request(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 1087, in request
-    self.check_exception(response)
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 802, in check_exception
-    raise exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-    return view_func(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-    return self.dispatch(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-    response = self.handle_exception(exc)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-    raise exc
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-    response = handler(request, *args, **kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 2359, in post
-    url = serializer.save_file()
-          ^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/serializers.py", line 248, in save_file
-    filename = f"{uuid.uuid4().hex}_{processed.name}"
-                  ^^^^
-NameError: name 'uuid' is not defined. Did you forget to import 'uuid'
-
-======================================================================
-ERROR: test_upload_pdf_returns_201_with_url (profiles.tests.PostMediaUploadTests.test_upload_pdf_returns_201_with_url)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 4578, in test_upload_pdf_returns_201_with_url
-    response = self.client.post(self.UPLOAD_URL, {"file": file}, format="multipart")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 299, in post
-    response = super().post(
-               ^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 213, in post
-    return self.generic('POST', path, data, content_type, **extra)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 237, in generic
-    return super().generic(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 671, in generic
-    return self.request(**r)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 289, in request
-    return super().request(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 241, in request
-    request = super().request(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 1087, in request
-    self.check_exception(response)
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 802, in check_exception
-    raise exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-    return view_func(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-    return self.dispatch(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-    response = self.handle_exception(exc)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-    raise exc
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-    response = handler(request, *args, **kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 2359, in post
-    url = serializer.save_file()
-          ^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/serializers.py", line 248, in save_file
-    filename = f"{uuid.uuid4().hex}_{processed.name}"
-                  ^^^^
-NameError: name 'uuid' is not defined. Did you forget to import 'uuid'
-
-======================================================================
-FAIL: test_availability_slots_list_invalid_status (profiles.tests.ProfileCoverageTests.test_availability_slots_list_invalid_status)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6134, in test_availability_slots_list_invalid_status
-    self.assertEqual(response.status_code, 400)
-AssertionError: 200 != 400
-
-----------------------------------------------------------------------
-Ran 309 tests in 146.186s
-
-FAILED (failures=1, errors=2)
 errors and failures in profiles
 
 ---
 
-### 401
+### 397
 
-======================================================================
-ERROR: test_mark_notification_read_requires_auth (notifications.tests.NotificationAPITest.test_mark_notification_read_requires_auth)
 Test unauthenticated access is rejected for mark-as-read endpoint.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/notifications/tests.py", line 61, in setUp
-    cast(APIClient, self.client).force_authenticate(user=self.user)
-    ^^^^
-NameError: name 'cast' is not defined
 
 11 tests fail beucase of this
 
 ---
 
-### 402
+### 398
 
 Still not too much coverage. Only 88%. Focus on edge cases in profiles
 
 ---
 
-### 403
+### 399
 
-======================================================================
-ERROR: test_availability_book_as_mentor_rejected (profiles.tests.ProfileCoverageTests.test_availability_book_as_mentor_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6237, in test_availability_book_as_mentor_rejected
-    url = f"/api/profiles/{self.mentor_profile.username}/availability-slots/{self.slot.id}/book/"
-                                                                             ^^^^^^^^^
-AttributeError: 'ProfileCoverageTests' object has no attribute 'slot'
-
-======================================================================
-ERROR: test_availability_book_own_slot (profiles.tests.ProfileCoverageTests.test_availability_book_own_slot)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6224, in test_availability_book_own_slot
-    url = f"/api/profiles/{self.mentor_profile.username}/availability-slots/{self.slot.id}/book/"
-                                                                             ^^^^^^^^^
-AttributeError: 'ProfileCoverageTests' object has no attribute 'slot'
-
-======================================================================
-FAIL: test_community_tag_leave_not_member (profiles.tests.ProfileCoverageTests.test_community_tag_leave_not_member)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6260, in test_community_tag_leave_not_member
-    self.assertEqual(response.status_code, 400)
-AssertionError: 405 != 400
-
-======================================================================
-FAIL: test_mentor_overload_custom_threshold (profiles.tests.ProfileCoverageTests.test_mentor_overload_custom_threshold)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/test/utils.py", line 458, in inner
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/tests.py", line 6270, in test_mentor_overload_custom_threshold
-    self.assertTrue(response.data["is_overloaded"])
-AssertionError: False is not true
-
-----------------------------------------------------------------------
-Ran 323 tests in 149.756s
-
-FAILED (failures=2, errors=2)
-
----
-
-### 404
-
-======================================================================
-ERROR: test_availability_slot_serializer_session_id_none (profiles.tests.ProfileCoverageTests.test_availability_slot_serializer_session_id_none)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 psycopg2.errors.ExclusionViolation: conflicting key value violates exclusion constraint "availability_slot_no_overlap_per_profile"
 DETAIL:  Key (profile_id, tstzrange(start_at, end_at, '[)'::text))=(15868a7a-4b27-4385-9464-fb05962489b4, ["2026-05-12 20:17:53.709263+00","2026-05-12 21:17:53.709263+00")) conflicts with existing key (profile_id, tstzrange(start_at, end_at, '[)'::text))=(15868a7a-4b27-4385-9464-fb05962489b4, ["2026-05-12 20:17:53.708751+00","2026-05-12 21:17:53.708758+00")).
 
-
 The above exception was the direct cause of the following exception:
 
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6341, in test_availability_slot_serializer_session_id_none
-    slot = AvailabilitySlot.objects.create(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 669, in create
-    obj.save(force_insert=True, using=self.db)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 874, in save
-    self.save_base(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 966, in save_base
-    updated = self._save_table(
-              ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
-    results = self._do_insert(
-              ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1220, in _do_insert
-    return manager._insert(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1918, in _insert
-    return query.get_compiler(using=using).execute_sql(returning_fields)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1925, in execute_sql
-    cursor.execute(sql, params)
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
-    return self._execute_with_wrappers(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
-    return executor(sql, params, many, context)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 100, in _execute
-    with self.db.wrap_database_errors:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/utils.py", line 94, in __exit__
-    raise dj_exc_value.with_traceback(traceback) from exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 django.db.utils.IntegrityError: conflicting key value violates exclusion constraint "availability_slot_no_overlap_per_profile"
 DETAIL:  Key (profile_id, tstzrange(start_at, end_at, '[)'::text))=(15868a7a-4b27-4385-9464-fb05962489b4, ["2026-05-12 20:17:53.709263+00","2026-05-12 21:17:53.709263+00")) conflicts with existing key (profile_id, tstzrange(start_at, end_at, '[)'::text))=(15868a7a-4b27-4385-9464-fb05962489b4, ["2026-05-12 20:17:53.708751+00","2026-05-12 21:17:53.708758+00")).
 
-
-======================================================================
-ERROR: test_mentor_overload_custom_threshold (profiles.tests.ProfileCoverageTests.test_mentor_overload_custom_threshold)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 psycopg2.errors.NotNullViolation: null value in column "request_id" of relation "matches" violates not-null constraint
 DETAIL:  Failing row contains (74b96764-8af7-48aa-9ad5-bb88cc8c73a0, t, 8c6bba89-d36d-4677-b6c5-9f024d838cf2, 9c7c6326-2bd1-4554-8536-6d6c8e7f7739, null).
 
-
 The above exception was the direct cause of the following exception:
 
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/django/test/utils.py", line 458, in inner
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/tests.py", line 6280, in test_mentor_overload_custom_threshold
-    Match.objects.create(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 669, in create
-    obj.save(force_insert=True, using=self.db)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 874, in save
-    self.save_base(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 966, in save_base
-    updated = self._save_table(
-              ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
-    results = self._do_insert(
-              ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1220, in _do_insert
-    return manager._insert(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-    return getattr(self.get_queryset(), name)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1918, in _insert
-    return query.get_compiler(using=using).execute_sql(returning_fields)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1925, in execute_sql
-    cursor.execute(sql, params)
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
-    return self._execute_with_wrappers(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
-    return executor(sql, params, many, context)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 100, in _execute
-    with self.db.wrap_database_errors:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/utils.py", line 94, in __exit__
-    raise dj_exc_value.with_traceback(traceback) from exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/db/backends/utils.py", line 105, in _execute
-    return self.cursor.execute(sql, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 django.db.utils.IntegrityError: null value in column "request_id" of relation "matches" violates not-null constraint
 DETAIL:  Failing row contains (74b96764-8af7-48aa-9ad5-bb88cc8c73a0, t, 8c6bba89-d36d-4677-b6c5-9f024d838cf2, 9c7c6326-2bd1-4554-8536-6d6c8e7f7739, null).
-
-
-======================================================================
-FAIL: test_availability_book_as_mentor_rejected (profiles.tests.ProfileCoverageTests.test_availability_book_as_mentor_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6247, in test_availability_book_as_mentor_rejected
-    self.assertEqual(response.status_code, 403)
-AssertionError: 200 != 403
-
-======================================================================
-FAIL: test_availability_book_own_slot (profiles.tests.ProfileCoverageTests.test_availability_book_own_slot)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6234, in test_availability_book_own_slot
-    self.assertEqual(response.status_code, 400)
-AssertionError: 403 != 400
-
-----------------------------------------------------------------------
-Ran 705 tests in 293.960s
-
 
 these tests failed
 
 ---
 
-### 405
-
-======================================================================
-FAIL: test_availability_book_own_slot (profiles.tests.ProfileCoverageTests.test_availability_book_own_slot)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6250, in test_availability_book_own_slot
-    self.assertIn("own slot", response.data["detail"].lower())
-AssertionError: 'own slot' not found in 'only mentees can book availability slots.'
-
-----------------------------------------------------------------------
+### 400
 
 last fix. Also, give exact command to test only  this
 
 ---
 
-### 406
-
-======================================================================
-FAIL: test_availability_book_own_slot (profiles.tests.ProfileCoverageTests.test_availability_book_own_slot)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 6252, in test_availability_book_own_slot
-    self.assertEqual(response.status_code, 403)
-AssertionError: 404 != 403
-
-----------------------------------------------------------------------
-Ran 24 tests in 7.040s
-
-FAILED (failures=1)
-
----
-
-### 407
+### 401
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description about all we implemented according to the template?
 
 ---
 
-### 408
+### 402
 
 Do we have unused or deprecated api endpoint?
 
 ---
 
-### 409
+### 403
 
 can you remove redundant messagereportapiview and itsrelated tests
 
 ---
 
-### 410
+### 404
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description according to the template?
 
 ---
 
-### 411
+### 405
 
 how can I mute pylance's cannot find module errors?
 
 ---
 
-### 412
+### 406
 
 it says unknown configuration setting in option 1
 
 ---
 
-### 413
+### 407
 
 I use flake8, black and isort. Maybe their configuration will work
 
 ---
 
-### 414
+### 408
 
 Can you analyze the backend accounts folder and resolve sonarqube and pylance(flake8, black) issues without breaking the functionality?
 
 ---
 
-### 415
+### 409
 
 Yes
 
 ---
 
-### 416
+### 410
 
-Traceback (most recent call last):
-  File "/app/manage.py", line 23, in <module>
-    main()
-  File "/app/manage.py", line 19, in main
-    execute_from_command_line(sys.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-    utility.execute()
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-    self.fetch_command(subcommand).run_from_argv(self.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/test.py", line 24, in run_from_argv
-    super().run_from_argv(argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-    self.execute(*args, **cmd_options)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/test.py", line 63, in handle
-    failures = test_runner.run_tests(test_labels)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/runner.py", line 1133, in run_tests
-    self.run_checks(databases)
-  File "/usr/local/lib/python3.12/site-packages/django/test/runner.py", line 1055, in run_checks
-    call_command("check", verbosity=self.verbosity, databases=databases)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 195, in call_command
-    return command.execute(*args, **defaults)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/check.py", line 81, in handle
-    self.check(
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 496, in check
-    all_issues = checks.run_checks(
-                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/registry.py", line 89, in run_checks
-    new_errors = check(app_configs=app_configs, databases=databases)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 44, in check_url_namespaces_unique
-    all_namespaces = _load_all_namespaces(resolver)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 63, in _load_all_namespaces
-    url_patterns = getattr(resolver, "url_patterns", [])
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-    res = instance.__dict__[self.name] = self.func(instance)
-                                         ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 729, in url_patterns
-    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
-                       ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-    res = instance.__dict__[self.name] = self.func(instance)
-                                         ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
-    return import_module(self.urlconf_name)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/app/core/urls.py", line 25, in <module>
-    path("api/auth/", include("accounts.urls")),
-                      ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/conf.py", line 39, in include
-    urlconf_module = import_module(urlconf_module)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/app/accounts/urls.py", line 3, in <module>
-    from .views import (
-  File "/app/accounts/views.py", line 25, in <module>
-    from .serializers import (
-  File "/app/accounts/serializers.py", line 275, in <module>
-    class ReportCreateSerializer(serializers.Serializer):
-  File "/app/accounts/serializers.py", line 314, in ReportCreateSerializer
-    def _validate_related_message(self, attrs: dict[str, Any], request: Request | None) -> None:
-                                                                        ^^^^^^^
-NameError: name 'Request' is not defined
 got this error
 
 ---
 
-### 417
+### 411
 
 @[serializers.py:current_problems] @[views.py:current_problems] @[oauth.py:current_problems] also fix these problems
 
 ---
 
-### 418
+### 412
 
 @[serializers.py:current_problems]
 
 ---
 
-### 419
+### 413
 
 @[serializers.py:current_problems] @[tests.py:current_problems] @[firebase.py:current_problems] @[signals.py:current_problems] @[views.py:current_problems] 
 Also, solve above and other in messaging and mentorship apps
 
 ---
 
-### 420
+### 414
 
 @[authentication.py:current_problems] has these in accounts/authentication.py
 
 ---
 
-### 421
+### 415
 
 @[serializers.py:current_problems] now got these
 
 ---
 
-### 422
+### 416
 
 @[authentication.py:current_problems] has undefined name 'TokenError'
 
 ---
 
-### 423
+### 417
 
-Traceback (most recent call last):
-  File "/app/manage.py", line 23, in <module>
-    main()
-  File "/app/manage.py", line 19, in main
-    execute_from_command_line(sys.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-    utility.execute()
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-    self.fetch_command(subcommand).run_from_argv(self.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/test.py", line 24, in run_from_argv
-    super().run_from_argv(argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-    self.execute(*args, **cmd_options)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/test.py", line 63, in handle
-    failures = test_runner.run_tests(test_labels)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/runner.py", line 1133, in run_tests
-    self.run_checks(databases)
-  File "/usr/local/lib/python3.12/site-packages/django/test/runner.py", line 1055, in run_checks
-    call_command("check", verbosity=self.verbosity, databases=databases)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 195, in call_command
-    return command.execute(*args, **defaults)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/check.py", line 81, in handle
-    self.check(
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 496, in check
-    all_issues = checks.run_checks(
-                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/registry.py", line 89, in run_checks
-    new_errors = check(app_configs=app_configs, databases=databases)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 44, in check_url_namespaces_unique
-    all_namespaces = _load_all_namespaces(resolver)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 63, in _load_all_namespaces
-    url_patterns = getattr(resolver, "url_patterns", [])
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-    res = instance.__dict__[self.name] = self.func(instance)
-                                         ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 729, in url_patterns
-    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
-                       ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-    res = instance.__dict__[self.name] = self.func(instance)
-                                         ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
-    return import_module(self.urlconf_name)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/app/core/urls.py", line 26, in <module>
-    path("api/profiles/", include("profiles.urls")),
-                          ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/urls/conf.py", line 39, in include
-    urlconf_module = import_module(urlconf_module)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/app/profiles/urls.py", line 5, in <module>
-    from .views import (
-  File "/app/profiles/views.py", line 27, in <module>
-    from mentorship.serializers import (
-  File "/app/mentorship/serializers.py", line 303
-    return local_dt.isoformat() if local_dt else ""
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 SyntaxError: 'return' outside function
 got syntax error while running accounts test
 
 ---
 
-### 424
+### 418
 
 @[tests.py:current_problems] just fix this problem
 
 ---
 
-### 425
+### 419
 
 It says it has no attribute 'value'
 
 ---
 
-### 426
+### 420
 
 @[views.py:current_problems] @[tests.py:current_problems] @[services.py:current_problems] @[serializers.py:current_problems] 
 
@@ -10403,14 +8895,14 @@ fix these issues in mentorship app
 
 ---
 
-### 427
+### 421
 
 @[serializers.py:current_problems] @[services.py:current_problems]
 still got errors
 
 ---
 
-### 428
+### 422
 
 @[serializers.py:current_problems] 
 Refactor this method to not always return the same value. [+2 locations]
@@ -10430,43 +8922,36 @@ Refactor this method to not always return the same value. [+2 locations]
 
 ---
 
-### 429
+### 423
 
-======================================================================
-FAIL: test_slot_time_fields_fallback_to_snapshot_when_slot_unlinked (mentorship.tests.MyRequestsListAPIViewTests.test_slot_time_fields_fallback_to_snapshot_when_slot_unlinked)
 Request response keeps first-session time values after slot unlink.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/mentorship/tests.py", line 523, in test_slot_time_fields_fallback_to_snapshot_when_slot_unlinked
-    self.assertEqual(
-AssertionError: '' != '2026-05-14'
 + 2026-05-14
 
 this test failed in mentorshpi
 
 ---
 
-### 430
+### 424
 
 @[fcm.py:current_problems] @[tests.py:current_problems] 
 can you solve the problems only in these files ?
 
 ---
 
-### 431
+### 425
 
 @[serializers.py:current_problems] @[services.py:current_problems] @[tests.py:current_problems] @[views.py:current_problems] 
 can you solve the problems in the files of profiles ?
 
 ---
 
-### 432
+### 426
 
 @[tests.py:current_problems] @[views.py:current_problems] @[serializers.py:current_problems] can you also solve the errors in these?
 
 ---
 
-### 433
+### 427
 
 [{
 	"resource": "/home/cydonia01/Desktop/bounswe2026group5/backend/profiles/views.py",
@@ -10499,402 +8984,56 @@ last 2 issues
 
 ---
 
-### 434
+### 428
 
-======================================================================
-ERROR: test_show_initials_only_is_respected (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_show_initials_only_is_respected)
 When show_initials_only is set, full_name becomes initials.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2452, in test_show_initials_only_is_respected
-    response = self.api_client.get("/api/profiles/", {"q": "John"})
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 292, in get
-    response = super().get(path, data=data, **extra)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 209, in get
-    return self.generic('GET', path, **r)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 237, in generic
-    return super().generic(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 671, in generic
-    return self.request(**r)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 289, in request
-    return super().request(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 241, in request
-    request = super().request(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 1087, in request
-    self.check_exception(response)
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 802, in check_exception
-    raise exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-    return view_func(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-    return self.dispatch(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-    response = self.handle_exception(exc)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-    raise exc
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-    response = handler(request, *args, **kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1076, in get
-    params = self._parse_discovery_params(request)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1117, in _parse_discovery_params
-    user_location, distance_km = self._parse_location_params(request)
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'PublicMentorProfilesSearchListAPIView' object has no attribute '_parse_location_params'. Did you mean: '_parse_discovery_params'?
 
-======================================================================
-ERROR: test_skill_terms_parsing_handles_duplicates_and_empty_parts (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_skill_terms_parsing_handles_duplicates_and_empty_parts)
 Search parser deduplicates repeated terms and ignores empty comma-separated values.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2590, in test_skill_terms_parsing_handles_duplicates_and_empty_parts
-    response = self.api_client.get(
-               ^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 292, in get
-    response = super().get(path, data=data, **extra)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 209, in get
-    return self.generic('GET', path, **r)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 237, in generic
-    return super().generic(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 671, in generic
-    return self.request(**r)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 289, in request
-    return super().request(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 241, in request
-    request = super().request(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 1087, in request
-    self.check_exception(response)
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 802, in check_exception
-    raise exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-    return view_func(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-    return self.dispatch(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-    response = self.handle_exception(exc)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-    raise exc
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-    response = handler(request, *args, **kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1076, in get
-    params = self._parse_discovery_params(request)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1117, in _parse_discovery_params
-    user_location, distance_km = self._parse_location_params(request)
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'PublicMentorProfilesSearchListAPIView' object has no attribute '_parse_location_params'. Did you mean: '_parse_discovery_params'?
-
-----------------------------------------------------------------------
-Ran 705 tests in 327.173s
 
 we have 21 errors in profiles tests
 
 ---
 
-### 435
+### 429
 
-======================================================================
-ERROR: test_discover_filter_by_tag_name (profiles.tests.CommunityTagsAPITests.test_discover_filter_by_tag_name)
 Mentor search filters by community tag name.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 3743, in test_discover_filter_by_tag_name
-    response = self.client.get("/api/profiles/", {"tags": "Name Filter Tag"})
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 292, in get
-    response = super().get(path, data=data, **extra)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 209, in get
-    return self.generic('GET', path, **r)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 237, in generic
-    return super().generic(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 671, in generic
-    return self.request(**r)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 289, in request
-    return super().request(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 241, in request
-    request = super().request(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 1087, in request
-    self.check_exception(response)
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 802, in check_exception
-    raise exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-    return view_func(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-    return self.dispatch(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-    response = self.handle_exception(exc)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-    raise exc
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-    response = handler(request, *args, **kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1100, in get
-    qs = self._build_discovery_queryset(params)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1165, in _build_discovery_queryset
-    qs = qs.filter(Q(tags__name__icontains=term) | Q(tags__slug__icontains=term))
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1542, in filter
-    return self._filter_or_exclude(False, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1560, in _filter_or_exclude
-    clone._filter_or_exclude_inplace(negate, args, kwargs)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1570, in _filter_or_exclude_inplace
-    self._query.add_q(Q(*args, **kwargs))
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1676, in add_q
-    clause, _ = self._add_q(q_object, can_reuse)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1708, in _add_q
-    child_clause, needed_inner = self.build_filter(
-                                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1533, in build_filter
-    return self._add_q(
-           ^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1708, in _add_q
-    child_clause, needed_inner = self.build_filter(
-                                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1556, in build_filter
-    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1363, in solve_lookup_type
-    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1842, in names_to_path
-    raise FieldError(
 django.core.exceptions.FieldError: Cannot resolve keyword 'tags' into field. Choices are: active_matches_count, actor_notifications, audio, author_workshops, authored_timeline_events, availability_slots, average_rating, bio, community_tags, created_at, created_tags, display_name, id, linkedin_url, location, mentee_matches, mentee_meeting_sessions, mentor_matches, mentor_meeting_sessions, message_read_receipts, picture, picture_url, received_requests, review_count, sent_messages, sent_requests, share_precise_location, show_initials_only, skills, submitted_feedbacks, tag_memberships, title, total_mentee_count, updated_at, user, user_id, username, video, workshop_participations
 
-======================================================================
-ERROR: test_discover_filter_by_tag_slug (profiles.tests.CommunityTagsAPITests.test_discover_filter_by_tag_slug)
 Mentor search filters by community tag slug.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 3726, in test_discover_filter_by_tag_slug
-    response = self.client.get(f"/api/profiles/?tags={tag_slug}")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 292, in get
-    response = super().get(path, data=data, **extra)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 209, in get
-    return self.generic('GET', path, **r)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 237, in generic
-    return super().generic(
-           ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 671, in generic
-    return self.request(**r)
-           ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 289, in request
-    return super().request(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/test.py", line 241, in request
-    request = super().request(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 1087, in request
-    self.check_exception(response)
-  File "/usr/local/lib/python3.12/site-packages/django/test/client.py", line 802, in check_exception
-    raise exc_value
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-    return view_func(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-    return self.dispatch(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-    response = self.handle_exception(exc)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-    raise exc
-  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-    response = handler(request, *args, **kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1100, in get
-    qs = self._build_discovery_queryset(params)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/profiles/views.py", line 1165, in _build_discovery_queryset
-    qs = qs.filter(Q(tags__name__icontains=term) | Q(tags__slug__icontains=term))
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1542, in filter
-    return self._filter_or_exclude(False, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1560, in _filter_or_exclude
-    clone._filter_or_exclude_inplace(negate, args, kwargs)
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 1570, in _filter_or_exclude_inplace
-    self._query.add_q(Q(*args, **kwargs))
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1676, in add_q
-    clause, _ = self._add_q(q_object, can_reuse)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1708, in _add_q
-    child_clause, needed_inner = self.build_filter(
-                                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1533, in build_filter
-    return self._add_q(
-           ^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1708, in _add_q
-    child_clause, needed_inner = self.build_filter(
-                                 ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1556, in build_filter
-    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1363, in solve_lookup_type
-    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/sql/query.py", line 1842, in names_to_path
-    raise FieldError(
 django.core.exceptions.FieldError: Cannot resolve keyword 'tags' into field. Choices are: active_matches_count, actor_notifications, audio, author_workshops, authored_timeline_events, availability_slots, average_rating, bio, community_tags, created_at, created_tags, display_name, id, linkedin_url, location, mentee_matches, mentee_meeting_sessions, mentor_matches, mentor_meeting_sessions, message_read_receipts, picture, picture_url, received_requests, review_count, sent_messages, sent_requests, share_precise_location, show_initials_only, skills, submitted_feedbacks, tag_memberships, title, total_mentee_count, updated_at, user, user_id, username, video, workshop_participations
 
-======================================================================
-FAIL: test_discovery_default_sorting_quality (profiles.tests.MentorQualitySignalsTests.test_discovery_default_sorting_quality)
 Default sorting should favor quality (rating then review count).
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5932, in test_discovery_default_sorting_quality
-    self.assertEqual(results[0]["username"], self.mentors[0].username)
-AssertionError: 'mentor2' != 'mentor0'
 - mentor2
 ?       ^
 + mentor0
 ?       ^
 
-
-======================================================================
-FAIL: test_review_count_exposed_in_results (profiles.tests.MentorQualitySignalsTests.test_review_count_exposed_in_results)
 Review count should be present in search results.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 5957, in test_review_count_exposed_in_results
-    self.assertEqual(results[0]["review_count"], 10)
-AssertionError: 5 != 10
 
-======================================================================
-FAIL: test_coordinates_reject_invalid_numbers (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_coordinates_reject_invalid_numbers)
 Invalid coordinate number format returns 400.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2527, in test_coordinates_reject_invalid_numbers
-    self.assertIn("must be valid numbers", response.json()["detail"])
-AssertionError: 'must be valid numbers' not found in '`page` and `pageSize` must be integers.'
 
-======================================================================
-FAIL: test_coordinates_reject_out_of_range_values (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_coordinates_reject_out_of_range_values)
 Out-of-range latitude/longitude returns 400.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2537, in test_coordinates_reject_out_of_range_values
-    self.assertIn("between -90 and 90", response.json()["detail"])
-AssertionError: 'between -90 and 90' not found in '`page` and `pageSize` must be integers.'
 
-======================================================================
-FAIL: test_coordinates_require_both_lat_and_lng (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_coordinates_require_both_lat_and_lng)
 Providing only one coordinate returns 400.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2517, in test_coordinates_require_both_lat_and_lng
-    self.assertIn("Both `lat`/`latitude` and `lng`/`longitude`", response.json()["detail"])
-AssertionError: 'Both `lat`/`latitude` and `lng`/`longitude`' not found in '`page` and `pageSize` must be integers.'
 
-======================================================================
-FAIL: test_distance_filter_rejects_non_numeric_input (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_distance_filter_rejects_non_numeric_input)
 Invalid distance filter value returns 400.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2547, in test_distance_filter_rejects_non_numeric_input
-    self.assertIn("must be a valid number", response.json()["detail"])
-AssertionError: 'must be a valid number' not found in '`page` and `pageSize` must be integers.'
 
-======================================================================
-FAIL: test_q_search_matches_profile_skills_without_duplicates (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_q_search_matches_profile_skills_without_duplicates)
 `q` should match skill strings while returning each profile only once.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2448, in test_q_search_matches_profile_skills_without_duplicates
-    self.assertEqual(len(dup_rows), 1)
-AssertionError: 0 != 1
 
-======================================================================
-FAIL: test_skill_terms_parsing_handles_duplicates_and_empty_parts (profiles.tests.PublicMentorProfilesSearchListAPIViewTests.test_skill_terms_parsing_handles_duplicates_and_empty_parts)
 Search parser deduplicates repeated terms and ignores empty comma-separated values.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/app/profiles/tests.py", line 2597, in test_skill_terms_parsing_handles_duplicates_and_empty_parts
-    self.assertEqual(payload["count"], 3)
-AssertionError: 0 != 3
 
-----------------------------------------------------------------------
-Ran 323 tests in 153.457s
 still got errors. Remember this is a refactor. We need to preserve the functionality
 
 ---
 
-### 436
+### 430
 
 can you write a brief pr description about our general refactoring, pylance issue resolving and sonarqube issue resolving not just about profiles, about whole backend according to this template:
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md]
 
 ---
 
-### 437
+### 431
 
 1) [chromium] › e2e/tests/AT-009-communities-discovery-membership.spec.ts:7:3 › AT-009: Communities Discovery & Membership › guest discovery, community creation validation, and membership lifecycle work on web › Guest can browse, search, and open a community without authentication 
 
@@ -10908,7 +9047,6 @@ can you write a brief pr description about our general refactoring, pylance issu
     Call log:
       - Expect "toBeVisible" with timeout 5000ms
       - waiting for getByRole('textbox', { name: 'Search profiles, skills, or projects...' })
-
 
        at pages/CommunitiesPage.ts:17
 
@@ -10939,7 +9077,6 @@ can you write a brief pr description about our general refactoring, pylance issu
       - Expect "toBeVisible" with timeout 10000ms
       - waiting for locator('.border-l-4').filter({ hasText: 'New Mentorship Request' }).filter({ hasText: 'Notif Mentee 1778542310860' }).first()
 
-
        at pages/DashboardPage.ts:44
 
       42 |     }
@@ -10968,7 +9105,6 @@ can you write a brief pr description about our general refactoring, pylance issu
       - Expect "toBeVisible" with timeout 10000ms
       - waiting for locator('.border-l-4').filter({ hasText: 'Session Rescheduled' }).filter({ hasText: 'Session Mentee 1778542310875' }).first()
 
-
        at pages/DashboardPage.ts:44
 
       42 |     }
@@ -10993,13 +9129,13 @@ fix these failing 3 e2e tests
 
 ---
 
-### 438
+### 432
 
 For the notifications do not modify source code. Modify the test.
 
 ---
 
-### 439
+### 433
 
 When I send the repo to the lecture assistants, they will not have access to the most of the credentials in .env files and service accounts like those in backend/credentials and mobile/google-services.json. So, I have implemented the fallback behavior for the project not to crash without these services. Now, I have created a backup of this repo and will remove .env files and services. Can you tell me which files should I remove exactly and how to use .env.example files to mimic  their behavior. Also, while doing this we need to write them down to the readme.md file. For the detailed documentation, look at the software part of this file:@[/home/cydonia01/Desktop/bounswe2026group5/final-deliverables.pdf] 
 
@@ -11007,67 +9143,67 @@ I want to test it on web UI, mobile apk development environment using eas build,
 
 ---
 
-### 440
+### 434
 
 Currently, as third party features, we have firebase firestore messaging (fallback to 2second polling), firebase notifications (fallback to 10 second polling), gcp bucket storage (fallback to local storage), smtp server(fallback to console logging), oauth login(fallback to not working). Can you explain these in detail in readme.md. Also, can you add different build methods of android (add using android sdk and gradle)
 
 ---
 
-### 441
+### 435
 
 Add a place where the developer should add http://<his_ip>:8081 for  to CORS_ALLOWED_ ORIGINS, CSRF_TRUSTED_ORIGINS and his ip to ALLOWED_HOSTS in root .env file and http://his_ip:8000 to mobile .env file for mobile development build
 
 ---
 
-### 442
+### 436
 
 When I click forgot password in mobile, it did not write the sent email to the console. Why? Also, write that even though require email verification is false, email sending is still work because of forgot password feature. If that flag is false, the users are created email verified. Also, check if email sending logic will change if we try it that flag true
 
 ---
 
-### 443
+### 437
 
 When require email verification is false, it still sends email (writes to console) upon registration. Can yoou fix it ?
 
 ---
 
-### 444
+### 438
 
 why production build gave me an aab file? I cannot use it on my phone
 
 ---
 
-### 445
+### 439
 
 In Github Actions CI, I use these secrets.@[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows/mobile-apk.yml] I use this yml file. However, these secrets points to localhost as live environment. So, we need to separately point to live app.
 
 ---
 
-### 446
+### 440
 
 can you write a pr description about what we have done@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] according to the template
 
 ---
 
-### 447
+### 441
 
 I have built release with my local it. How can I test it ?
 
 ---
 
-### 448
+### 442
 
 The backend is up. IP is OK. In the same network. cannot reach api docs from phone. npm  run start is running on mobile folder
 
 ---
 
-### 449
+### 443
 
 ufw is not installed. I am using fedora
 
 ---
 
-### 450
+### 444
 
 @[/home/cydonia01/Desktop/bounswe2026group5/backend/credentials] @[/home/cydonia01/Desktop/bounswe2026group5/mobile/google-services.json] 
 
@@ -11075,133 +9211,133 @@ For the external services (gcp bucket, firestore messaging, firebase push notifi
 
 ---
 
-### 451
+### 445
 
 can you tell me how to do google oauth ?
 
 ---
 
-### 452
+### 446
 
 I want android production key for oauth
 
 ---
 
-### 453
+### 447
 
 why we need a separate for development and production. By production I mean release apk build communication with live api
 
 ---
 
-### 454
+### 448
 
 but didn't we created the development id with the same way
 
 ---
 
-### 455
+### 449
 
 Where did jks file came from ?
 
 ---
 
-### 456
+### 450
 
 is it a problem that jks file is old or not ?
 
 ---
 
-### 457
+### 451
 
 should I verify app ownership
 
 ---
 
-### 458
+### 452
 
 Aim is to working release apk built in CI that communicates with live app. It should be active only for 20 days and will be tested by assistants. Give me the working way
 
 ---
 
-### 459
+### 453
 
 the apk builds in github actions right now and points to the live app. Won't it work if I update live ?
 
 ---
 
-### 460
+### 454
 
 yes
 
 ---
 
-### 461
+### 455
 
 password is empty string. Just entering will work
 
 ---
 
-### 462
+### 456
 
 Do I need to add emails of the assistants? Can you apply modification to mobile-apk.yml
 
 ---
 
-### 463
+### 457
 
 You did not do the modifications
 
 ---
 
-### 464
+### 458
 
 can you write a brief pr according to the template?@[/home/cydonia01/Desktop/bounswe2026group5 backup/.github/pull_request_template.md]
 
 ---
 
-### 465
+### 459
 
 can you refine @[/home/cydonia01/Desktop/bounswe2026group5 backup/transkript.md] to rewrite @[/home/cydonia01/Desktop/bounswe2026group5 backup/scenario.md]?
 
 ---
 
-### 466
+### 460
 
 Can you write  the script more detailed and add motivative monologs to some places to explain why we use this feature. This should be a scenario based script  ( a realistic scenario). Not a feature introduction style.
 
 ---
 
-### 467
+### 461
 
 can you also integrate and organize the newly added parts? Conserve details as possible
 
 ---
 
-### 468
+### 462
 
 Can you create a readable release notes  @[/home/cydonia01/Desktop/bounswe2026group5 backup/release-notes.md] while analyzing the repo
 
 ---
 
-### 469
+### 463
 
 when we write neighborship.app/login it says 404 not found. but neighborship.app works@[/home/cydonia01/Desktop/bounswe2026group5 backup/nginx/conf.d/default.conf]
 
 ---
 
-### 470
+### 464
 
 this gave bad gateway error. @[/home/cydonia01/Desktop/bounswe2026group5 backup/nginx/conf.d/default.conf] modify only this file. when we are in neighborship.app/login and refresh the page, it does not recognize the path
 
 ---
 
-### 471
+### 465
 
 what should be javascript origins and redirect uris for production
 
 ---
 
-### 472
+### 466
 
 The file upload does not work in productoin. It returns
 Failed to load resource: the server responded with a status of 500 (Internal Server Error)
@@ -11211,7 +9347,7 @@ In bucket access, allUsers are only storage object viewer. Is it OK ?
 
 ---
 
-### 473
+### 467
 
 I have that service-account.json env configuration in my production environment
 Failed to load resource: the server responded with a status of 500 (Internal Server Error)
@@ -11225,52 +9361,51 @@ It returns this error
 
 ---
 
-### 474
+### 468
 
 Do I need to get separate firebase-service-account.json file for production to work ?
 
 ---
 
-### 475
+### 469
 
 When I use debug=true, it uses local media storage but it returns not found
 
 ---
 
-### 476
+### 470
 
 I granted allUsers storage object creator role. Was it what we need ?
 
 ---
 
-### 477
+### 471
 
 which one is my service account ?
 
 ---
 
-### 478
+### 472
 
 Also, it returns white screen when I refresh file. It is because of nginx configuration
 
 ---
 
-### 479
+### 473
 
 can you add these settings.py again
 
 ---
 
-### 480
+### 474
 
 Do I need to do down -v or just down is ok
 
 ---
 
-### 481
+### 475
 
 entorship_backend | Internal Server Error: /api/messages/conversations/45ef7776-eaa0-4969-944c-4a19eed0d04c/
-mentorship_backend | Traceback (most recent call last):
 mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
 mentorship_backend |     response = get_response(request)
 mentorship_backend |                ^^^^^^^^^^^^^^^^^^^^^
@@ -11329,22 +9464,20 @@ the error is this in backend
 
 ---
 
-### 482
+### 476
 
 can you organize this for production?@[/home/cydonia01/Desktop/bounswe2026group5 backup/.env copy]
 
 ---
 
-### 483
+### 477
 
 should we run docker-compose -f docker-compose.yml -f docker-compose.prod.yml up --build for production build ?
 
 ---
 
-### 484
+### 478
 
-ERROR: for frontend  Container "bfc5b6104ebc" is unhealthy.
-ERROR: Encountered errors while bringing up the project.
 root@mentorship-network:/home/malizdmr016/bounswe2026group5# docker-compose -f docker-compose.yml -f docker-compose.prod.yml up 
 mentorship_db is up-to-date
 mentorship_backend is up-to-date
@@ -11353,7 +9486,6 @@ Stopping mentorship_backend ...
 Stopping mentorship_db      ... 
 Killing mentorship_backend  ... done
 Killing mentorship_db       ... done
-ERROR: 2
 ^C
 root@mentorship-network:/home/malizdmr016/bounswe2026group5# ^C
 root@mentorship-network:/home/malizdmr016/bounswe2026group5# docker-compose down
@@ -11365,106 +9497,16 @@ Creating network "bounswe2026group5_default" with the default driver
 Creating mentorship_db ... done
 Creating mentorship_backend ... done
 
-ERROR: for frontend  Container "fe2d886ed675" is unhealthy.
-ERROR: Encountered errors while bringing up the project.
-
 got this error on production vm
 
 ---
 
-### 485
+### 479
 
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2835, in _prep_and_do_upload
-    created_json = self._do_upload(
-                   ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2630, in _do_upload
-    response = self._do_multipart_upload(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2061, in _do_multipart_upload
-    response = upload.transmit(
-               ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/upload.py", line 162, in transmit
-    return _request_helpers.wait_and_retry(retriable_request, self._retry_strategy)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/_request_helpers.py", line 107, in wait_and_retry
-    return func()
-           ^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
-    return retry_target(
-           ^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
-    next_sleep = _retry_error_helper(
-                 ^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 216, in _retry_error_helper
-    raise final_exc from source_exc
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
-    result = target()
-             ^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/upload.py", line 158, in retriable_request
-    self._process_response(result)
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/_upload.py", line 135, in _process_response
-    _helpers.require_status_code(response, (http.client.OK,), self._get_status_code)
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/_helpers.py", line 105, in require_status_code
-    raise InvalidResponse(
 google.cloud.storage.exceptions.InvalidResponse: ('Request failed with status code', 403, 'Expected one of', <HTTPStatus.OK: 200>)
 
 During handling of the above exception, another exception occurred:
 
-Traceback (most recent call last):
-  File "/app/manage.py", line 23, in <module>
-    main()
-  File "/app/manage.py", line 19, in main
-    execute_from_command_line(sys.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-    utility.execute()
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-    self.fetch_command(subcommand).run_from_argv(self.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-    self.execute(*args, **cmd_options)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 111, in wrapper
-    res = handle_func(*args, **kwargs)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/migrate.py", line 354, in handle
-    post_migrate_state = executor.migrate(
-                         ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 137, in migrate
-    state = self._migrate_all_forwards(
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 169, in _migrate_all_forwards
-    state = self.apply_migration(
-            ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 257, in apply_migration
-    state = migration.apply(state, schema_editor)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/migration.py", line 132, in apply
-    operation.database_forwards(
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/operations/special.py", line 199, in database_forwards
-    self.code(from_state.apps, schema_editor)
-  File "/app/mentorship/migrations/0011_seed_final_milestone_demo_data.py", line 17, in seed_final_milestone_demo_data
-    seed_demo_data()
-  File "/app/scripts_seed_demo.py", line 1490, in seed_demo_data
-    primary_match, primary_conversation = seed_primary_story(profile_by_username, slots_by_username)
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/scripts_seed_demo.py", line 969, in seed_primary_story
-    pdf_message.attachment.save(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 98, in save
-    self.name = self.storage.save(name, content, max_length=self.field.max_length)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/files/storage/base.py", line 49, in save
-    name = self._save(name, content)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 224, in _save
-    file_object.blob.upload_from_file(
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 3015, in upload_from_file
-    self._prep_and_do_upload(
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2853, in _prep_and_do_upload
-    _raise_from_invalid_response(exc)
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 5158, in _raise_from_invalid_response
-    raise exceptions.from_http_status(response.status_code, message, response=response)
 google.api_core.exceptions.Forbidden: 403 POST https://storage.googleapis.com/upload/storage/v1/b/neighborship-bucket/o?uploadType=multipart: {
   "error": {
     "code": 403,
@@ -11482,97 +9524,10 @@ google.api_core.exceptions.Forbidden: 403 POST https://storage.googleapis.com/up
   Applying mentorship.0011_seed_final_milestone_demo_data...Operations to perform:
   Apply all migrations: accounts, admin, auth, contenttypes, mentorship, messaging, notifications, profiles, sessions, timeline, token_blacklist
 Running migrations:
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2835, in _prep_and_do_upload
-    created_json = self._do_upload(
-                   ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2630, in _do_upload
-    response = self._do_multipart_upload(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2061, in _do_multipart_upload
-    response = upload.transmit(
-               ^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/upload.py", line 162, in transmit
-    return _request_helpers.wait_and_retry(retriable_request, self._retry_strategy)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/_request_helpers.py", line 107, in wait_and_retry
-    return func()
-           ^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
-    return retry_target(
-           ^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
-    next_sleep = _retry_error_helper(
-                 ^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 216, in _retry_error_helper
-    raise final_exc from source_exc
-  File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
-    result = target()
-             ^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/upload.py", line 158, in retriable_request
-    self._process_response(result)
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/_upload.py", line 135, in _process_response
-    _helpers.require_status_code(response, (http.client.OK,), self._get_status_code)
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/_helpers.py", line 105, in require_status_code
-    raise InvalidResponse(
 google.cloud.storage.exceptions.InvalidResponse: ('Request failed with status code', 403, 'Expected one of', <HTTPStatus.OK: 200>)
 
 During handling of the above exception, another exception occurred:
 
-Traceback (most recent call last):
-  File "/app/manage.py", line 23, in <module>
-    main()
-  File "/app/manage.py", line 19, in main
-    execute_from_command_line(sys.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-    utility.execute()
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-    self.fetch_command(subcommand).run_from_argv(self.argv)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-    self.execute(*args, **cmd_options)
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-    output = self.handle(*args, **options)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 111, in wrapper
-    res = handle_func(*args, **kwargs)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/migrate.py", line 354, in handle
-    post_migrate_state = executor.migrate(
-                         ^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 137, in migrate
-    state = self._migrate_all_forwards(
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 169, in _migrate_all_forwards
-    state = self.apply_migration(
-            ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 257, in apply_migration
-    state = migration.apply(state, schema_editor)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/migration.py", line 132, in apply
-    operation.database_forwards(
-  File "/usr/local/lib/python3.12/site-packages/django/db/migrations/operations/special.py", line 199, in database_forwards
-    self.code(from_state.apps, schema_editor)
-  File "/app/mentorship/migrations/0011_seed_final_milestone_demo_data.py", line 17, in seed_final_milestone_demo_data
-    seed_demo_data()
-  File "/app/scripts_seed_demo.py", line 1490, in seed_demo_data
-    primary_match, primary_conversation = seed_primary_story(profile_by_username, slots_by_username)
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/scripts_seed_demo.py", line 969, in seed_primary_story
-    pdf_message.attachment.save(
-  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 98, in save
-    self.name = self.storage.save(name, content, max_length=self.field.max_length)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/django/core/files/storage/base.py", line 49, in save
-    name = self._save(name, content)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 224, in _save
-    file_object.blob.upload_from_file(
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 3015, in upload_from_file
-    self._prep_and_do_upload(
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2853, in _prep_and_do_upload
-    _raise_from_invalid_response(exc)
-  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 5158, in _raise_from_invalid_response
-    raise exceptions.from_http_status(response.status_code, message, response=response)
 google.api_core.exceptions.Forbidden: 403 POST https://storage.googleapis.com/upload/storage/v1/b/neighborship-bucket/o?uploadType=multipart: {
   "error": {
     "code": 403,
@@ -11594,16 +9549,14 @@ got this error
 
 ---
 
-### 486
+### 480
 
 I have copied it to the root .env file
 
 ---
 
-### 487
+### 481
 
-ERROR: for frontend  Container "433284a29bed" is unhealthy.
-ERROR: Encountered errors while bringing up the project.
 root@mentorship-network:/home/malizdmr016/bounswe2026group5# docker ps
 CONTAINER ID   IMAGE                           COMMAND                  CREATED         STATUS                     PORTS                                         NAMES
 433284a29bed   bounswe2026group5_backend       "sh -c 'python manag…"   4 minutes ago   Up 4 minutes (unhealthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   mentorship_backend
@@ -11628,7 +9581,6 @@ primary_conversation_id=4bd44645-d4f0-4576-b08b-95ac82f44d9c
 additional_match_count=31
 scenario_community=Student Product Builders
 scenario_notification=New message from Mentor Deniz Arman: I've sent you the resources...
- OK
   Applying sessions.0001_initial... OK
 [2026-05-12 17:19:46 +0000] [334] [INFO] Starting gunicorn 23.0.0
 [2026-05-12 17:19:46 +0000] [334] [INFO] Listening at: http://0.0.0.0:8000 (334)
@@ -11639,7 +9591,7 @@ got this error
 
 ---
 
-### 488
+### 482
 
 I have fixed it 
 mentorship_frontend | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
@@ -11724,7 +9676,7 @@ current configuration is like this
 
 ---
 
-### 489
+### 483
 
 @[/home/cydonia01/Desktop/bounswe2026group5 backup/nginx/conf.d/default.conf] does this support
 
@@ -11737,7 +9689,7 @@ Do we redirect www ones or it is business of dns? Also does http redirected to h
 
 ---
 
-### 490
+### 484
 
 does backend/media is mounted on docker?
 

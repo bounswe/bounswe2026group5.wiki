@@ -1,11 +1,12 @@
 This page documents my AI tool usage and the prompt records that were preserved during the project. Prompt logging was not fully systematic from the beginning of the term; therefore, the log below contains the records that were available and retained from my development process.
 
-The following entries are the preserved prompt records grouped by tool. Antigravity part has 484 prompts and VS Code part has 14 prompts. Originally, there were 11842 lines but GitHub wiki pages does not render after some lines (I think it is 10000), so I removed bloated prompts that contains traceback text (test debugging prompts). Now, the below is 9791 lines long.
+The following entries are the preserved prompt records grouped by tool. Antigravity part has 483 prompts and VS Code part has 14 prompts. Originally, there were 11842 lines but GitHub wiki pages does not render after some lines (I think it is 10000), so I removed bloated prompts that contains traceback text (test debugging prompts) and backend log lines (for debugging). Now, the below is 8939 lines long.
 
 ## Antigravity (Gemini 3 Flash, Gemini 3.1 Pro, Claude Opus 4.6)
 
 ### 1
 
+.......................................E......................................................................................................................................................F..................................................................
 Cancellation should not fail if notification persistence raises an error.
 
 Booking fails when slot is already booked.
@@ -52,6 +53,7 @@ add it to package.json
 
 ### 8
 
+.....................................................................................................E.........................................................................................................................
 Create endpoint maps overlap database errors to 400 response.
 
 can you solve this backend error ?
@@ -997,155 +999,11 @@ Got it — all four decisions are clear. Let me update the plan and start implem
 
 ### 38
 
-mentorship_backend   |   File "/app/manage.py", line 23, in <module>
-mentorship_backend   |     main()
-mentorship_backend   |   File "/app/manage.py", line 19, in main
-mentorship_backend   |     execute_from_command_line(sys.argv)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-mentorship_backend   |     utility.execute()
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-mentorship_backend   |     self.fetch_command(subcommand).run_from_argv(self.argv)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-mentorship_backend   |     self.execute(*args, **cmd_options)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 461, in execute
-mentorship_backend   |     self.check(**check_kwargs)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 496, in check
-mentorship_backend   |     all_issues = checks.run_checks(
-mentorship_backend   |                  ^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/registry.py", line 89, in run_checks
-mentorship_backend   |     new_errors = check(app_configs=app_configs, databases=databases)
-mentorship_backend   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 44, in check_url_namespaces_unique
-mentorship_backend   |     all_namespaces = _load_all_namespaces(resolver)
-mentorship_backend   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 63, in _load_all_namespaces
-mentorship_backend   |     url_patterns = getattr(resolver, "url_patterns", [])
-mentorship_backend   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-mentorship_backend   |     res = instance.__dict__[self.name] = self.func(instance)
-mentorship_backend   |                                          ^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 729, in url_patterns
-mentorship_backend   |     patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
-mentorship_backend   |                        ^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-mentorship_backend   |     res = instance.__dict__[self.name] = self.func(instance)
-mentorship_backend   |                                          ^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
-mentorship_backend   |     return import_module(self.urlconf_name)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend   |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend   |   File "/app/core/urls.py", line 24, in <module>
-mentorship_backend   |     path("api/auth/", include("accounts.urls")),
-mentorship_backend   |                       ^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/urls/conf.py", line 39, in include
-mentorship_backend   |     urlconf_module = import_module(urlconf_module)
-mentorship_backend   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend   |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend   |   File "/app/accounts/urls.py", line 3, in <module>
-mentorship_backend   |     from .views import (
-mentorship_backend   |   File "/app/accounts/views.py", line 20, in <module>
-mentorship_backend   |     from .oauth import OAuthVerificationError, verify_apple_id_token, verify_google_id_token
-mentorship_backend   |   File "/app/accounts/oauth.py", line 6, in <module>
-mentorship_backend   |     import requests as http_requests
-mentorship_backend   | ModuleNotFoundError: No module named 'requests'
-
 it gives error
 
 ---
 
 ### 39
-
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/auth/transport/requests.py", line 27, in <module>
-mentorship_backend   |     import requests
-mentorship_backend   | ModuleNotFoundError: No module named 'requests'
-mentorship_backend   | 
-mentorship_backend   | The above exception was the direct cause of the following exception:
-mentorship_backend   | 
-mentorship_backend   |   File "/app/manage.py", line 23, in <module>
-mentorship_backend   |     main()
-mentorship_backend   |   File "/app/manage.py", line 19, in main
-mentorship_backend   |     execute_from_command_line(sys.argv)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-mentorship_backend   |     utility.execute()
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-mentorship_backend   |     self.fetch_command(subcommand).run_from_argv(self.argv)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-mentorship_backend   |     self.execute(*args, **cmd_options)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 461, in execute
-mentorship_backend   |     self.check(**check_kwargs)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 496, in check
-mentorship_backend   |     all_issues = checks.run_checks(
-mentorship_backend   |                  ^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/registry.py", line 89, in run_checks
-mentorship_backend   |     new_errors = check(app_configs=app_configs, databases=databases)
-mentorship_backend   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 44, in check_url_namespaces_unique
-mentorship_backend   |     all_namespaces = _load_all_namespaces(resolver)
-mentorship_backend   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 63, in _load_all_namespaces
-mentorship_backend   |     url_patterns = getattr(resolver, "url_patterns", [])
-mentorship_backend   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-mentorship_backend   |     res = instance.__dict__[self.name] = self.func(instance)
-mentorship_backend   |                                          ^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 729, in url_patterns
-mentorship_backend   |     patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
-mentorship_backend   |                        ^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-mentorship_backend   |     res = instance.__dict__[self.name] = self.func(instance)
-mentorship_backend   |                                          ^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
-mentorship_backend   |     return import_module(self.urlconf_name)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend   |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend   |   File "/app/core/urls.py", line 24, in <module>
-mentorship_backend   |     path("api/auth/", include("accounts.urls")),
-mentorship_backend   |                       ^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/urls/conf.py", line 39, in include
-mentorship_backend   |     urlconf_module = import_module(urlconf_module)
-mentorship_backend   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend   |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend   |   File "/app/accounts/urls.py", line 3, in <module>
-mentorship_backend   |     from .views import (
-mentorship_backend   |   File "/app/accounts/views.py", line 20, in <module>
-mentorship_backend   |     from .oauth import OAuthVerificationError, verify_apple_id_token, verify_google_id_token
-mentorship_backend   |   File "/app/accounts/oauth.py", line 7, in <module>
-mentorship_backend   |     from google.auth.transport.requests import Request as GoogleAuthRequest
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/auth/transport/requests.py", line 29, in <module>
-mentorship_backend   |     raise ImportError(
-mentorship_backend   | ImportError: The requests library is not installed from please install the requests package to use the requests transport.
 
 it says like this even if I use the command "docker compose up --build"
 
@@ -1231,29 +1089,23 @@ it returns {
 
 ### 49
 
-mentorship_backend   | Google ID-token verification failed: Token has wrong audience 407408718192.apps.googleusercontent.com, expected one of ['433439752805-3l90khj25qb0qd6rcsfcl0olpb6nevlu.apps.googleusercontent.com']
+I selected this and it says like this
 
 ---
 
 ### 50
 
-I selected this and it says like this
+can you remove the oauth implementation for APPLE
 
 ---
 
 ### 51
 
-can you remove the oauth implementation for APPLE
-
----
-
-### 52
-
 I tested google login in playground and swagger ui and it worked. Since both mobile and web has continue with google buttons. Can you also implement complete oauth implementation for both mobile and backend (if absent). also remove apple from models (generate migration). Analyze the repo do what need to be done.
 
 ---
 
-### 53
+### 52
 
 ### Planner Response
 
@@ -1261,57 +1113,49 @@ Approved — let me execute. I'll start with the task list and work through each
 
 ---
 
-### 54
+### 53
 
 To test the mobile, I should use the android app right? I can't test it using npx expo start and opening in the web.
 
 ---
 
-### 55
+### 54
 
 use previous style for button. also, write mobile and web tests if applicable.
 
 ---
 
-### 56
-
-mentorship_backend   | Google ID-token verification failed: Wrong number of segments in token: b'ya29.a0AQvPyIMZrgQvjtNGSvB9L4utOoo7jCORuMM3Ob1IGlw-hCXiJqnIPKWLRaTg7SM9TjBUSoGiAXOn_WYDwnvqeh8xW44Iz34hLkJEtvfbHR9SLzukZvE2OFJToJFCENJha6Y4g0povEyN7XXBwSIR78tqRJLpKh1cbzuwBw_njSxT8yFUth7X-l68_deYkMGD6zzc1STgTxKB6Q3LcQynl1doesUipDTPJyNqt6oU0YudGncVU51i2c5DGmo9V_Iq04owGoe9eMjnELiEb_RvyhFQQQaCgYKAZASAQ4SFQHGX2Mi7jNtXRkGoMgXHQRA-h0dqg0289'
-mentorship_backend   | Bad Request: /api/auth/google/
-mentorship_backend   | [02/May/2026 00:28:04] "POST /api/auth/google/ HTTP/1.1" 400 45
+### 55
 
 I got this error
 
 ---
 
-### 57
+### 56
 
 can you look at last 2 commit and analyze the implemented code for google oauth integration and fix if there is critical invisible errors.
 
 ---
 
-### 58
-
-mentorship_frontend  |  {} The above error occurred in the <RegisterPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundaryImpl.
-mentorship_frontend  | [Client] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
-mentorship_frontend  | [Client] Warning: useGoogleLogin is not defined
+### 57
 
 register page gives this error. fix it
 
 ---
 
-### 59
+### 58
 
 on the last page of the onboarding (writing username) I need to click finish two times to continue. I think there is misimplementation that results this. fix it without do not changing the structure too much
 
 ---
 
-### 60
+### 59
 
 @[/home/cydonia01/Desktop/bounswe2026group5/web/src/routes/_onBoarding/gettingToKnowYou.tsx:L162-L198] the previous fix did not work. We can also refactor here along with the fix. Use the same functions and helpers
 
 ---
 
-### 61
+### 60
 
 ## Primary Objective
 > Implement Third-Party OAuth Login UI
@@ -1386,13 +1230,13 @@ currently, we have these issues. Can you also create a web issue for oauth integ
 
 ---
 
-### 62
+### 61
 
 currently some mobile tests and web tests are failing. you can run web tests using "docker compose exec frontend npm run test" and mobile tests "npm run test" in mobile folder. Fix them.
 
 ---
 
-### 63
+### 62
 
 ## Description
 
@@ -1465,25 +1309,25 @@ Separate the posts/events into the following categories:
 
 ---
 
-### 64
+### 63
 
 how can I manually test it on swagger UI ?
 
 ---
 
-### 65
+### 64
 
 when I cancel the session, it overwrite session scheduled. Is this the expected behavior ?
 
 ---
 
-### 66
+### 65
 
 When I get a apk release to test oauth feature and tested it on my phone, I got this error. Can you tell me how to prepare and android development/test environment to test this feature on development. Also, the apk I tested uses production server.
 
 ---
 
-### 67
+### 66
 
 env: load .env
 env: export EXPO_PUBLIC_API_BASE_URL EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID
@@ -1499,19 +1343,19 @@ got this error
 
 ---
 
-### 68
+### 67
 
 can't we just download the sdk for fedora or run the expo android version ?
 
 ---
 
-### 69
+### 68
 
 I followed option 1. Does it create a debug build o release build ? Will I be able to run the apk with npx expo start ? because debug builds does not work. I need release build pointing to localhost:8000 and run it on my computer
 
 ---
 
-### 70
+### 69
 
 ✔ Build finished
 🤖 Open this link on your Android devices (or scan the QR code) to install the app:
@@ -1528,7 +1372,7 @@ what to do aftert his
 
 ---
 
-### 71
+### 70
 
 › Opening on Android...
 Failed to resolve the Android SDK path. Default install location not found: /home/cydonia01/Android/sdk. Use ANDROID_HOME to set the Android SDK location.
@@ -1545,31 +1389,31 @@ when I try to open android after npx expo start, I got this error.
 
 ---
 
-### 72
+### 71
 
 The app does not work on my phone after in installed.
 
 ---
 
-### 73
+### 72
 
 It says packet is confilcting with a existing packet so that the application is not installed
 
 ---
 
-### 74
+### 73
 
 I opened the app, it asks to select the local server.
 
 ---
 
-### 75
+### 74
 
 connection failed
 
 ---
 
-### 76
+### 75
 
 it says network request failed when I try to continue with google
 
@@ -1589,25 +1433,25 @@ Call Stack
 
 ---
 
-### 77
+### 76
 
 now I got these 2 errors on my phone. no console logs
 
 ---
 
-### 78
+### 77
 
 It works but it does not redirects to onboarding page
 
 ---
 
-### 79
+### 78
 
 no it did not work. How can I apply the changes?
 
 ---
 
-### 80
+### 79
 
 ## Related Issue
 
@@ -1810,13 +1654,13 @@ does this pr meets the issues ?
 
 ---
 
-### 81
+### 80
 
 No. forget about fixes. tell me how can I manually test the implemented part.
 
 ---
 
-### 82
+### 81
 
 ## Primary Objective
 
@@ -1852,13 +1696,13 @@ Required API endpoints:
 
 ---
 
-### 83
+### 82
 
 does pr meet issue?
 
 ---
 
-### 84
+### 83
 
 ## Primary Objective
 Upgrade the existing chat interface to support Markdown formatting and file attachments.
@@ -1887,160 +1731,67 @@ I want you to analyze the  @[/home/cydonia01/Desktop/bounswe2026group5/backend] 
 
 ---
 
-### 85
+### 84
 
 No need to docker volume if we use cloud for development, too. After implementation, tell me how to create a google cloud bucket.
 
 ---
 
-### 86
+### 85
 
 How can I test the implementation in swagger UI ?
 
 ---
 
-### 87
+### 86
 
 multipart/form-data is selected but I cannot pick a file. It just requires string($uri) in a text field.
 
 ---
 
-### 88
+### 87
 
 It did not work. Just application/x-www-form-urlencoded is added. This endpoint upload the selected file to the cloud right? then returns the url
 
 ---
 
-### 89
+### 88
 
 They return internal server errors. I configured environment variables. I don't know what is wrong
 
 ---
 
-### 90
+### 89
 
 my credential file is in /backend/credentials folder and /backend is mounted to /app in docker. so the path reference is correct. There is another error. how to debug it ?
 
 ---
 
-### 91
-
-mentorship_backend   | [03/May/2026 04:22:16] "POST /api/profiles/me/uploads/ HTTP/1.1" 500 226254
-mentorship_backend   | Internal Server Error: /api/profiles/me/uploads/
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2835, in _prep_and_do_upload
-mentorship_backend   |     created_json = self._do_upload(
-mentorship_backend   |                    ^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2630, in _do_upload
-mentorship_backend   |     response = self._do_multipart_upload(
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2061, in _do_multipart_upload
-mentorship_backend   |     response = upload.transmit(
-mentorship_backend   |                ^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/upload.py", line 162, in transmit
-mentorship_backend   |     return _request_helpers.wait_and_retry(retriable_request, self._retry_strategy)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/_request_helpers.py", line 107, in wait_and_retry
-mentorship_backend   |     return func()
-mentorship_backend   |            ^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
-mentorship_backend   |     return retry_target(
-mentorship_backend   |            ^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
-mentorship_backend   |     next_sleep = _retry_error_helper(
-mentorship_backend   |                  ^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 216, in _retry_error_helper
-mentorship_backend   |     raise final_exc from source_exc
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
-mentorship_backend   |     result = target()
-mentorship_backend   |              ^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/requests/upload.py", line 158, in retriable_request
-mentorship_backend   |     self._process_response(result)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/_upload.py", line 135, in _process_response
-mentorship_backend   |     _helpers.require_status_code(response, (http.client.OK,), self._get_status_code)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/_media/_helpers.py", line 105, in require_status_code
-mentorship_backend   |     raise InvalidResponse(
-mentorship_backend   | google.cloud.storage.exceptions.InvalidResponse: ('Request failed with status code', 400, 'Expected one of', <HTTPStatus.OK: 200>)
-mentorship_backend   | 
-mentorship_backend   | During handling of the above exception, another exception occurred:
-mentorship_backend   | 
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-mentorship_backend   |     response = get_response(request)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-mentorship_backend   |     response = wrapped_callback(request, *callback_args, **callback_kwargs)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-mentorship_backend   |     return view_func(request, *args, **kwargs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-mentorship_backend   |     return self.dispatch(request, *args, **kwargs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-mentorship_backend   |     response = self.handle_exception(exc)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-mentorship_backend   |     self.raise_uncaught_exception(exc)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-mentorship_backend   |     raise exc
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-mentorship_backend   |     response = handler(request, *args, **kwargs)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/app/profiles/views.py", line 1751, in post
-mentorship_backend   |     url = serializer.save_file()
-mentorship_backend   |           ^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/app/profiles/serializers.py", line 165, in save_file
-mentorship_backend   |     saved_path = default_storage.save(path, processed)
-mentorship_backend   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/files/storage/base.py", line 49, in save
-mentorship_backend   |     name = self._save(name, content)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 224, in _save
-mentorship_backend   |     file_object.blob.upload_from_file(
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 3015, in upload_from_file
-mentorship_backend   |     self._prep_and_do_upload(
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 2853, in _prep_and_do_upload
-mentorship_backend   |     _raise_from_invalid_response(exc)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/blob.py", line 5158, in _raise_from_invalid_response
-mentorship_backend   |     raise exceptions.from_http_status(response.status_code, message, response=response)
-mentorship_backend   | google.api_core.exceptions.BadRequest: 400 POST https://storage.googleapis.com/upload/storage/v1/b/neighborship-bucket/o?uploadType=multipart&predefinedAcl=publicRead: {
-mentorship_backend   |   "error": {
-mentorship_backend   |     "code": 400,
-mentorship_backend   |     "message": "Cannot insert legacy ACL for an object when uniform bucket-level access is enabled. Read more at https://cloud.google.com/storage/docs/uniform-bucket-level-access",
-mentorship_backend   |     "errors": [
-mentorship_backend   |       {
-mentorship_backend   |         "message": "Cannot insert legacy ACL for an object when uniform bucket-level access is enabled. Read more at https://cloud.google.com/storage/docs/uniform-bucket-level-access",
-mentorship_backend   |         "domain": "global",
-mentorship_backend   |         "reason": "invalid"
-mentorship_backend   |       }
-mentorship_backend   |     ]
-mentorship_backend   |   }
-mentorship_backend   | }
-mentorship_backend   | : ('Request failed with status code', 400, 'Expected one of', <HTTPStatus.OK: 200>)
-mentorship_backend   | [03/May/2026 04:27:58] "POST /api/profiles/me/uploads/ HTTP/1.1" 500 226254
+### 90
 
 the error is this
 
 ---
 
-### 92
+### 91
 
 It works. Now, we also need to support file and image uploading into the messaging interface. Does our current implementation is enough for this or we need to do anything in messages side
 
 ---
 
-### 93
+### 92
 
 Do we need to do something for markdown support or it is the business of frontend
 
 ---
 
-### 94
+### 93
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a PR about the implementation in this chat session. Also, we managed this with one issue. You can create more issue for this implementation. Besides those, can you create issues for mobile and web?@[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md] according to this template?
 
 ---
 
-### 95
+### 94
 
 [{
 	"resource": "/home/cydonia01/Desktop/bounswe2026group5/backend/profiles/views.py",
@@ -2161,64 +1912,13 @@ Also, check if duplicate imports can be removed in tests file
 
 ---
 
-### 96
+### 95
 
 what can be a commit message?
 
 ---
 
-### 97
-
-mentorship_backend   | /app/notifications/views.py: Error [MarkNotificationReadAPIView]: unable to guess serializer. This is graceful fallback handling for APIViews. Consider using GenericAPIView as view base class, if view is under your control. Either way you may want to add a serializer_class (or method). Ignoring view for now.
-mentorship_backend   | /app/profiles/serializers.py: Warning [PublicMentorProfilesSearchListAPIView > PublicMentorProfileSearchListResponseSerializer > PublicMentorProfileSearchResultSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileResponseSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileUpdateSerializer]: could not resolve serializer field "LocationField(allow_null=True, required=False)". Defaulting to "string"
-mentorship_backend   | Warning: encountered multiple names for the same choice set (AppUsageModeEnum). This may be unwanted even though the generated schema is technically correct. Add an entry to ENUM_NAME_OVERRIDES to fix the naming.
-mentorship_backend   | Warning: operationId "messages_conversations_list" has collisions [('/api/messages/conversations/', 'get'), ('/api/messages/conversations/{conversation_id}/', 'get')]. resolving with numeral suffixes.
-
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-mentorship_backend   |     response = get_response(request)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-mentorship_backend   |     response = wrapped_callback(request, *callback_args, **callback_kwargs)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-mentorship_backend   |     return view_func(request, *args, **kwargs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-mentorship_backend   |     return self.dispatch(request, *args, **kwargs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-mentorship_backend   |     response = self.handle_exception(exc)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-mentorship_backend   |     self.raise_uncaught_exception(exc)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-mentorship_backend   |     raise exc
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-mentorship_backend   |     response = handler(request, *args, **kwargs)
-mentorship_backend   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/app/accounts/views.py", line 211, in post
-mentorship_backend   |     serializer.is_valid(raise_exception=True)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
-mentorship_backend   |     self._validated_data = self.run_validation(self.initial_data)
-mentorship_backend   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 447, in run_validation
-mentorship_backend   |     value = self.validate(value)
-mentorship_backend   |             ^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/app/accounts/serializers.py", line 238, in validate
-mentorship_backend   |     return super().validate(attrs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/rest_framework_simplejwt/serializers.py", line 116, in validate
-mentorship_backend   |     user := get_user_model().objects.get(
-mentorship_backend   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-mentorship_backend   |     return getattr(self.get_queryset(), name)(*args, **kwargs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
-mentorship_backend   |     raise self.model.DoesNotExist(
-mentorship_backend   | accounts.models.User.DoesNotExist: User matching query does not exist.
-mentorship_backend   | [03/May/2026 15:19:25] "POST /api/auth/token/refresh/ HTTP/1.1" 500 126520
+### 96
 
 there are some error and warning when I run docker compose up. Can you identify the errors and propose a fix?
 
@@ -2257,13 +1957,13 @@ Despite the event existing and being visible in the journey feed (and the user b
 
 ---
 
-### 98
+### 97
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description ?
 
 ---
 
-### 99
+### 98
 
 ## Primary Objective
 Implement a location-based filtering system that allows users to discover mentors and mentees within a configurable radius. Users should be able to combine location filters with skill and community tag filters for a robust manual search experience. This replaces the need for an automated algorithmic recommendation system, as confirmed in Customer Meeting 2.
@@ -2286,58 +1986,37 @@ Currently, we have this issue for location based filtering. This issue written l
 
 ---
 
-### 100
+### 99
 
 can I test it in swagger UI ?
 
 ---
 
-### 101
+### 100
 
 We need to get current location of the user upon registration using location permissions and location based filtering must use the current loggedin user's location. Also, if you have more ideas for this feature to improve it across the application, I would be happy to hear that.
 
 ---
 
-### 102
+### 101
 
 So, the frontend will capture the location of the user and send it to the backend right?
 
 ---
 
-### 103
-
-mentorship_backend   | /app/accounts/serializers.py: Warning [RegisterAPIView > RegisterSerializer]: could not resolve serializer field "LocationField(required=False, write_only=True)". Defaulting to "string"
-mentorship_backend   | /app/notifications/views.py: Error [MarkNotificationReadAPIView]: unable to guess serializer. This is graceful fallback handling for APIViews. Consider using GenericAPIView as view base class, if view is under your control. Either way you may want to add a serializer_class (or method). Ignoring view for now.
-mentorship_backend   | /app/profiles/serializers.py: Warning [PublicMentorProfilesSearchListAPIView > PublicMentorProfileSearchListResponseSerializer > PublicMentorProfileSearchResultSerializer]: could not resolve serializer field "LocationField()". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileResponseSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileUpdateSerializer]: could not resolve serializer field "LocationField(allow_null=True, required=False)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [MyTagsListAPIView > CommunityTagListSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [CommunityTagListCreateAPIView > CommunityTagDetailSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | Warning: encountered multiple names for the same choice set (AppUsageModeEnum). This may be unwanted even though the generated schema is technically correct. Add an entry to ENUM_NAME_OVERRIDES to fix the naming.
-mentorship_backend   | Warning: operationId "messages_conversations_list" has collisions [('/api/messages/conversations/', 'get'), ('/api/messages/conversations/{conversation_id}/', 'get')]. resolving with numeral suffixes.
-mentorship_backend   | [03/May/2026 23:52:41] "GET /api/schema/ HTTP/1.1" 200 199428
-mentorship_backend   | [03/May/2026 23:52:53] "GET /api/docs/ HTTP/1.1" 200 4653
-mentorship_backend   | /app/accounts/serializers.py: Warning [RegisterAPIView > RegisterSerializer]: could not resolve serializer field "LocationField(required=False, write_only=True)". Defaulting to "string"
-mentorship_backend   | /app/notifications/views.py: Error [MarkNotificationReadAPIView]: unable to guess serializer. This is graceful fallback handling for APIViews. Consider using GenericAPIView as view base class, if view is under your control. Either way you may want to add a serializer_class (or method). Ignoring view for now.
-mentorship_backend   | /app/profiles/serializers.py: Warning [PublicMentorProfilesSearchListAPIView > PublicMentorProfileSearchListResponseSerializer > PublicMentorProfileSearchResultSerializer]: could not resolve serializer field "LocationField()". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileResponseSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileUpdateSerializer]: could not resolve serializer field "LocationField(allow_null=True, required=False)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [MyTagsListAPIView > CommunityTagListSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [CommunityTagListCreateAPIView > CommunityTagDetailSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | Warning: encountered multiple names for the same choice set (AppUsageModeEnum). This may be unwanted even though the generated schema is technically correct. Add an entry to ENUM_NAME_OVERRIDES to fix the naming.
-mentorship_backend   | Warning: operationId "messages_conversations_list" has collisions [('/api/messages/conversations/', 'get'), ('/api/messages/conversations/{conversation_id}/', 'get')]. resolving with numeral suffixes.
+### 102
 
 there are a lot of warnings for backend. Also, did you implement using current location of the user upon search because it still wants me to input lat and lon in swagger ui
 
 ---
 
-### 104
+### 103
 
 what happens when the user has null location in database?
 
 ---
 
-### 105
+### 104
 
 ## Primary Objective
 Implement a location-based filtering system that allows users to discover mentors and mentees within a configurable radius. Users should be able to combine location filters with skill and community tag filters for a robust manual search experience. This replaces the need for an automated algorithmic recommendation system, as confirmed in Customer Meeting 2.
@@ -2362,31 +2041,31 @@ I told you to rewrite this issue. Then, write a mobile and a web ui issues for l
 
 ---
 
-### 106
+### 105
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md] sorry. issue template was like this actually. can you rewrite them ?
 
 ---
 
-### 107
+### 106
 
 can you write a brief commit message
 
 ---
 
-### 108
+### 107
 
 currently, when a user creates a community, he/she does not automatically become the member of the community he/she created. Can you implement automation membership logic ?
 
 ---
 
-### 109
+### 108
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description according to the template?
 
 ---
 
-### 110
+### 109
 
 currently, in this branch. some backend tests fail.
 Authenticated user can create a community tag.
@@ -2407,7 +2086,7 @@ They fail after our previous implementation. Can you fix them then run "docker c
 
 ---
 
-### 111
+### 110
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md] @[/home/cydonia01/Desktop/bounswe2026group5/acceptance-tests.md] 
 
@@ -2415,13 +2094,13 @@ Currently, we have these acceptance tests. I want you to generate a task issue f
 
 ---
 
-### 112
+### 111
 
 @[/home/cydonia01/Desktop/bounswe2026group5/acceptance-tests.md]  these acceptance tests have been written by 8 different people. Can you ensure that each test has the same stylistic structure and same features(such as traceability matrix). Do not change the content. For traceability matrix, you can utilize requirements file@[/home/cydonia01/Desktop/bounswe2026group5/requirements.md]  strikethrough requirements are abandoned.
 
 ---
 
-### 113
+### 112
 
 Installing dependencies...
 sh: line 1: apt-get: command not found
@@ -2454,7 +2133,7 @@ got this error after running sudo npm init playwright@latest. It installed and c
 
 ---
 
-### 114
+### 113
 
 FFmpeg (playwright ffmpeg v1011) downloaded to /home/cydonia01/.cache/ms-playwright/ffmpeg-1011
 Playwright Host validation warning: 
@@ -2488,37 +2167,37 @@ is this a blocking for me to write and run tests? Because there will be no probl
 
 ---
 
-### 115
+### 114
 
 @[/home/cydonia01/Desktop/bounswe2026group5/web/playwright.config.ts:L76] currently, I use docker compose up in root folder to run dev server. how can I write it
 
 ---
 
-### 116
+### 115
 
 can I move workflow to my workflow files in root/.github folder
 
 ---
 
-### 117
+### 116
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows/playwright.yml] should we run e2e test also when pushing and merging to dev branch? Can we specify paths? and dispatch. Also, how will it work withour running docker compose up in in ci? I am asking because I don't know. What is the correct way ?
 
 ---
 
-### 118
+### 117
 
 can you write a brief issue and a brief pr description about setting up playwright according to the templates  @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] .
 
 ---
 
-### 119
+### 118
 
 I have accidentally created the branch on another branch. I want to rebase the last commit into dev. how can I do it ?
 
 ---
 
-### 120
+### 119
 
 Run npx playwright test
   npx playwright test
@@ -2540,7 +2219,7 @@ The test is failed on github actions because environment variables are not set. 
 
 ---
 
-### 121
+### 120
 
 FAIL  e2e/example.spec.ts [ e2e/example.spec.ts ]
 Error: Playwright Test did not expect test() to be called here.
@@ -2582,13 +2261,13 @@ why frontend tests try to run e2e? is it normal ?
 
 ---
 
-### 122
+### 121
 
 Now, I want you to analyze the web and backend folder and implement the first e2e test @[/home/cydonia01/Desktop/bounswe2026group5/AT-001.md] . Follow the markdown exactly. Don't try to make the test pass. Just implement the specification and we will see if it passes or not. Because we want our implementation to be according to the test which is decided by designers (intended state of the project). Try to make it modular ( you can separate parts if it is the conventional way). Follow the conventional and modular folder/file structure because there will be other tests in the future, too.
 
 ---
 
-### 123
+### 122
 
 @[/home/cydonia01/Desktop/bounswe2026group5/web/e2e/pages/LandingPage.ts] 
       - Expect "toBeVisible" with timeout 5000ms
@@ -2608,13 +2287,13 @@ It fails because the names of the buttons/links is not login or register. They a
 
 ---
 
-### 124
+### 123
 
 It did not work. It may be because it is instantly redirected to login. Maybe buttons does not rendered there. I gave you the authorization to modify test case and make the whole test pass. Go over the test again. However, give me the full discrepancies/modifications you have done.
 
 ---
 
-### 125
+### 124
 
 Error: expect(locator).toBeVisible() failed
 
@@ -2644,7 +2323,7 @@ email is required is currently works in ui after writing at least 1 letter and r
 
 ---
 
-### 126
+### 125
 
 Error: locator.fill: Test timeout of 30000ms exceeded.
 Call log:
@@ -2667,7 +2346,7 @@ This time this did not work
 
 ---
 
-### 127
+### 126
 
 Error: locator.click: Test timeout of 30000ms exceeded.
 Call log:
@@ -2690,13 +2369,13 @@ this did not work. also decrease timeout to a shorter time because we are just t
 
 ---
 
-### 128
+### 127
 
 it did not work. Also, skills table is not empty. However, prerequisite should ensure that the skill exists.
 
 ---
 
-### 129
+### 128
 
 Error: expect(locator).toBeVisible() failed
 
@@ -2726,13 +2405,13 @@ now this did not work
 
 ---
 
-### 130
+### 129
 
 It did not work
 
 ---
 
-### 131
+### 130
 
 Locator: getByText(/Login to your account/i)
     Expected: visible
@@ -2767,7 +2446,7 @@ it did not work.
 
 ---
 
-### 132
+### 131
 
 1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:18:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part C: Login Flow 
 
@@ -2798,7 +2477,7 @@ This time got this error. maybe because there are exactly two Sign in in the pag
 
 ---
 
-### 133
+### 132
 
 Running 1 test using 1 worker
   1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:18:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part C: Login Flow 
@@ -2828,7 +2507,7 @@ why this returned status 401 ?
 
 ---
 
-### 134
+### 133
 
 can you write a brief pr description@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] according to this template? 
 
@@ -2861,7 +2540,7 @@ Please refer to the [Acceptance Tests Checklist](https://github.com/bounswe/boun
 
 ---
 
-### 135
+### 134
 
 [WebServer] mentorship_frontend  |   message: 'Missing required parameter client_id.',
 [WebServer] mentorship_frontend  |   stack: 'Error: Missing required parameter client_id.\n' +
@@ -2983,7 +2662,7 @@ our implementation is failed in CI. Why ?
 
 ---
 
-### 136
+### 135
 
 Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
 
@@ -3023,7 +2702,7 @@ I watched the video and it returns failed to fetch error.
 
 ---
 
-### 137
+### 136
 
 [WebServer] mentorship_db        | sh: locale: not found
 [WebServer] mentorship_db        | 2026-05-04 23:29:59.449 UTC [35] WARNING:  no usable system locales were found
@@ -3041,7 +2720,7 @@ I think we need to wait more
 
 ---
 
-### 138
+### 137
 
 @[/home/cydonia01/Desktop/bounswe2026group5/class.png] 
 Now. Since we are done with this test. We proceed to admin moderation api and interface. you can find the details of the implementation in requirements.md file and utilize the part E of at-001.md. In other words, while implementing this feature, ensure that playwright test passes. I will also uploaded designed class diagram for reports table. However, you can change it if you find a better approach, but don't forget to update the class diagram in the end. Implement both backend api and web frontend interface. I don't have to say this but ensure that the frontend design have the same UI design patterns and UX principles with the other parts of the website, and the implementation follows the same API design principles with the other parts of the backend. Also, write an brief backend, frontend and web issue about this feature.
@@ -3049,147 +2728,87 @@ Now. Since we are done with this test. We proceed to admin moderation api and in
 
 ---
 
-### 139
+### 138
 
 Plan is good. Go on
 
 ---
 
-### 140
+### 139
 
 Continue to implement the previous response
 
 ---
 
-### 141
+### 140
 
 can you also write a mobile ui issue and tell me how can I manually test this implementation ?
 
 ---
 
-### 142
-
-mentorship_backend  | SystemCheckError: System check identified some issues:
-mentorship_backend  | 
-mentorship_backend  | ERRORS:
-mentorship_backend  | accounts.Report.related_message: (fields.E304) Reverse accessor 'Message.reports' for 'accounts.Report.related_message' clashes with reverse accessor for 'messaging.MessageReport.message'.
-mentorship_backend  |   HINT: Add or change a related_name argument to the definition for 'accounts.Report.related_message' or 'messaging.MessageReport.message'.
-mentorship_backend  | accounts.Report.related_message: (fields.E305) Reverse query name for 'accounts.Report.related_message' clashes with reverse query name for 'messaging.MessageReport.message'.
-mentorship_backend  |   HINT: Add or change a related_name argument to the definition for 'accounts.Report.related_message' or 'messaging.MessageReport.message'.
-mentorship_backend  | messaging.MessageReport.message: (fields.E304) Reverse accessor 'Message.reports' for 'messaging.MessageReport.message' clashes with reverse accessor for 'accounts.Report.related_message'.
-mentorship_backend  |   HINT: Add or change a related_name argument to the definition for 'messaging.MessageReport.message' or 'accounts.Report.related_message'.
-mentorship_backend  | messaging.MessageReport.message: (fields.E305) Reverse query name for 'messaging.MessageReport.message' clashes with reverse query name for 'accounts.Report.related_message'.
-mentorship_backend  |   HINT: Add or change a related_name argument to the definition for 'messaging.MessageReport.message' or 'accounts.Report.related_message'.
+### 141
 
 got these errors while running backend
 
 ---
 
-### 143
-
-mentorship_backend   | /app/accounts/serializers.py: Warning [AdminReportUpdateAPIView > ReportListSerializer]: unable to resolve type hint for function "get_submitted_by". Consider using a type hint or @extend_schema_field. Defaulting to string.
-mentorship_backend   | /app/accounts/serializers.py: Warning [AdminReportUpdateAPIView > ReportListSerializer]: unable to resolve type hint for function "get_reported_user". Consider using a type hint or @extend_schema_field. Defaulting to string.
-mentorship_backend   | /app/accounts/serializers.py: Warning [AdminReportUpdateAPIView > ReportListSerializer]: unable to resolve type hint for function "get_resolved_by". Consider using a type hint or @extend_schema_field. Defaulting to string.
-mentorship_backend   | /app/accounts/views.py: Error [AdminUserUpdateAPIView]: unable to guess serializer. This is graceful fallback handling for APIViews. Consider using GenericAPIView as view base class, if view is under your control. Either way you may want to add a serializer_class (or method). Ignoring view for now.
-mentorship_backend   | /app/notifications/views.py: Error [MarkNotificationReadAPIView]: unable to guess serializer. This is graceful fallback handling for APIViews. Consider using GenericAPIView as view base class, if view is under your control. Either way you may want to add a serializer_class (or method). Ignoring view for now.
-mentorship_backend   | /app/profiles/serializers.py: Warning [PublicMentorProfilesSearchListAPIView > PublicMentorProfileSearchListResponseSerializer > PublicMentorProfileSearchResultSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileResponseSerializer]: could not resolve serializer field "LocationField(read_only=True)". Defaulting to "string"
-mentorship_backend   | /app/profiles/serializers.py: Warning [ProfileMeAPIView > ProfileUpdateSerializer]: could not resolve serializer field "LocationField(allow_null=True, required=False)". Defaulting to "string"
-mentorship_backend   | Warning: encountered multiple names for the same choice set (AppUsageModeEnum). This may be unwanted even though the generated schema is technically correct. Add an entry to ENUM_NAME_OVERRIDES to fix the naming.
-mentorship_backend   | Warning: operationId "messages_conversations_list" has collisions [('/api/messages/conversations/', 'get'), ('/api/messages/conversations/{conversation_id}/', 'get')]. resolving with numeral suffixes.
+### 142
 
 can you solve these warnings ?
 
 ---
 
-### 144
+### 143
 
 currently, admin account is stuck on the onboarding page because skills are not being loaded. We can bypass onboarding for admin but filling the fields in source code. Also the report dialog title is Report report. Make it Report User
 
 ---
 
-### 145
+### 144
 
 In admin panel, load users in a paged style. 50 users per page. Also, admin profile is not found. This causes not responding api requests. We can create admin profile in code side. @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md] also can you rewrite the issue according to this template?
 
 ---
 
-### 146
+### 145
 
 separate the issue to backend, frontend and mobile
 
 ---
 
-### 147
+### 146
 
 instead of seeding admin profile. can you write a migration that reads admin credentials from .env (via settings.py) file and creates admin and fills necessary fields?
 
 ---
 
-### 148
+### 147
 
-mentorship_backend  |   File "/app/manage.py", line 23, in <module>
-mentorship_backend  |     main()
-mentorship_backend  |   File "/app/manage.py", line 19, in main
-mentorship_backend  |     execute_from_command_line(sys.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-mentorship_backend  |     utility.execute()
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-mentorship_backend  |     self.fetch_command(subcommand).run_from_argv(self.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-mentorship_backend  |     self.execute(*args, **cmd_options)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-mentorship_backend  |     output = self.handle(*args, **options)
-mentorship_backend  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 111, in wrapper
-mentorship_backend  |     res = handle_func(*args, **kwargs)
-mentorship_backend  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/migrate.py", line 354, in handle
-mentorship_backend  |     post_migrate_state = executor.migrate(
-mentorship_backend  |                          ^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 137, in migrate
-mentorship_backend  |     state = self._migrate_all_forwards(
-mentorship_backend  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 169, in _migrate_all_forwards
-mentorship_backend  |     state = self.apply_migration(
-mentorship_backend  |             ^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 257, in apply_migration
-mentorship_backend  |     state = migration.apply(state, schema_editor)
-mentorship_backend  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/migration.py", line 132, in apply
-mentorship_backend  |     operation.database_forwards(
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/operations/special.py", line 199, in database_forwards
-mentorship_backend  |     self.code(from_state.apps, schema_editor)
-mentorship_backend  |   File "/app/accounts/migrations/0015_seed_admin_profile.py", line 31, in seed_admin_with_profile
-mentorship_backend  |     user.set_password(admin_password)
-mentorship_backend  |     ^^^^^^^^^^^^^^^^^
-mentorship_backend  | AttributeError: 'User' object has no attribute 'set_password'
-mentorship_backend  |   Applying accounts.0015_seed_admin_profile...
 Container mentorship_backend Error dependency backend failed to start
 
 got this error
 
 ---
 
-### 149
+### 148
 
 We can add appusagemode admin so admin should not be a mentor. Also, there is not next page or previous page buttons. Current pagination feature is useless.
 
 ---
 
-### 150
+### 149
 
 It shows mentee on profile
 
 ---
 
-### 151
+### 150
 
 can you continue the implementation of previous resposne
 
 ---
 
-### 152
+### 151
 
 ❯ useSubmitReport src/lib/queries/AdminQueries.ts:150:10
     148| 
@@ -3203,19 +2822,19 @@ can you fix this web test and add more tests for web ?
 
 ---
 
-### 153
+### 152
 
 can you write a brief commit message?
 
 ---
 
-### 154
+### 153
 
 We can extend @[/home/cydonia01/Desktop/bounswe2026group5/web/e2e] tests @[/home/cydonia01/Desktop/bounswe2026group5/AT-001.md] to include admin ui usage (part e) and write the playwright tests according to this
 
 ---
 
-### 155
+### 154
 
 1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part E: Admin Moderation 
 
@@ -3256,13 +2875,13 @@ got this error
 
 ---
 
-### 156
+### 155
 
 still have the error
 
 ---
 
-### 157
+### 156
 
 1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part E: Admin Moderation 
 
@@ -3303,13 +2922,13 @@ It is not about the admin credentials of configuration. It is about the ui
 
 ---
 
-### 158
+### 157
 
 You did not do the changes
 
 ---
 
-### 159
+### 158
 
 1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part E: Admin Moderation 
 
@@ -3350,7 +2969,7 @@ still failing
 
 ---
 
-### 160
+### 159
 
 Locator: getByText(/alice_newuser_1777946435362 has been banned/i)
     Expected: visible
@@ -3388,7 +3007,7 @@ now I got this error
 
 ---
 
-### 161
+### 160
 
 Running 1 test using 1 worker
   1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part E: Admin Moderation 
@@ -3423,7 +3042,7 @@ It cannot click the review because there are no reports exist.
 
 ---
 
-### 162
+### 161
 
 Running 1 test using 1 worker
   1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part E: Admin Moderation 
@@ -3456,49 +3075,49 @@ result does not return true
 
 ---
 
-### 163
+### 162
 
 Report Creation Failed: { reported_username: [ 'User not found.' ] }
 
 ---
 
-### 164
+### 163
 
 There are still no reviews so it cannot find the review button. Create a working report
 
 ---
 
-### 165
+### 164
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description according to the template? You can look at last 3 commits.
 
 ---
 
-### 166
+### 165
 
 can you write it to an markdownfile
 
 ---
 
-### 167
+### 166
 
 Can you create an issue and pr description about the feature we implemented in last four commit ?@[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] use these templates
 
 ---
 
-### 168
+### 167
 
 how can I make google-services.json a github secret?
 
 ---
 
-### 169
+### 168
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows/mobile-apk.yml] can you add it to this file
 
 ---
 
-### 170
+### 169
 
 ## Primary Objective
 
@@ -3629,7 +3248,7 @@ Users need a simple way to share progress from mobile and see those posts in the
 
 ---
 
-### 171
+### 170
 
 ## Primary Objective
 Implement Timeline/Journey pages for web.
@@ -3702,7 +3321,7 @@ does this pr meets the issues? how can I test it in UI?
 
 ---
 
-### 172
+### 171
 
 ## Primary Objective
 
@@ -3853,132 +3472,63 @@ does this pr meet the issues ?
 
 ---
 
-### 173
+### 172
 
 how can I test it in ui
 
 ---
 
-### 174
+### 173
 
 currently, I can upload profile picture but when I say save. IT says bad request
-mentorship_backend   | Bad Request: /api/profiles/me/picture/
 
 Can you fix this. Also, can you implement what you told above except that camera support and audio file support.
 
 ---
 
-### 175
+### 174
 
 the bad request isn't because of I opened expo on the web right? Maybe it work on my friend ios emulator?
 
 ---
 
-### 176
+### 175
 
 Yes. Remember that our aim is to native android physical device.
 
 ---
 
-### 177
+### 176
 
 remove photo is not working. I think there was no delete endpoint for that
 
 ---
 
-### 178
+### 177
 
 can you write a brief commit message?
 
 ---
 
-### 179
+### 178
 
 some mobile tests are started to fail. can you identify them and fix them? you can run npm run test in mobile folder
 
 ---
 
-### 180
-
-mentorship_backend exited with code 1 (restarting)
-mentorship_backend  |   File "/app/manage.py", line 23, in <module>
-mentorship_backend  |     main()
-mentorship_backend  |   File "/app/manage.py", line 19, in main
-mentorship_backend  |     execute_from_command_line(sys.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-mentorship_backend  |     utility.execute()
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-mentorship_backend  |     self.fetch_command(subcommand).run_from_argv(self.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-mentorship_backend  |     self.execute(*args, **cmd_options)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 461, in execute
-mentorship_backend  |     self.check(**check_kwargs)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 496, in check
-mentorship_backend  |     all_issues = checks.run_checks(
-mentorship_backend  |                  ^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/registry.py", line 89, in run_checks
-mentorship_backend  |     new_errors = check(app_configs=app_configs, databases=databases)
-mentorship_backend  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 44, in check_url_namespaces_unique
-mentorship_backend  |     all_namespaces = _load_all_namespaces(resolver)
-mentorship_backend  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/checks/urls.py", line 63, in _load_all_namespaces
-mentorship_backend  |     url_patterns = getattr(resolver, "url_patterns", [])
-mentorship_backend  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-mentorship_backend  |     res = instance.__dict__[self.name] = self.func(instance)
-mentorship_backend  |                                          ^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 729, in url_patterns
-mentorship_backend  |     patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
-mentorship_backend  |                        ^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
-mentorship_backend  |     res = instance.__dict__[self.name] = self.func(instance)
-mentorship_backend  |                                          ^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/urls/resolvers.py", line 722, in urlconf_module
-mentorship_backend  |     return import_module(self.urlconf_name)
-mentorship_backend  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend  |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend  |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend  |   File "/app/core/urls.py", line 29, in <module>
-mentorship_backend  |     path("api/messages/", include("messaging.urls")),
-mentorship_backend  |                           ^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/urls/conf.py", line 39, in include
-mentorship_backend  |     urlconf_module = import_module(urlconf_module)
-mentorship_backend  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend  |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend  |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend  |   File "/app/messaging/urls.py", line 5, in <module>
-mentorship_backend  |     from .views import (
-mentorship_backend  |   File "/app/messaging/views.py", line 79
-mentorship_backend  |     operation_id="messages_conversation_messages_list",
-mentorship_backend  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  | SyntaxError: keyword argument repeated: operation_id
+### 179
 
 fix this backend issue quickly
 
 ---
 
-### 181
+### 180
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write very shor pr description ?
 
 ---
 
-### 182
+### 181
 
 ## Primary Objective
 
@@ -4088,13 +3638,13 @@ does this pr meet the issue? How can I manually test this in swagger UI? Also, d
 
 ---
 
-### 183
+### 182
 
 It is shown at the top of the api docs page. Let's move it to down
 
 ---
 
-### 184
+### 183
 
 {
   "detail": "Workshop must be scheduled in the future."
@@ -4103,13 +3653,13 @@ got this error when posting workshop. do not use utc. Use our repos timzeone han
 
 ---
 
-### 185
+### 184
 
 It still automatically fills utc+0 time. is it normal ?
 
 ---
 
-### 186
+### 185
 
 ## Primary Objective
 
@@ -4174,13 +3724,13 @@ does this pr meet this issue? How can I test it manually?
 
 ---
 
-### 187
+### 186
 
 can you fix failing mobile tests? They broken after a merge
 
 ---
 
-### 188
+### 187
 
 ## Primary Objective
 
@@ -4262,82 +3812,43 @@ does this pr meet the issue? How can I test it?
 
 ---
 
-### 189
+### 188
 
 It is not printed to the console
 
 ---
 
-### 190
+### 189
 
 we are just developing so we need to test. After that we move to smtp
 
 ---
 
-### 191
+### 190
 
 Modify the code so that it prints to the console
 
 ---
 
-### 192
-
-mentorship_frontend  | [Client] HTML: %c%s font-weight:bold;font-family:Courier; <nav class="hidden sm:flex items-center gap-6" data-tsd-source="/src/components/layout/UnauthorizedHeader.tsx:17:17">
-mentorship_frontend  | [Client] Element: %o [object HTMLElement]
-mentorship_frontend  | [Client] HTML: %c%s font-weight:bold;font-family:Courier; <nav class="flex items-center gap-5" data-tsd-source="/src/components/layout/UnauthorizedFooter.tsx:18:17">
-mentorship_frontend  | [Client] Fix any of the following:
-mentorship_frontend  |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
-mentorship_frontend  | [Client] Fix any of the following:
-mentorship_frontend  |   Element has insufficient color contrast of 3.12 (foreground color: #fdfbf9, background color: #6c988d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
-mentorship_frontend  | [Client] Fix any of the following:
-mentorship_frontend  |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
-mentorship_frontend  | [Client] HTML: %c%s font-weight:bold;font-family:Courier; <button data-slot="button" data-variant="default" data-size="default" class="group/button inline-..." type="submit" form="reset-password-form" data-tsd-source="/src/routes/_unautho...">
-mentorship_frontend  | [Client] Element: %o [object HTMLButtonElement]
-mentorship_frontend  | [Client] HTML: %c%s font-weight:bold;font-family:Courier; <button data-slot="button" data-variant="default" data-size="default" class="group/button inline-..." type="submit" form="reset-password-form" data-tsd-source="/src/routes/_unautho...">
-mentorship_frontend  | [Client] HTML: %c%s font-weight:bold;font-family:Courier; <nav class="hidden sm:flex items-center gap-6" data-tsd-source="/src/components/layout/UnauthorizedHeader.tsx:17:17">
-mentorship_frontend  | [Client] Element: %o [object HTMLElement]
-mentorship_frontend  | [Client] HTML: %c%s font-weight:bold;font-family:Courier; <nav class="flex items-center gap-5" data-tsd-source="/src/components/layout/UnauthorizedFooter.tsx:18:17">
+### 191
 
 can you fix these errors?
 
 ---
 
-### 193
-
-mentorship_backend  |   File "/app/manage.py", line 23, in <module>
-mentorship_backend  |     main()
-mentorship_backend  |   File "/app/manage.py", line 19, in main
-mentorship_backend  |     execute_from_command_line(sys.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-mentorship_backend  |     utility.execute()
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 417, in execute
-mentorship_backend  |     django.setup()
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/__init__.py", line 24, in setup
-mentorship_backend  |     apps.populate(settings.INSTALLED_APPS)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/apps/registry.py", line 91, in populate
-mentorship_backend  |     app_config = AppConfig.create(entry)
-mentorship_backend  |                  ^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/apps/config.py", line 193, in create
-mentorship_backend  |     import_module(entry)
-mentorship_backend  |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend  |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend  |   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
-mentorship_backend  | ModuleNotFoundError: No module named 'storages'
+### 192
 
 how to fix this ?
 
 ---
 
-### 194
+### 193
 
 can you fix failing mobile test?
 
 ---
 
-### 195
+### 194
 
 some backend tests failed after we implemented the feature. Also, remove is_visible field from the database models if it not used anywhere. 
 Profiles with is_visible=False are not included in the response.
@@ -4356,68 +3867,25 @@ fix these failed tests
 
 ---
 
-### 196
-
-mentorship_backend   |   File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
-mentorship_backend   |     self.run()
-mentorship_backend   |   File "/usr/local/lib/python3.12/threading.py", line 1012, in run
-mentorship_backend   |     self._target(*self._args, **self._kwargs)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/autoreload.py", line 64, in wrapper
-mentorship_backend   |     fn(*args, **kwargs)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
-mentorship_backend   |     autoreload.raise_last_exception()
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
-mentorship_backend   |     raise _exception[1]
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 395, in execute
-mentorship_backend   |     autoreload.check_errors(django.setup)()
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/autoreload.py", line 64, in wrapper
-mentorship_backend   |     fn(*args, **kwargs)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/__init__.py", line 24, in setup
-mentorship_backend   |     apps.populate(settings.INSTALLED_APPS)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/apps/registry.py", line 116, in populate
-mentorship_backend   |     app_config.import_models()
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/apps/config.py", line 269, in import_models
-mentorship_backend   |     self.models_module = import_module(models_module_name)
-mentorship_backend   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
-mentorship_backend   |     return _bootstrap._gcd_import(name[level:], package, level)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-mentorship_backend   |   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-mentorship_backend   |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-mentorship_backend   |   File "/app/profiles/models.py", line 104, in <module>
-mentorship_backend   |     class AvailabilitySlot(models.Model):
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 387, in __new__
-mentorship_backend   |     new_class._prepare()
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 448, in _prepare
-mentorship_backend   |     index.set_name_with_model(cls)
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/db/models/indexes.py", line 260, in set_name_with_model
-mentorship_backend   |     model._meta.get_field(field_name).column
-mentorship_backend   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/db/models/options.py", line 675, in get_field
-mentorship_backend   |     raise FieldDoesNotExist(
-mentorship_backend   | django.core.exceptions.FieldDoesNotExist: AvailabilitySlot has no field named 'is_booked'. The app cache isn't ready yet, so if this is an auto-created related field, it won't be available yet.
+### 195
 
 why it says availability slots does not have is_booked field ? It is used everywhere
 
 ---
 
-### 197
+### 196
 
 this test failed
 
 ---
 
-### 198
+### 197
 
 can you run the mobile tests and fix the failing tests. You can run npm run test in the mobile folder.
 
 ---
 
-### 199
+### 198
 
 console.error
       An update to ProfileScreen inside a test was not wrapped in act(...).
@@ -4464,31 +3932,32 @@ however, all mobile tests pass
 
 ---
 
-### 200
+### 199
 
 can you write a brief commmit message
 
 ---
 
-### 201
+### 200
 
 can you run backend test with the command "docker compose exec backend python manage.py test" and fix the failing tests?
 
 ---
 
-### 202
+### 201
 
 these tests failed
 
 ---
 
-### 203
+### 202
 
+...........................F............
 this test failed
 
 ---
 
-### 204
+### 203
 
 Call log:
       - Expect "toHaveCount" with timeout 5000ms
@@ -4522,7 +3991,7 @@ only this end to end test is failing now
 
 ---
 
-### 205
+### 204
 
 Call log:
       - Expect "toBeVisible" with timeout 5000ms
@@ -4554,24 +4023,15 @@ now got this error
 
 ---
 
-### 206
+### 205
 
 You have done this but this broke the push notification logic:
-
-mentorship_frontend  | [Client] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
-mentorship_frontend  | 
-mentorship_frontend  | Check the render method of `div`.  It was passed a child from AvailabilityCalendar.
-mentorship_frontend  | [Client] src/lib/firebase.ts:30:5 An error occurred while retrieving token.  {
-mentorship_frontend  |   code: 'messaging/permission-blocked',
-mentorship_frontend  |   customData: {},
-mentorship_frontend  |   name: 'FirebaseError'
-mentorship_frontend  | }
 
 Fix this error. Otherwise we can modify the e2e test case
 
 ---
 
-### 207
+### 206
 
 FAIL  src/components/profile/__tests__/AvailabilityCalendar.test.tsx > AvailabilityCalendar — Pending Slot Display > shows "Requested" label on a slot that has a pending request (mentee view)
  FAIL  src/components/profile/__tests__/AvailabilityCalendar.test.tsx > AvailabilityCalendar — Pending Slot Display > shows "Pending" label on a slot that has a pending request (mentor/owner view)
@@ -4597,41 +4057,39 @@ these tests failed
 
 ---
 
-### 208
+### 207
 
 Can you analyze the repo and decide that if is_booked field in availability slot can be replaced/implemented by status field in availability slot? In other words, can status give the same functionality as is_booked gives? Don't implement anything. Just give me a report.
 
 ---
 
-### 209
+### 208
 
 Then, can you replace is_booked with status without breaking the functionality of the platform/feature. Also, update the tests where necessary. Then tell me how can I manually test the fields that is modified using UI.
 
 ---
 
-### 210
+### 209
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mobile/app/(tabs)/profile/index.tsx] only this file contains is_booked
 
 ---
 
-### 211
+### 210
 
-mentorship_backend  | <class 'profiles.admin.ProfileAdmin'>: (admin.E108) The value of 'list_display[3]' refers to 'is_visible', which is not a callable or attribute of 'ProfileAdmin', or an attribute, method, or field on 'profiles.Profile'.
-mentorship_backend  | <class 'profiles.admin.ProfileAdmin'>: (admin.E116) The value of 'list_filter[0]' refers to 'is_visible', which does not refer to a Field.
 Container mentorship_backend Error dependency backend failed to start
 dependency failed to start: container mentorship_backend is unhealthy
 why it says like this ?
 
 ---
 
-### 212
+### 211
 
 can you revert is_visible related modifications because it is handled in another branch
 
 ---
 
-### 213
+### 212
 
 Define Demo Structure and User Scenarios: Create a shared document with a clear outline for your demo. Crucially, define the specific user scenarios you will walk through for both the web and mobile portions.
 
@@ -4663,13 +4121,13 @@ Can you fill these and write a markdown file. Focus on details. Analyze the repo
 
 ---
 
-### 214
+### 213
 
 can you create an issue and a pr about last commit according to the templates. IT is about removing replacing is_booked field with status.@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md]
 
 ---
 
-### 215
+### 214
 
 currently our profile page visibility toggle is not working correctly. Have this issue:
 ## Bug Description
@@ -4698,49 +4156,49 @@ Analyze the backend and web folders and fix this feature to its final working st
 
 ---
 
-### 216
+### 215
 
 profile hiding is not scope anymore. Because this is an public an open application. A mentor who hides his profile cannot be discovered by others. So, this is not the aim. You can remove that toogle. After implementation with show_initials_only. Can only remove redundant code parts.
 
 ---
 
-### 217
+### 216
 
 how can I test it manually in ui ?
 
 ---
 
-### 218
+### 217
 
 when I toggle show initials only to open then save and open again, it starts on closed state, not open state
 
 ---
 
-### 219
+### 218
 
 Now, analyze the implementation of the same feature in mobile folder. If it is not consistent with our current implementation, fix it
 
 ---
 
-### 220
+### 219
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mobile/lib/profile/preferences.ts] @[/home/cydonia01/Desktop/bounswe2026group5/mobile/lib/queries/profile.ts] @[/home/cydonia01/Desktop/bounswe2026group5/mobile/components/profile/EditProfileModal.tsx] analyze the same feature in mobile implentation and fix it If it is not consistent with our current implementation
 
 ---
 
-### 221
+### 220
 
 Can you write an issue about implementing what we have done for the web also for the mobile? Use this template.  @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md]
 
 ---
 
-### 222
+### 221
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr about what we have done according to the template ?
 
 ---
 
-### 223
+### 222
 
 some backend tests failed after we implemented the feature. Also, remove is_visible field from the database models if it not used anywhere. 
 Profiles with is_visible=False are not included in the response.
@@ -4759,19 +4217,19 @@ fix these failed tests
 
 ---
 
-### 224
+### 223
 
 I found one blocking issue in ProfileCard.tsx: showInitialsOnly is used inside ProfileAvatar without being destructured from props. This can break discovery profile cards when a profile has a picture URL. Also worth checking whether picture_url should be hidden at the serializer level when show_initials_only is enabled, since the current UI hides it but the API may still expose it.@[/home/cydonia01/Desktop/bounswe2026group5/web/src/components/features/discover/ProfileCard.tsx]
 
 ---
 
-### 225
+### 224
 
 can you write a brief message and a comment
 
 ---
 
-### 226
+### 225
 
 Thanks for implementing push notifications across backend, web, and mobile. The overall structure looks good: backend notification creation now connects to push delivery, web/mobile clients register tokens, and polling is reduced in favor of real-time invalidation.
 
@@ -4795,19 +4253,19 @@ I got the comment above. Can you make a implementation plan? Also, what was the 
 
 ---
 
-### 227
+### 226
 
 can you write a reply comment ?
 
 ---
 
-### 228
+### 227
 
 how to resolve migration conflict?
 
 ---
 
-### 229
+### 228
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:8:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance 
 
@@ -4938,7 +4396,7 @@ why all tests fail with the same reason ?
 
 ---
 
-### 230
+### 229
 
 ## Primary Objective
 
@@ -5008,37 +4466,37 @@ does this pr meets the issue? how can I test it manually ?
 
 ---
 
-### 231
+### 230
 
 give a brief commit message
 
 ---
 
-### 232
+### 231
 
 Now. Refresh you context and focus on integration firebase messaging to mobile application. Do not forget to preserve fallback behavior as we did in web. Do we need a separate service account configuration? Provide me a plan
 
 ---
 
-### 233
+### 232
 
 do not focus on push notifications right now. We will do it later. I am using eas build, then downloading the apk to mobile and continue development with npx expo start and scanning the qr code. Our current aim is to ensure that messaging and its fallback works for both web and mobile.
 
 ---
 
-### 234
+### 233
 
 Which configuration should I do in firebase console? how to get eas build ?
 
 ---
 
-### 235
+### 234
 
 message button on connections does not open messaging interface
 
 ---
 
-### 236
+### 235
 
 It seems like messaging and push notificatiions are working both for web and mobile. I will try fallbacks later. Here are some improvements that is need to be made:
 - push notification does not drop down.
@@ -5049,7 +4507,7 @@ got this error when I click attachment message. Also, while fixing this implemen
 
 ---
 
-### 237
+### 236
 
 ERROR  SyntaxError: /home/cydonia01/Desktop/bounswe2026group5/mobile/app/messages/[conversation_id].tsx: Unexpected token, expected "," (330:0)
 
@@ -5113,13 +4571,13 @@ ERROR  SyntaxError: /home/cydonia01/Desktop/bounswe2026group5/mobile/app/message
 
 ---
 
-### 238
+### 237
 
 when attaching pdf to message, show the name of the pdf
 
 ---
 
-### 239
+### 238
 
 does audio uploading supported in backend? If not, implement it. Also, when I try to upload anything to comunity post. IT says enter a valid url. Can you also look at it.
 
@@ -5132,44 +4590,44 @@ Ensure these are fully implemented and work properly in backend and mobile. We w
 
 ---
 
-### 240
+### 239
 
 - on profile edit interface, the profile picture is not rendered.
 - post attachment preview is not working. also full screen upon clicking is not working on posts. Uploading an audio file redirects to google drive, also add current device. Add current device option for all uploadings. the pdf name is not shown in the chat still
 
 ---
 
-### 241
+### 240
 
 when posting a timeline event in journey, it says enter a valid url.
 
 ---
 
-### 242
+### 241
 
 also add clicking full screen to timeline images
 
 ---
 
-### 243
+### 242
 
 Can you move the@[/home/cydonia01/Desktop/bounswe2026group5/backend/core/tests_media.py] to any other existing test files ?
 
 ---
 
-### 244
+### 243
 
 Now, we are in message-firebase branch. Can you add comprehensive tests for our implementation in last 8 commit ?
 
 ---
 
-### 245
+### 244
 
 can you also write web tests? Also, move tests_firebase.py to existing test files
 
 ---
 
-### 246
+### 245
 
 FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > renders messages when a conversation is selected
  FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > can send a message
@@ -5203,7 +4661,7 @@ two tests in web fail. Can you fix them ?
 
 ---
 
-### 247
+### 246
 
 Creating a Message should trigger Firestore sync via signal.
 
@@ -5216,37 +4674,37 @@ also seven test failures in backend. Can you fix them ?
 
 ---
 
-### 248
+### 247
 
 Now, I have service-account.json in backend credentials and google-services.json in mobile from gcp to enable oauth and have firebase-service-account.json for push notification and firestore messaging. Which one of these should I put as a github secret for tests and builds pass in workflow? How should I modify the workflows ?@[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows]
 
 ---
 
-### 249
+### 248
 
 do we need to do something for environment variables?
 
 ---
 
-### 250
+### 249
 
 can you write detailed PR and separate issue for what we have done so far. You can analyze last 10 commit. Use these templates. @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/feature.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md]
 
 ---
 
-### 251
+### 250
 
 @[/home/cydonia01/Desktop/bounswe2026group5/pr_realtime_messaging.md] can you make it more detailed ?
 
 ---
 
-### 252
+### 251
 
 @[/home/cydonia01/Desktop/bounswe2026group5/pr_realtime_messaging.md] can you explain every commit one by one
 
 ---
 
-### 253
+### 252
 
 Run npx playwright test
 [dotenv@17.3.1] injecting env (21) from ../.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
@@ -5280,13 +4738,13 @@ got these errors in CI@[/home/cydonia01/Desktop/bounswe2026group5/.github/workfl
 
 ---
 
-### 254
+### 253
 
 can you remove redundancies in yml files ?
 
 ---
 
-### 255
+### 254
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows/playwright.yml] it said invalid input
 Run # Root .env for Docker Compose
@@ -5326,7 +4784,7 @@ base64: invalid input
 
 ---
 
-### 256
+### 255
 
 One of the mobile test failed after merge. The merge conflict was in@[/home/cydonia01/Desktop/bounswe2026group5/mobile/app/messages/[conversation_id].tsx] this file.
     SyntaxError: /home/runner/work/bounswe2026group5/bounswe2026group5/mobile/app/messages/[conversation_id].tsx: Argument name clash. (185:2)
@@ -5396,7 +4854,7 @@ also test failed because of that
 
 ---
 
-### 257
+### 256
 
 [WebServer] mentorship_backend   | The above exception was the direct cause of the following exception:
 [WebServer] mentorship_backend   | 
@@ -5463,13 +4921,13 @@ Got this in playwright tests. Should we give add global .env file to the github 
 
 ---
 
-### 258
+### 257
 
 can you do this merge ?
 
 ---
 
-### 259
+### 258
 
 338253b5ce5353be30aa6fe23a8c243ee6d156e9
 7f8ce4d7837a6e2c337c0cf5deae84de66a6a108
@@ -5478,7 +4936,7 @@ In this branch we have implemented upload upgrading. You can see commits having 
 
 ---
 
-### 260
+### 259
 
 shows upload errors and does not submit when media upload fails
 removes selected media before submitting
@@ -5489,7 +4947,7 @@ these mobile tests fail. can you fix them ?
 
 ---
 
-### 261
+### 260
 
 ## Description
 
@@ -5522,19 +4980,19 @@ You can modify and the test design to make it sync with the repo or extend to ma
 
 ---
 
-### 262
+### 261
 
 Do not modify source code. Modify specification only
 
 ---
 
-### 263
+### 262
 
 can we extend @[/home/cydonia01/Desktop/bounswe2026group5/web/e2e/tests/AT-002-notifications.spec.ts] @[/home/cydonia01/Desktop/bounswe2026group5/notification-test.md] tests to cover more notification types? It should be more covering, detailed and specific.
 
 ---
 
-### 264
+### 263
 
 3) [chromium] › e2e/tests/AT-002-notifications.spec.ts:132:3 › AT-002: Real-time Notifications (Extended) › Part C: Messaging alerts appear on the Messages link 
 
@@ -5561,7 +5019,7 @@ failed
 
 ---
 
-### 265
+### 264
 
 2) [chromium] › e2e/tests/AT-002-notifications.spec.ts:133:3 › AT-002: Real-time Notifications (Extended) › Part C: Messaging alerts appear on the Messages link 
 
@@ -5586,13 +5044,13 @@ failed
 
 ---
 
-### 266
+### 265
 
 Make it a single test having steps. It should follow the testing convention in other test files
 
 ---
 
-### 267
+### 266
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:46:3 › AT-002: Real-time Notifications (Extended) › Part A: Mentor receives and reviews mentorship request alert 
 
@@ -5626,13 +5084,13 @@ it times out. Investigate the problem and solve it
 
 ---
 
-### 268
+### 267
 
 It still waits indefinitely. Red dot is not that important. You can remove it. Do not forget to update markdown. Also, make all numbers oredered
 
 ---
 
-### 269
+### 268
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship request notifications, responses, and messaging history › 8. Mentee sends a message 
 
@@ -5655,7 +5113,7 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
 
 ---
 
-### 270
+### 269
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship request notifications, responses, and messaging history › 8. Mentee sends a message 
 
@@ -5675,7 +5133,7 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
 
 ---
 
-### 271
+### 270
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship request notifications, responses, and messaging history › 9. Mentor sees message in history 
 
@@ -5706,37 +5164,37 @@ It still waits indefinitely. Red dot is not that important. You can remove it. D
 
 ---
 
-### 272
+### 271
 
 the markdown lost its specifity and details. Can you make it more detailed without losing the sync?
 
 ---
 
-### 273
+### 272
 
 when the mentor accepts mentee's mentorship request, mentee cannot send another mentorship request to the same mentor. It directly books the time slot
 
 ---
 
-### 274
+### 273
 
 we do not need to include messaging. Also, it says mentee sends second request. There is second request sending.
 
 ---
 
-### 275
+### 274
 
 why it says mentee sends second request in step 5 ?
 
 ---
 
-### 276
+### 275
 
 yes
 
 ---
 
-### 277
+### 276
 
 1) [chromium] › e2e/tests/AT-002-notifications.spec.ts:10:3 › AT-002: Notifications Lifecycle › validates mentorship notifications: requests, responses, and direct bookings › 4. Mentee reviews rejection 
 
@@ -5777,19 +5235,19 @@ I have discarded your modification on unauthorizedheader. I said do not modify t
 
 ---
 
-### 278
+### 277
 
 can you write a brief pr about the implementation according to the template?@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md]
 
 ---
 
-### 279
+### 278
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mesasge-test.md] Now can you implement messaging test. We don't have to extend it. Just ensure that the test and the explanation are in sync.
 
 ---
 
-### 280
+### 279
 
 [dotenv@17.3.1] injecting env (0) from ../.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
   1) [chromium] › e2e/tests/AT-005-messaging.spec.ts:5:3 › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting › 1-2. Mentee navigates to Messages and opens conversation 
@@ -5815,7 +5273,7 @@ can you write a brief pr about the implementation according to the template?@[/h
 
 ---
 
-### 281
+### 280
 
 Locator: getByText('Report Message')
     Expected: visible
@@ -5844,7 +5302,7 @@ Locator: getByText('Report Message')
 
 ---
 
-### 282
+### 281
 
 [1/1] … › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting › 11-13. Mentee reports a message
 
@@ -5852,7 +5310,7 @@ it waits here indefinitely
 
 ---
 
-### 283
+### 282
 
 1) [chromium] › e2e/tests/AT-005-messaging.spec.ts:5:3 › AT-005: Messaging and Moderation › validates secure communication, access control, and reporting › 14. Idempotency: Cannot report twice 
 
@@ -5886,61 +5344,61 @@ it waits here indefinitely
 
 ---
 
-### 284
+### 283
 
 you can implement the logic
 
 ---
 
-### 285
+### 284
 
 it did notwork
 
 ---
 
-### 286
+### 285
 
 still did not work. I can report the same user more than one time in ui
 
 ---
 
-### 287
+### 286
 
 it may be have to implemented in database layer
 
 ---
 
-### 288
+### 287
 
 Now, it works. But it says failed to submit report. Can you fix it to have a good message. Then, fix the test.
 
 ---
 
-### 289
+### 288
 
 step 14 is not working. Remove it and do the necessary. Remove the redundancies across this session implementation. Do not remove double submission prevention implementation. Just refactor the code to have a minimal code
 
 ---
 
-### 290
+### 289
 
 @[/home/cydonia01/Desktop/bounswe2026group5/mesasge-test.md]ensure that this specification is in sync with the actual test. Also, I corrupted@[/home/cydonia01/Desktop/bounswe2026group5/notification-test.md]can you rewrite it ?
 
 ---
 
-### 291
+### 290
 
 Make them more specific (writing urls and mentor mentee usernames, etc.). Also, double report prevention should not be based on message. It shoul be based on user. One user can can report another user at most once
 
 ---
 
-### 292
+### 291
 
 @[/home/cydonia01/Desktop/bounswe2026group5/notification-test.md] can you write this a little bit more detailed ?
 
 ---
 
-### 293
+### 292
 
 FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > renders the conversation list
  FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > shows empty state when no conversation is selected
@@ -5970,88 +5428,43 @@ web tests fail. can you fix them ?
 
 ---
 
-### 294
-
-mentorship_backend  |   File "/app/manage.py", line 23, in <module>
-mentorship_backend  |     main()
-mentorship_backend  |   File "/app/manage.py", line 19, in main
-mentorship_backend  |     execute_from_command_line(sys.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 443, in execute_from_command_line
-mentorship_backend  |     utility.execute()
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/__init__.py", line 437, in execute
-mentorship_backend  |     self.fetch_command(subcommand).run_from_argv(self.argv)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 420, in run_from_argv
-mentorship_backend  |     self.execute(*args, **cmd_options)
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
-mentorship_backend  |     output = self.handle(*args, **options)
-mentorship_backend  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/base.py", line 111, in wrapper
-mentorship_backend  |     res = handle_func(*args, **kwargs)
-mentorship_backend  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/core/management/commands/migrate.py", line 354, in handle
-mentorship_backend  |     post_migrate_state = executor.migrate(
-mentorship_backend  |                          ^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 137, in migrate
-mentorship_backend  |     state = self._migrate_all_forwards(
-mentorship_backend  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 169, in _migrate_all_forwards
-mentorship_backend  |     state = self.apply_migration(
-mentorship_backend  |             ^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/executor.py", line 257, in apply_migration
-mentorship_backend  |     state = migration.apply(state, schema_editor)
-mentorship_backend  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/migration.py", line 132, in apply
-mentorship_backend  |     operation.database_forwards(
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/migrations/operations/special.py", line 199, in database_forwards
-mentorship_backend  |     self.code(from_state.apps, schema_editor)
-mentorship_backend  |   File "/app/accounts/migrations/0015_seed_admin_profile.py", line 41, in seed_admin_with_profile
-mentorship_backend  |     Profile.objects.create(
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-mentorship_backend  |     return getattr(self.get_queryset(), name)(*args, **kwargs)
-mentorship_backend  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 667, in create
-mentorship_backend  |     obj = self.model(**kwargs)
-mentorship_backend  |           ^^^^^^^^^^^^^^^^^^^^
-mentorship_backend  |   File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 590, in __init__
-mentorship_backend  |     raise TypeError(
-mentorship_backend  | TypeError: Profile() got unexpected keyword arguments: 'is_visible'
-mentorship_backend  |   Applying accounts.0015_seed_admin_profile...
+### 293
 
 why this became a problem ? I have fixed this
 
 ---
 
-### 295
+### 294
 
 these backend tests failed
 
 ---
 
-### 296
+### 295
 
 what - mean in test output ?
 
 ---
 
-### 297
+### 296
 
 How can we easily generate a report of the website analytics (lighthouse like analytics like accessbility score, performance and best practices)
 
 ---
 
-### 298
+### 297
 
 I don't have anything installed
 
 ---
 
-### 299
+### 298
 
 how to install unlighthouse ?
 
 ---
 
-### 300
+### 299
 
 cydonia01@fedora:~/Desktop/bounswe2026group5/web$ npm run test:analytics
 
@@ -6080,39 +5493,39 @@ got this error
 
 ---
 
-### 301
+### 300
 
 It cannot navigate to anywhere. It should first look at login and register. the log in and crawl other sites
 ℹ Skipping /. Exception thrown when visiting route: TimeoutError: Navigation timeout of 30000 ms exceeded.        Unlighthouse 3:37:53 AM
 
 ---
 
-### 302
+### 301
 
 can this program give me a nice looking html report ?
 
 ---
 
-### 303
+### 302
 
 No, a report that I can present to the assistants. Showing the sucess rate
 
 ---
 
-### 304
+### 303
 
 can't we directly use the html pages in .unlighthouse ?
 
 ---
 
-### 305
+### 304
 
 We can do it later. Now, unlighthouse cannot log in to the system. are you sure that the name of the form is login-form?
 How can we debug. It takes too much time for unlighthouse to finish and it only gives login page
 
 ---
 
-### 306
+### 305
 
 ℹ Skipping /. Exception thrown when visiting route: TimeoutError: Navigation timeout of 30000 ms exceeded.        Unlighthouse 3:49:34 AM
 
@@ -6120,25 +5533,25 @@ it is still running. It finished /. Is it normal to wait that much ?
 
 ---
 
-### 307
+### 306
 
 Is there any other tool besides unlighthouse that can give me good html report ?
 
 ---
 
-### 308
+### 307
 
 If second option is free. The continue with it
 
 ---
 
-### 309
+### 308
 
 Write script but do not limit with login register and dashboard. Log in to to the app and report all paths. You can learn which path exist from analyzing the repo routes
 
 ---
 
-### 310
+### 309
 
 Error: No tests found.
 Make sure that arguments are regular expressions matching test files.
@@ -6150,7 +5563,7 @@ To open last HTML report run:
 
 ---
 
-### 311
+### 310
 
 13) [chromium] › e2e/accessibility.spec.ts:39:5 › Site-wide Accessibility Audit › Audit /admin-moderation 
 
@@ -6218,19 +5631,19 @@ all failed
 
 ---
 
-### 312
+### 311
 
 Instead of expecting the user registered before. Register an user and the log in with that user. Also, is it possible to integrate all html into one or is it better like this? Check if we have more route.
 
 ---
 
-### 313
+### 312
 
 will profiles/test-user be  exist?
 
 ---
 
-### 314
+### 313
 
 Call log:
   - waiting for locator('input[id="full_name"]')
@@ -6271,25 +5684,25 @@ you may need to do onboarding for registered user.
 
 ---
 
-### 315
+### 314
 
 It did not work this way. Anyway, we don't need a consolidated report. Separate reports is OK For us. Also, can you generate json so we can feed them to the llm agents to fix the accessibility problems easily
 
 ---
 
-### 316
+### 315
 
 They found 0 viaolations. I think they are not working properly. Also, is it possible to create the user once then login all of them in parallel. If that is not possible. We can directly log in as admin
 
 ---
 
-### 317
+### 316
 
 you modified playwright.config.ts. Will this affect other end to end tests?
 
 ---
 
-### 318
+### 317
 
 12) [chromium] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /forgot-password 
 
@@ -6346,7 +5759,7 @@ you modified playwright.config.ts. Will this affect other end to end tests?
 
 ---
 
-### 319
+### 318
 
 HTML report was saved into the following directory /home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--forgot-password.html
   1) [accessibility] › e2e/accessibility.spec.ts:29:5 › Site-wide Accessibility Audit › Audit /connections 
@@ -6396,63 +5809,63 @@ HTML report was saved into the following directory /home/cydonia01/Desktop/bouns
 
 ---
 
-### 320
+### 319
 
 No need to generate json. Also remove redundanceis like console log
 
 ---
 
-### 321
+### 320
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr description about this according to the template??
 
 ---
 
-### 322
+### 321
 
 @[/home/cydonia01/Desktop/bounswe2026group5/web/accessibility-reports/html/report--discover.html] @[/home/cydonia01/Desktop/bounswe2026group5/web/src/components/features/discover] discover page has 51 violations. most of them are contrast issues. Can you fix it ?
 
 ---
 
-### 323
+### 322
 
 Do you have to make the text really that black ? What is the current contrast ratio ?
 
 ---
 
-### 324
+### 323
 
 will it work if we make it darker teal ?
 
 ---
 
-### 325
+### 324
 
 we have configured the smtp server for local development and it sends email. Now, can you tell me how to configure it for production? I am using sendgrid and name.com as dns server.
 Where to copy them in name.com?
 
 ---
 
-### 326
+### 325
 
 It worked. Just one ui problem. We have fixed this problem:
 - the email verification banner does not disappear until we refresh the page after redirection to dashboard
 
 ---
 
-### 327
+### 326
 
 It did not work
 
 ---
 
-### 328
+### 327
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description according to the template?
 
 ---
 
-### 329
+### 328
 
 FAIL  src/routes/__tests__/verify-email.test.tsx [ src/routes/__tests__/verify-email.test.tsx ]
 TypeError: Cannot read properties of undefined (reading 'update')
@@ -6469,13 +5882,13 @@ fix this web test. only this test is failing. do not create a separate file
 
 ---
 
-### 330
+### 329
 
 can you move queryClient to an existing file ?
 
 ---
 
-### 331
+### 330
 
 ## Related Issue
 
@@ -6521,25 +5934,25 @@ how can I manually test this ?
 
 ---
 
-### 332
+### 331
 
 find the mentorship name in ui header
 
 ---
 
-### 333
+### 332
 
 also there find the occurrences of this, one of them in about page
 
 ---
 
-### 334
+### 333
 
 go on
 
 ---
 
-### 335
+### 334
 
 FAIL  src/routes/__tests__/verify-email.test.tsx [ src/routes/__tests__/verify-email.test.tsx ]
 TypeError: Cannot read properties of undefined (reading 'update')
@@ -6704,7 +6117,7 @@ can you fix web and e2e tests?
 
 ---
 
-### 336
+### 335
 
 1) [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:8:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces 
 
@@ -6883,13 +6296,13 @@ this test still fails. Why it fails ?
 
 ---
 
-### 337
+### 336
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr according to the template?
 
 ---
 
-### 338
+### 337
 
 1) [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:8:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces › Mentee opens Schedule and sees only their upcoming session 
 
@@ -6991,7 +6404,7 @@ why test fails in CI
 
 ---
 
-### 339
+### 338
 
 ## Primary Objective
 
@@ -7154,13 +6567,13 @@ does this pr meets the issue? How can I test it in swagger UI ?
 
 ---
 
-### 340
+### 339
 
 the creator of the workshop is also counted as workshop participant. Can you fix that logic ?
 
 ---
 
-### 341
+### 340
 
 Current branch is a continuation of the previous branch. Can you analyze what was changed in this branch and write a pr description according to the template below:
 ## Related Issue
@@ -7194,13 +6607,13 @@ write only the changes from what we have done previously
 
 ---
 
-### 342
+### 341
 
 How can I test newly implemented feature
 
 ---
 
-### 343
+### 342
 
 ## Primary Objective
 
@@ -7280,49 +6693,49 @@ do we need to do anything about the issue above in the backend according to the 
 
 ---
 
-### 344
+### 343
 
 Now, can you implement mobile and web ui for overload warnings? Do not forget that this is soft warning. The still can have more mentees than the threshold. The popular mentors ui is implemented before.
 
 ---
 
-### 345
+### 344
 
 the overload warning was for mentors, not mentees. Modify the code accordingly
 
 ---
 
-### 346
+### 345
 
 How can I manually test it in web ui ?
 
 ---
 
-### 347
+### 346
 
 why mentee profiles return profile not found ?
 
 ---
 
-### 348
+### 347
 
 What can I test about the quality implementation ?
 
 ---
 
-### 349
+### 348
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr description about our implementation according to the template?
 
 ---
 
-### 350
+### 349
 
 can you move test_quality_signals.py into existing test files ?
 
 ---
 
-### 351
+### 350
 
 ● DashboardScreen session navigation › shows reschedule errors
 
@@ -7384,7 +6797,7 @@ can you move test_quality_signals.py into existing test files ?
 
 ---
 
-### 352
+### 351
 
 Mentor profile should show overload status and count.
 profiles.models.Profile.DoesNotExist: Profile matching query does not exist.
@@ -7407,7 +6820,7 @@ can you also fix these backend tests?,
 
 ---
 
-### 353
+### 352
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:8:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance › Mentor creates first availability slot and overlapping slot is rejected 
 
@@ -7499,7 +6912,7 @@ fix failing end to end tests
 
 ---
 
-### 354
+### 353
 
 Mentor profile should show overload status and count.
 psycopg2.errors.NotNullViolation: null value in column "request_id" of relation "matches" violates not-null constraint
@@ -7529,7 +6942,7 @@ These tests gave error
 
 ---
 
-### 355
+### 354
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:8:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance 
 
@@ -7584,7 +6997,7 @@ two end to end test failed
 
 ---
 
-### 356
+### 355
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:12:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance › Mentor creates first availability slot and overlapping slot is rejected 
 
@@ -7607,7 +7020,7 @@ two end to end test failed
 
 ---
 
-### 357
+### 356
 
 1) [chromium] › e2e/tests/AT-004-availability-booking.spec.ts:12:3 › AT-AVAIL-004: Availability & Booking › mentor publishes availability and mentee books through request acceptance › Duplicate request to same mentor is blocked while pending 
 
@@ -7642,7 +7055,7 @@ two end to end test failed
 
 ---
 
-### 358
+### 357
 
 Mentorship request should flag if mentor is overloaded.
 
@@ -7654,13 +7067,13 @@ review_count should be present in search results.
 
 ---
 
-### 359
+### 358
 
 Mentorship request should flag if mentor is overloaded.
 
 ---
 
-### 360
+### 359
 
 ## Primary Objective
 > Support Group Offerings and Workshop Bookings
@@ -7695,37 +7108,37 @@ This PR delivers the complete mobile workshops experience (data layer, UI surfac
 
 ---
 
-### 361
+### 360
 
 We have location based filtering logic in backend and mobile ui. I want you to analyze them and implement similar ui for the web.
 
 ---
 
-### 362
+### 361
 
 Do not do anything about community tag filtering.
 
 ---
 
-### 363
+### 362
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a pr description about this according to the template?
 
 ---
 
-### 364
+### 363
 
 also we need to implement a toggle in profile to control "share precise location". the logic implementation can be found in backend and mobile
 
 ---
 
-### 365
+### 364
 
 can you rewrite pr description ?
 
 ---
 
-### 366
+### 365
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -7906,188 +7319,25 @@ why this frontend test fail in CI. It pass on my local
 
 ---
 
-### 367
+### 366
 
 Don't use env variables like this. Look at other yaml files. ROOT_ENV file is in github secrets. Use it in this file as it is used in other files
 
 ---
 
-### 368
+### 367
 
 It says useatuhstore does not exist
 
 ---
 
-### 369
+### 368
 
-mentorship_frontend  | // ---------------------------------------------------------------------------
-mentorship_frontend  | // Upcoming Workshops Section (shared between mentor and mentee views)
-mentorship_frontend  | // ---------------------------------------------------------------------------
-mentorship_frontend  | 
-mentorship_frontend  | function UpcomingWorkshopsSection() {
-mentorship_frontend  |   const { data, isLoading } = useQuery(myWorkshopAttendanceQueryOptions('attending'))
-mentorship_frontend  |   const now = Date.now()
-mentorship_frontend  |   const upcoming = (data?.results ?? []).filter(
-mentorship_frontend  |     w => w.workshop_status === 'SCHEDULED' && new Date(w.workshop_scheduled_at).getTime() > now
-mentorship_frontend  |   ).slice(0, 3)
-mentorship_frontend  | 
-mentorship_frontend  |   if (!isLoading && upcoming.length === 0) return null
-mentorship_frontend  | 
-mentorship_frontend  |   return (
-mentorship_frontend  |     <section className="space-y-5">
-mentorship_frontend  |       <Heading as="h3" className="text-xl flex items-center gap-2">
-mentorship_frontend  |         <BookOpen className="w-5 h-5 text-accent" />
-mentorship_frontend  |         Upcoming Workshops
-mentorship_frontend  |         {!isLoading && upcoming.length > 0 && (
-mentorship_frontend  |           <span className="inline-flex items-center justify-center h-5 min-w-5 px-1 rounded-full bg-accent/15 text-accent text-xs font-bold">
-mentorship_frontend  |             {upcoming.length}
-mentorship_frontend  |           </span>
-mentorship_frontend  |         )}
-mentorship_frontend  |       </Heading>
-mentorship_frontend  |       <div className="flex flex-col gap-4">
-mentorship_frontend  |         {isLoading && (
-mentorship_frontend  |           <div className="flex justify-center py-8">
-mentorship_frontend  |             <Loader2 className="h-5 w-5 animate-spin text-ink-soft" />
-mentorship_frontend  |           </div>
-mentorship_frontend  |         )}
-mentorship_frontend  |         {upcoming.map(w => (
-mentorship_frontend  |           <Card key={w.id} className="island-shell border-line overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-white">
-mentorship_frontend  |             <div className="bg-violet-400 h-1.5 w-full" />
-mentorship_frontend  |             <CardHeader className="pb-3">
-mentorship_frontend  |               <div className="flex justify-between items-start gap-4">
-mentorship_frontend  |                 <CardTitle className="text-base leading-tight">{w.workshop_title}</CardTitle>
-mentorship_frontend  |                 <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
-mentorship_frontend  |                   Upcoming
-mentorship_frontend  |                 </span>
-mentorship_frontend  |               </div>
-mentorship_frontend  |               <Muted className="text-xs">{w.community_name}</Muted>
-mentorship_frontend  |             </CardHeader>
-mentorship_frontend  |             <CardContent className="flex items-center justify-between gap-4">
-mentorship_frontend  |               <div className="flex items-center gap-3">
-mentorship_frontend  |                 <div className="flex flex-col gap-0.5">
-mentorship_frontend  |                   <Muted className="text-sm flex items-center gap-1.5">
-mentorship_frontend  |                     <CalendarDays className="w-3.5 h-3.5" />
-mentorship_frontend  |                     {new Date(w.workshop_scheduled_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}
-mentorship_frontend  |                     {' · '}
-mentorship_frontend  |                     {new Date(w.workshop_scheduled_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false })}
-mentorship_frontend  |                     {' – '}
-mentorship_frontend  |                     {new Date(w.workshop_end_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false })}
-mentorship_frontend  |                   </Muted>
-mentorship_frontend  |                   <Muted className="text-xs flex items-center gap-1">
-mentorship_frontend  |                     <Users className="w-3 h-3" />
-mentorship_frontend  |                     Hosted by {w.author.display_name}
-mentorship_frontend  |                   </Muted>
-mentorship_frontend  |                 </div>
-mentorship_frontend  |               </div>
-mentorship_frontend  |               <Link
-mentorship_frontend  |                 to="/profiles/$username"
-mentorship_frontend  |                 params={{ username: w.author.username }}
-mentorship_frontend  |                 className="text-xs text-accent hover:underline underline-offset-4 shrink-0"
-mentorship_frontend  |               >
-mentorship_frontend  |                 View host
-mentorship_frontend  |               </Link>
-mentorship_frontend  |             </CardContent>
-mentorship_frontend  |           </Card>
-mentorship_frontend  |         ))}
-mentorship_frontend  |       </div>
-mentorship_frontend  |     </section>
-mentorship_frontend  |   )
-mentorship_frontend  | }
-mentorship_frontend  | 
-mentorship_frontend  | function formatSessionDate(value: string): string {
-mentorship_frontend  |   return new Date(value).toLocaleDateString('en-GB', {
-mentorship_frontend  |     weekday: 'short',
-mentorship_frontend  |     day: 'numeric',
-mentorship_frontend  |     month: 'short',
-mentorship_frontend  |   })
-mentorship_frontend  | }
-mentorship_frontend  | 
-mentorship_frontend  | function formatSessionTime(value: string): string {
-mentorship_frontend  |   return new Date(value).toLocaleTimeString('en-GB', {
-mentorship_frontend  |     hour: '2-digit',
-mentorship_frontend  |     minute: '2-digit',
-mentorship_frontend  |     hour12: false,
-mentorship_frontend  |   })
-mentorship_frontend  | } SyntaxError: Unexpected token (861:2)
-mentorship_frontend  |     at constructor (/app/node_modules/@babel/parser/lib/index.js:365:19)
-mentorship_frontend  |     at TypeScriptParserMixin.raise (/app/node_modules/@babel/parser/lib/index.js:6599:19)
-mentorship_frontend  |     at TypeScriptParserMixin.unexpected (/app/node_modules/@babel/parser/lib/index.js:6619:16)
-mentorship_frontend  |     at TypeScriptParserMixin.parseExprAtom (/app/node_modules/@babel/parser/lib/index.js:11442:22)
-mentorship_frontend  |     at TypeScriptParserMixin.parseExprAtom (/app/node_modules/@babel/parser/lib/index.js:4764:20)
-mentorship_frontend  |     at TypeScriptParserMixin.parseExprSubscripts (/app/node_modules/@babel/parser/lib/index.js:11081:23)
-mentorship_frontend  |     at TypeScriptParserMixin.parseUpdate (/app/node_modules/@babel/parser/lib/index.js:11066:21)
-mentorship_frontend  |     at TypeScriptParserMixin.parseMaybeUnary (/app/node_modules/@babel/parser/lib/index.js:11046:23)
-mentorship_frontend  |     at TypeScriptParserMixin.parseMaybeUnary (/app/node_modules/@babel/parser/lib/index.js:9837:18)
-mentorship_frontend  |     at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/app/node_modules/@babel/parser/lib/index.js:10899:61) {
-mentorship_frontend  |   code: 'BABEL_PARSER_SYNTAX_ERROR',
-mentorship_frontend  |   reasonCode: 'UnexpectedToken',
-mentorship_frontend  |   loc: Position { line: 861, column: 2, index: 40417 },
-mentorship_frontend  |   pos: 40417,
-mentorship_frontend  |   syntaxPlugin: undefined
-mentorship_frontend  | }
-mentorship_frontend  | Error: Error transforming route file /app/src/routes/_authorized/dashboard.tsx: SyntaxError: Unexpected token (861:2)
-mentorship_frontend  |     at file:///app/node_modules/@tanstack/router-generator/dist/esm/generator.js:154:19
-mentorship_frontend  |     at async generate (file:///app/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:41:7)
-mentorship_frontend  |     at async BasicMinimalPluginContext.configResolved (file:///app/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:59:9)
-mentorship_frontend  |     at async Promise.all (index 2)
-mentorship_frontend  |     at async resolveConfig (file:///app/node_modules/vite/dist/node/chunks/config.js:35686:2)
-mentorship_frontend  |     at async _createServer (file:///app/node_modules/vite/dist/node/chunks/config.js:25365:67)
-mentorship_frontend  |     at async CAC.<anonymous> (file:///app/node_modules/vite/dist/node/cli.js:572:18)
-mentorship_frontend  | 2:33:24 AM [vite] (client) Re-optimizing dependencies because vite config has changed
-mentorship_frontend  | 
-mentorship_frontend  |   VITE v7.3.2  ready in 716 ms
-mentorship_frontend  | 
-mentorship_frontend  |   ➜  Local:   http://localhost:3000/
-mentorship_frontend  |   ➜  Network: http://172.18.0.4:3000/
-mentorship_frontend  | (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error:   Failed to scan for dependencies from entries:
-mentorship_frontend  |   /app/index.html
-mentorship_frontend  | /app/playwright-report/index.html
-mentorship_frontend  | /app/accessibility-reports/html/report--.html
-mentorship_frontend  | /app/accessibility-reports/html/report--about.html
-mentorship_frontend  | /app/accessibility-reports/html/report--admin-moderation.html
-mentorship_frontend  | /app/accessibility-reports/html/report--communities.html
-mentorship_frontend  | /app/accessibility-reports/html/report--connections.html
-mentorship_frontend  | /app/accessibility-reports/html/report--dashboard.html
-mentorship_frontend  | /app/accessibility-reports/html/report--discover.html
-mentorship_frontend  | /app/accessibility-reports/html/report--forgot-password.html
-mentorship_frontend  | /app/accessibility-reports/html/report--gettingToKnowYou.html
-mentorship_frontend  | /app/accessibility-reports/html/report--login.html
-mentorship_frontend  | /app/accessibility-reports/html/report--messages.html
-mentorship_frontend  | /app/accessibility-reports/html/report--register.html
-mentorship_frontend  | /app/accessibility-reports/html/report--schedule.html
-mentorship_frontend  | 
-mentorship_frontend  |   ✘ [ERROR] The character "}" is not valid inside a JSX element
-mentorship_frontend  | 
-mentorship_frontend  |     src/routes/_authorized/dashboard.tsx:854:0:
-mentorship_frontend  |       854 │ }
-mentorship_frontend  |           │ ^
-mentorship_frontend  |           ╵ {'}'}
-mentorship_frontend  | 
-mentorship_frontend  |   Did you mean to escape it as "{'}'}" instead?
-mentorship_frontend  | 
-mentorship_frontend  | 
-mentorship_frontend  | ✘ [ERROR] Unexpected "const"
-mentorship_frontend  | 
-mentorship_frontend  |     src/routes/_authorized/dashboard.tsx:861:2:
-mentorship_frontend  |       861 │   const { data, isLoading } = useQuery(myWorkshopAttendanceQueryO...
-mentorship_frontend  |           ╵   ~~~~~
-mentorship_frontend  | 
-mentorship_frontend  | 
-mentorship_frontend  |     at failureErrorWithLog (/app/node_modules/esbuild/lib/main.js:1467:15)
-mentorship_frontend  |     at /app/node_modules/esbuild/lib/main.js:926:25
-mentorship_frontend  |     at runOnEndCallbacks (/app/node_modules/esbuild/lib/main.js:1307:45)
-mentorship_frontend  |     at buildResponseToResult (/app/node_modules/esbuild/lib/main.js:924:7)
-mentorship_frontend  |     at /app/node_modules/esbuild/lib/main.js:936:9
-mentorship_frontend  |     at new Promise (<anonymous>)
-mentorship_frontend  |     at requestCallbacks.on-end (/app/node_modules/esbuild/lib/main.js:935:54)
-mentorship_frontend  |     at handleRequest (/app/node_modules/esbuild/lib/main.js:628:17)
-mentorship_frontend  |     at handleIncomingPacket (/app/node_modules/esbuild/lib/main.js:653:7)
-mentorship_frontend  |     at Socket.readFromStdout (/app/node_modules/esbuild/lib/main.js:581:7)
 we have got a lot of syntax errors because of merge conflilct. Can you fix them ?
 
 ---
 
-### 370
+### 369
 
 Thanks for the PR. The advanced introduction feature is a useful addition, especially adding profile audio/video and LinkedIn-style professional links across backend, mobile, and web.
 
@@ -8103,19 +7353,19 @@ I got this comment on my pr
 
 ---
 
-### 371
+### 370
 
 Continue
 
 ---
 
-### 372
+### 371
 
 can you write a brief commit message?
 
 ---
 
-### 373
+### 372
 
 FAIL  __tests__/app/_layout.test.tsx
   ● RootLayout — session restoration › renders authenticated routes when the user is logged in
@@ -8261,7 +7511,7 @@ can you fix failing 17 tests
 
 ---
 
-### 374
+### 373
 
 can you fix these failing backend tests:
 Uploading valid audio returns 201 Created and updates profile.
@@ -8270,7 +7520,7 @@ Uploading valid video returns 201 Created and updates profile.
 
 ---
 
-### 375
+### 374
 
 I have a problem in this scenario. When mentor joins a community. Then another user joins the same community. The mentor has notification. I suppose the error in notification. The error is below:
 installHook.js:1 TypeError: Cannot read properties of undefined (reading 'icon')
@@ -8294,87 +7544,54 @@ installHook.js:1 Warning: The following error wasn't caught by any route! At the
 overrideMethod @ installHook.js:1Understand this warning
 installHook.js:1 Warning: Cannot read properties of undefined (reading 'icon')
 overrideMethod @ installHook.js:1Understand this warning
-mentorship_frontend  |  {} The above error occurred in the <NotificationItem> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundaryImpl.
-mentorship_frontend  | [Client] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
 
 can you determine the error and fix it ?
 
 ---
 
-### 376
+### 375
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/bug_report.md] can you write a brief bug issue according to the template?
 
 ---
 
-### 377
+### 376
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description ?
 
 ---
 
-### 378
+### 377
 
 why smtp system does not work now?
-mentorship_backend   | Failed to issue verification email for user dac91335-9c26-42c7-b494-0932b4f4054a
-mentorship_backend   |   File "/app/accounts/views.py", line 124, in post
-mentorship_backend   |     _send_email_verification_email(user, raw_token)
-mentorship_backend   |   File "/app/accounts/views.py", line 318, in _send_email_verification_email
-mentorship_backend   |     send_mail(
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/utils/deprecation.py", line 268, in wrapper
-mentorship_backend   |     return func(*args, **kwargs)
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/mail/__init__.py", line 108, in send_mail
-mentorship_backend   |     return mail.send()
-mentorship_backend   |            ^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/mail/message.py", line 358, in send
-mentorship_backend   |     return self.get_connection(fail_silently).send_messages([self])
-mentorship_backend   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 130, in send_messages
-mentorship_backend   |     new_conn_created = self.open()
-mentorship_backend   |                        ^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 97, in open
-mentorship_backend   |     self.connection.login(self.username, self.password)
-mentorship_backend   |   File "/usr/local/lib/python3.12/smtplib.py", line 739, in login
-mentorship_backend   |     (code, resp) = self.auth(
-mentorship_backend   |                    ^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/smtplib.py", line 642, in auth
-mentorship_backend   |     (code, resp) = self.docmd("AUTH", mechanism + " " + response)
-mentorship_backend   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/smtplib.py", line 432, in docmd
-mentorship_backend   |     return self.getreply()
-mentorship_backend   |            ^^^^^^^^^^^^^^^
-mentorship_backend   |   File "/usr/local/lib/python3.12/smtplib.py", line 405, in getreply
-mentorship_backend   |     raise SMTPServerDisconnected("Connection unexpectedly closed")
-mentorship_backend   | smtplib.SMTPServerDisconnected: Connection unexpectedly closed
 
 ---
 
-### 379
+### 378
 
 Maybe it is because zero left?
 
 ---
 
-### 380
+### 379
 
 do I need to change apikey and the others? Only changin email backend is ok right?
 
 ---
 
-### 381
+### 380
 
 When I refresh the community page by sliding down in mobile, I get this error. Can you inspect it?
 
 ---
 
-### 382
+### 381
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/bug_report.md] can you write a brief bug report issue and pr description according to the template?
 
 ---
 
-### 383
+### 382
 
 1) [chromium] › e2e/tests/AT-001-auth-onboarding.spec.ts:19:3 › AT-001: Authentication & Onboarding › New User Registers, Completes Profile Onboarding, and Accesses the Platform › Part C: Login Flow 
 
@@ -8573,20 +7790,20 @@ these end to end test have failed. Can we fix step by step. Fixing one of them e
 
 ---
 
-### 384
+### 383
 
 Try to modify the test cases first. If not possible. Then modify source code.
 
 ---
 
-### 385
+### 384
 
 The behavior should be like this:
 when we are in dashboard page, we should be able to see notifications. When we refresh, the notifications should persist. When we go to another page and return to dashboard. We should not see the notifications
 
 ---
 
-### 386
+### 385
 
 1) [chromium] › e2e/tests/AT-003-meeting-session-management.spec.ts:41:3 › AT-003: Meeting Session Management › mentee and mentor manage a rescheduled and canceled session from web surfaces › Mentee reschedules to the alternate future slot 
 
@@ -8628,7 +7845,7 @@ when we are in dashboard page, we should be able to see notifications. When we r
 
 ---
 
-### 387
+### 386
 
 The notifications on dashboard behavior is not working correctly. I have told you before. Now, I want it to be like this:
 
@@ -8636,7 +7853,7 @@ When we reload dashboard or go another page and return, they should disappear. I
 
 ---
 
-### 388
+### 387
 
 FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > renders messages when a conversation is selected
  FAIL  src/routes/_authorized/__tests__/messages.test.tsx > MessagesPage > can send a message
@@ -8664,7 +7881,7 @@ can you fix these two tests?
 
 ---
 
-### 389
+### 388
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/ISSUE_TEMPLATE/task.md] can you write separate issue about increasing test coverage of backend, web and mobile.
 Besides that, create issue about eliminating pylance and sonarqube issues.
@@ -8672,25 +7889,25 @@ Besides that, write an issue about creating realistic mock data for final demo.
 
 ---
 
-### 390
+### 389
 
 @[/home/cydonia01/Desktop/bounswe2026group5/backend] Can you analyze the backend folder and collect a test coverage? Coverage.py is installed. You can run commands with docker compose exec backend prefix. Collect test coverage and provide an implementation plan to increase the test coverage in a meaningful way. In other words. We don't have to make it %100. Increase it one step. Then we will decide. Also, while doing this, consider polishing the code (for example moving inline imports to the top or removing duplicate imports or tests if they do not break the functionality or tests.)
 
 ---
 
-### 391
+### 390
 
 That report was old. Now, I have updated the report. You can look at it and provide a new plan. Current coverage is at 86%
 
 ---
 
-### 392
+### 391
 
 Use mock everywhere instead of real external service if possible.
 
 ---
 
-### 393
+### 392
 
 E......Failed to issue password reset email for user cb77bd84-3868-44e0-8c7a-accada2bd15f
 .Failed to issue verification email for user a73f9590-aff6-4c14-a142-2c0379e096ec
@@ -8705,13 +7922,13 @@ got these errors
 
 ---
 
-### 394
+### 393
 
 got 16 errors and 7 failures total
 
 ---
 
-### 395
+### 394
 
 E
 
@@ -8719,13 +7936,13 @@ got this error in notifications tes
 
 ---
 
-### 396
+### 395
 
 errors and failures in profiles
 
 ---
 
-### 397
+### 396
 
 Test unauthenticated access is rejected for mark-as-read endpoint.
 
@@ -8733,13 +7950,13 @@ Test unauthenticated access is rejected for mark-as-read endpoint.
 
 ---
 
-### 398
+### 397
 
 Still not too much coverage. Only 88%. Focus on edge cases in profiles
 
 ---
 
-### 399
+### 398
 
 psycopg2.errors.ExclusionViolation: conflicting key value violates exclusion constraint "availability_slot_no_overlap_per_profile"
 DETAIL:  Key (profile_id, tstzrange(start_at, end_at, '[)'::text))=(15868a7a-4b27-4385-9464-fb05962489b4, ["2026-05-12 20:17:53.709263+00","2026-05-12 21:17:53.709263+00")) conflicts with existing key (profile_id, tstzrange(start_at, end_at, '[)'::text))=(15868a7a-4b27-4385-9464-fb05962489b4, ["2026-05-12 20:17:53.708751+00","2026-05-12 21:17:53.708758+00")).
@@ -8761,129 +7978,129 @@ these tests failed
 
 ---
 
-### 400
+### 399
 
 last fix. Also, give exact command to test only  this
 
 ---
 
-### 401
+### 400
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description about all we implemented according to the template?
 
 ---
 
-### 402
+### 401
 
 Do we have unused or deprecated api endpoint?
 
 ---
 
-### 403
+### 402
 
 can you remove redundant messagereportapiview and itsrelated tests
 
 ---
 
-### 404
+### 403
 
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] can you write a brief pr description according to the template?
 
 ---
 
-### 405
+### 404
 
 how can I mute pylance's cannot find module errors?
 
 ---
 
-### 406
+### 405
 
 it says unknown configuration setting in option 1
 
 ---
 
-### 407
+### 406
 
 I use flake8, black and isort. Maybe their configuration will work
 
 ---
 
-### 408
+### 407
 
 Can you analyze the backend accounts folder and resolve sonarqube and pylance(flake8, black) issues without breaking the functionality?
 
 ---
 
-### 409
+### 408
 
 Yes
 
 ---
 
-### 410
+### 409
 
 got this error
 
 ---
 
-### 411
+### 410
 
 @[serializers.py:current_problems] @[views.py:current_problems] @[oauth.py:current_problems] also fix these problems
 
 ---
 
-### 412
+### 411
 
 @[serializers.py:current_problems]
 
 ---
 
-### 413
+### 412
 
 @[serializers.py:current_problems] @[tests.py:current_problems] @[firebase.py:current_problems] @[signals.py:current_problems] @[views.py:current_problems] 
 Also, solve above and other in messaging and mentorship apps
 
 ---
 
-### 414
+### 413
 
 @[authentication.py:current_problems] has these in accounts/authentication.py
 
 ---
 
-### 415
+### 414
 
 @[serializers.py:current_problems] now got these
 
 ---
 
-### 416
+### 415
 
 @[authentication.py:current_problems] has undefined name 'TokenError'
 
 ---
 
-### 417
+### 416
 
 SyntaxError: 'return' outside function
 got syntax error while running accounts test
 
 ---
 
-### 418
+### 417
 
 @[tests.py:current_problems] just fix this problem
 
 ---
 
-### 419
+### 418
 
 It says it has no attribute 'value'
 
 ---
 
-### 420
+### 419
 
 @[views.py:current_problems] @[tests.py:current_problems] @[services.py:current_problems] @[serializers.py:current_problems] 
 
@@ -8891,14 +8108,14 @@ fix these issues in mentorship app
 
 ---
 
-### 421
+### 420
 
 @[serializers.py:current_problems] @[services.py:current_problems]
 still got errors
 
 ---
 
-### 422
+### 421
 
 @[serializers.py:current_problems] 
 Refactor this method to not always return the same value. [+2 locations]
@@ -8918,7 +8135,7 @@ Refactor this method to not always return the same value. [+2 locations]
 
 ---
 
-### 423
+### 422
 
 Request response keeps first-session time values after slot unlink.
 + 2026-05-14
@@ -8927,27 +8144,27 @@ this test failed in mentorshpi
 
 ---
 
-### 424
+### 423
 
 @[fcm.py:current_problems] @[tests.py:current_problems] 
 can you solve the problems only in these files ?
 
 ---
 
-### 425
+### 424
 
 @[serializers.py:current_problems] @[services.py:current_problems] @[tests.py:current_problems] @[views.py:current_problems] 
 can you solve the problems in the files of profiles ?
 
 ---
 
-### 426
+### 425
 
 @[tests.py:current_problems] @[views.py:current_problems] @[serializers.py:current_problems] can you also solve the errors in these?
 
 ---
 
-### 427
+### 426
 
 [{
 	"resource": "/home/cydonia01/Desktop/bounswe2026group5/backend/profiles/views.py",
@@ -8980,7 +8197,7 @@ last 2 issues
 
 ---
 
-### 428
+### 427
 
 When show_initials_only is set, full_name becomes initials.
 
@@ -8990,7 +8207,7 @@ we have 21 errors in profiles tests
 
 ---
 
-### 429
+### 428
 
 Mentor search filters by community tag name.
 django.core.exceptions.FieldError: Cannot resolve keyword 'tags' into field. Choices are: active_matches_count, actor_notifications, audio, author_workshops, authored_timeline_events, availability_slots, average_rating, bio, community_tags, created_at, created_tags, display_name, id, linkedin_url, location, mentee_matches, mentee_meeting_sessions, mentor_matches, mentor_meeting_sessions, message_read_receipts, picture, picture_url, received_requests, review_count, sent_messages, sent_requests, share_precise_location, show_initials_only, skills, submitted_feedbacks, tag_memberships, title, total_mentee_count, updated_at, user, user_id, username, video, workshop_participations
@@ -9022,14 +8239,14 @@ still got errors. Remember this is a refactor. We need to preserve the functiona
 
 ---
 
-### 430
+### 429
 
 can you write a brief pr description about our general refactoring, pylance issue resolving and sonarqube issue resolving not just about profiles, about whole backend according to this template:
 @[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md]
 
 ---
 
-### 431
+### 430
 
 1) [chromium] › e2e/tests/AT-009-communities-discovery-membership.spec.ts:7:3 › AT-009: Communities Discovery & Membership › guest discovery, community creation validation, and membership lifecycle work on web › Guest can browse, search, and open a community without authentication 
 
@@ -9125,13 +8342,13 @@ fix these failing 3 e2e tests
 
 ---
 
-### 432
+### 431
 
 For the notifications do not modify source code. Modify the test.
 
 ---
 
-### 433
+### 432
 
 When I send the repo to the lecture assistants, they will not have access to the most of the credentials in .env files and service accounts like those in backend/credentials and mobile/google-services.json. So, I have implemented the fallback behavior for the project not to crash without these services. Now, I have created a backup of this repo and will remove .env files and services. Can you tell me which files should I remove exactly and how to use .env.example files to mimic  their behavior. Also, while doing this we need to write them down to the readme.md file. For the detailed documentation, look at the software part of this file:@[/home/cydonia01/Desktop/bounswe2026group5/final-deliverables.pdf] 
 
@@ -9139,67 +8356,67 @@ I want to test it on web UI, mobile apk development environment using eas build,
 
 ---
 
-### 434
+### 433
 
 Currently, as third party features, we have firebase firestore messaging (fallback to 2second polling), firebase notifications (fallback to 10 second polling), gcp bucket storage (fallback to local storage), smtp server(fallback to console logging), oauth login(fallback to not working). Can you explain these in detail in readme.md. Also, can you add different build methods of android (add using android sdk and gradle)
 
 ---
 
-### 435
+### 434
 
 Add a place where the developer should add http://<his_ip>:8081 for  to CORS_ALLOWED_ ORIGINS, CSRF_TRUSTED_ORIGINS and his ip to ALLOWED_HOSTS in root .env file and http://his_ip:8000 to mobile .env file for mobile development build
 
 ---
 
-### 436
+### 435
 
 When I click forgot password in mobile, it did not write the sent email to the console. Why? Also, write that even though require email verification is false, email sending is still work because of forgot password feature. If that flag is false, the users are created email verified. Also, check if email sending logic will change if we try it that flag true
 
 ---
 
-### 437
+### 436
 
 When require email verification is false, it still sends email (writes to console) upon registration. Can yoou fix it ?
 
 ---
 
-### 438
+### 437
 
 why production build gave me an aab file? I cannot use it on my phone
 
 ---
 
-### 439
+### 438
 
 In Github Actions CI, I use these secrets.@[/home/cydonia01/Desktop/bounswe2026group5/.github/workflows/mobile-apk.yml] I use this yml file. However, these secrets points to localhost as live environment. So, we need to separately point to live app.
 
 ---
 
-### 440
+### 439
 
 can you write a pr description about what we have done@[/home/cydonia01/Desktop/bounswe2026group5/.github/pull_request_template.md] according to the template
 
 ---
 
-### 441
+### 440
 
 I have built release with my local it. How can I test it ?
 
 ---
 
-### 442
+### 441
 
 The backend is up. IP is OK. In the same network. cannot reach api docs from phone. npm  run start is running on mobile folder
 
 ---
 
-### 443
+### 442
 
 ufw is not installed. I am using fedora
 
 ---
 
-### 444
+### 443
 
 @[/home/cydonia01/Desktop/bounswe2026group5/backend/credentials] @[/home/cydonia01/Desktop/bounswe2026group5/mobile/google-services.json] 
 
@@ -9207,133 +8424,133 @@ For the external services (gcp bucket, firestore messaging, firebase push notifi
 
 ---
 
-### 445
+### 444
 
 can you tell me how to do google oauth ?
 
 ---
 
-### 446
+### 445
 
 I want android production key for oauth
 
 ---
 
-### 447
+### 446
 
 why we need a separate for development and production. By production I mean release apk build communication with live api
 
 ---
 
-### 448
+### 447
 
 but didn't we created the development id with the same way
 
 ---
 
-### 449
+### 448
 
 Where did jks file came from ?
 
 ---
 
-### 450
+### 449
 
 is it a problem that jks file is old or not ?
 
 ---
 
-### 451
+### 450
 
 should I verify app ownership
 
 ---
 
-### 452
+### 451
 
 Aim is to working release apk built in CI that communicates with live app. It should be active only for 20 days and will be tested by assistants. Give me the working way
 
 ---
 
-### 453
+### 452
 
 the apk builds in github actions right now and points to the live app. Won't it work if I update live ?
 
 ---
 
-### 454
+### 453
 
 yes
 
 ---
 
-### 455
+### 454
 
 password is empty string. Just entering will work
 
 ---
 
-### 456
+### 455
 
 Do I need to add emails of the assistants? Can you apply modification to mobile-apk.yml
 
 ---
 
-### 457
+### 456
 
 You did not do the modifications
 
 ---
 
-### 458
+### 457
 
 can you write a brief pr according to the template?@[/home/cydonia01/Desktop/bounswe2026group5 backup/.github/pull_request_template.md]
 
 ---
 
-### 459
+### 458
 
 can you refine @[/home/cydonia01/Desktop/bounswe2026group5 backup/transkript.md] to rewrite @[/home/cydonia01/Desktop/bounswe2026group5 backup/scenario.md]?
 
 ---
 
-### 460
+### 459
 
 Can you write  the script more detailed and add motivative monologs to some places to explain why we use this feature. This should be a scenario based script  ( a realistic scenario). Not a feature introduction style.
 
 ---
 
-### 461
+### 460
 
 can you also integrate and organize the newly added parts? Conserve details as possible
 
 ---
 
-### 462
+### 461
 
 Can you create a readable release notes  @[/home/cydonia01/Desktop/bounswe2026group5 backup/release-notes.md] while analyzing the repo
 
 ---
 
-### 463
+### 462
 
 when we write neighborship.app/login it says 404 not found. but neighborship.app works@[/home/cydonia01/Desktop/bounswe2026group5 backup/nginx/conf.d/default.conf]
 
 ---
 
-### 464
+### 463
 
 this gave bad gateway error. @[/home/cydonia01/Desktop/bounswe2026group5 backup/nginx/conf.d/default.conf] modify only this file. when we are in neighborship.app/login and refresh the page, it does not recognize the path
 
 ---
 
-### 465
+### 464
 
 what should be javascript origins and redirect uris for production
 
 ---
 
-### 466
+### 465
 
 The file upload does not work in productoin. It returns
 Failed to load resource: the server responded with a status of 500 (Internal Server Error)
@@ -9343,7 +8560,7 @@ In bucket access, allUsers are only storage object viewer. Is it OK ?
 
 ---
 
-### 467
+### 466
 
 I have that service-account.json env configuration in my production environment
 Failed to load resource: the server responded with a status of 500 (Internal Server Error)
@@ -9357,126 +8574,70 @@ It returns this error
 
 ---
 
-### 468
+### 467
 
 Do I need to get separate firebase-service-account.json file for production to work ?
 
 ---
 
-### 469
+### 468
 
 When I use debug=true, it uses local media storage but it returns not found
 
 ---
 
-### 470
+### 469
 
 I granted allUsers storage object creator role. Was it what we need ?
 
 ---
 
-### 471
+### 470
 
 which one is my service account ?
 
 ---
 
-### 472
+### 471
 
 Also, it returns white screen when I refresh file. It is because of nginx configuration
 
 ---
 
-### 473
+### 472
 
 can you add these settings.py again
 
 ---
 
-### 474
+### 473
 
 Do I need to do down -v or just down is ok
 
 ---
 
-### 475
+### 474
 
 entorship_backend | Internal Server Error: /api/messages/conversations/45ef7776-eaa0-4969-944c-4a19eed0d04c/
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
-mentorship_backend |     response = get_response(request)
-mentorship_backend |                ^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
-mentorship_backend |     response = wrapped_callback(request, *callback_args, **callback_kwargs)
-mentorship_backend |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
-mentorship_backend |     return view_func(request, *args, **kwargs)
-mentorship_backend |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
-mentorship_backend |     return self.dispatch(request, *args, **kwargs)
-mentorship_backend |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
-mentorship_backend |     response = self.handle_exception(exc)
-mentorship_backend |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
-mentorship_backend |     self.raise_uncaught_exception(exc)
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
-mentorship_backend |     raise exc
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
-mentorship_backend |     response = handler(request, *args, **kwargs)
-mentorship_backend |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/app/messaging/views.py", line 168, in post
-mentorship_backend |     message = Message.objects.create(
-mentorship_backend |               ^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
-mentorship_backend |     return getattr(self.get_queryset(), name)(*args, **kwargs)
-mentorship_backend |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 669, in create
-mentorship_backend |     obj.save(force_insert=True, using=self.db)
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 874, in save
-mentorship_backend |     self.save_base(
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 966, in save_base
-mentorship_backend |     updated = self._save_table(
-mentorship_backend |               ^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/base.py", line 1158, in _save_table
-mentorship_backend |     else field.pre_save(self, add=True)
-mentorship_backend |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 338, in pre_save
-mentorship_backend |     file.save(file.name, file.file, save=False)
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 98, in save
-mentorship_backend |     self.name = self.storage.save(name, content, max_length=self.field.max_length)
-mentorship_backend |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/core/files/storage/base.py", line 49, in save
-mentorship_backend |     name = self._save(name, content)
-mentorship_backend |            ^^^^^^^^^^^^^^^^^^^^^^^^^
-mentorship_backend |   File "/usr/local/lib/python3.12/site-packages/django/core/files/storage/filesystem.py", line 80, in _save
-mentorship_backend |     os.makedirs(directory, exist_ok=True)
-mentorship_backend |   File "<frozen os>", line 215, in makedirs
-mentorship_backend |   File "<frozen os>", line 215, in makedirs
-mentorship_backend |   File "<frozen os>", line 215, in makedirs
-mentorship_backend |   File "<frozen os>", line 225, in makedirs
-mentorship_backend | PermissionError: [Errno 13] Permission denied: '/app/media/message_attachments'
-
 the error is this in backend
 
 ---
 
-### 476
+### 475
 
 can you organize this for production?@[/home/cydonia01/Desktop/bounswe2026group5 backup/.env copy]
 
 ---
 
-### 477
+### 476
 
 should we run docker-compose -f docker-compose.yml -f docker-compose.prod.yml up --build for production build ?
 
 ---
 
-### 478
+### 477
 
 root@mentorship-network:/home/malizdmr016/bounswe2026group5# docker-compose -f docker-compose.yml -f docker-compose.prod.yml up 
-mentorship_db is up-to-date
-mentorship_backend is up-to-date
 ^CGracefully stopping... (press Ctrl+C again to force)
 Stopping mentorship_backend ... 
 Stopping mentorship_db      ... 
@@ -9497,7 +8658,7 @@ got this error on production vm
 
 ---
 
-### 479
+### 478
 
 google.cloud.storage.exceptions.InvalidResponse: ('Request failed with status code', 403, 'Expected one of', <HTTPStatus.OK: 200>)
 
@@ -9545,13 +8706,13 @@ got this error
 
 ---
 
-### 480
+### 479
 
 I have copied it to the root .env file
 
 ---
 
-### 481
+### 480
 
 root@mentorship-network:/home/malizdmr016/bounswe2026group5# docker ps
 CONTAINER ID   IMAGE                           COMMAND                  CREATED         STATUS                     PORTS                                         NAMES
@@ -9587,22 +8748,9 @@ got this error
 
 ---
 
-### 482
+### 481
 
 I have fixed it 
-mentorship_frontend | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
-mentorship_frontend | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
-mentorship_frontend | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
-mentorship_frontend | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
-mentorship_frontend | /docker-entrypoint.sh: Configuration complete; ready for start up
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: using the "epoll" event method
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: nginx/1.29.8
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: OS: Linux 6.17.0-1009-gcp
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: start worker processes
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: start worker process 32
-mentorship_frontend | 2026/05/12 17:24:28 [notice] 1#1: start worker process 33
 mentorship_nginx | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
 mentorship_nginx | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
 mentorship_nginx | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
@@ -9672,7 +8820,7 @@ current configuration is like this
 
 ---
 
-### 483
+### 482
 
 @[/home/cydonia01/Desktop/bounswe2026group5 backup/nginx/conf.d/default.conf] does this support
 
@@ -9685,7 +8833,7 @@ Do we redirect www ones or it is business of dns? Also does http redirected to h
 
 ---
 
-### 484
+### 483
 
 does backend/media is mounted on docker?
 
@@ -9791,4 +8939,3 @@ We have a final demo in 4 days. We have created a draft final demo script. Read 
 We plan to user a lot of mock data for journey, ratings, workshops, posts, messages, communities and to the places where applicable. So, rewrite the script accordingly. Also, instead of writing examples, directly use them on script. Make examples realistic as much as possible.
 
 ---
-

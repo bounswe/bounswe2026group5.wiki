@@ -61,7 +61,7 @@
 | Task | Responsible | Due Date | Status |
 | --- | --- | --- | --- |
 | Create database tables and schemas based on Class diagrams | Mehmet Ali Özdemir | ASAP | Done |
-| Research and design API routing structure | Barkın Akkol | ASAP | Pending |
+| Research and design API routing structure | Barkın Akkol | ASAP | Done |
 | Research and implement Swagger documentation using `drf-spectacular` | Göksel Deniz Çelik | ASAP | Done |
 | Add meeting notes to the Wiki | Mehmet Ali Özdemir | ASAP | Done |
 ---

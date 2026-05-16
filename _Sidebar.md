@@ -23,7 +23,6 @@
   <li><a href="Milestones-Roadmap">Milestones Roadmap</a></li>
 
 ---
-
   <li><a href="MVP-Plan">MVP Plan</a></li>
   <li><a href="MVP-Demo-Plan">MVP Demo Plan</a></li>
   <li><a href="MVP-Deliverables">MVP Deliverables</a></li>
@@ -44,6 +43,7 @@
 
 <h2><b>Final Deliverables</b></h2>
 <ul>
+  <li><a href="Project-Review">Project Review</a></li>
   <li><a href="Progress-Based-on-Teamwork">Progress Based on Teamwork</a></li>
   <li><a href="API-Endpoints-Report">API Endpoints Report</a></li>
   <li><a href="User-Interface--User-Experience-Report">User Interface / User Experience Report</a></li>

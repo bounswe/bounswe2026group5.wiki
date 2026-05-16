@@ -141,13 +141,13 @@ Each shipped PR includes its corresponding tests in the same diff (no test-debt 
 
 ## Ebubekir Sıddık Erden (Mobile / Testing)
 
-### 1. **Responsibilities:**  
+### 1. Responsibilities
 I primarily contributed to the project’s mobile development and quality-assurance efforts. My responsibilities included implementing mobile UI and user flows for mentoring-related features, extending workshop and community functionality, and contributing to acceptance and end-to-end testing for key product scenarios.
 
-### 2. **Main Contributions:**  
+### 2. Main Contributions
 During this milestone, I worked on both mobile feature development and testing-oriented tasks. On the mobile side, I contributed to workshop support, journey/timeline/post interfaces, community and discovery-related experiences, and user-facing systems such as notifications, feedback, reporting, media upload, markdown support, and error handling. In parallel, I helped prepare and implement acceptance and end-to-end test scenarios to improve release confidence ahead of the final demo.
 
-### 3. **Significant Issues (Top 3 per category):**
+### 3. Significant Issues (Top 3 per category)
 
 - **Code-Related:**  
   - [#239](https://github.com/bounswe/bounswe2026group5/issues/239): I contributed to the mobile workshops experience by supporting UI and flow design for group sessions and workshop bookings, helping extend the mentoring experience beyond one-to-one interactions.  
@@ -158,7 +158,7 @@ During this milestone, I worked on both mobile feature development and testing-o
   - [#571](https://github.com/bounswe/bounswe2026group5/issues/571): I helped define and structure advanced acceptance-test scenarios for newer platform capabilities, ensuring that important product flows were documented and could later be validated systematically.  
   - [#356](https://github.com/bounswe/bounswe2026group5/issues/356): I contributed to project documentation and quality practices by helping document platform standards and accessibility expectations more clearly.
 
-### 4. **Pull Requests:**  
+### 4. Pull Requests
 - [#581](https://github.com/bounswe/bounswe2026group5/pull/581): Expanded acceptance/end-to-end coverage by adding AT-009 through AT-013 scenarios and stabilizing the advanced test suite for communities, posts, journey flows, messaging, and workshops.  
 - [#564](https://github.com/bounswe/bounswe2026group5/pull/564): Implemented major parts of the mobile workshops experience, including workshop-related UI surfaces, creation and management flows, participation behavior, and integration with profile, dashboard, and schedule views.  
 - [#561](https://github.com/bounswe/bounswe2026group5/pull/561): Improved the mobile emulator push-notification workflow and development stability by adding pull-to-refresh support, restoring Android tab icons, and strengthening local mobile testing behavior.  
@@ -171,19 +171,19 @@ During this milestone, I worked on both mobile feature development and testing-o
 
 Across these pull requests, when scope overlaps or merge conflicts arose, they were resolved by reviewing ownership boundaries, synchronizing with the latest shared branch state, and adapting implementations to the evolving shared project structure.
 
-### 5. **AI Transparency & Documentation:**  
+### 5. AI Transparency & Documentation
 
-1. **Tool summary:**  
-   1. **ChatGPT:** Used mainly for pull request review, bug identification, technical explanations, and documentation support.  
-   2. **Gemini:** Used for planning, architectural clarification, scope and branching decisions, and implementation reasoning.  
-   3. **Codex:** Used for repository inspection, code generation/refactoring, debugging, and mobile development support.  
+**Tool summary:**
+1. **ChatGPT:** Used mainly for pull request review, bug identification, technical explanations, and documentation support.  
+2. **Gemini:** Used for planning, architectural clarification, scope and branching decisions, and implementation reasoning.  
+3. **Codex:** Used for repository inspection, code generation/refactoring, debugging, and mobile development support.  
 
-2. **Prompts:**  
-   Prompt logging was not fully systematic from the beginning of the project, but all preserved records currently available have been documented on a separate page: [Individual Prompt Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
+**Prompts:**  
+Prompt logging was not fully systematic from the beginning of the project, but all preserved records currently available have been documented on a separate page: [Individual Prompt Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
 
 Final decisions, verification, testing, and responsibility for submitted work remained with me.
 
-### 6. **Individual Testing Efforts:**  
+### 6. Individual Testing Efforts
 1. **AT-003 Meeting Session Management, [PR #500](https://github.com/bounswe/bounswe2026group5/pull/500):** I contributed Playwright-based acceptance coverage for meeting session viewing, rescheduling, and cancellation flows.  
 2. **AT-008 Feedback and Reviews, [PR #533](https://github.com/bounswe/bounswe2026group5/pull/533):** I contributed end-to-end coverage for feedback and review behavior.  
 3. **AT-009 to AT-013 Advanced Acceptance Flows, [PR #581](https://github.com/bounswe/bounswe2026group5/pull/581):** I contributed advanced acceptance/end-to-end scenarios and related stabilization work for communities, posts, journey, messaging, and workshops.  
@@ -191,7 +191,7 @@ Final decisions, verification, testing, and responsibility for submitted work re
 
 For the full detailed list of my testing contributions, see: [Individual Tests Log Page](https://github.com/bounswe/bounswe2026group5/wiki/Tests-Log-%E2%80%90-Ebubekir-S%C4%B1dd%C4%B1k-Erden).
 
-### 7. **Additional Information:**  
+### 7. Additional Information
 My contributions were concentrated on mobile product development, user-facing workflow support, and improving confidence in the system through acceptance/end-to-end testing and project documentation. I also contributed to demo preparation and planning, and during the demo I took the role of mobile presenter.
 
 ---
@@ -220,19 +220,19 @@ Since MVP, added the **pending/booked state display for requested slots** on the
 - [PR #411](https://github.com/bounswe/bounswe2026group5/pull/411) — Register back-button fix.
 - [PR #407](https://github.com/bounswe/bounswe2026group5/pull/407) — Display pending/booked state for requested slots.
 
-5. Conflict Resolution
+### 5. Conflict Resolution
 During this milestone, the main coordination challenges I encountered were merge conflicts on the web codebase as multiple PRs touched the same query and toast-handling files in parallel. To resolve these without losing work:
 - I rebased my feature branches onto the latest `dev` before opening pull requests instead of merging `dev` in, which kept the history linear and made review easier for the team.
 - For PR #415 (friendly error messages), my branch fell behind after the dashboard slot-state changes landed; rather than producing a messy merge commit, I created a fresh branch from the up-to-date `dev`, re-applied my changes cleanly, and force-pushed with `--force-with-lease` so the CI re-ran on a clean baseline.
 - When CI failures appeared on PR #411 due to a backend test referencing a missing import, I traced the failure, confirmed it was unrelated to my frontend-only changes, and flagged it to the backend members instead of trying to patch it myself — avoiding scope creep on the PR.
 - For requirement-level disagreements (Issue #353, #355), I cross-checked the wiki against Customer Meeting 2 notes before pushing changes and aligned with teammates on the wording in chat before editing the source-of-truth pages.
 
-6. AI Transparency & Documentation
-Approach: AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-Prompt Logs: No structured prompt log was maintained.
-Claude Code (Anthropic): Used for React component boilerplate and debugging form/validation behavior.
+### 6. AI Transparency & Documentation
+**Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
+**Prompt Logs:** No structured prompt log was maintained.
+**Claude Code (Anthropic):** Used for React component boilerplate and debugging form/validation behavior.
 
-7. Individual Testing Efforts
+### 7. Individual Testing Efforts
 Beyond shipping features, I contributed actively to the web frontend's test coverage:
 - Authored the unit test suite for the new error-mapping utility at `web/src/lib/__tests__/apiError.test.ts`, covering 8 scenarios including known-detail mapping, unknown passthroughs, field-level validation errors, non-JSON responses, login failure mapping, permission errors, duplicate-email mapping, and the mentee-only request error.
 - Updated query-layer test suites to reflect the new friendly error contract: `AuthQueries.test.ts`, `MentorshipQueries.test.ts`, and `DiscoverQueries.test.ts` — adjusting failure-path assertions to expect the centralized message instead of hard-coded backend strings.
@@ -240,7 +240,7 @@ Beyond shipping features, I contributed actively to the web frontend's test cove
 - Confirmed locally that the full web test suite (128 tests) passed on the rebased branch before pushing, ensuring no regressions were introduced by the error-handling refactor.
 - For PR #407 (pending/booked slot state), I exercised the feature manually in the browser against the dockerized backend, including the past-slot disabled state and the duplicate-request guard, before requesting review.
 
-8. Additional Information
+### 8. Additional Information
 - Acted as a secondary reviewer on teammates' frontend pull requests during the milestone, focusing on UX consistency (toast wording, button states, loading indicators) and on catching cases where backend error strings were leaking into the UI.
 - Maintained a strict "frontend-only" scope on this milestone per team agreement, deferring any backend fixes I discovered (e.g., a pre-existing import issue surfaced by CI) to the responsible team members rather than expanding the PR scope.
 - Contributed to the Lab 9 acceptance testing deliverable by drafting acceptance tests for the Availability & Booking, Mentorship Requests & Matching, and Messaging epics in the required tabular format, mapping each step back to specific SRS requirement IDs.
@@ -286,47 +286,20 @@ Since MVP, delivered the **web community interface** and **community posting**, 
 ### 5. Conflict Resolution
 
 After milestone, most of the web frontend (I think roughly 80%) code is implemented by me. So, I did not face much conflicts, simply because I was the only one changing those files. There were some conflictings regarding routing from time to time, but they are trivial to solve since they occur due to new pages in repo, and you should just accept the existence of new pages. Conflict resolution is not a problem because your code cannot conflict with your own code history :D
+
 ### 6. AI Transparency & Documentation
 
 - **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
 - **Prompt Logs:** I could not retrieve every prompt of mine. But all prompts, related to final milestone (I want to indicate our final milestone, as you know we have 2nd milestone of our own, those are not incldued here) can be found [here](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-%E2%80%90-%C4%B0nan-Kazanc%C4%B1)
 - **Claude Code (Anthropic):** Until milestone, I barely used any AI, other than asking how to implement a certain feature, or just branstorming about components. But after milestone, we became best buddies with Claude Code
 
-  ### 7. Individual Testing Efforts
+### 7. Individual Testing Efforts
 
-  Throughout the development process, unit tests were typically updated and
-  committed alongside their corresponding features to ensure immediate
-  validation. The dedicated test commits listed below represent both initial
-  coverage efforts and continuous upkeep to keep tests aligned with evolving
-  features.
+Throughout the development process, unit tests were typically updated and committed alongside their corresponding features to ensure immediate validation. The dedicated test commits listed below represent both initial coverage efforts and continuous upkeep to keep tests aligned with evolving features.
 
+1. **Test Suite Refactor — Removing Mock Data, [PR [#274](https://github.com/bounswe/bounswe2026group5/pull/274), [#283](https://github.com/bounswe/bounswe2026group5/pull/283), [#284](https://github.com/bounswe/bounswe2026group5/pull/284)]**: Refactored all existing tests to remove hardcoded mock data and replace them with realistic API response shapes, making tests meaningful rather than always-passing stubs. Rewrote `schedule`, `dashboard`, `AuthorizedHeader`, and `connections` tests. Updated `connections` test after page integration.
 
-  1. **Test Suite Refactor — Removing Mock Data, [PR 
-  [#274](https://github.com/bounswe/bounswe2026group5/pull/274), 
-  [#283](https://github.com/bounswe/bounswe2026group5/pull/283), 
-  [#284](https://github.com/bounswe/bounswe2026group5/pull/284)]**: Refactored
-  all existing tests to remove hardcoded mock data and replace them with
-  realistic API response shapes, making tests meaningful rather than
-  always-passing stubs. Rewrote `schedule`, `dashboard`, `AuthorizedHeader`, and
-   `connections` tests. Updated `connections` test after page integration.
-
-  2. **Feature-Driven Test Updates, [PR 
-  [#388](https://github.com/bounswe/bounswe2026group5/pull/388), 
-  [#402](https://github.com/bounswe/bounswe2026group5/pull/402), 
-  [#414](https://github.com/bounswe/bounswe2026group5/pull/414), 
-  [#419](https://github.com/bounswe/bounswe2026group5/pull/419),
-  [#481](https://github.com/bounswe/bounswe2026group5/pull/481),
-  [#507](https://github.com/bounswe/bounswe2026group5/pull/507),
-  [#550](https://github.com/bounswe/bounswe2026group5/pull/550),
-  [#555](https://github.com/bounswe/bounswe2026group5/pull/555)]**: Kept the
-  test suite continuously in sync with feature work — updated `discover` tests
-  for infinite scroll behavior; `messages` tests for the `conversationId` search
-   param introduced with messaging; `AvailabilityCalendar` and `ProfilePageView`
-   tests for new backend data types; and minor fixes across `discover`,
-  `connections`, and `messages` tests after community, timeline, file-upload,
-  and guest-view routing changes.
-
-
+2. **Feature-Driven Test Updates, [PR [#388](https://github.com/bounswe/bounswe2026group5/pull/388), [#402](https://github.com/bounswe/bounswe2026group5/pull/402), [#414](https://github.com/bounswe/bounswe2026group5/pull/414), [#419](https://github.com/bounswe/bounswe2026group5/pull/419), [#481](https://github.com/bounswe/bounswe2026group5/pull/481), [#507](https://github.com/bounswe/bounswe2026group5/pull/507), [#550](https://github.com/bounswe/bounswe2026group5/pull/550), [#555](https://github.com/bounswe/bounswe2026group5/pull/555)]**: Kept the test suite continuously in sync with feature work — updated `discover` tests for infinite scroll behavior; `messages` tests for the `conversationId` search param introduced with messaging; `AvailabilityCalendar` and `ProfilePageView` tests for new backend data types; and minor fixes across `discover`, `connections`, and `messages` tests after community, timeline, file-upload, and guest-view routing changes.
 
 ---
 
@@ -366,7 +339,7 @@ Since the MVP milestone, I have focused on transforming the platform into a prod
 - [PR #461](https://github.com/bounswe/bounswe2026group5/pull/461) — **OAuth Integration (Google/Apple).** Implemented the unified authentication flow for third-party providers.
 - [PR #372](https://github.com/bounswe/bounswe2026group5/pull/372) — **Architecture Normalization.** Massive refactor to align backend services with frontend/mobile requirements.
 
-#### Conflict Resolution:
+#### Conflict Resolution
 My approach to conflict resolution combined GitHub’s online tools with local validation for complex structural changes. For major feature branches (e.g., #573, #546, and #521), I proactively merged the `dev` branch to address integration issues early. For non-trivial conflicts, I performed the merges locally to verify that the integrated code did not break existing functionality or spatial logic. Following every merge, I monitored GitHub Actions; in cases where the merge caused CI test failures, I debugged the issues in my local environment and pushed corrective commits to restore build stability.
 
 ### 5. AI Transparency & Documentation
@@ -400,13 +373,13 @@ Throughout the development process, unit tests were typically implemented and co
 
 ## Enes Öztürk (Web / Mobile)
 
-### 1. **Responsibilities:**
+### 1. Responsibilities
 I contributed to both web and mobile frontend development, focusing on authentication flows, group session and workshop experiences, in-app messaging, session management, and unit-test coverage. My work spanned the full user-facing stack — from page-level routing and API integration to reusable UI components and query layers.
 
-### 2. **Main Contributions:**
+### 2. Main Contributions
 During this milestone, I implemented the authentication recovery flows (forgot/reset password) on both web and mobile, including security-conscious patterns like anti-enumeration responses and JWT-safe session clearing. I built the email verification UI and API integration for the web, covering all four verification states and an inline reminder banner. I extended the web frontend with full workshop and group session support, surfacing workshops across community pages, profiles, the dashboard, and the schedule. I also implemented session reschedule and cancel functionality on the web dashboard, delivered the in-app messaging screens and navigation for mobile, and raised unit-test coverage on both platforms through targeted test suites for auth, messaging, and mobile components.
 
-### 3. **Significant Issues (Top 3 per category):**
+### 3. Significant Issues (Top 3 per category)
 
 - **Code-Related:**
   - [#566](https://github.com/bounswe/bounswe2026group5/issues/566): I added full workshop and group session support to the web frontend, including reusable WorkshopCard, WorkshopDetailModal, and CreateWorkshopDialog components, a complete query layer for all workshop endpoints, and integration across community pages, profiles, the dashboard, and the schedule.
@@ -418,7 +391,7 @@ During this milestone, I implemented the authentication recovery flows (forgot/r
   - [#329](https://github.com/bounswe/bounswe2026group5/issues/329): I contributed to the milestone report wiki page, documenting the team's progress, decisions, and deliverables for the milestone review.
   - [#532](https://github.com/bounswe/bounswe2026group5/issues/532): I created and maintained the weekly meeting wiki page, keeping a record of agenda items and decisions from team meetings.
 
-### 4. **Pull Requests:**
+### 4. Pull Requests
 - [#612](https://github.com/bounswe/bounswe2026group5/pull/612): Updated `README.md`, `backend/.env.example`, and `mobile/.env.example` for final milestone submission, adding step-by-step setup instructions, default demo credentials, a network config table for emulator/simulator/physical device targets, and APK build guidance.
 - [#604](https://github.com/bounswe/bounswe2026group5/pull/604): Added 22 web unit tests across the forgot/reset password pages and the messaging fetch layer, growing the test suite from 201 to 223 across 27 files.
 - [#603](https://github.com/bounswe/bounswe2026group5/pull/603): Added 24 mobile unit tests for `WorkshopCard`, `DiscoverSearchBar`, `usePushNotifications`, and `useRefreshControl`, following behavior-driven naming conventions without modifying any source files.
@@ -431,23 +404,23 @@ During this milestone, I implemented the authentication recovery flows (forgot/r
 - [#413](https://github.com/bounswe/bounswe2026group5/pull/413): Expanded mobile test coverage with 219 new/updated tests across screens, connection components (MentorCard, MenteeCard, MessageCard, PendingRequestCard), dashboard components (SessionDetailsModal, RescheduleBottomSheet, FeedbackBottomSheet), and profile components (BookingModal, EditAvailabilityModal, SkillsCloud), with minor `testID` additions only.
 - [#410](https://github.com/bounswe/bounswe2026group5/pull/410): Implemented mobile in-app messaging — conversations list screen, conversation screen with message bubbles and date separators, a `MessagingQueries.ts` query layer, and navigation wired from the connections page and mentor/mentee card buttons.
 
-### 5. **Conflict Resolution:**
+### 5. Conflict Resolution
 A representative example occurred during [PR #544](https://github.com/bounswe/bounswe2026group5/pull/544) (web email verification). My `feat/web-email-verification` branch had added the `EmailVerificationBanner` component and injected it into `web/src/routes/_authorized/route.tsx`, while the `dev` branch had independently reformatted the same `AuthorizedLayout` function — changing the background utility from `bg-black/2` to the correct Tailwind arbitrary-value syntax `bg-black/[0.02]`. The conflict was resolved by keeping the banner injection from my branch and adopting the corrected background value from `dev`, producing a layout that was both functionally complete and correctly styled. More broadly, conflicts on shared files (layout routes, query files, dashboard) were resolved by rebasing onto the latest `dev` state, manually reconciling the overlapping changes, and verifying that all affected tests still passed before merging.
 
-### 6. **AI Transparency & Documentation:**
+### 6. AI Transparency & Documentation
 
-1. **Tool summary:**
-   1. **Claude Code (Anthropic):** Used for React / React Native screen boilerplate, debugging navigation and form flows, and scaffolding unit tests. All generated output was reviewed and validated before use.
+**Tool summary:**
+1. **Claude Code (Anthropic):** Used for React / React Native screen boilerplate, debugging navigation and form flows, and scaffolding unit tests. All generated output was reviewed and validated before use.
 
-2. **Prompts:**
-   Prompt logging was not systematically maintained from the beginning of the project. Final decisions, verification, testing, and responsibility for all submitted work remained with me.
+**Prompts:**
+Prompt logging was not systematically maintained from the beginning of the project. Final decisions, verification, testing, and responsibility for all submitted work remained with me.
 
-### 7. **Individual Testing Efforts:**
+### 7. Individual Testing Efforts
 1. **Web auth flow coverage, [PR #604](https://github.com/bounswe/bounswe2026group5/pull/604):** Added 22 unit tests covering the forgot-password and reset-password pages and the messaging fetch layer (`fetchConversations`, `fetchMessages`), growing the total web test count from 201 to 223.
 2. **Mobile component and hook coverage, [PR #603](https://github.com/bounswe/bounswe2026group5/pull/603):** Added 24 unit tests for `WorkshopCard`, `DiscoverSearchBar`, `usePushNotifications`, and `useRefreshControl`, covering all status variants, edge cases, and lifecycle behavior.
 3. **Web email verification coverage, [PR #544](https://github.com/bounswe/bounswe2026group5/pull/544):** Added 65 unit tests across the `/verify-email` route, email verification banner, and `AuthQueries` additions, covering all branches, error conditions, and timing behavior.
 4. **Mobile screen and component coverage, [PR #413](https://github.com/bounswe/bounswe2026group5/pull/413):** Delivered 219 new/updated mobile tests across screens, connection components, dashboard components, and profile components, with timezone-agnostic date handling in booking tests.
 
-### 8. **Additional Information:**
+### 8. Additional Information
 My contributions were concentrated on user-facing authentication, session management, group-session and workshop experiences, and in-app communication across both web and mobile platforms. I also invested in platform quality by building targeted unit-test suites for critical flows and components. During the demo, I contributed as a web and mobile presenter.
 

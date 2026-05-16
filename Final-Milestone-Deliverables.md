@@ -64,13 +64,13 @@ Project maturity at final release:
 ### 3.2 Deliverable Status
    | Deliverable | Status |
    | --- | --- |
-   | Meeting Notes | |
-| Finalized Project Documentation: Final SRS  | |
-| Finalized Project Documentation: Final Design | |
+   | Meeting Notes | Completed |
+| Finalized Project Documentation: Final SRS  |Completed |
+| Finalized Project Documentation: Final Design | Completed|
 | Project Review | |
-| Progress Based On Teamwork | |
+| Progress Based On Teamwork |Completed |
 | Individual Contributions | |
-| Final Release | |
+| Final Release | Completed|
 
 ### 3.3 Final Release Notes.
    Release baseline:

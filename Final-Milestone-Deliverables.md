@@ -106,10 +106,17 @@ Final release notes summary (1.0.0):
 
 ### 3.5 Final Milestone Demo Reflections
 
-| Reflection Topic            | Observation                                                                                                   | Lesson learned                                                                                                 |
-| --------------------------- | ------------ | ----------------------- |
-| Feature showcase| Mentorship tracking through journey/timeline posts was not showcased clearly. | The demo should have had a portion dedicated to showcasing how a mentor can track their mentee's progress with other mentors by checking posts showcased on their profile.|
-|TODO |TODO  | TODO|
+| Reflection Topic | Observation | Lesson learned |
+|---|---|---|
+| Feature showcase | Mentorship tracking through journey/timeline posts was not showcased clearly during the demo. | The demo should have had a portion dedicated to showcasing how a mentor can track their mentee's progress with other mentors by checking posts showcased on their profile. |
+| Schedule page coverage | When the instructor asked whether the schedule page includes a session overview, we had to clarify that overviews currently live only on the dashboard. | The schedule view should expose a lightweight session overview (mentor/mentee, time, status) so users do not need to context-switch to the dashboard to see upcoming sessions. |
+| Messaging visibility | The instructor asked whether messaging was implemented, even though the feature is fully working end-to-end. | Implemented features must be more discoverable in the demo flow — a short walkthrough of mentor–mentee messaging would have proactively answered this question and demonstrated the moderation/reporting capability as well. |
+| Progress tracking discoverability | A question was raised about how a mentor can track whether they gave good mentorship to a mentee; we answered that this is handled through the timeline feature. | The timeline feature deserves more prominent UX placement so its role as the progress-tracking surface is more discoverable to first-time users and external evaluators. |
+| Q&A preparation | Several questions during the demo were about features we had already built but had not surfaced (progress tracking, messaging, session overview). | Future demos should include a "feature map" slide or a guided checklist so the audience sees the full breadth of the platform, not only the linear happy-path scenario. |
+| Live demo stability | All core flows (registration, discovery, booking, request acceptance, messaging) ran without runtime errors during the live presentation. | Pre-demo dry runs and pre-seeded demo accounts paid off — this practice should be kept for future presentations, with even richer demo data (longer message history, multiple past sessions) to make scenarios more visually impressive. |
+| Business rule visibility | Business rules such as one-active-request-per-mentor, overlap prevention on slot creation, and past-slot blocking were demonstrated successfully and were well received by the audience. | Demonstrating rules *in action* (triggering the actual error states) is more convincing than describing them verbally — we should continue showing both the happy path and the guarded path side by side. |
+| Information architecture | The Q&A revealed that users may look for information in places we did not anticipate (e.g., session overview on schedule, progress tracking from the mentor's view of a mentee). | Discoverability is as important as feature completeness — even fully implemented features can feel "missing" if they are not surfaced where users expect them. |
+| Audience–team communication | The demo flowed smoothly and the team handled questions confidently, but a few clarifying back-and-forths could have been shortened with better signposting. | Investing a few minutes in pre-demo rehearsal of likely questions (especially around features that are not on the happy path) reduces friction and gives the audience a stronger impression of the team's preparedness. |
 
 ### 3.6 What Could Have Been Done Differently
    | What could have been done earlier | Why it matters |

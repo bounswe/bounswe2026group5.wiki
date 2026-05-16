@@ -308,7 +308,7 @@ _To be completed by İnan._
 
 ---
 
-## Mehmet Ali Özdemir (Backend, DevOps)
+## Mehmet Ali Özdemir (Backend, DevOps, Testing)
 
 ### 1. Responsibilities
 
@@ -327,10 +327,10 @@ Since the MVP milestone, I have focused on transforming the platform into a prod
 - **Code-Related:**
   - [Issue #545](https://github.com/bounswe/bounswe2026group5/issues/545): **Real-time Messaging Pipeline.** Transitioned the messaging system from REST polling to a Firestore-based real-time synchronization, resolving latency issues and enabling instant read-status updates.
   - [Issue #520](https://github.com/bounswe/bounswe2026group5/issues/520): **Notification Multi-channel Delivery.** Implemented a unified notification service that handles Firebase Push Notifications with a fallback to in-app delivery, ensuring users never miss critical mentorship updates.
-  - [Issue #372](https://github.com/bounswe/bounswe2026group5/pull/372): **Global Architecture Refactor.** Led the normalization of API endpoints and data models to resolve inconsistencies between web and mobile clients, significantly reducing integration friction in the final weeks.
+  - [Issue #371](https://github.com/bounswe/bounswe2026group5/pull/372): **Global Architecture Refactor.** Led the normalization of API endpoints and data models to resolve inconsistencies between web and mobile clients, significantly reducing integration friction in the final weeks.
 - **Non-Code-Related:**
-  - [Issue #390](https://github.com/bounswe/bounswe2026group5/pull/398): **Automated API Documentation.** Configured a CI/CD pipeline to automatically update the project Wiki with the latest OpenAPI specifications, ensuring the documentation remains a "living" source of truth.
-  - [Issue #518](https://github.com/bounswe/bounswe2026group5/commit/4a1c5d9): **Accessibility Compliance & Reporting.** Developed a suite of accessibility audit scripts and established a standardized reporting format to meet project-wide accessibility criteria.
+  - [Issue #390](https://github.com/bounswe/bounswe2026group5/issues/390): **Automated API Documentation.** Configured a CI/CD pipeline to automatically update the project Wiki with the latest OpenAPI specifications, ensuring the documentation remains a "living" source of truth.
+  - [Issue #518](https://github.com/bounswe/bounswe2026group5/issues/518): **Accessibility Compliance & Reporting.** Developed a suite of accessibility audit scripts and established a standardized reporting format to meet project-wide accessibility criteria.
   - [Issue #404](https://github.com/bounswe/bounswe2026group5/issues/404): **Milestone 2 Resource Management.** Orchestrated the documentation and resource allocation for the second milestone, including release notes and technical dependency tracking.
 
 ### 4. Pull Requests
@@ -350,7 +350,7 @@ My approach to conflict resolution combined GitHub’s online tools with local v
 ### 5. AI Transparency & Documentation
 
 1. **Tool Summary:**
-    1. **Antigravity (GitHub Copilot Extension):** Primarily used with **Gemini 3 Flash** (Free) and **Gemini 3.1 Pro/Claude 4.6 Opus** (Limited credits per week) models. This tool served as a primary pair-programming assistant for implementing features, architecting tests, resolving environment configurations (Docker/GCP), production deployment stabilization, accessibility auditing, and sanitizing the repository for final distribution.
+    1. **Antigravity (GitHub Copilot Extension):** Primarily used with **Gemini 3 Flash** and **Gemini 1.5 Pro/Gemini 3.5 Sonnet** models. This tool served as a primary pair-programming assistant for implementing features, architecting tests, resolving environment configurations (Docker/GCP), production deployment stabilization, accessibility auditing, and sanitizing the repository for final distribution.
     2. **Google Gemini (Browser):** Used for general conceptual questions and high-level architectural inquiries; did not contribute directly to the production codebase.
     3. **VS Code GitHub Copilot:** Used sporadically (1-2 times) in the final 1.5 months; earlier logs were lost due to a hardware transition and are not included.
 2. **Prompts:** [Link to Prompt Logs](https://github.com/bounswe/bounswe2026group5/wiki/AI-Prompt-Logs-Mehmet-Ali-Özdemir). Only the prompt logs for **Antigravity’s GitHub Copilot** are uploaded as they represent the vast majority of AI-assisted contributions.
@@ -359,20 +359,20 @@ My approach to conflict resolution combined GitHub’s online tools with local v
 
 Throughout the development process, unit tests were typically implemented and committed alongside their corresponding features to ensure immediate validation; as a result, many contributions do not have separate "test-only" commits. The dedicated test commits listed below primarily represent targeted efforts to increase branch and line coverage by addressing previously absent unit and integration tests.
 
-1. **Acceptance Testing (Playwright), [Commit #9e2a1b, #d4c3b2, #f1e2d3]**: Implemented and stabilized **AT-001 (Auth & Onboarding)**, **AT-002 (Notifications)**, and **AT-005 (Messaging)**, ensuring end-to-end reliability for core user flows.
-2. **Backend Coverage Expansion, [PR #601, #389, #78]**: Executed a comprehensive effort to increase backend test coverage, specifically targeting mentorship session lifecycles, profile visibility, and community participation logic.
-3. **Admin Suite Testing, [Commit #5a4b3c]**: Implemented unit and integration tests for the admin moderation suite, including data seeding and pagination validation.
-4. **Mobile Testing Infrastructure, [April 14]**: Configured the mobile testing workflow and resolved critical worker process leaks to stabilize the mobile CI pipeline.
-5. **Quality Stabilization:** Proactively identified and resolved test regressions and CI failures throughout the final milestone to ensure a "green" build for the release candidate.
+1. **Acceptance Testing (Playwright), [Commit [#01ba74e](https://github.com/bounswe/bounswe2026group5/commit/01ba74e1203e50e19e2a4b7a2f4c0ea845919583), [#f027d98](https://github.com/bounswe/bounswe2026group5/commit/f027d980b261386afe13213e50481b490b7f744a), [#69d2045](https://github.com/bounswe/bounswe2026group5/commit/69d20452c217b92bdf006a6fce7f10dc82e055d5) ]**: Implemented and stabilized **AT-001 (Auth & Onboarding)**, **AT-002 (Notifications)**, and **AT-005 (Messaging)**, ensuring end-to-end reliability for core user flows.
+2. **Backend Coverage Expansion, [PR [#601](https://github.com/bounswe/bounswe2026group5/pull/601), [#389](https://github.com/bounswe/bounswe2026group5/pull/389) ]**: Executed a comprehensive effort to increase backend test coverage, specifically targeting mentorship session lifecycles, profile visibility, and community participation logic.
+3. **Admin Suite Testing, [Commit [#0418d9f](https://github.com/bounswe/bounswe2026group5/commit/0418d9f0413d565cc240e82e5cdbf113a20076e9) ]**: Implemented unit and integration tests for the admin moderation suite, including data seeding and pagination validation.
+
+**Detailed Testing Log:** A complete list of test-related commits and associated files can be found in the [Detailed Individual Testing Report](https://github.com/bounswe/bounswe2026group5/wiki/Tests-Log-%E2%80%90-Mehmet-Ali-%C3%96zdemir).
 
 ### 7. Additional Information
 
-- **Wiki & UML Management:** Continuously updated and organized project documentation, requirements, and UML diagrams on the team Wiki to ensure the documentation reflected the actual system implementation.
-- **Team Maintainer & Lead Reviewer:** Acted as the primary gatekeeper for the repository, coordinating feature integrations across 8 members and conducting rigorous Pull Request (PR) reviews to enforce code quality and architectural standards.
-- **Mobile Release Engineering:** Dedicated significant effort to ensuring the health of the mobile APK, optimizing the build process within the CI/CD pipeline, and verifying the stability of the final release build.
-- **Backend & API Governance:** Beyond direct feature implementation, I served as the primary reviewer for nearly all backend model changes and API endpoint additions, ensuring data integrity across the platform.
-- **Accessibility Lead:** Conducted the final accessibility audit of the web application, ensuring compliance with WCAG standards and generating necessary reports.
-- **Agile Management:** Continued to maintain the GitHub Projects board, ensuring all final milestone tasks were tracked and completed before the deadline.
+*   **Team Maintainer & Lead Reviewer:** Acted as the primary gatekeeper for the repository, coordinating feature integrations across 8 members and conducting rigorous Pull Request (PR) reviews to enforce code quality and architectural standards.
+*   **Documentation & UML Lead:** Continuously updated and organized project documentation, requirements, and UML diagrams on the team Wiki to ensure the documentation reflected the actual system implementation.
+*   **Mobile Release Engineering:** Dedicated significant effort to ensuring the health of the mobile APK, resolving environment variable conflicts, optimizing the build process within the CI/CD pipeline, and verifying the stability of the final release build.
+*   **Backend & API Governance:** Beyond direct feature implementation, I served as the primary reviewer for nearly all backend model changes and API endpoint additions, ensuring data integrity across the platform.
+*   **Accessibility Lead:** Conducted the final accessibility audit of the web application, ensuring compliance with WCAG standards and generating necessary reports.
+*   **Agile Process Management:** Continued to maintain the GitHub Projects board and organized synchronization meetings, ensuring all final milestone tasks were tracked and completed before the deadline.
 
 ---
 

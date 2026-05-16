@@ -66,7 +66,7 @@
 | Task | Responsible | Due Date | Status |
 |------|-------------|:----------:|:--------:|
 | Setup Docker Compose and Dockerfiles for Containerized Build | Turgut Gürel | ASAP | Done |
-| Implement Register Flow | Enes Öztürk | ASAP | In progress |
+| Implement Register Flow | Enes Öztürk | ASAP | Done |
 | Implement Login Page for the App | İnan Kazancı | ASAP | Done |
 | Implement Dashboard Page | Ebubekir Erden | ASAP | Done |
 | Implement Profile Page | Mehmet Emin Algül | ASAP | Done |

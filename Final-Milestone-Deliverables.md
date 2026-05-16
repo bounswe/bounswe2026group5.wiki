@@ -1473,7 +1473,7 @@ For portability, all interactive reports have been provided as ZIP files in the 
 #### Notes Taken During the Demo
 [Link to wiki page containing notes]
 #### Reflections
-[Link to wiki page containing reflections]
+[Project Review - Demo Reflections](https://github.com/bounswe/bounswe2026group5/wiki/Project-Review)
 
 ## 5. Individual Contributions
 [Paste when everyone has written them]

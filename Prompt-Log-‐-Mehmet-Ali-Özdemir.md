@@ -2,6 +2,8 @@ This page documents my AI tool usage and the prompt records that were preserved 
 
 The following entries summarize the preserved prompt records grouped by tool. Antigravity part has 490 prompts and VS Code part has 14 prompts. All prompts are raw (not modified in any way maybe except that VS Code parts because of collection process). So, below are 11842 lines.
 
+This page documents the AI tool usage and prompt records preserved during the project.
+
 ## Antigravity (Gemini 3 Flash, Gemini 3.1 Pro, Claude Opus 4.6)
 
 ### 1

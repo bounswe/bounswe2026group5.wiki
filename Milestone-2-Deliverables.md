@@ -10,7 +10,7 @@
 - [Software Design (Sequence diagrams)](Sequence-Diagrams)
 
 ## D5: Pre-release Version of Software:
-- [to be filled]()
+- [Prerelease](https://github.com/bounswe/bounswe2026group5/releases/tag/milestone-2)
 
 ## D6: Milestone 2 Review
-- [to be filled]()
+- [Milestone 2 Review](Milestone-2-Review)

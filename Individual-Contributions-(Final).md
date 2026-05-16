@@ -392,53 +392,56 @@ Throughout the development process, unit tests were typically implemented and co
 
 ---
 
-## Enes Öztürk (Mobile, Web)
+## Enes Öztürk (Web / Mobile)
 
-### 1. Responsibilities
+### 1. **Responsibilities:**
+I contributed to both web and mobile frontend development, focusing on authentication flows, group session and workshop experiences, in-app messaging, session management, and unit-test coverage. My work spanned the full user-facing stack — from page-level routing and API integration to reusable UI components and query layers.
 
-- Frontend developer working on both web and mobile — authentication flows, workshop/session UI, in-app messaging, and unit-test coverage.
+### 2. **Main Contributions:**
+During this milestone, I implemented the authentication recovery flows (forgot/reset password) on both web and mobile, including security-conscious patterns like anti-enumeration responses and JWT-safe session clearing. I built the email verification UI and API integration for the web, covering all four verification states and an inline reminder banner. I extended the web frontend with full workshop and group session support, surfacing workshops across community pages, profiles, the dashboard, and the schedule. I also implemented session reschedule and cancel functionality on the web dashboard, delivered the in-app messaging screens and navigation for mobile, and raised unit-test coverage on both platforms through targeted test suites for auth, messaging, and mobile components.
 
-### 2. Main Contributions
-
-Since MVP, delivered the **forgot/reset password** pages on web and mobile, the **email verification UI** and API integration, the **workshop & group-session support** on the frontend, the **session reschedule & cancel** flow on the web dashboard, and **in-app messaging screens** for mobile. Also raised **web and mobile unit-test coverage** and fixed community-page UI bugs.
-
-### 3. Significant Issues (Top 3 per category)
+### 3. **Significant Issues (Top 3 per category):**
 
 - **Code-Related:**
-  - [Issue #566](https://github.com/bounswe/bounswe2026group5/issues/566): Frontend Group Session and Workshop UI.
-  - [Issue #229](https://github.com/bounswe/bounswe2026group5/issues/229): Email verification UI & routing flow.
-  - [Issue #422](https://github.com/bounswe/bounswe2026group5/issues/422): Session rescheduling flow on web.
+  - [#566](https://github.com/bounswe/bounswe2026group5/issues/566): I added full workshop and group session support to the web frontend, including reusable WorkshopCard, WorkshopDetailModal, and CreateWorkshopDialog components, a complete query layer for all workshop endpoints, and integration across community pages, profiles, the dashboard, and the schedule.
+  - [#229](https://github.com/bounswe/bounswe2026group5/issues/229): I implemented the web email verification UI and API integration, including a dedicated `/verify-email` route handling all four verification states, an inline banner for unverified users in the authorized layout, and 65 unit tests covering all branches, error conditions, and timing behavior.
+  - [#422](https://github.com/bounswe/bounswe2026group5/issues/422): I built session rescheduling and cancellation on the web dashboard through a `SessionManagementModal` with an inline week-by-week slot picker, API integration, toast feedback, and query invalidation on both actions.
+
 - **Non-Code-Related:**
-  - [Issue #341](https://github.com/bounswe/bounswe2026group5/issues/341): Conduct Customer Meeting 2 with the TAs.
-  - [Issue #329](https://github.com/bounswe/bounswe2026group5/issues/329): Create the Milestone Report wiki page.
-  - [Issue #532](https://github.com/bounswe/bounswe2026group5/issues/532): Create the Weekly Meeting wiki page.
+  - [#341](https://github.com/bounswe/bounswe2026group5/issues/341): I helped conduct the second customer meeting with the TAs, gathering structured feedback on the platform's mentoring and session management features.
+  - [#329](https://github.com/bounswe/bounswe2026group5/issues/329): I contributed to the milestone report wiki page, documenting the team's progress, decisions, and deliverables for the milestone review.
+  - [#532](https://github.com/bounswe/bounswe2026group5/issues/532): I created and maintained the weekly meeting wiki page, keeping a record of agenda items and decisions from team meetings.
 
-### 4. Pull Requests
+### 4. **Pull Requests:**
+- [#612](https://github.com/bounswe/bounswe2026group5/pull/612): Updated `README.md`, `backend/.env.example`, and `mobile/.env.example` for final milestone submission, adding step-by-step setup instructions, default demo credentials, a network config table for emulator/simulator/physical device targets, and APK build guidance.
+- [#604](https://github.com/bounswe/bounswe2026group5/pull/604): Added 22 web unit tests across the forgot/reset password pages and the messaging fetch layer, growing the test suite from 201 to 223 across 27 files.
+- [#603](https://github.com/bounswe/bounswe2026group5/pull/603): Added 24 mobile unit tests for `WorkshopCard`, `DiscoverSearchBar`, `usePushNotifications`, and `useRefreshControl`, following behavior-driven naming conventions without modifying any source files.
+- [#593](https://github.com/bounswe/bounswe2026group5/pull/593): Fixed community page UI — guest users now see the members sidebar with a login prompt, improved empty-state messaging, adjusted the info panel layout, and fixed a visual bug in the edit post dialog.
+- [#572](https://github.com/bounswe/bounswe2026group5/pull/572): Delivered full workshop and group session support for the web frontend, including a complete query layer, reusable `WorkshopCard`, `WorkshopDetailModal`, and `CreateWorkshopDialog` components, and integration across the community, profile, dashboard, and schedule pages.
+- [#565](https://github.com/bounswe/bounswe2026group5/pull/565): Implemented the mobile forgot/reset password flow with API integration, Android/iOS deep linking, anti-enumeration security, JWT-safe session clearing on reset, and 7 unit tests for the query functions.
+- [#544](https://github.com/bounswe/bounswe2026group5/pull/544): Built the web email verification flow — a four-state `/verify-email` route, an inline amber banner for unverified users in the authorized layout, `AuthQueries.ts` additions, and 65 unit tests covering all branches and edge cases.
+- [#528](https://github.com/bounswe/bounswe2026group5/pull/528): Added the web forgot/reset password pages with client-side validation, `URLSearchParams` token parsing to preserve base64 padding, anti-enumeration success responses, auth-state clearing on reset, and TanStack Router integration.
+- [#424](https://github.com/bounswe/bounswe2026group5/pull/424): Implemented session reschedule and cancel in the web dashboard's `SessionManagementModal` — week-by-week slot picker for rescheduling, toast feedback, loading/disabled states, and query invalidation on both actions.
+- [#413](https://github.com/bounswe/bounswe2026group5/pull/413): Expanded mobile test coverage with 219 new/updated tests across screens, connection components (MentorCard, MenteeCard, MessageCard, PendingRequestCard), dashboard components (SessionDetailsModal, RescheduleBottomSheet, FeedbackBottomSheet), and profile components (BookingModal, EditAvailabilityModal, SkillsCloud), with minor `testID` additions only.
+- [#410](https://github.com/bounswe/bounswe2026group5/pull/410): Implemented mobile in-app messaging — conversations list screen, conversation screen with message bubbles and date separators, a `MessagingQueries.ts` query layer, and navigation wired from the connections page and mentor/mentee card buttons.
 
-- [PR #604](https://github.com/bounswe/bounswe2026group5/pull/604) — Increase web unit-test coverage.
-- [PR #603](https://github.com/bounswe/bounswe2026group5/pull/603) — Increase mobile unit-test coverage.
-- [PR #572](https://github.com/bounswe/bounswe2026group5/pull/572) — Workshop & group-session support on the frontend.
-- [PR #565](https://github.com/bounswe/bounswe2026group5/pull/565) — Mobile forgot password.
-- [PR #544](https://github.com/bounswe/bounswe2026group5/pull/544) — Web email verification UI and API integration.
-- [PR #528](https://github.com/bounswe/bounswe2026group5/pull/528) — Web forgot password & reset password pages.
-- [PR #424](https://github.com/bounswe/bounswe2026group5/pull/424) — Session reschedule and cancel on the web dashboard.
-- [PR #413](https://github.com/bounswe/bounswe2026group5/pull/413) — Expand mobile test coverage across screens and components.
-- [PR #410](https://github.com/bounswe/bounswe2026group5/pull/410) — In-app messaging screens and navigation for mobile.
+### 5. **Conflict Resolution:**
+A representative example occurred during [PR #544](https://github.com/bounswe/bounswe2026group5/pull/544) (web email verification). My `feat/web-email-verification` branch had added the `EmailVerificationBanner` component and injected it into `web/src/routes/_authorized/route.tsx`, while the `dev` branch had independently reformatted the same `AuthorizedLayout` function — changing the background utility from `bg-black/2` to the correct Tailwind arbitrary-value syntax `bg-black/[0.02]`. The conflict was resolved by keeping the banner injection from my branch and adopting the corrected background value from `dev`, producing a layout that was both functionally complete and correctly styled. More broadly, conflicts on shared files (layout routes, query files, dashboard) were resolved by rebasing onto the latest `dev` state, manually reconciling the overlapping changes, and verifying that all affected tests still passed before merging.
 
-### 5. Conflict Resolution
+### 6. **AI Transparency & Documentation:**
 
-_To be completed by Enes._
+1. **Tool summary:**
+   1. **Claude Code (Anthropic):** Used for React / React Native screen boilerplate, debugging navigation and form flows, and scaffolding unit tests. All generated output was reviewed and validated before use.
 
-### 6. AI Transparency & Documentation
+2. **Prompts:**
+   Prompt logging was not systematically maintained from the beginning of the project. Final decisions, verification, testing, and responsibility for all submitted work remained with me.
 
-- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompt Logs:** No structured prompt log was maintained.
-- **Claude Code (Anthropic):** Used for React / React Native screen boilerplate, debugging navigation and form flows, and scaffolding unit tests.
+### 7. **Individual Testing Efforts:**
+1. **Web auth flow coverage, [PR #604](https://github.com/bounswe/bounswe2026group5/pull/604):** Added 22 unit tests covering the forgot-password and reset-password pages and the messaging fetch layer (`fetchConversations`, `fetchMessages`), growing the total web test count from 201 to 223.
+2. **Mobile component and hook coverage, [PR #603](https://github.com/bounswe/bounswe2026group5/pull/603):** Added 24 unit tests for `WorkshopCard`, `DiscoverSearchBar`, `usePushNotifications`, and `useRefreshControl`, covering all status variants, edge cases, and lifecycle behavior.
+3. **Web email verification coverage, [PR #544](https://github.com/bounswe/bounswe2026group5/pull/544):** Added 65 unit tests across the `/verify-email` route, email verification banner, and `AuthQueries` additions, covering all branches, error conditions, and timing behavior.
+4. **Mobile screen and component coverage, [PR #413](https://github.com/bounswe/bounswe2026group5/pull/413):** Delivered 219 new/updated mobile tests across screens, connection components, dashboard components, and profile components, with timezone-agnostic date handling in booking tests.
 
-### 7. Individual Testing Efforts
+### 8. **Additional Information:**
+My contributions were concentrated on user-facing authentication, session management, group-session and workshop experiences, and in-app communication across both web and mobile platforms. I also invested in platform quality by building targeted unit-test suites for critical flows and components. During the demo, I contributed as a web and mobile presenter.
 
-Raised web and mobile unit-test coverage ([PR #604](https://github.com/bounswe/bounswe2026group5/pull/604), [PR #603](https://github.com/bounswe/bounswe2026group5/pull/603), [PR #413](https://github.com/bounswe/bounswe2026group5/pull/413)). _Detailed test links to be completed by Enes._
-
-### 8. Additional Information
-
-_To be completed by Enes._

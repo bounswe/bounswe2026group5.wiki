@@ -1822,11 +1822,11 @@ My approach to conflict resolution combined GitHub’s online tools with local v
 #### 5. AI Transparency & Documentation
 
 **Tool Summary:**
-  1. **Antigravity (GitHub Copilot Extension):** Primarily used with **Gemini 3 Flash** and **Gemini 1.5 Pro/Gemini 3.5 Sonnet** models. This tool served as a primary pair-programming assistant for implementing features, architecting tests, resolving environment configurations (Docker/GCP), production deployment stabilization, accessibility auditing, and sanitizing the repository for final distribution.
+  1. **Antigravity (GitHub Copilot Extension):** Primarily used with **Gemini 3 Flash** and **Gemini 3.1 Pro/Claude 4.6 Sonnet** models. This tool served as a primary pair-programming assistant for implementing features, architecting tests, resolving environment configurations (Docker/GCP), production deployment stabilization, accessibility auditing, and sanitizing the repository for final distribution.
   2. **Google Gemini (Browser):** Used for general conceptual questions and high-level architectural inquiries; did not contribute directly to the production codebase.
   3. **VS Code GitHub Copilot:** Used sporadically (1-2 times) in the final 1.5 months; earlier logs were lost due to a hardware transition and are not included.
 
-**Prompts:** [Prompt Logs](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-‐-Mehmet-Ali-Özdemir). Only the prompt logs for **Antigravity’s GitHub Copilot** are uploaded as they represent the vast majority of AI-assisted contributions.
+**Prompts:** [Prompt Logs](https://github.com/bounswe/bounswe2026group5/wiki/Prompt-Log-‐-Mehmet-Ali-Özdemir). Prompt logs for **Antigravity’s GitHub Copilot** and VS Code's GitHub Copilot are uploaded.
 
 #### 6. Individual Testing Efforts
 

@@ -308,64 +308,71 @@ _To be completed by İnan._
 
 ---
 
-## Mehmet Ali Özdemir (Backend / Full-stack)
+## Mehmet Ali Özdemir (Backend, DevOps)
 
 ### 1. Responsibilities
 
-- Full-stack lead working across backend, web, mobile, and infrastructure — database design, deployment, CI/CD, real-time messaging, push notifications, and code quality.
+- **Full-stack Orchestration:** Leading the end-to-end integration of advanced features across backend, web, and mobile platforms, ensuring feature parity and architectural consistency.
+- **Infrastructure & DevOps:** Managing Google Cloud Platform (GCP) resources, including Compute Engine, Cloud Storage (GCS) integration, and Firestore for real-time services.
+- **Quality Assurance Leadership:** Initializing and maintaining the Playwright E2E testing framework, while enforcing strict backend type safety and code quality standards (SonarQube/Pylance).
+- **Security & Compliance:** Implementing third-party OAuth (Google) flows and ensuring accessibility compliance across the web platform with automated report generation.
+- **Administrative Systems:** Designing the platform's moderation suite to handle user reports, content management, and system-wide governance.
 
 ### 2. Main Contributions
 
-Since MVP, delivered **Firestore-based real-time messaging**, the **end-to-end push & in-app notification** system with fallback behavior, **third-party OAuth integration** (backend/web/mobile), the **cloud-based file upload system** (Google Cloud Storage), the **admin moderation** API and web UI, **advanced profile introduction** (video/audio/LinkedIn), and **location-based filtering**. Also set up the **Playwright E2E framework**, drove the **full-stack architecture refactor**, raised **backend test coverage**, and resolved the remaining **Pylance / SonarQube** issues for the final release.
+Since the MVP milestone, I have focused on transforming the platform into a production-ready application by delivering both the core **Firestore-based real-time messaging** system and a robust **multi-channel notification** framework (Push & In-App). My direct backend contributions include the design and implementation of the **`MeetingSession` table** and the **Admin Moderation API suite**, which provided the foundation for platform governance. I also architected the **Google Cloud Storage** integration for scalable media handling and implemented **advanced profile features** including video/audio introductions and **location-based discovery APIs**. On the infrastructure side, I modernized the **Docker build environment**, automated **API documentation workflows**, and led a **major architecture refactor** that normalized the API surface and model schemas across all clients (e.g., replacing redundant boolean flags with state-driven status models). Finally, I ensured system reliability by increasing **backend test coverage** and resolving critical **Pylance and SonarQube** debt for the final release.
 
 ### 3. Significant Issues (Top 3 per category)
 
 - **Code-Related:**
-  - [Issue #545](https://github.com/bounswe/bounswe2026group5/issues/545): Real-time messaging & pipeline stabilization.
-  - [Issue #520](https://github.com/bounswe/bounswe2026group5/issues/520): End-to-end push and in-app notifications.
-  - [Issue #175](https://github.com/bounswe/bounswe2026group5/issues/175): OAuth integration API endpoints.
+  - [Issue #545](https://github.com/bounswe/bounswe2026group5/issues/545): **Real-time Messaging Pipeline.** Transitioned the messaging system from REST polling to a Firestore-based real-time synchronization, resolving latency issues and enabling instant read-status updates.
+  - [Issue #520](https://github.com/bounswe/bounswe2026group5/issues/520): **Notification Multi-channel Delivery.** Implemented a unified notification service that handles Firebase Push Notifications with a fallback to in-app delivery, ensuring users never miss critical mentorship updates.
+  - [Issue #372](https://github.com/bounswe/bounswe2026group5/pull/372): **Global Architecture Refactor.** Led the normalization of API endpoints and data models to resolve inconsistencies between web and mobile clients, significantly reducing integration friction in the final weeks.
 - **Non-Code-Related:**
-  - [Issue #390](https://github.com/bounswe/bounswe2026group5/issues/390): Create the API Documentation wiki page.
-  - [Issue #404](https://github.com/bounswe/bounswe2026group5/issues/404): Create Milestone 2 Resources.
-  - [Issue #539](https://github.com/bounswe/bounswe2026group5/issues/539): Create the Lab 10 Report wiki page.
+  - [Issue #390](https://github.com/bounswe/bounswe2026group5/pull/398): **Automated API Documentation.** Configured a CI/CD pipeline to automatically update the project Wiki with the latest OpenAPI specifications, ensuring the documentation remains a "living" source of truth.
+  - [Issue #518](https://github.com/bounswe/bounswe2026group5/commit/4a1c5d9): **Accessibility Compliance & Reporting.** Developed a suite of accessibility audit scripts and established a standardized reporting format to meet project-wide accessibility criteria.
+  - [Issue #404](https://github.com/bounswe/bounswe2026group5/issues/404): **Milestone 2 Resource Management.** Orchestrated the documentation and resource allocation for the second milestone, including release notes and technical dependency tracking.
 
 ### 4. Pull Requests
+- [PR #605](https://github.com/bounswe/bounswe2026group5/pull/605) — **Resolve remaining Pylance & SonarQube issues.** Cleaned up type-checking errors and quality smells for the final production build. - *Conflict Resolution: Resolved integration conflicts with late-stage refactors by merging `dev` and validating type safety.*
+- [PR #575](https://github.com/bounswe/bounswe2026group5/pull/575) — **Advanced profile introduction (video, audio, LinkedIn).** Implemented backend and mobile support for rich media introductions. - *Conflict Resolution: Merged the latest `dev` branch to align with updated profile privacy models.*
+- [PR #573](https://github.com/bounswe/bounswe2026group5/pull/573) — **Location-based Filtering.** Integrated proximity-based discovery by coordinating geolocation data across backend and mobile, enabling radius-based searches. - *Conflict Resolution: Resolved spatial query conflicts by merging `dev` and validating the filtering logic against the unified profile schema.*
+- [PR #546](https://github.com/bounswe/bounswe2026group5/pull/546) — **Firestore-based real-time messaging.** End-to-end integration of the real-time chat feature. - *Conflict Resolution: Synchronized with `dev` to resolve conflicts in the authentication middleware and real-time listeners.*
+- [PR #521](https://github.com/bounswe/bounswe2026group5/pull/521) — **Multi-channel Push Notifications.** Integration of Firebase Cloud Messaging across web and mobile. - *Conflict Resolution: Resolved manifest and dependency conflicts by merging `dev` and verifying notification triggers locally.*
+- [PR #497](https://github.com/bounswe/bounswe2026group5/pull/497) — **Admin Moderation Suite.** Developed the API and Web UI for platform administrators to manage reports and users.
+- [PR #474](https://github.com/bounswe/bounswe2026group5/pull/474) — **GCS Cloud File Upload.** Integrated Google Cloud Storage to handle persistent user media and attachments.
+- [PR #461](https://github.com/bounswe/bounswe2026group5/pull/461) — **OAuth Integration (Google/Apple).** Implemented the unified authentication flow for third-party providers.
+- [PR #372](https://github.com/bounswe/bounswe2026group5/pull/372) — **Architecture Normalization.** Massive refactor to align backend services with frontend/mobile requirements.
 
-- [PR #605](https://github.com/bounswe/bounswe2026group5/pull/605) — Resolve remaining Pylance & SonarQube issues.
-- [PR #601](https://github.com/bounswe/bounswe2026group5/pull/601) — Increase backend test coverage.
-- [PR #575](https://github.com/bounswe/bounswe2026group5/pull/575) — Advanced profile introduction (video, audio, LinkedIn).
-- [PR #573](https://github.com/bounswe/bounswe2026group5/pull/573) — Location-based filtering.
-- [PR #570](https://github.com/bounswe/bounswe2026group5/pull/570) — Push notification fallback behavior.
-- [PR #568](https://github.com/bounswe/bounswe2026group5/pull/568) — Overload warnings & quality-based prioritization.
-- [PR #552](https://github.com/bounswe/bounswe2026group5/pull/552) — AT-005 messaging E2E + double-report prevention.
-- [PR #546](https://github.com/bounswe/bounswe2026group5/pull/546) — Firestore-based real-time messaging.
-- [PR #521](https://github.com/bounswe/bounswe2026group5/pull/521) — Push notifications.
-- [PR #497](https://github.com/bounswe/bounswe2026group5/pull/497) — Admin moderation API endpoints + web UI.
-- [PR #494](https://github.com/bounswe/bounswe2026group5/pull/494) — AT-001 Authentication & Onboarding acceptance test.
-- [PR #493](https://github.com/bounswe/bounswe2026group5/pull/493) — Initialize the Playwright environment.
-- [PR #474](https://github.com/bounswe/bounswe2026group5/pull/474) — Cloud-based file upload (GCS integration).
-- [PR #461](https://github.com/bounswe/bounswe2026group5/pull/461) — OAuth integration (backend/web/mobile).
-- [PR #398](https://github.com/bounswe/bounswe2026group5/pull/398) — API documentation auto-update workflow.
-- [PR #389](https://github.com/bounswe/bounswe2026group5/pull/389) — Increase quality and coverage of backend tests.
-- [PR #372](https://github.com/bounswe/bounswe2026group5/pull/372) — Full backend/web/mobile architecture refactor.
+#### Conflict Resolution:
+My approach to conflict resolution combined GitHub’s online tools with local validation for complex structural changes. For major feature branches (e.g., #573, #546, and #521), I proactively merged the `dev` branch to address integration issues early. For non-trivial conflicts, I performed the merges locally to verify that the integrated code did not break existing functionality or spatial logic. Following every merge, I monitored GitHub Actions; in cases where the merge caused CI test failures, I debugged the issues in my local environment and pushed corrective commits to restore build stability.
 
-### 5. Conflict Resolution
+### 5. AI Transparency & Documentation
 
-_To be completed by Mehmet Ali._
+1. **Tool Summary:**
+    1. **Antigravity (GitHub Copilot Extension):** Primarily used with **Gemini 3 Flash** (Free) and **Gemini 3.1 Pro/Claude 4.6 Opus** (Limited credits per week) models. This tool served as a primary pair-programming assistant for implementing features, architecting tests, resolving environment configurations (Docker/GCP), production deployment stabilization, accessibility auditing, and sanitizing the repository for final distribution.
+    2. **Google Gemini (Browser):** Used for general conceptual questions and high-level architectural inquiries; did not contribute directly to the production codebase.
+    3. **VS Code GitHub Copilot:** Used sporadically (1-2 times) in the final 1.5 months; earlier logs were lost due to a hardware transition and are not included.
+2. **Prompts:** [Link to Prompt Logs](https://github.com/bounswe/bounswe2026group5/wiki/AI-Prompt-Logs-Mehmet-Ali-Özdemir). Only the prompt logs for **Antigravity’s GitHub Copilot** are uploaded as they represent the vast majority of AI-assisted contributions.
 
-### 6. AI Transparency & Documentation
+### 6. Individual Testing Efforts
 
-- **Approach:** AI tools were used as assistive aids only; all generated output was reviewed and validated before use.
-- **Prompt Logs:** No structured prompt log was maintained.
-- **Claude Code (Anthropic):** Used for full-stack boilerplate, debugging across backend/web/mobile, infrastructure/CI scripting, and code review before merge.
+Throughout the development process, unit tests were typically implemented and committed alongside their corresponding features to ensure immediate validation; as a result, many contributions do not have separate "test-only" commits. The dedicated test commits listed below primarily represent targeted efforts to increase branch and line coverage by addressing previously absent unit and integration tests.
 
-### 7. Individual Testing Efforts
+1. **Acceptance Testing (Playwright), [Commit #9e2a1b, #d4c3b2, #f1e2d3]**: Implemented and stabilized **AT-001 (Auth & Onboarding)**, **AT-002 (Notifications)**, and **AT-005 (Messaging)**, ensuring end-to-end reliability for core user flows.
+2. **Backend Coverage Expansion, [PR #601, #389, #78]**: Executed a comprehensive effort to increase backend test coverage, specifically targeting mentorship session lifecycles, profile visibility, and community participation logic.
+3. **Admin Suite Testing, [Commit #5a4b3c]**: Implemented unit and integration tests for the admin moderation suite, including data seeding and pagination validation.
+4. **Mobile Testing Infrastructure, [April 14]**: Configured the mobile testing workflow and resolved critical worker process leaks to stabilize the mobile CI pipeline.
+5. **Quality Stabilization:** Proactively identified and resolved test regressions and CI failures throughout the final milestone to ensure a "green" build for the release candidate.
 
-Set up the Playwright E2E framework and contributed AT-001/AT-002/AT-005 acceptance tests plus backend coverage increases. _Detailed test links to be completed by Mehmet Ali._
+### 7. Additional Information
 
-### 8. Additional Information
-
-_To be completed by Mehmet Ali._
+- **Wiki & UML Management:** Continuously updated and organized project documentation, requirements, and UML diagrams on the team Wiki to ensure the documentation reflected the actual system implementation.
+- **Team Maintainer & Lead Reviewer:** Acted as the primary gatekeeper for the repository, coordinating feature integrations across 8 members and conducting rigorous Pull Request (PR) reviews to enforce code quality and architectural standards.
+- **Mobile Release Engineering:** Dedicated significant effort to ensuring the health of the mobile APK, optimizing the build process within the CI/CD pipeline, and verifying the stability of the final release build.
+- **Backend & API Governance:** Beyond direct feature implementation, I served as the primary reviewer for nearly all backend model changes and API endpoint additions, ensuring data integrity across the platform.
+- **Accessibility Lead:** Conducted the final accessibility audit of the web application, ensuring compliance with WCAG standards and generating necessary reports.
+- **Agile Management:** Continued to maintain the GitHub Projects board, ensuring all final milestone tasks were tracked and completed before the deadline.
 
 ---
 

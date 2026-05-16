@@ -33,7 +33,7 @@ Group Number: 5
 
 ## 2. Project Documentation
 - [Final SRS](https://github.com/bounswe/bounswe2026group5/wiki/Requirements)
-- [Final Design](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram)
+- **Final Design:**: [Use Case Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Use-Case-Diagram-(Final)) | [Class Diagram](https://github.com/bounswe/bounswe2026group5/wiki/Class-Diagram) | [Sequence Diagrams](https://github.com/bounswe/bounswe2026group5/wiki/Sequence-Diagrams)
 - [Deployed Web App](https://neighborship.app)
 - [Mobile Release](https://github.com/bounswe/bounswe2026group5/releases/tag/final-milestone)
 
@@ -62,18 +62,18 @@ Project maturity at final release:
 | Documentation | Comprehensive wiki and release documentation available             |
 
 ### 3.2 Deliverable Status
-   | Deliverable | Status |
-   | --- | --- |
-   | Meeting Notes | Completed |
-| Finalized Project Documentation: Final SRS  |Completed |
-| Finalized Project Documentation: Final Design | Completed|
-| Project Review | |
-| Progress Based On Teamwork |Completed |
+| Deliverable | Status |
+|---|:---:|
+| Meeting Notes | Completed |
+| Finalized Project Documentation: Final SRS | Completed |
+| Finalized Project Documentation: Final Design | Completed |
+| Project Review | Completed |
+| Progress Based On Teamwork | Completed |
 | Individual Contributions | |
-| Final Release | Completed|
+| Final Release | Completed |
 
 ### 3.3 Final Release Notes.
-   Release baseline:
+Release baseline:
 
 | Release     | Tag             | Scope                            |
 | ----------- | --------------- | -------------------------------- |

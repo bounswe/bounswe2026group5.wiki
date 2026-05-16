@@ -1471,7 +1471,7 @@ For portability, all interactive reports have been provided as ZIP files in the 
 
 ### 4.7 Demo Reflections & Notes
 #### Notes Taken During the Demo
-[Link to wiki page containing notes]
+[Final Milestone Demo Notes](https://github.com/bounswe/bounswe2026group5/wiki/Final-Demo-Notes)
 #### Reflections
 [Project Review - Demo Reflections](https://github.com/bounswe/bounswe2026group5/wiki/Project-Review)
 
